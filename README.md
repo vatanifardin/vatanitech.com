@@ -14,13 +14,17 @@ other languages.
   colour (since 28 November 2026): a protractor on a ruler (Petro-Rulers),
   a geologist's compass (Geo-Rulers), crystals (OreGram), a ring of
   dominoes round the world (Domino Global), a line of falling dominoes
-  (Domino Freedom), an anchor (MarineGram) and an arch (Quran Guardians).
+  (Domino Freedom), an anchor (MarineGram) and a shield with a crescent
+  and a star, as on its icon (Quran Guardians, since 29 November 2026;
+  before, the arch and book of its first logo).
   The list, with the captions, is `HERO` in `_tools/build.py`; the shapes
   are in `assets/hero.js` (the protractor, the compass and the ring of
   dominoes are drawn a little smaller there, `SIZE`, so that they stay on
-  the screen). Each picture holds still 5 seconds (`HERO_HOLD`, owner,
-  28 November 2026) after the 2.6 seconds it takes to form: a new one every
-  7.6 seconds. In a caption the app's name keeps its English spelling in
+  the screen). Each picture takes 5 seconds in all, its forming included
+  (`HERO_EACH`, the page's `data-each`; owner, 29 November 2026): 2.6
+  seconds to form (`MORPH` in `assets/hero.js`), then 2.4 seconds still. The
+  app pages with two pictures keep each picture's own time (`hold` in
+  `assets/hero.js`). In a caption the app's name keeps its English spelling in
   every language (Azerbaijani capitals would write "DOMİNO").
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
@@ -82,7 +86,12 @@ other languages.
   MarineGram icon (`assets/img/marinegram-icon.png`, 256 × 256) from
   `branding/icon.png` of its repository; the Quran Guardians icon
   (`assets/img/quran-guardians-icon.png`, 256 × 256) from
-  `branding/quran_guardians_icon.png` of the quran-guardians repository.
+  `branding/quran_guardians_icon.png` of the quran-guardians repository
+  (made again on 29 November 2026 from its icon with the crescent and the
+  star; the site still had the one before, with the word حافظ). When an
+  app's icon changes, make its 256 × 256 copy here again. The pages link
+  every icon with a fingerprint (`app_icon()` in `_tools/build.py`), so a
+  new one shows at once.
 - `certificate/`: the page that shows one certificate of completion
   (28 November 2026). The PetroGram app links to it as
   `/certificate/?id=pg-...` (also from a person's LinkedIn profile).
@@ -113,7 +122,7 @@ other languages.
   on the page, and `assets/site.css` takes every accent from those two.
 - `petro-rulers/`, `marinegram/`, `quran-guardians/`: one page each (27 November
   2026), built by `solo()` in `_tools/build.py` from the `SOLO` list: hero
-  (shapes `tools`, `anchor`, `arch` in `assets/hero.js`), band, living
+  (shapes `tools`, `anchor`, `shield` in `assets/hero.js`), band, living
   tiles and the "coming soon" box, in the app's accent colour. Each has its
   own privacy policy and terms of use (`/<app>/privacy/`, `/<app>/terms/`),
   written for that app in the site's three languages in

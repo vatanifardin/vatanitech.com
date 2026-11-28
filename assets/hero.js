@@ -2,8 +2,8 @@
 // the Vatani Tech mark, a slowly turning Earth (real coastlines, from
 // PetroGram's own map), an oil drop and a shape for each of the other apps:
 // a protractor on a ruler, a geologist's compass, crystals, a ring of
-// dominoes round the world, a line of falling dominoes, an anchor, an
-// arch. Plain canvas, no libraries.
+// dominoes round the world, a line of falling dominoes, an anchor, a
+// shield with a crescent and a star. Plain canvas, no libraries.
 // It pauses off screen and stays still for people who prefer less motion.
 (function () {
   const cv = document.getElementById('sculpture');
@@ -199,36 +199,87 @@
     return sh;
   }
 
-  // A pointed arch with a crescent and an open book (Quran Guardians).
-  function makeArch() {
+  // The app's icon (Quran Guardians, since 28 November 2026): an
+  // arch-topped shield with a crescent and an eight-point star. Measured in
+  // the icon's own 1024 units (tool/make_icon.py in the app's repository),
+  // centred on the shield, which is 806 units tall.
+  function makeShield() {
     const sh = blank();
-    const arch = (hw, t) => {                // a point of a pointed arch of half-width hw, t in 0..1
-      const side = t < 0.5 ? -1 : 1, v = t < 0.5 ? t * 2 : (1 - t) * 2, th = (180 - 60 * v) * Math.PI / 180;
-      return [side * -(hw + 2 * hw * Math.cos(th)), -0.1 + 2 * hw * Math.sin(th)];
-    };
-    for (let i = 0; i < L; i++) {
-      const u = rnd(), j = (rnd() - 0.5) * 0.025;
-      let x, y, z = (rnd() - 0.5) * 0.05, c = 0.25, a = 0.9, s = 1;
-      if (u < 0.3) { const q = arch(0.8, rnd()); x = q[0] + j; y = q[1] + j; z += 0.1; }
-      else if (u < 0.5) { const q = arch(0.62, rnd()); x = q[0] + j; y = q[1] + j; z -= 0.1; a = 0.7; }
-      else if (u < 0.68) {                   // the pillars and the floor
-        const v = rnd();
-        if (v < 0.36) { x = (rnd() < 0.5 ? -0.8 : 0.8) + j; y = -1.1 + rnd(); z += 0.1; }
-        else if (v < 0.64) { x = (rnd() < 0.5 ? -0.62 : 0.62) + j; y = -1.1 + rnd(); z -= 0.1; a = 0.7; }
-        else { x = (rnd() * 2 - 1) * (rnd() < 0.5 ? 0.98 : 1.08); y = rnd() < 0.5 ? -1.1 : -1.18; }
-      } else if (u < 0.78) {                 // the crescent
-        do { const th = rnd() * 6.283, r = Math.sqrt(rnd()) * 0.17; x = r * Math.cos(th); y = 0.66 + r * Math.sin(th); }
-        while (Math.hypot(x - 0.075, y - 0.69) < 0.15);
-        c = 1; a = 1;
-      } else {                               // the open book: two pages with lines
-        const sgn = rnd() < 0.5 ? -1 : 1, v = rnd(), k = rnd();
-        const row = v < 0.5 ? (rnd() < 0.5 ? 0 : 1) : (1 + Math.floor(rnd() * 4)) / 6;   // edges, or a line of writing
-        const kk = v < 0.5 ? k : 0.14 + k * 0.72;
-        x = sgn * kk * 0.46; y = -0.5 - row * 0.3 + kk * 0.1 - 0.02;
-        if (v < 0.12) { x = sgn * 0.46; y = -0.42 - rnd() * 0.3; }
-        c = 1; a = v < 0.5 ? 1 : 0.75;
+    const X = (v) => (v - 512) / 360, Y = (v) => -(v - 531) / 360;
+    // The outline as a closed line of points: a curve up to the tip on each
+    // side, the straight sides, and two curves down to the point below.
+    const pts = [];
+    const cubic = (p, q, r, e) => {
+      for (let k = 0; k < 40; k++) {
+        const t = k / 40, m = 1 - t, A = m * m * m, B = 3 * m * m * t, C = 3 * m * t * t, D = t * t * t;
+        pts.push([A * p[0] + B * q[0] + C * r[0] + D * e[0], A * p[1] + B * q[1] + C * r[1] + D * e[1]]);
       }
-      set(sh, i, x, y + 0.12, z, c, a, s);
+    };
+    const quad = (p, q, e) => {
+      for (let k = 0; k < 40; k++) {
+        const t = k / 40, m = 1 - t;
+        pts.push([m * m * p[0] + 2 * m * t * q[0] + t * t * e[0], m * m * p[1] + 2 * m * t * q[1] + t * t * e[1]]);
+      }
+    };
+    const line = (p, e) => { for (let k = 0; k < 20; k++) pts.push([p[0] + (e[0] - p[0]) * k / 20, p[1] + (e[1] - p[1]) * k / 20]); };
+    cubic([512, 128], [563, 218], [666, 256], [819, 269]);
+    line([819, 269], [819, 563]);
+    quad([819, 563], [819, 806], [512, 934]);
+    quad([512, 934], [205, 806], [205, 563]);
+    line([205, 563], [205, 269]);
+    cubic([205, 269], [358, 256], [461, 218], [512, 128]);
+    const n = pts.length, len = [0];
+    for (let k = 0; k < n; k++) { const p = pts[k], q = pts[(k + 1) % n]; len.push(len[k] + Math.hypot(q[0] - p[0], q[1] - p[1])); }
+    const along = () => {                    // a point anywhere on the outline, and the way it runs there
+      const d = rnd() * len[n];
+      let lo = 0, hi = n;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (len[mid] <= d) lo = mid; else hi = mid; }
+      const p = pts[lo], q = pts[(lo + 1) % n], f = (d - len[lo]) / ((len[lo + 1] - len[lo]) || 1);
+      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, q[0] - p[0], q[1] - p[1]];
+    };
+    const inside = (x, y) => {               // within the outline
+      let c = false;
+      for (let k = 0, m = n - 1; k < n; m = k++) {
+        const p = pts[k], q = pts[m];
+        if ((p[1] > y) !== (q[1] > y) && x < (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) + p[0]) c = !c;
+      }
+      return c;
+    };
+    // The crescent: a disc of radius 172 at (492, 575), less one of 142 whose
+    // centre lies 62 away, up and to the right (40 degrees). The star: two
+    // squares at (563, 516), one turned 45 degrees; 84 on the icon, 104 here,
+    // as among the dots a smaller one shows only as a round patch. Its points
+    // lie at TIP from its centre, the notches between them at NOTCH.
+    const cx = 492 + 62 * Math.cos(40 * Math.PI / 180), cy = 575 - 62 * Math.sin(40 * Math.PI / 180);
+    const HALF = 52, TIP = HALF * Math.SQRT2, NOTCH = HALF * Math.hypot(1, Math.SQRT2 - 1);
+    for (let i = 0; i < L; i++) {
+      const u = rnd();
+      let x, y, z, c = 0.3, a = 0.9, s = 1;
+      if (u < 0.46) {                        // the outline: a band 45 units wide, a front and a back layer
+        const q = along(), k = Math.hypot(q[2], q[3]) || 1, off = (rnd() - 0.5) * 45, back = rnd() < 0.3;
+        x = q[0] - q[3] / k * off; y = q[1] + q[2] / k * off; z = back ? -0.06 : 0.04; a = back ? 0.55 : 0.95;
+      } else if (u < 0.6) {                  // the face of the shield, faint
+        do { x = 205 + rnd() * 614; y = 128 + rnd() * 806; } while (!inside(x, y));
+        z = 0; c = 0.15; a = 0.3; s = 0.9;
+      } else if (u < 0.88) {                 // the crescent
+        do { const th = rnd() * 6.283, r = Math.sqrt(rnd()) * 172; x = 492 + r * Math.cos(th); y = 575 + r * Math.sin(th); }
+        while (Math.hypot(x - cx, y - cy) < 142);
+        z = 0.1; c = 1; a = 1;
+      } else {                               // the star: its outline clear, its inside softer
+        let dx, dy;
+        if (rnd() < 0.65) {                  // on the outline: 16 corners, the 8 points and the notches between
+          const v = (j) => { const r = j % 2 ? NOTCH : TIP, th = j * Math.PI / 8; return [r * Math.cos(th), r * Math.sin(th)]; };
+          const k = Math.floor(rnd() * 16), p = v(k), q = v(k + 1), f = rnd(), off = (rnd() - 0.5) * 8;
+          const ex = q[0] - p[0], ey = q[1] - p[1], el = Math.hypot(ex, ey);
+          dx = p[0] + ex * f - ey / el * off; dy = p[1] + ey * f + ex / el * off; a = 1;
+        } else {
+          do { dx = (rnd() - 0.5) * 2 * TIP; dy = (rnd() - 0.5) * 2 * TIP; }
+          while (Math.max(Math.abs(dx), Math.abs(dy)) > HALF && Math.max(Math.abs(dx + dy), Math.abs(dx - dy)) > HALF * Math.SQRT2);
+          a = 0.55;
+        }
+        x = 563 + dx; y = 516 + dy; z = 0.1; c = 1; s = rnd() < 0.12 ? 1.9 : 1.1;
+      }
+      set(sh, i, X(x), Y(y), z + (rnd() - 0.5) * 0.03, c, a, s);
     }
     for (let i = L; i < N; i++) {           // stars around it
       const r = 1.5 + rnd() * 1.0, u = rnd() * 2 - 1, th = rnd() * 6.283, q = Math.sqrt(1 - u * u), hot = rnd() < 0.06;
@@ -372,7 +423,7 @@
     return sh;
   }
 
-  const makers = { mark: makeMark, globe: makeGlobe, drop: makeDrop, crystal: makeCrystal, tools: makeTools, anchor: makeAnchor, arch: makeArch,
+  const makers = { mark: makeMark, globe: makeGlobe, drop: makeDrop, crystal: makeCrystal, tools: makeTools, anchor: makeAnchor, shield: makeShield,
     compass: makeCompass, chain: makeChain, belt: makeBelt };
   const spin = {                          // how each shape turns: [y, z, x] angles
     mark: (t) => [Math.sin(t * 0.45) * 0.42, 0, Math.sin(t * 0.31) * 0.07],
@@ -381,17 +432,22 @@
     drop: (t) => [t * 0.42, 0, 0.16],
     crystal: (t) => [t * 0.36, 0, 0.2],
     anchor: (t) => [Math.sin(t * 0.38) * 0.75, Math.sin(t * 0.5) * 0.05, 0.14],
-    arch: (t) => [Math.sin(t * 0.33) * 0.42, 0, 0.05 + Math.sin(t * 0.27) * 0.05],
+    shield: (t) => [Math.sin(t * 0.33) * 0.42, 0, 0.05 + Math.sin(t * 0.27) * 0.05],
     tools: (t) => [Math.sin(t * 0.4) * 0.5, Math.sin(t * 0.27) * 0.05, 0.1 + Math.sin(t * 0.31) * 0.08],
     compass: (t) => [0.5 + Math.sin(t * 0.3) * 0.6, 0, 0.45 + Math.sin(t * 0.23) * 0.05],
     chain: (t) => [Math.sin(t * 0.3) * 0.35, 0, 0.3],
     belt: (t) => [t * 0.3, 0.25, 0.55],
     nebula: (t) => [t * 0.1, 0, 0.2],
   };
-  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, tools: 8, anchor: 8, arch: 8, compass: 8, chain: 8, belt: 8 };
-  // A page may give every shape the same time instead, in seconds (data-hold).
-  const holdAll = Number(cv.dataset.hold) || 0;
-  const holdOf = (name) => holdAll > 0 ? holdAll : hold[name];
+  // Each picture takes MORPH seconds to form, then stays (turning) for its
+  // own time here before the next one forms.
+  const MORPH = 2.6;
+  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, tools: 8, anchor: 8, shield: 8, compass: 8, chain: 8, belt: 8 };
+  // A page may give every picture the same time instead, in seconds, its
+  // forming included (data-each; the home page: 5, owner, 29 November 2026).
+  // Each then stays for what is left of that time.
+  const each = Number(cv.dataset.each) || 0;
+  const holdOf = (name) => (each > 0 ? Math.max(0, each - MORPH) : hold[name]);
   // Captions: number, text and, where given, the language of the text. The
   // page hands them over in its own language (see build.py).
   let captions = {
@@ -409,7 +465,12 @@
     for (let i = 0; i < L * 3 && k !== 1; i++) sh.p[i] *= k;    // the shape, not the dust around it
     return sh;
   };
-  const shapes = names.map((n) => ({ name: n, data: sized(n, makers[n]()) }));
+  // Only the pictures this script knows. A page the browser kept from before
+  // a picture was renamed (Quran Guardians' 'arch', now 'shield', 29 November
+  // 2026) may still ask for the old name: that picture is left out, and the
+  // rest still show.
+  const known = names.filter((n) => makers[n]);
+  const shapes = (known.length ? known : ['mark']).map((n) => ({ name: n, data: sized(n, makers[n]()) }));
   const nebula = { name: 'nebula', data: makeNebula() };
 
   // Per-point timing and a sideways swing, so points flow instead of sliding.
@@ -457,7 +518,6 @@
 
   let from = nebula, to = shapes[0], idx = 0, phase = 'morph', clock = 0, t = 0;
   const entered = { nebula: 0 }; entered[to.name] = 0;   // when each shape last began to form
-  const MORPH = 2.6;
   let mx = 0, my = 0, tx = 0, ty = 0;      // pointer tilt (eased)
   const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const tmp = [0, 0, 0];
@@ -497,10 +557,12 @@
 
   function frame(dt) {
     t += dt; clock += dt;
+    // The time a frame runs past the end of a phase counts toward the next,
+    // so that each picture takes its time exactly, not a frame more.
     if (phase === 'morph' && clock >= MORPH) {
-      phase = 'hold'; clock = 0; from = to;
+      phase = 'hold'; clock -= MORPH; from = to;
     } else if (phase === 'hold' && shapes.length > 1 && clock >= holdOf(to.name)) {
-      phase = 'morph'; clock = 0; idx = (idx + 1) % shapes.length; to = shapes[idx]; entered[to.name] = t;
+      phase = 'morph'; clock -= holdOf(to.name); idx = (idx + 1) % shapes.length; to = shapes[idx]; entered[to.name] = t;
       setCaption(to.name);
     }
     const P = phase === 'morph' ? clock / MORPH : 1;

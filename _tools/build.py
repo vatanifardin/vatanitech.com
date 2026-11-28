@@ -138,6 +138,13 @@ def own(src):
     return f'{src}?v={hashlib.sha1(data).hexdigest()[:8]}'
 
 
+def app_icon(slug):
+    """The address of an app's icon (assets/img/<slug>-icon.png), with its
+    fingerprint as for the scripts: a new icon shows at once, not an old copy
+    the browser kept (29 November 2026: Quran Guardians' new icon)."""
+    return own(f'/assets/img/{slug}-icon.png')
+
+
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
@@ -378,7 +385,7 @@ def t_scan(cls, d=0, art=None):
 
 def t_pair(cls, d, slug, other, title, text, link=True):
     """Two apps that belong together; the heading leads to the other one's page (when it has one)."""
-    img = lambda a: f'<img src="/assets/img/{a}-icon.png" alt="{html.escape(t("icon_alt_of").format(NAME.get(a, "PetroGram")))}" style="--glow:rgba({SOON_BY[a][3] if a in SOON_BY else "63,81,181"},.9)" loading="lazy">'
+    img = lambda a: f'<img src="{app_icon(a)}" alt="{html.escape(t("icon_alt_of").format(NAME.get(a, "PetroGram")))}" style="--glow:rgba({SOON_BY[a][3] if a in SOON_BY else "63,81,181"},.9)" loading="lazy">'
     viz = f'<div class="pair">{img(slug)}<span class="link"></span>{img(other)}</div>'
     head = f'<a href="{u(f"/{other}/")}">{title} <span class="arr">→</span></a>' if link else title
     return tile(cls, viz, t('cap_family'), head, text, d)
@@ -602,7 +609,7 @@ PAGES = {
 SOLO = {
     'petro-rulers': ('Petro-<em class="s">Rulers</em>', 'tools,drop'),
     'marinegram': ('Marine<em class="s">Gram</em>', 'anchor,globe'),
-    'quran-guardians': ('Quran <em class="s">Guardians</em>', 'arch'),
+    'quran-guardians': ('Quran <em class="s">Guardians</em>', 'shield'),
 }
 
 
@@ -623,7 +630,7 @@ def app_tab(slug):
     tint = f' style="--acc:{ACCENT[slug][0]}"' if slug in ACCENT else ''
     return (f'      <button class="tab" type="button" role="tab" id="tab-{slug}" aria-controls="panel-{slug}" aria-selected="{str(on).lower()}"'
             f'{"" if on else TABOFF}{tint}><span class="n">{num(slug)}</span>'
-            f'<img src="/assets/img/{slug}-icon.png" alt="" width="32" height="32"><span class="nm" lang="en">{name}</span></button>\n')
+            f'<img src="{app_icon(slug)}" alt="" width="32" height="32"><span class="nm" lang="en">{name}</span></button>\n')
 
 
 def soon_panel(app):
@@ -635,7 +642,7 @@ def soon_panel(app):
            if slug in PAGES or slug in SOLO else '')
     return f'''    <div class="panel{panel_off(slug)}" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}" style="--acc:{acc[0]};--acc2:{acc[1]}">
       <div class="app-line">
-        <img src="/assets/img/{slug}-icon.png" alt="{html.escape(t('icon_alt_of').format(name))}" style="--glow:rgba({glow},.9)">
+        <img src="{app_icon(slug)}" alt="{html.escape(t('icon_alt_of').format(name))}" style="--glow:rgba({glow},.9)">
         <div><h3 lang="en" tabindex="-1">{name}</h3><div class="sub">{tn(k + '_sub', name)}</div></div>
         <div class="chips"><span class="chip on">{t('dev')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
       </div>
@@ -654,7 +661,7 @@ def pg_panel():
     come in the order of the list (ORDER), also when all of them show."""
     return f'''    <div class="panel{panel_off('petrogram')}" role="tabpanel" id="panel-petrogram" aria-labelledby="tab-petrogram">
       <div class="app-line rv">
-        <img src="/assets/img/petrogram-icon.png" alt="{e('icon_alt')}">
+        <img src="{app_icon('petrogram')}" alt="{e('icon_alt')}">
         <div><h3 lang="en" tabindex="-1">PetroGram</h3><div class="sub">{t('pg_sub')}</div></div>
         <div class="chips"><span class="chip on">{t('soon')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
       </div>
@@ -686,13 +693,14 @@ def panel_off(slug):
 # app, the app whose colour (ACCENT) the shape and its number wear. The
 # studio's three come first, then the other apps in the order of ORDER
 # (owner, 28 November 2026). PetroGram keeps the studio's teal. Each picture
-# holds still HERO_HOLD seconds (owner, 28 November 2026: 5 seconds each),
-# after the 2.6 seconds it takes to form: a new one every 7.6 seconds.
+# takes HERO_EACH seconds in all, its forming included (owner, 29 November
+# 2026: 5 seconds in total): 2.6 seconds to form (MORPH in assets/hero.js),
+# then still for the rest, 2.4 seconds. A new one every 5 seconds.
 HERO = [('mark', None, None), ('globe', 'cap_globe', None), ('drop', 'cap_drop', None),
         ('tools', 'cap_pr', 'petro-rulers'), ('compass', 'cap_gx', 'geo-rulers'), ('crystal', 'cap_gr', 'oregram'),
         ('belt', 'cap_dg', 'domino-global'), ('chain', 'cap_df', 'domino-freedom'),
-        ('anchor', 'cap_mg', 'marinegram'), ('arch', 'cap_hz', 'quran-guardians')]
-HERO_HOLD = 5
+        ('anchor', 'cap_mg', 'marinegram'), ('shield', 'cap_hz', 'quran-guardians')]
+HERO_EACH = 5
 
 
 def caption(k, key):
@@ -759,7 +767,7 @@ def home():
     shapes = ','.join(s for s, key, app in HERO)
     return f'''<main>
 <section class="hero" aria-label="{e('hero_aria')}">
-  <div class="sculpt"><canvas id="sculpture" data-shapes="{shapes}" data-captions="{data(caps)}" data-tints="{data(tints)}" data-hold="{HERO_HOLD}" aria-hidden="true"></canvas><div class="sculpt-cap" id="sculpture-cap"></div></div>
+  <div class="sculpt"><canvas id="sculpture" data-shapes="{shapes}" data-captions="{data(caps)}" data-tints="{data(tints)}" data-each="{HERO_EACH}" aria-hidden="true"></canvas><div class="sculpt-cap" id="sculpture-cap"></div></div>
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t('hero_pill')}</span>
@@ -851,7 +859,7 @@ def petro():
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t('pg_pill').format(num('petrogram'))}</span>
       <div class="top rv" style="--d:.08s">
-        <img class="app-icon" src="/assets/img/petrogram-icon.png" alt="{e('icon_alt')}">
+        <img class="app-icon" src="{app_icon('petrogram')}" alt="{e('icon_alt')}">
         <h1>Petro<em class="s">Gram</em></h1>
       </div>
       <p class="lead rv" style="--d:.16s">{t('pg_lead')}</p>
@@ -925,7 +933,7 @@ def petro():
 def geo(slug):
     _, name, k, glow = SOON_BY[slug][:4]
     n = num(slug)
-    icon = f'/assets/img/{slug}-icon.png'
+    icon = app_icon(slug)
     alt = e('icon_alt_of').format(name)
     ore, _, dig = tn('gr_slogans', name)   # the second one heads the features (gr_feat_h2)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
@@ -1009,7 +1017,7 @@ def geo(slug):
 # texts are the rows "<key>_..." of site_texts.py (key: "pr", "mg" or "hz").
 def solo(slug):
     _, name, k, glow = SOON_BY[slug][:4]
-    icon, alt = f'/assets/img/{slug}-icon.png', e('icon_alt_of').format(name)
+    icon, alt = app_icon(slug), e('icon_alt_of').format(name)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
     vset(slug)
     if slug == 'petro-rulers':
