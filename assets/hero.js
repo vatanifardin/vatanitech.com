@@ -389,6 +389,9 @@
     nebula: (t) => [t * 0.1, 0, 0.2],
   };
   const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, tools: 8, anchor: 8, arch: 8, compass: 8, chain: 8, belt: 8 };
+  // A page may give every shape the same time instead, in seconds (data-hold).
+  const holdAll = Number(cv.dataset.hold) || 0;
+  const holdOf = (name) => holdAll > 0 ? holdAll : hold[name];
   // Captions: number, text and, where given, the language of the text. The
   // page hands them over in its own language (see build.py).
   let captions = {
@@ -397,7 +400,16 @@
     drop: ['03', 'PetroGram · oil & gas'],
   };
   try { captions = JSON.parse(cv.dataset.captions) || captions; } catch (e) { /* keep the English ones */ }
-  const shapes = names.map((n) => ({ name: n, data: makers[n]() }));
+  // The wide shapes are drawn a little smaller: turning, they would reach
+  // past the right edge of the screen on laptops (the picture sits partly
+  // off screen there). Measured with sim/bounds.js: at most 1.26 R either side.
+  const SIZE = { tools: 0.86, compass: 0.8, belt: 0.88 };
+  const sized = (n, sh) => {
+    const k = SIZE[n] || 1;
+    for (let i = 0; i < L * 3 && k !== 1; i++) sh.p[i] *= k;    // the shape, not the dust around it
+    return sh;
+  };
+  const shapes = names.map((n) => ({ name: n, data: sized(n, makers[n]()) }));
   const nebula = { name: 'nebula', data: makeNebula() };
 
   // Per-point timing and a sideways swing, so points flow instead of sliding.
@@ -460,16 +472,25 @@
     tmp[0] = x2; tmp[1] = y2 * c - z1 * s; tmp[2] = y2 * s + z1 * c;
   }
 
+  // A caption is [number, text, its language, app name]. The app's name,
+  // when given, comes first in English, so that its capital letters follow
+  // English rules on every page (an Azerbaijani capital i has a dot: "DOMİNO").
   function setCaption(name) {
     if (!cap || !captions[name]) return;
+    const [no, words, lang, app] = captions[name];
     cap.classList.remove('on');
     setTimeout(() => {
-      const num = document.createElement('b'), text = document.createElement('span');
-      num.textContent = captions[name][0];
+      const num = document.createElement('b'), text = document.createElement('span'), parts = [num, ' '];
+      num.textContent = no;
       if (tints[name]) num.style.color = `rgb(${tints[name].join()})`;
-      text.textContent = captions[name][1];
-      if (captions[name][2]) text.lang = captions[name][2];
-      cap.replaceChildren(num, ' ', text);
+      if (app) {
+        const own = document.createElement('span');
+        own.lang = 'en'; own.textContent = app;
+        parts.push(own, ' · ');
+      }
+      text.textContent = words;
+      if (lang) text.lang = lang;
+      cap.replaceChildren(...parts, text);
       cap.classList.add('on');
     }, 350);
   }
@@ -478,7 +499,7 @@
     t += dt; clock += dt;
     if (phase === 'morph' && clock >= MORPH) {
       phase = 'hold'; clock = 0; from = to;
-    } else if (phase === 'hold' && shapes.length > 1 && clock >= hold[to.name]) {
+    } else if (phase === 'hold' && shapes.length > 1 && clock >= holdOf(to.name)) {
       phase = 'morph'; clock = 0; idx = (idx + 1) % shapes.length; to = shapes[idx]; entered[to.name] = t;
       setCaption(to.name);
     }

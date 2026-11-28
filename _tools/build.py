@@ -15,7 +15,7 @@ privacy policy, delete page and terms of the two mining apps, Geo-Rulers and
 OreGram, say differently from PetroGram's).
 The folder name starts with "_", so GitHub Pages does not publish it.
 """
-import html, json, os, re
+import hashlib, html, json, os, re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -127,6 +127,17 @@ def lang_links(path):
         for l in LANGS)
 
 
+def own(src):
+    """The address of one of the site's own scripts or style sheets, with a
+    short fingerprint of what is in it ("/assets/site.js?v=1a2b3c4d"). A new
+    version of the file gets a new address, so a browser never puts a new page
+    together with an old copy it kept (GitHub Pages lets it keep one 10 minutes).
+    Line ends are read as in the repository (the PC's copy has Windows ones),
+    so the Mac and the PC give the same fingerprint."""
+    data = (OUT / src.lstrip('/')).read_bytes().replace(b'\r\n', b'\n')
+    return f'{src}?v={hashlib.sha1(data).hexdigest()[:8]}'
+
+
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
@@ -135,7 +146,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     title, desc = html.escape(t(key + '_title')), html.escape(t(key + '_desc'))
     if name:
         title, desc = (x.replace('PetroGram', name).replace('Geo-Rulers', name) for x in (title, desc))
-    tags = ''.join(f'<script src="{s}" defer></script>\n' for s in scripts)
+    tags = ''.join(f'<script src="{own(s)}" defer></script>\n' for s in scripts)
     if found:   # tell search engines where the page is and where its other languages are
         seo = (f'<link rel="canonical" href="{SITE}{u(path)}">\n'
                # proves to Google Search Console that the site is ours (not a secret)
@@ -159,6 +170,17 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
       <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>'''
     # An app's pages wear the app's own accent colour.
     tint = ' style="--acc:{};--acc2:{}"'.format(*ACCENT[app]) if app in ACCENT else ''
+    # The page's first script. "js": things wait to appear as you scroll, as
+    # long as site.js may still say that the scripts run (VL_READY): once every
+    # script has had its turn (DOMContentLoaded comes after them, however slow
+    # the connection) without that, or after 4 seconds, everything shows.
+    # "js-one": of the apps on the home page only the open one shows, until
+    # every script has had its turn; then the list's own "on" keeps it so, or,
+    # if site.js did not set the list up, every app shows (assets/site.css).
+    first = ("<script>(function(h){h.classList.add('js','js-one');"
+             "function late(){if(!window.VL_READY)h.classList.remove('js')}setTimeout(late,4000);"
+             "document.addEventListener('DOMContentLoaded',function(){h.classList.remove('js-one');late()})"
+             "})(document.documentElement)</script>")
     return f'''<!doctype html>
 <html lang="{L}">
 <head>
@@ -175,8 +197,8 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
 {seo}<link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {fonts()}
-<link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.classList.add('js');setTimeout(function(){{if(!window.VL_READY)document.documentElement.classList.remove('js')}},4000)</script>
+<link rel="stylesheet" href="{own('/assets/site.css')}">
+{first}
 </head>
 <body data-copied="{e('copied')}" data-write="{e('write_to')}"{tint}>
 <header class="site-header">
@@ -511,12 +533,15 @@ def panel_tiles(slug, k):
         tiles = [t_map('w7', 0, MINES), t_conv('w5', .08), t_flash(''), t_quiz('', .08, ORE_QUIZ), t_lang('', .16)]
     elif slug == 'marinegram':
         tiles = [t_map('w7', 0, PORTS), t_ship('w5', .08), t_flash(''), t_prop('', .08), t_hull('', .16)]
+    # The tiles go two to a row and a wide one (w7, w8) takes a whole row
+    # (assets/site.css), so the wide ones and the pairs are kept together.
     elif slug == 'quran-guardians':
-        tiles = [t_verse('w7'), t_hide('w5', .08), t_sched('w8'), t_lang('', .08, *HAFIZ_LANGS)]
+        tiles = [t_verse('w7'), t_hide('w5', .08), t_lang('', .08, *HAFIZ_LANGS), t_sched('w8', .16)]
     elif slug == 'domino-freedom':
-        tiles = [t_offline(''), t_table('', .08, t('cap_together'), t('df_h2'), t('df_p2')), t_domino('', .16, t('cap_light'), t('df_h3'), t('df_p3'))]
+        tiles = [t_domino('w7', 0, t('cap_light'), t('df_h3'), t('df_p3')), t_offline('', .08),
+                 t_table('', .16, t('cap_players'), t('df_h2'), t('df_p2'))]   # the others are computer players
     else:
-        tiles = [t_domino('', 0, t('more_cap'), t('dg_h1'), t('dg_p1')), t_map('', .08, CITIES),
+        tiles = [t_map('w7', 0, CITIES), t_domino('', .08, t('more_cap'), t('dg_h1'), t('dg_p1')),
                  t_pair('', .16, slug, 'domino-freedom', t('dg_h3'), t('dg_p3'), link=False)]
     V.clear()
     return tiles
@@ -549,7 +574,7 @@ SOON = [
     ('oregram', 'OreGram', 'gr', '184,134,11', ('conv_cap', 'flash_cap', 'map_cap')),
     ('marinegram', 'MarineGram', 'mg', '30,111,217', ('map_cap', 'flash_cap', 'more_cap')),
     ('quran-guardians', 'Quran Guardians', 'hz', '212,175,55', ('gr_cap_read', 'flash_cap', 'cap_free')),
-    ('domino-freedom', 'Domino Freedom', 'df', '22,160,102', ('off_cap', 'cap_together', 'cap_light')),
+    ('domino-freedom', 'Domino Freedom', 'df', '22,160,102', ('off_cap', 'cap_players', 'cap_light')),
     ('domino-global', 'Domino Global', 'dg', '139,53,201', ('more_cap', 'cap_together', 'cap_family')),
 ]
 SOON_BY = {a[0]: a for a in SOON}
@@ -590,11 +615,15 @@ def tn(key, name):
     return [x.replace('Geo-Rulers', name) for x in v]
 
 
-def soon_tab(app):
-    slug, name = app[0], app[1]
+def app_tab(slug):
+    """One app in the list of apps on the home page: its number, icon and
+    name, in the app's own colour (PetroGram: the studio's teal)."""
     on = slug == ORDER[0]
-    return (f'      <button class="tab" role="tab" id="tab-{slug}" aria-controls="panel-{slug}" aria-selected="{str(on).lower()}"'
-            f'{"" if on else TABOFF}><span class="n">{num(slug)}</span>{name}</button>\n')
+    name = 'PetroGram' if slug == 'petrogram' else SOON_BY[slug][1]
+    tint = f' style="--acc:{ACCENT[slug][0]}"' if slug in ACCENT else ''
+    return (f'      <button class="tab" type="button" role="tab" id="tab-{slug}" aria-controls="panel-{slug}" aria-selected="{str(on).lower()}"'
+            f'{"" if on else TABOFF}{tint}><span class="n">{num(slug)}</span>'
+            f'<img src="/assets/img/{slug}-icon.png" alt="" width="32" height="32"><span class="nm" lang="en">{name}</span></button>\n')
 
 
 def soon_panel(app):
@@ -604,10 +633,10 @@ def soon_panel(app):
     subject = quote(t('next_subject') + ': ' + name)
     own = (f'<a class="btn solid" href="{u(f"/{slug}/")}">{t("discover_of").format(name)} <span class="arr">→</span></a>'
            if slug in PAGES or slug in SOLO else '')
-    return f'''    <div class="panel" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}" style="--acc:{acc[0]};--acc2:{acc[1]}"{"" if slug == ORDER[0] else " hidden"}>
+    return f'''    <div class="panel{panel_off(slug)}" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}" style="--acc:{acc[0]};--acc2:{acc[1]}">
       <div class="app-line">
         <img src="/assets/img/{slug}-icon.png" alt="{html.escape(t('icon_alt_of').format(name))}" style="--glow:rgba({glow},.9)">
-        <div><h3 lang="en">{name}</h3><div class="sub">{tn(k + '_sub', name)}</div></div>
+        <div><h3 lang="en" tabindex="-1">{name}</h3><div class="sub">{tn(k + '_sub', name)}</div></div>
         <div class="chips"><span class="chip on">{t('dev')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
       </div>
       <p class="app-lead">{tn(k + '_lead', name)}</p>
@@ -620,36 +649,117 @@ def soon_panel(app):
 '''
 
 
+def pg_panel():
+    """PetroGram's panel on the home page, with tiles of its own. The panels
+    come in the order of the list (ORDER), also when all of them show."""
+    return f'''    <div class="panel{panel_off('petrogram')}" role="tabpanel" id="panel-petrogram" aria-labelledby="tab-petrogram">
+      <div class="app-line rv">
+        <img src="/assets/img/petrogram-icon.png" alt="{e('icon_alt')}">
+        <div><h3 lang="en" tabindex="-1">PetroGram</h3><div class="sub">{t('pg_sub')}</div></div>
+        <div class="chips"><span class="chip on">{t('soon')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
+      </div>
+      <div class="bento">
+        {t_map('w7')}
+        {t_conv('w5', .08)}
+        {t_flash('', 0)}
+        {t_quiz('', .08)}
+        {t_lang('', .16)}
+      </div>
+      <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a></div>
+    </div>
+
+'''
+
+
 # ------------------------------------------------------------------ home
 TABOFF = ' tabindex="-1"'   # a tab that is not open
 
 
-def pg_tab():
-    on = ORDER[0] == 'petrogram'
-    return (f'      <button class="tab" role="tab" id="tab-petrogram" aria-controls="panel-petrogram" aria-selected="{str(on).lower()}"'
-            f'{"" if on else TABOFF}><span class="n">{num("petrogram")}</span>PetroGram</button>\n')
+def panel_off(slug):
+    """The class of a panel that is not open: the scripts hide it (without
+    them every panel shows, see assets/site.css)."""
+    return '' if slug == ORDER[0] else ' off'
 
 
 # The pictures of the home page's hero, in turn: the shape (assets/hero.js),
 # its caption (a row of site_texts.py; none: the studio's name) and, for an
 # app, the app whose colour (ACCENT) the shape and its number wear. The
 # studio's three come first, then the other apps in the order of ORDER
-# (owner, 28 November 2026). PetroGram keeps the studio's teal.
+# (owner, 28 November 2026). PetroGram keeps the studio's teal. Each picture
+# holds still HERO_HOLD seconds (owner, 28 November 2026: 5 seconds each),
+# after the 2.6 seconds it takes to form: a new one every 7.6 seconds.
 HERO = [('mark', None, None), ('globe', 'cap_globe', None), ('drop', 'cap_drop', None),
         ('tools', 'cap_pr', 'petro-rulers'), ('compass', 'cap_gx', 'geo-rulers'), ('crystal', 'cap_gr', 'oregram'),
         ('belt', 'cap_dg', 'domino-global'), ('chain', 'cap_df', 'domino-freedom'),
         ('anchor', 'cap_mg', 'marinegram'), ('arch', 'cap_hz', 'quran-guardians')]
+HERO_HOLD = 5
+
+
+def caption(k, key):
+    """A caption under the hero picture: [number, text, its language, app].
+    The studio's name is all English; an app's caption ("PetroGram · oil &
+    gas") gives the app's name apart, so that hero.js keeps it in English
+    capital letters on every page (an Azerbaijani capital i has a dot)."""
+    no = f'{k + 1:02d}'
+    if not key:
+        return [no, 'Vatani Tech', 'en']
+    app, dot, rest = t(key).partition(' · ')
+    return [no, rest, '', app] if dot else [no, t(key)]
+
+
+# The band of numbers under the hero: the apps all together. The number of
+# apps follows ORDER by itself; the other three were counted in each app's own
+# code on 28 November 2026 (every count made twice, the second time without
+# seeing the first): change one when an app changes. The labels are rows of
+# site_texts.py; a Russian one gives its three forms, as for 1, 3 and 5
+# ("язык|языка|языков"), and plural() picks one by the last digits.
+STATS = [
+    (len(ORDER), 'st_apps'),
+    # en az ru ar es fr zh in PetroGram, Petro-Rulers, Geo-Rulers, OreGram and
+    # MarineGram; Quran Guardians adds tr fa ur id (Domino Freedom: az en ru).
+    (11, 'st_langs'),
+    (2230, 'st_terms'),     # the glossaries: PetroGram 500, OreGram 600, MarineGram 1,130
+    # Every point on OreGram's maps (mapPlacesPacked in its
+    # lib/map_places_data.dart): mines, deposits and plants; a place on two
+    # of its maps counts twice.
+    (14623, 'st_sites'),
+]
+
+
+def number(n):
+    """A number as the page's language writes it: 2,230 in English; 2230 in
+    Azerbaijani and Russian, which group digits (with a no-break space) only
+    from five digits on: 14 623."""
+    if L == 'en':
+        return f'{n:,}'
+    return str(n) if n < 10000 else f'{n:,}'.replace(',', ' ')
+
+
+def plural(n, text):
+    """The form of a label that goes with the number n: a row may give
+    three, "1|2-4|5+" (Russian); otherwise the text as it is."""
+    forms = text.split('|')
+    if len(forms) != 3:
+        return text
+    if n % 10 == 1 and n % 100 != 11:
+        return forms[0]
+    return forms[1] if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else forms[2]
+
+
+def stat(k, n, key, sign=''):
+    """One fact in the band of numbers: it counts up from 0 when seen."""
+    delay = f' style="--d:{k * .08:.2f}s"' if k else ''
+    after = f'<small>{sign}</small>' if sign else ''
+    return f'    <div class="stat rv"{delay}><b><span data-count="{n}">{number(n)}</span>{after}</b><span>{plural(n, t(key))}</span></div>\n'
 
 
 def home():
-    # Captions under the hero picture: number, text and, for the studio's
-    # name, its language (so that capital letters follow English rules).
-    caps = {s: [f'{k + 1:02d}', t(key)] if key else [f'{k + 1:02d}', 'Vatani Tech', 'en'] for k, (s, key, app) in enumerate(HERO)}
+    caps = {s: caption(k, key) for k, (s, key, app) in enumerate(HERO)}
     tints = {s: ACCENT[app][0] for s, key, app in HERO if app}
     shapes = ','.join(s for s, key, app in HERO)
     return f'''<main>
 <section class="hero" aria-label="{e('hero_aria')}">
-  <div class="sculpt"><canvas id="sculpture" data-shapes="{shapes}" data-captions="{data(caps)}" data-tints="{data(tints)}" aria-hidden="true"></canvas><div class="sculpt-cap" id="sculpture-cap"></div></div>
+  <div class="sculpt"><canvas id="sculpture" data-shapes="{shapes}" data-captions="{data(caps)}" data-tints="{data(tints)}" data-hold="{HERO_HOLD}" aria-hidden="true"></canvas><div class="sculpt-cap" id="sculpture-cap"></div></div>
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t('hero_pill')}</span>
@@ -666,11 +776,7 @@ def home():
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat rv"><b data-count="500">500</b><span>{t('st_terms')}</span></div>
-    <div class="stat rv" style="--d:.08s"><b data-count="600">600</b><span>{t('st_quiz')}</span></div>
-    <div class="stat rv" style="--d:.16s"><b data-count="7">7</b><span>{t('st_langs')}</span></div>
-    <div class="stat rv" style="--d:.24s"><b><span data-count="100">100</span><small>%</small></b><span>{t('st_offline')}</span></div>
-  </div>
+{''.join(stat(k, n, key) for k, (n, key) in enumerate(STATS))}  </div>
 </div>
 {band(t('band_home'))}
 
@@ -684,26 +790,12 @@ def home():
       <p class="rv" style="--d:.1s">{t('apps_p')}</p>
     </div>
 
-    <div class="tabs rv" role="tablist" aria-label="{e('nav_apps')}">
-{''.join(pg_tab() if s == 'petrogram' else soon_tab(SOON_BY[s]) for s in ORDER)}    </div>
+    <div class="showcase">
+    <div class="tabs" role="tablist" aria-label="{e('nav_apps')}" aria-orientation="vertical">
+{''.join(app_tab(s) for s in ORDER)}    </div>
 
-    <div class="panel" role="tabpanel" id="panel-petrogram" aria-labelledby="tab-petrogram"{"" if ORDER[0] == 'petrogram' else " hidden"}>
-      <div class="app-line rv">
-        <img src="/assets/img/petrogram-icon.png" alt="{e('icon_alt')}">
-        <div><h3>PetroGram</h3><div class="sub">{t('pg_sub')}</div></div>
-        <div class="chips"><span class="chip on">{t('soon')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
-      </div>
-      <div class="bento">
-        {t_map('w7')}
-        {t_conv('w5', .08)}
-        {t_flash('', 0)}
-        {t_quiz('', .08)}
-        {t_lang('', .16)}
-      </div>
-      <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a></div>
-    </div>
-
-{''.join(soon_panel(SOON_BY[s]) for s in ORDER if s != 'petrogram')}
+    <div class="panels">
+{''.join(pg_panel() if s == 'petrogram' else soon_panel(SOON_BY[s]) for s in ORDER)}
     <div class="showcase-foot">
       <span>{t('made')}</span>
       <div class="pager">
@@ -711,6 +803,8 @@ def home():
         <span id="count">01 / {len(ORDER):02d}</span>
         <button type="button" id="next" aria-label="{e('next_app')}">→</button>
       </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -1219,11 +1313,13 @@ def certificate():
 
 
 # ----------------------------------------------- write every page, 3 times
+# site.js comes first (the scripts run in this order), so that the page
+# answers clicks before the hero's points are built.
 JS = ['/assets/site.js']
 for L in LANGS:
     out = OUT / PRE[L].lstrip('/')
-    wr(out / 'index.html', page('home', home(), '/', ['/assets/land.js', '/assets/hero.js'] + JS))
-    wr(out / 'petrogram/index.html', page('pg', petro(), '/petrogram/', ['/assets/hero.js'] + JS))
+    wr(out / 'index.html', page('home', home(), '/', JS + ['/assets/land.js', '/assets/hero.js']))
+    wr(out / 'petrogram/index.html', page('pg', petro(), '/petrogram/', JS + ['/assets/hero.js']))
     wr(out / 'petrogram/terms/index.html', page('terms', doc('terms', terms_secs), '/petrogram/terms/', JS))
     wr(out / 'petrogram/privacy/index.html', page('privacy', doc('privacy', privacy_secs), '/petrogram/privacy/', JS))
     wr(out / 'petrogram/delete-account/index.html',
@@ -1233,7 +1329,7 @@ for L in LANGS:
     for slug in PAGES:
         name = NAME[slug]
         wr(out / slug / 'index.html',
-           page('gx' if SOON_BY[slug][2] == 'gx' else 'gr', geo(slug), f'/{slug}/', ['/assets/land.js', '/assets/hero.js'] + JS, name=name, app=slug))
+           page('gx' if SOON_BY[slug][2] == 'gx' else 'gr', geo(slug), f'/{slug}/', JS + ['/assets/land.js', '/assets/hero.js'], name=name, app=slug))
         wr(out / slug / 'privacy/index.html',
            page('privacy', doc('privacy', geo_privacy_secs[slug], slug, name), f'/{slug}/privacy/', JS, name=name, app=slug))
         wr(out / slug / 'delete-account/index.html',
@@ -1245,7 +1341,7 @@ for L in LANGS:
         wr(out / slug / 'privacy/index.html', page('sprivacy', solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
-           page(SOON_BY[slug][2], solo(slug), f'/{slug}/', (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'] + JS, app=slug))
+           page(SOON_BY[slug][2], solo(slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
     wr(out / '404.html', page('nf', notfound(), '/404.html', JS, found=False))
     # A certificate shows a person's name: search engines stay out, and the
     # page is not in the sitemap.

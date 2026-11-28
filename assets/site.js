@@ -2,20 +2,94 @@
 // cards light up under the pointer, numbers count up, and the little
 // feature scenes (converter, flashcard, languages) play while on screen.
 (function () {
-  window.VL_READY = true;   // tells the page the scripts loaded (else everything is simply shown)
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const all = (s, r) => Array.from((r || document).querySelectorAll(s));
   const io = 'IntersectionObserver' in window;
+  // Each part on its own: an error in one never stops the others. Only when
+  // all went well does the page learn that the scripts run (window.VL_READY);
+  // else, after 4 seconds, it simply shows everything (see build.py).
+  let fine = true;
+  const part = (fn) => { try { fn(); } catch (err) { fine = false; if (window.console) console.error(err); } };
+
+  // The apps: a list with every app (a column on wide screens, a grid on
+  // narrow ones; it never scrolls sideways), one panel each, and a pager.
+  // First, so that nothing else can keep the list from working.
+  part(() => {
+    const tabs = all('.tab');
+    if (!tabs.length) return;
+    const list = tabs[0].parentElement, box = list.closest('.showcase');
+    const TOP = 96;                     // under the sticky header (as the list's own "top")
+    const LOW = 160;                    // a new app shows at least this much of itself
+    const count = document.getElementById('count');
+    const two = (n) => String(n).padStart(2, '0');
+    const panelOf = (t) => document.getElementById(t.getAttribute('aria-controls'));
+    let cur = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+    // The script now hides the closed panels itself (until then only the
+    // page's "js" class did; without scripts every panel is shown).
+    if (box) box.classList.add('on');
+    const show = (i) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        const on = j === cur;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        panelOf(t).classList.toggle('off', !on);
+      });
+      const panel = panelOf(tabs[cur]);
+      // The new panel is there at once: what is inside it does not wait to be
+      // scrolled to (it would look empty for a moment).
+      panel.classList.add('now');
+      all('.rv', panel).forEach((el) => el.classList.add('in'));
+      if (count) count.textContent = two(cur + 1) + ' / ' + two(tabs.length);
+      // Show the new app from its top, if that is above the screen, or so low
+      // that little of the app would show (under the grid of apps on a phone,
+      // say). The list stays where it is: on wide screens it is held beside
+      // the app. The top is that of all the panels' box: the new panel itself
+      // is still rising into place, 10px lower.
+      const top = panel.parentElement.getBoundingClientRect().top;
+      if (top < TOP || top > window.innerHeight - LOW) window.scrollBy({ top: top - TOP, behavior: still ? 'auto' : 'smooth' });
+      return panel;
+    };
+    const KEYS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // Back, Forward and the like
+        const step = KEYS[e.key];
+        if (!step && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();      // the arrows move between apps, not the page
+        show(e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : cur + step);
+        tabs[cur].focus({ preventScroll: true });
+      });
+    });
+    // From the keyboard (or a screen reader), the pager hands the focus to the
+    // new app's name, where the page now is: the pager itself is under the
+    // panel, and a screen reader then says which app opened.
+    const pager = (step) => (e) => {
+      const panel = show(cur + step);
+      if (e.detail === 0) (panel.querySelector('h3') || panel).focus({ preventScroll: true });
+    };
+    const prev = document.getElementById('prev'), next = document.getElementById('next');
+    if (prev) prev.onclick = pager(-1);
+    if (next) next.onclick = pager(1);
+    // On wide screens the list stays in view beside the panel, but only when
+    // the window is tall enough to show all of it.
+    const fit = () => list.classList.toggle('stick', list.offsetHeight + TOP + 16 <= window.innerHeight);
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
+  });
 
   // Appear on scroll
+  part(() => {
   if (io && !still) {
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     }), { threshold: 0.12 });
     all('.rv').forEach((el) => seen.observe(el));
   } else all('.rv').forEach((el) => el.classList.add('in'));
+  });
 
   // Tiles play only while visible ("live"); "seen" stays once shown.
+  part(() => {
   if (io) {
     const live = new IntersectionObserver((es) => es.forEach((e) => {
       e.target.classList.toggle('live', e.isIntersecting);
@@ -23,61 +97,42 @@
     }), { threshold: 0.25 });
     all('.tile').forEach((el) => live.observe(el));
   } else all('.tile').forEach((el) => el.classList.add('live', 'seen'));
+  });
 
   // Light under the pointer
-  all('.glow').forEach((el) => el.addEventListener('pointermove', (e) => {
+  part(() => all('.glow').forEach((el) => el.addEventListener('pointermove', (e) => {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true }));
+  }, { passive: true })));
 
-  // Count up
+  // Count up. The page writes each number in its own language ("2,230" and
+  // "14,623" in English; "2230" and "14 623" in Azerbaijani and Russian, which
+  // group digits only from five on, see build.py number()). The count groups
+  // its digits the same way and ends on the page's own text.
   function countUp(el) {
-    const end = Number(el.dataset.count), t0 = performance.now(), dur = 1500;
+    const end = Number(el.dataset.count), text = el.dataset.text, t0 = performance.now(), dur = 1500;
+    const sep = (text.match(/[^0-9]/) || [''])[0], from = sep === ',' ? 1000 : 10000;
+    const put = (n) => (sep && n >= from ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(n));
     (function step(now) {
       const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4);
-      el.firstChild.nodeValue = Math.round(end * k);
+      el.firstChild.nodeValue = p < 1 ? put(Math.round(end * k)) : text;
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
+  part(() => {
   if (io && !still) {
     const cnt = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { countUp(e.target); cnt.unobserve(e.target); }
     }), { threshold: 0.6 });
-    all('[data-count]').forEach((el) => { el.firstChild.nodeValue = '0'; cnt.observe(el); });
-  }
-
-  // App tabs with a pager
-  const tabs = all('.tab');
-  if (tabs.length) {
-    const count = document.getElementById('count');
-    let cur = 0;
-    const two = (n) => String(n).padStart(2, '0');
-    const show = (i) => {
-      cur = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, j) => {
-        const on = j === cur;
-        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (count) count.textContent = two(cur + 1) + ' / ' + two(tabs.length);
-      // With many apps the row of tabs is wider than the page: bring the
-      // open tab into sight (the row moves sideways, the page stays put).
-      const row = tabs[cur].parentElement, a = tabs[cur].getBoundingClientRect(), b = row.getBoundingClientRect();
-      if (a.left < b.left || a.right > b.right) row.scrollBy({ left: a.left < b.left ? a.left - b.left - 20 : a.right - b.right + 20, behavior: 'smooth' });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(i));
-      t.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          show(cur + (e.key === 'ArrowRight' ? 1 : -1)); tabs[cur].focus();
-        }
-      });
+    all('[data-count]').forEach((el) => {
+      if (!el.firstChild) return;
+      el.dataset.text = el.firstChild.nodeValue;     // the page's own text, for the end
+      el.firstChild.nodeValue = '0';
+      cnt.observe(el);
     });
-    const prev = document.getElementById('prev'), next = document.getElementById('next');
-    if (prev) prev.onclick = () => show(cur - 1);
-    if (next) next.onclick = () => show(cur + 1);
   }
+  });
 
   // Email links: besides opening the mail app (where there is one), copy
   // the address and say so, so the click always does something visible.
@@ -104,23 +159,28 @@
     });
   }
   // The page carries these two messages in its own language (see build.py).
-  const own = document.body.dataset;
-  all('a[href^="mailto:"]').forEach((a) => a.addEventListener('click', () => {
-    const address = a.getAttribute('href').slice(7).split('?')[0];
-    copy(address).then(
-      () => say((own.copied || 'Email address copied: ') + address),
-      () => say((own.write || 'Write to us at ') + address));
-  }));
+  part(() => {
+    const own = document.body.dataset;
+    all('a[href^="mailto:"]').forEach((a) => a.addEventListener('click', () => {
+      const address = a.getAttribute('href').slice(7).split('?')[0];
+      copy(address).then(
+        () => say((own.copied || 'Email address copied: ') + address),
+        () => say((own.write || 'Write to us at ') + address));
+    }));
+  });
 
   // Language menu: close it with a click elsewhere or with Escape.
-  const menu = document.querySelector('.lang');
-  if (menu) {
-    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-    });
-  }
+  part(() => {
+    const menu = document.querySelector('.lang');
+    if (menu) {
+      document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+      });
+    }
+  });
 
+  window.VL_READY = fine;   // the page keeps what the scripts set up (see the top)
   if (still) return;
   const playing = (el) => { const t = el.closest('.tile'); return !t || t.classList.contains('live'); };
   // Lists the page hands over in its own language, as data- attributes.

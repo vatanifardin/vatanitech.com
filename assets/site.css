@@ -172,17 +172,40 @@ section.block { padding: 130px 0; position: relative; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .glow:hover::before, .glow:hover::after { opacity: 1; }
 
-/* Showcase tabs and panel */
-.tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 30px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { flex: 0 0 auto; background: none; border: 0; cursor: pointer; padding: 16px 26px 16px 0; margin-right: 26px;
-  color: var(--dim); font: 500 13px/1 var(--mono); letter-spacing: .06em; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s; }
-.tab .n { margin-right: 10px; }
-.tab:hover { color: var(--muted); }
-.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--teal); }
-.panel[hidden] { display: none; }
-.panel { animation: rise .7s cubic-bezier(.2,.7,.2,1); --teal: rgb(var(--acc)); --teal-2: rgb(var(--acc2)); }   /* each app's tab in its own colour */
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+/* Showcase: the list of every app, and one panel per app. On wide screens
+   the list is a column on the left that stays in view while the panel
+   scrolls (when the window is tall enough for all of it: site.js then adds
+   "stick"); up to 1099px it is a grid of all the apps above the panel.
+   Never a row that scrolls sideways: every app is always in sight. Each
+   app in the list wears its own colour (--acc on the button). */
+.showcase { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--line); }
+.tabs.stick { position: sticky; top: 96px; }
+.tab { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 9px 14px 9px 16px; margin-left: -1px;
+  background: none; border: 0; border-left: 2px solid transparent; border-radius: 0 14px 14px 0; cursor: pointer; text-align: left;
+  color: var(--muted); font: 500 13.5px/1.2 var(--mono); letter-spacing: .03em; -webkit-tap-highlight-color: transparent;
+  transition: color .2s, background-color .2s, border-color .2s; }
+.tab .n { flex: none; min-width: 20px; font-size: 11.5px; letter-spacing: .06em; }
+.tab img { flex: none; width: 32px; height: 32px; border-radius: 9px; opacity: .6; filter: saturate(.55); transition: opacity .2s, filter .2s, box-shadow .2s; }
+.tab .nm { min-width: 0; }
+.tab:hover { color: var(--text); background-color: rgba(var(--acc), .06); }
+.tab:hover img { opacity: .9; filter: none; }
+.tab[aria-selected="true"] { color: var(--text); border-left-color: rgb(var(--acc)); background-color: rgba(var(--acc), .12); }
+.tab[aria-selected="true"] .n { color: rgb(var(--acc)); }
+.tab[aria-selected="true"] img { opacity: 1; filter: none; box-shadow: 0 6px 22px -6px rgba(var(--acc), .85); }
+.tab:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 2px; }
+.panels { min-width: 0; }
+/* Closed panels are hidden only when the scripts run: at first by the page's
+   "js-one" class, which stays until every script has had its turn (however
+   slow the connection), then by the list's own "on", once site.js has set
+   it up. Without them every app's panel is shown, one after another, and
+   the list and the pager, which would do nothing, are not. */
+.js-one .panel.off, .showcase.on .panel.off { display: none; }
+html:not(.js-one) .showcase:not(.on) { grid-template-columns: minmax(0, 1fr); }
+html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on) .pager { display: none; }
+.panel { animation: rise .3s cubic-bezier(.2,.7,.2,1); --teal: rgb(var(--acc)); --teal-2: rgb(var(--acc2)); }   /* each app's tab in its own colour */
+@keyframes rise { from { opacity: .35; transform: translateY(10px); } }
+.js .panel.now .rv { transition: none; }   /* an app just opened shows all of itself at once */
 .app-line { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
 .app-line img { width: 68px; height: 68px; border-radius: 17px; box-shadow: 0 16px 50px -12px var(--glow, rgba(63,81,181,.9)); }
 .app-lead { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0 0 26px; }
@@ -202,12 +225,18 @@ section.block { padding: 130px 0; position: relative; }
 .tile { grid-column: span 4; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   background: linear-gradient(180deg, rgba(20,28,54,.62), rgba(9,13,26,.72)); padding: 26px; display: flex; flex-direction: column; min-height: 330px; }
 .tile.w5 { grid-column: span 5; } .tile.w6 { grid-column: span 6; } .tile.w7 { grid-column: span 7; } .tile.w8 { grid-column: span 8; } .tile.w12 { grid-column: span 12; }
-.tile .viz { flex: 1; display: grid; place-items: center; min-height: 170px; margin-bottom: 22px; position: relative; }
+/* One column as wide as the tile: a drawing wider than that stays centred. */
+.tile .viz { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 170px; margin-bottom: 22px; position: relative; }
 .tile .cap { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
 .tile h4 { font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
 .tile p { color: var(--muted); margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; }
 .tile *, .tile *::before, .tile *::after { animation-play-state: paused; }
 .tile.live *, .tile.live *::before, .tile.live *::after { animation-play-state: running; }
+/* On the home page an app's tiles go two to a row, and a wide one (w7, w8)
+   takes the whole row: beside the list of apps a panel is at most about
+   850px wide, too narrow for three. (Phones: one to a row, see below.) */
+.panels .tile, .panels .tile.w5, .panels .tile.w6 { grid-column: span 6; }
+.panels .tile.w7, .panels .tile.w8 { grid-column: span 12; }
 
 /* Tile: world map */
 .vmap { width: 100%; }
@@ -360,7 +389,8 @@ section.block { padding: 130px 0; position: relative; }
 .pair .link::after { content: ""; position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--teal-2); box-shadow: 0 0 16px var(--teal); animation: hop 2.8s ease-in-out infinite alternate; }
 @keyframes hop { to { transform: translateX(74px); } }
 .tile h4 a { color: inherit; }
-@media (max-width: 640px) { .scan { grid-template-columns: 120px 1fr; gap: 18px; } @keyframes beam { from { transform: translateY(-20px); } to { transform: translateY(94px); } } }
+/* A smaller picture in narrower tiles: on phones, and two tiles to a row up to 720px */
+@media (max-width: 720px) { .scan { grid-template-columns: 120px 1fr; gap: 18px; } @keyframes beam { from { transform: translateY(-20px); } to { transform: translateY(94px); } } }
 
 /* Tile: a verse with its translation (Quran Guardians) */
 .verse { width: 100%; max-width: 460px; text-align: center; }
@@ -423,6 +453,11 @@ section.block { padding: 130px 0; position: relative; }
   border: 1.5px solid rgba(var(--acc2),.75); border-top-color: rgba(var(--acc),.45); border-radius: 0 0 50% 50% / 0 0 100% 100%; transform: translateZ(var(--z)); }
 .hull3 b { position: absolute; left: 50%; width: 252px; margin-left: -126px; height: 0; border-top: 1.5px solid rgba(var(--acc),.7); transform: rotateY(90deg); }
 .hull3 b.keel { top: calc(42% + 32px); } .hull3 b.deck { top: calc(42% - 20px); border-top-style: dashed; }
+/* Drawn at four fifths in a narrow tile (two to a row from just over 640px,
+   where the phone layout ends, to 720px; or a small phone); the margins make
+   the room it takes as small as the drawing. A zoomed window can be 640.9px
+   wide, hence 640.02px rather than 641px. */
+@media (min-width: 640.02px) and (max-width: 720px), (max-width: 359px) { .hull3 { transform: scale(.8); margin: 0 -26px; } }
 
 /* "Next app" panel */
 .soon { border: 1px solid var(--line); border-radius: 26px; padding: 90px 30px; text-align: center;
@@ -507,6 +542,16 @@ section.block { padding: 130px 0; position: relative; }
 .doc ul { padding-inline-start: 22px; }
 .doc strong { color: var(--text); }
 
+/* Up to 1099px the list of apps is a grid above the panel: beside it, the
+   panel would be too narrow for its tiles. (The apps' numbers show only in
+   the column.) */
+@media (max-width: 1099px) {
+  .showcase { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tabs, .tabs.stick { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 8px; border-left: 0; }
+  .tab { margin-left: 0; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; background-color: rgba(10,14,28,.5); }
+  .tab .n { display: none; }
+  .tab[aria-selected="true"] { border-color: rgba(var(--acc), .65); background-color: rgba(var(--acc), .14); }
+}
 /* Tablets and phones */
 @media (max-width: 980px) {
   .block-head { grid-template-columns: 1fr; gap: 16px; }
@@ -539,10 +584,16 @@ section.block { padding: 130px 0; position: relative; }
   .lang summary { padding: 9px 10px 9px 9px; gap: 6px; }
   section.block { padding: 84px 0; }
   .tile, .tile.w5, .tile.w6, .tile.w7, .tile.w8 { grid-column: span 12; min-height: 0; }
+  .panels .tile, .panels .tile.w5, .panels .tile.w6 { grid-column: span 12; }
   .grid4, .grid3 { grid-template-columns: 1fr; }
   .site-footer nav { margin-left: 0; }
   .showcase-foot > span { display: none; }
   .showcase-foot { justify-content: flex-end; }
+  /* Two apps to a row; a long name wraps in its own box (never wider). */
+  .tabs, .tabs.stick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { min-width: 0; gap: 9px; padding: 8px 10px; min-height: 54px; font-size: 12.5px; letter-spacing: .01em; }
+  .tab .nm { overflow-wrap: anywhere; }
+  .tab img { width: 30px; height: 30px; border-radius: 8px; }
   .stat { padding: 26px 16px; }
   .stat:nth-child(odd) { padding-left: 0; }
   .app-hero .top { gap: 16px; }
@@ -550,6 +601,32 @@ section.block { padding: 130px 0; position: relative; }
 }
 @media (max-width: 359px) {
   .site-header .brand span { display: none; }   /* very narrow phones: "Vatani" only */
+  /* A smaller icon leaves room for the longest one-word name, "MarineGram". */
+  .tab { gap: 8px; padding: 8px 9px; }
+  .tab img { width: 26px; height: 26px; border-radius: 7px; }
+  /* Two numbers to a row: a little less room beside them and between the
+     letters under them, so that the longest word there ("TƏTBİQLƏRİMİZDƏ")
+     still fits in one piece. A word that never could (with a larger text
+     size, say) breaks rather than widening the page. */
+  .stat { padding-left: 12px; padding-right: 12px; }
+  .stat > span { letter-spacing: .06em; overflow-wrap: anywhere; }
+}
+/* Under 320px: one app and one number to a row (two would break names and
+   labels inside a word), the scanner's picture above its results, a long
+   word in a card's title (the Russian "конфиденциальность") broken rather
+   than widening the page, and the header and the email address a little
+   tighter, so that they fit. */
+@media (max-width: 319px) {
+  .tabs, .tabs.stick { grid-template-columns: minmax(0, 1fr); }
+  .stats .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stat, .stat:nth-child(odd) { padding: 22px 0; border-left: 0; }
+  .stat + .stat { border-top: 1px solid var(--line); }
+  .stat > span { letter-spacing: .12em; }
+  .scan { grid-template-columns: minmax(0, 1fr); }
+  .scan .finder { width: 120px; justify-self: center; }
+  .card h3 { overflow-wrap: anywhere; hyphens: auto; }
+  .site-header .wrap { gap: 6px; }
+  .mail { font-size: 16px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -16,9 +16,40 @@ other languages.
   dominoes round the world (Domino Global), a line of falling dominoes
   (Domino Freedom), an anchor (MarineGram) and an arch (Quran Guardians).
   The list, with the captions, is `HERO` in `_tools/build.py`; the shapes
-  are in `assets/hero.js`. Then the app showcase, principles, contact.
-  The showcase has one tab per app (`ORDER` in `_tools/build.py`), in the
-  order the owner chose on 26 November 2026, with the two apps of
+  are in `assets/hero.js` (the protractor, the compass and the ring of
+  dominoes are drawn a little smaller there, `SIZE`, so that they stay on
+  the screen). Each picture holds still 5 seconds (`HERO_HOLD`, owner,
+  28 November 2026) after the 2.6 seconds it takes to form: a new one every
+  7.6 seconds. In a caption the app's name keeps its English spelling in
+  every language (Azerbaijani capitals would write "DOMİNO").
+  Under the hero, a band of four numbers about all the apps together
+  (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
+  languages across them (11), the glossary terms (2,230: PetroGram 500,
+  OreGram 600, MarineGram 1,130) and the mines, deposits and plants on
+  OreGram's maps (14,623 points; a place on two of its maps counts twice).
+  The number of apps follows `ORDER` by itself; the other three were each
+  counted twice in the apps' own repositories on 28 November 2026: change
+  them when the apps change. The Russian labels have three forms, as for
+  1, 3 and 5 (`язык|языка|языков` in `_tools/site_texts.py`); `plural()`
+  picks one by the last digits (21 язык, 23 языка, but 11 to 14 языков).
+  Then the app showcase, principles, contact.
+  The showcase lists every app, in the app's own colour (since
+  28 November 2026). From 1100px wide it is a column on the left with each
+  app's number, icon and name, which stays in view beside the app's panel
+  when the window is tall enough for the whole column. Narrower, it is a
+  grid of the apps' icons and names above the panel (one app to a row
+  under 320px). It never scrolls sideways (the row of tabs it replaced
+  did, and hid some apps). Picking an app brings its panel up to just under
+  the header when the panel's top is above the screen or less than 160px of
+  it would show (on a phone the panel is under the grid); the arrow keys,
+  Home and End move through the list. Without scripts, or if `site.js`
+  fails to load, every panel is shown, one under the other in the list's
+  order, and the list and the pager (which would do nothing) are not. A
+  slow connection never shows them all: the closed panels stay hidden
+  until every script has had its turn (the page's first script, in
+  `page()` of `_tools/build.py`). The list has one tab per app
+  (`ORDER` in `_tools/build.py`), in the order the owner chose on
+  26 November 2026, with the two apps of
   27 November 2026 added at the end: Petro-Rulers, PetroGram, Geo-Rulers,
   OreGram, Domino Global, Domino Freedom, MarineGram, Quran Guardians
   (first called Hafiz, renamed on 28 November 2026; its folder
@@ -32,7 +63,12 @@ other languages.
   colour, like PetroGram's (`panel_tiles` in `_tools/build.py`; the
   colours are `ACCENT`, each app's examples are `VSET`, shared with the
   app's page). The two domino games have their own drawings: a chain of
-  dominoes being laid and four players taking turns.
+  dominoes being laid and four players taking turns. Domino Freedom's
+  texts say that games with friends online are on the way: the app has
+  them, hidden, with no server yet (28 November 2026), and its table tile
+  says "Players" (`cap_players`), not "Together", for the same reason.
+  Change `df_lead`, `df_p2` and that caption in `_tools/site_texts.py` and
+  `_tools/build.py` when they are switched on.
   The apps still being made are the `SOON` list in `_tools/build.py`.
   Icons and logo come from the PetroGram repository's `branding/` folder
   (PetroGram's icon since 26 November 2026: a hexagon with an oil drop and
@@ -99,9 +135,13 @@ other languages.
   `_tools/build.py`), with OreGram in place of Geo-Rulers.
 - `az/`, `ru/`: the same pages in Azerbaijani and Russian. Their privacy
   and terms pages show that one language and link to the others.
-- `assets/`: `site.css` (all styles), `site.js` (scroll effects and the small
-  animated feature tiles), `hero.js`, `land.js` (globe points), images.
-  Shared by all three languages.
+- `assets/`: `site.css` (all styles), `site.js` (the list of apps, scroll
+  effects and the small animated feature tiles), `hero.js`, `land.js`
+  (globe points), images. Shared by all three languages. The pages link
+  the style sheet and the scripts with a short fingerprint of what is in
+  them (`site.css?v=1a2b3c4d`, `own()` in `_tools/build.py`), so that a
+  browser never puts a new page together with an old copy it kept:
+  rebuild after changing one of them.
   `assets/img/email-logo.png` (440 × 128, white background, made from
   `branding/vatani-tech/vatani-tech-logo.png` of the PetroGram repository)
   is the logo in the Gmail signature (28 November 2026): sent emails load

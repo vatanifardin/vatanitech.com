@@ -51,10 +51,19 @@ TX = {
 'cap_df': ('Domino Freedom · wherever you are', 'Domino Freedom · harada olsanız da', 'Domino Freedom · где бы вы ни были'),
 'cap_mg': ('MarineGram · life & work at sea', 'MarineGram · dənizdə həyat və iş', 'MarineGram · жизнь и работа в море'),
 'cap_hz': ('Quran Guardians · the Quran by heart', 'Quran Guardians · Quranı əzbərləyin', 'Quran Guardians · Коран наизусть'),
-'st_terms': ('Glossary terms', 'Lüğət termini', 'Терминов в глоссарии'),
-'st_quiz': ('Quiz questions', 'Test sualı', 'Вопросов в тестах'),
-'st_langs': ('Languages', 'Dil', 'Языков'),
-'st_offline': ('Works offline', 'Oflayn işləyir', 'Работает офлайн'),
+# The band of numbers under the hero (STATS in build.py: all the apps
+# together). Each label follows its number; a Russian one gives three forms,
+# as for 1, 3 and 5 (1 язык, 3 языка, 5 языков); build.py plural() picks one
+# by the last digits (21 язык, 23 языка, but 11 to 14 языков).
+'st_apps': ('Apps', 'Tətbiq', 'Приложение|Приложения|Приложений'),
+'st_langs': ('Languages in our apps', 'Dil tətbiqlərimizdə',
+             'Язык в наших приложениях|Языка в наших приложениях|Языков в наших приложениях'),
+'st_terms': ('Glossary terms', 'Lüğət termini', 'Термин в глоссариях|Термина в глоссариях|Терминов в глоссариях'),
+# Every point on OreGram's maps (a place on two of them counts twice), in the
+# words of OreGram's own store listing.
+'st_sites': ("Mines, deposits and plants on OreGram's maps", 'Mədən, yataq və fabrik OreGram xəritələrində',
+             'Рудник, месторождение и фабрика на картах OreGram|Рудника, месторождения и фабрики на картах OreGram|'
+             'Рудников, месторождений и фабрик на картах OreGram'),
 'band_home': (['Offline where possible', 'Simple', 'Accurate', 'Private', 'Multilingual', 'Focused'],
               ['Mümkün olanda oflayn', 'Sadə', 'Dəqiq', 'Məxfi', 'Çoxdilli', 'Məqsədyönlü'],
               ['Офлайн, где возможно', 'Просто', 'Точно', 'Приватно', 'Многоязычно', 'По делу']),
@@ -109,6 +118,7 @@ TX = {
 # (heading and text). The names of the apps are not translated.
 'icon_alt_of': ('{} app icon', '{} tətbiqinin ikonu', 'Значок приложения {}'),
 'cap_together': ('Together', 'Birlikdə', 'Вместе'),
+'cap_players': ('Players', 'Oyunçular', 'Игроки'),   # Domino Freedom: you and the computer players
 'cap_light': ('Light', 'Yüngül', 'Легко'),
 'cap_family': ('Family', 'Ailə', 'Семья'),
 'dm_chain_aria': ('A chain of dominoes being laid', 'Düzülən domino daşları', 'Цепочка костяшек домино'),
@@ -218,23 +228,26 @@ TX = {
 'hz_p3': ('No ads, no account and no data collected. What you save stays on your phone.',
           'Reklam yoxdur, hesab yoxdur, məlumat toplanmır. Saxladıqlarınız telefonunuzda qalır.',
           'Нет рекламы, нет учётной записи, данные не собираются. Всё, что вы сохраняете, остаётся в телефоне.'),
-# Domino Freedom
+# Domino Freedom: three games (the app's own names: Domino 101, Telefon and
+# Bağlama), against the computer and with no signal. Playing with friends
+# online is written in the app but not switched on yet (no Firebase project,
+# 28 November 2026): say "on the way" until it is.
 'df_sub': ('Dominoes, wherever you are.', 'Domino: harada olsanız da.', 'Домино, где бы вы ни были.'),
-'df_lead': ('A light, quick domino game. Play with no signal, or invite friends to a game online.',
-            'Yüngül və cəld domino oyunu. Şəbəkə olmadan oynayın və ya dostlarınızı onlayn oyuna dəvət edin.',
-            'Лёгкая и быстрая игра в домино. Играйте без связи или пригласите друзей сыграть онлайн.'),
+'df_lead': ('Domino 101, Telefon and Bağlama: Azerbaijani dominoes in one light app. Play against the computer with no signal; games with friends online are on the way.',
+            'Domino 101, Telefon və Bağlama: Azərbaycan dominosu bir yüngül tətbiqdə. Kompüterə qarşı şəbəkə olmadan oynayın; dostlarla onlayn oyun tezliklə əlavə olunacaq.',
+            'Домино 101, Телефон и Баглама — азербайджанское домино в одном лёгком приложении. Играйте с компьютером без связи, а онлайн-игры с друзьями скоро появятся.'),
 'df_h1': ('Works offline', 'Oflayn işləyir', 'Работает офлайн'),
 'df_p1': ('No signal needed: open the app and play.',
           'Şəbəkə lazım deyil: tətbiqi açın və oynayın.',
           'Связь не нужна: откройте приложение и играйте.'),
-'df_h2': ('Play with friends', 'Dostlarla oynayın', 'Играйте с друзьями'),
-'df_p2': ('Invite friends to a game online, wherever they are.',
-          'Dostlarınızı onlayn oyuna dəvət edin: harada olsalar da.',
-          'Пригласите друзей в онлайн-игру, где бы они ни были.'),
+'df_h2': ('Up to four at the table', 'Masada dörd nəfərədək', 'До четырёх игроков за столом'),
+'df_p2': ('You play against one to three computer players, at three levels of difficulty. Games with friends online are on the way.',
+          'Bir, iki və ya üç kompüter oyunçusuna qarşı, üç çətinlik səviyyəsində oynayırsınız. Dostlarla onlayn oyun tezliklə əlavə olunacaq.',
+          'Вы играете против одного, двух или трёх компьютерных соперников, на трёх уровнях сложности. Онлайн-игры с друзьями скоро появятся.'),
 'df_h3': ('Small and fast', 'Kiçik və sürətli', 'Компактная и быстрая'),
-'df_p3': ('A simple game that starts quickly and stays out of your way.',
-          'Tez açılan, artıq heç nəyi olmayan sadə oyun.',
-          'Простая игра: быстро запускается и ничем не отвлекает.'),
+'df_p3': ('Simple games that start quickly and stay out of your way.',
+          'Tez açılan, artıq heç nəyi olmayan sadə oyunlar.',
+          'Простые игры: быстро запускаются и ничем не отвлекают.'),
 # Domino Global
 'dg_sub': ('Dominoes with the whole world.', 'Bütün dünya ilə domino.', 'Домино со всем миром.'),
 'dg_lead': ('The bigger sibling of Domino Freedom: the same game, with more ways to play. More details soon.',
