@@ -25,11 +25,12 @@ other languages.
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
   languages across them (11), the glossary terms (2,230: PetroGram 500,
-  OreGram 600, MarineGram 1,130) and the mines, deposits and plants on
-  OreGram's maps (14,623 points; a place on two of its maps counts twice).
-  The number of apps follows `ORDER` by itself; the other three were each
-  counted twice in the apps' own repositories on 28 November 2026: change
-  them when the apps change. The Russian labels have three forms, as for
+  OreGram 600, MarineGram 1,130) and the platforms every app is made for
+  (2: Android and iPhone; until 29 November 2026 this was OreGram's map
+  points, changed by the owner for a fact true of all the apps).
+  The number of apps follows `ORDER` by itself; the languages and terms
+  were each counted twice in the apps' own repositories on 28 November
+  2026: change them when the apps change. The Russian labels have three forms, as for
   1, 3 and 5 (`язык|языка|языков` in `_tools/site_texts.py`); `plural()`
   picks one by the last digits (21 язык, 23 языка, but 11 to 14 языков).
   Then the app showcase, principles, contact.

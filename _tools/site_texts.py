@@ -59,11 +59,11 @@ TX = {
 'st_langs': ('Languages in our apps', 'Dil tətbiqlərimizdə',
              'Язык в наших приложениях|Языка в наших приложениях|Языков в наших приложениях'),
 'st_terms': ('Glossary terms', 'Lüğət termini', 'Термин в глоссариях|Термина в глоссариях|Терминов в глоссариях'),
-# Every point on OreGram's maps (a place on two of them counts twice), in the
-# words of OreGram's own store listing.
-'st_sites': ("Mines, deposits and plants on OreGram's maps", 'Mədən, yataq və fabrik OreGram xəritələrində',
-             'Рудник, месторождение и фабрика на картах OreGram|Рудника, месторождения и фабрики на картах OreGram|'
-             'Рудников, месторождений и фабрик на картах OreGram'),
+# The platforms every app is made for (the "Android" and "iPhone" chips on
+# each app's panel); true of all the apps, not of one.
+'st_platforms': ('Platforms for every app: Android and iPhone', 'Platforma hər tətbiq üçün: Android və iPhone',
+                 'Платформа для каждого приложения: Android и iPhone|Платформы для каждого приложения: Android и iPhone|'
+                 'Платформ для каждого приложения: Android и iPhone'),
 'band_home': (['Offline where possible', 'Simple', 'Accurate', 'Private', 'Multilingual', 'Focused'],
               ['Mümkün olanda oflayn', 'Sadə', 'Dəqiq', 'Məxfi', 'Çoxdilli', 'Məqsədyönlü'],
               ['Офлайн, где возможно', 'Просто', 'Точно', 'Приватно', 'Многоязычно', 'По делу']),

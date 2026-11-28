@@ -708,9 +708,10 @@ def caption(k, key):
 
 
 # The band of numbers under the hero: the apps all together. The number of
-# apps follows ORDER by itself; the other three were counted in each app's own
-# code on 28 November 2026 (every count made twice, the second time without
-# seeing the first): change one when an app changes. The labels are rows of
+# apps follows ORDER by itself; the languages and the glossary terms were
+# counted in each app's own code on 28 November 2026 (every count made twice,
+# the second time without seeing the first): change one when an app changes.
+# The last fact is true of every app, not of one (owner, 29 November 2026). The labels are rows of
 # site_texts.py; a Russian one gives its three forms, as for 1, 3 and 5
 # ("язык|языка|языков"), and plural() picks one by the last digits.
 STATS = [
@@ -719,10 +720,9 @@ STATS = [
     # MarineGram; Quran Guardians adds tr fa ur id (Domino Freedom: az en ru).
     (11, 'st_langs'),
     (2230, 'st_terms'),     # the glossaries: PetroGram 500, OreGram 600, MarineGram 1,130
-    # Every point on OreGram's maps (mapPlacesPacked in its
-    # lib/map_places_data.dart): mines, deposits and plants; a place on two
-    # of its maps counts twice.
-    (14623, 'st_sites'),
+    # Android and iPhone: every app's panel shows both chips. Change it if an
+    # app leaves one of them or comes to another.
+    (2, 'st_platforms'),
 ]
 
 
