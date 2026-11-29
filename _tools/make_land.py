@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """Turns PetroGram's own world map (world.bin) into dots for the website:
-assets/land.js (points on a globe) and _tools/flat_map.json (a flat dot map)."""
-import json, math, struct
+assets/land.js (points on a globe) and _tools/flat_map.json (a flat dot map).
+
+The map is assets/map/world.bin of the PetroGram app folder, found as in
+build.py: ~/Developer/petrogram on the Mac, ~/petrogram on the PC, or the
+folder named in PETROGRAM_APP for one run:
+  PETROGRAM_APP=/path/to/petrogram python3 -I _tools/make_land.py"""
+import json, math, os, struct
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BIN = Path('/Users/fardinvatani/Developer/petrogram/assets/map/world.bin')
+places = [Path.home() / 'Developer' / 'petrogram', Path.home() / 'petrogram']
+if os.environ.get('PETROGRAM_APP'):
+    places = [Path(os.environ['PETROGRAM_APP']).expanduser()]
+BIN = next((p / 'assets/map/world.bin' for p in places if (p / 'assets/map/world.bin').is_file()), None)
+assert BIN, 'PetroGram app folder with assets/map/world.bin not found'
 
 b = BIN.read_bytes()
 assert b[:4] == b'PGWM' and b[4] == 1

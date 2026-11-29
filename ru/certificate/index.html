@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w0+pu5Dp75yBKtq+i/hs+nryfgb3ncl8DWuRqDqgx1k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Проверка сертификата · Vatani Tech</title>
@@ -39,30 +41,35 @@
     </details>
   </div>
 </header>
-<main class="doc cert" data-noid="Откройте эту страницу по ссылке из сертификата: в ссылке есть его номер." data-none="Сертификата с таким номером нет. Возможно, владелец удалил его или ссылка неполная." data-error="Сейчас не удалось проверить сертификат. Попробуйте чуть позже.">
+<main class="doc cert" data-noid="Откройте эту страницу по ссылке из сертификата: в ссылке есть его номер." data-none="Сертификата с таким номером нет. Возможно, владелец удалил его или ссылка неполная." data-error="Сейчас не удалось проверить сертификат. Попробуйте чуть позже." data-closed="Сейчас на этой странице нельзя проверить сертификаты, поэтому страница не может ни подтвердить, ни опровергнуть этот сертификат. Попробуйте позже." data-framed="В целях безопасности сертификаты показываются только на самом сайте vatanitech.com. Откройте ссылку в новой вкладке." data-months="января февраля марта апреля мая июня июля августа сентября октября ноября декабря" data-dateform="{d} {m} {y} г.">
 <p class="label"><span class="n">Vatani Tech /</span> Проверка сертификата</p>
 <div class="cert-state" data-state="loading">
   <p class="cert-wait">Ищем сертификат…</p>
-  <noscript><p>Сейчас не удалось проверить сертификат. Попробуйте чуть позже.</p></noscript>
+  <noscript><p>Чтобы найти сертификат, этой странице нужен JavaScript. Включите JavaScript и откройте ссылку снова.</p></noscript>
 </div>
 <div class="cert-state" data-state="none" hidden>
   <h1>Сертификат <em class="s">не найден.</em></h1>
   <p class="cert-why"></p>
 </div>
+<div class="cert-state" data-state="off" hidden>
+  <h1>Проверка <em class="s">недоступна.</em></h1>
+  <p class="cert-why"></p>
+</div>
 <div class="cert-state" data-state="ok" hidden>
   <h1>Сертификат о <em class="s">прохождении.</em></h1>
-  <p class="cert-valid"><span aria-hidden="true">✓</span> Этот сертификат есть в наших записях.</p>
+  <p class="cert-valid"><span aria-hidden="true">✓</span> Этот сертификат размещён онлайн его владельцем.</p>
   <dl class="cert-card">
     <div class="cert-row cert-who"><dt>Выдан</dt><dd class="c-name"></dd></div>
     <div class="cert-row"><dt>За сдачу экзамена</dt><dd class="c-course"></dd></div>
     <div class="cert-row"><dt>Результат</dt><dd class="c-result"></dd></div>
     <div class="cert-row"><dt>Дата выдачи</dt><dd class="c-date"></dd></div>
+    <div class="cert-row cert-updated" hidden><dt>Последнее обновление</dt><dd class="c-updated"></dd></div>
     <div class="cert-row"><dt>Номер сертификата</dt><dd class="c-id"></dd></div>
     <div class="cert-row"><dt>Кем выдан</dt><dd>Vatani Tech · <a class="c-app" href="/ru/petrogram/"></a></dd></div>
   </dl>
   <h2>Что означает этот сертификат</h2>
   <ul>
-    <li>Владелец сдал в приложении экзамен на время из 40 вопросов по всем темам с результатом, указанным выше. Проходной балл для сертификата: 80%.</li>
+    <li>Когда владелец сдаёт в приложении экзамен на время из 40 вопросов по всем темам (проходной балл 80%), приложение записывает результат на его телефоне. Vatani Tech не проверяет результат.</li>
     <li>Имя ввёл сам владелец. Vatani Tech не проверяет личность, а экзамен сдаётся без наблюдения.</li>
     <li>Это сертификат о прохождении экзамена в приложении. Он не является профессиональной квалификацией, лицензией или аккредитацией.</li>
     <li>Владелец может удалить эту страницу в приложении в любой момент.</li>
@@ -77,6 +84,7 @@
       <a href="/ru/petrogram/">PetroGram</a>
       <a href="/ru/petrogram/privacy/">Политика конфиденциальности</a>
       <a href="/ru/petrogram/terms/">Условия использования</a>
+      <a href="/ru/privacy/">Конфиденциальность сайта</a>
       <a href="mailto:support@vatanitech.com">support@vatanitech.com</a>
     </nav>
     <nav class="foot-langs" aria-label="Язык"><a href="/certificate/" lang="en" hreflang="en">English</a><a href="/az/certificate/" lang="az" hreflang="az">Azərbaycanca</a><a href="/ru/certificate/" lang="ru" hreflang="ru" aria-current="true">Русский</a></nav>
@@ -84,6 +92,6 @@
   <div class="wordmark" aria-hidden="true">Vatani Tech</div>
 </footer>
 <script src="/assets/site.js?v=2822039e" defer></script>
-<script src="/assets/certificate.js?v=c4e6635a" defer></script>
+<script src="/assets/certificate.js?v=487417d9" defer></script>
 </body>
 </html>

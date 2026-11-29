@@ -1,0 +1,21 @@
+# This repository is public. Files that must never be committed here:
+# computer clutter, keys, passwords and service credentials. (GitHub Pages
+# does not publish files whose names start with ".", such as this one.)
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.idea/
+.vscode/
+.env
+.env.*
+key.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*defines*.json
+service-account*.json
+*firebase-adminsdk*.json

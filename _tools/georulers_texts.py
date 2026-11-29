@@ -1,24 +1,25 @@
-# Geo-Rulers (25 November 2026) and OreGram (26 November 2026): their
-# privacy policies, pages for deleting an account and terms of use,
-# /geo-rulers/privacy/, /geo-rulers/delete-account/, /geo-rulers/terms/ and
-# the same under /oregram/.
+# OreGram (26 November 2026): its privacy policy, page for deleting an
+# account and terms of use, /oregram/privacy/, /oregram/delete-account/ and
+# /oregram/terms/. (Until 29 November 2026 Geo-Rulers had the same pages,
+# hence the name of this file and of its rows GEO_...; Geo-Rulers is now the
+# tool app, with texts of its own in solo_texts_more.py and no account.)
 #
-# Geo-Rulers is a sister app of PetroGram with the same code and the same
-# kinds of outside services. OreGram is a twin of Geo-Rulers: the same app,
-# texts and services with another name, icon and colour (the apps that have
-# these pages are PAGES in build.py). So their pages are PetroGram's pages
-# with:
+# OreGram is a sister app of PetroGram with the same code and the same
+# kinds of outside services (it is the reference app that Geo-Rulers was).
+# So its pages are PetroGram's pages with:
 #   - the name of the app and the date;
 #   - sections 6b to 6g read from the app's own folder
 #     (docs/ACCOUNT_SETUP.md part 3 and docs/PRIVACY_ADDITIONS.md);
-#   - the differences listed here, in all seven languages, the same for
-#     both apps.
+#   - the differences listed here, in all seven languages. They are written
+#     with the name Geo-Rulers, which becomes OreGram.
 #
 # What differs from PetroGram's policy, and why:
 #   - what the app is about (geology and mining, not oil and gas): sections 1, 9;
 #   - prices: no EIA. The app downloads one small file of monthly metal and
 #     mineral prices from this website (GitHub Pages) about once a week:
-#     sections 1, 3 and 8.
+#     sections 1, 3 and 8;
+#   - no App Check (29 November 2026): PetroGram's item of section 3 and
+#     service of section 8 are taken out (below GEO_PRIV).
 # Since 25 November 2026 PetroGram's policy itself names the update check
 # (Firebase Remote Config) and says in section 2 when the data on the phone
 # is sent, so those texts are no longer changed here.
@@ -28,7 +29,7 @@
 # the build stops if a text is not found exactly once, so a change in
 # PetroGram's policy cannot silently break this one.
 
-GEO_DAY = 28               # November 2026: the date of both pages (the same for OreGram)
+GEO_DAY = 29               # November 2026: the date of OreGram's privacy policy (its delete page has PetroGram's, DEL_DAY)
 
 # How each language writes a date of November 2026.
 GEO_DATE = {
@@ -50,16 +51,16 @@ def name_grammar(text, l, name):
     return text
 
 
-def geo_adapt(sec, pairs, l, day, name):
+def geo_adapt(sec, pairs, l, day, name, to=GEO_DAY):
     """PetroGram's section in language l, turned into the mining app's: its
-    name, the date (day is the day of November on PetroGram's page) and the
-    pairs (written with the name Geo-Rulers, which becomes the app's name).
-    Azerbaijani endings stay as they are: PetroGram-ı, -dan suit Geo-Rulers
-    and OreGram too."""
+    name, the date (day is the day of November on PetroGram's page, to the
+    day on the app's page) and the pairs (written with the name Geo-Rulers,
+    which becomes the app's name). Azerbaijani endings stay as they are:
+    PetroGram-ı, -dan suit OreGram too."""
     assert 'PetroGram' in sec, l
     sec = name_grammar(sec.replace('PetroGram', name), l, name)
     pairs = [(x.replace('Geo-Rulers', name), y.replace('Geo-Rulers', name)) for x, y in pairs]
-    for x, y in [(GEO_DATE[l].format(day), GEO_DATE[l].format(GEO_DAY))] + pairs:
+    for x, y in [(GEO_DATE[l].format(day), GEO_DATE[l].format(to))] + pairs:
         assert sec.count(x) == 1, ('georulers_texts.py', l, x[:60], sec.count(x))
         sec = sec.replace(x, y)
     return sec
@@ -132,17 +133,23 @@ GEO_PRIV = {
   ('本应用面向石油天然气行业的从业人员和学生，', '本应用面向地质与采矿领域的从业人员和学生，'),
 ],
 }
+# 29 November 2026: PetroGram's App Check (APP_CHECK in privacy_texts.py, an
+# item of section 3 and a service of section 8) is taken out: OreGram has no
+# App Check (no lib/app_check.dart). Delete these lines when it gets one.
+for _l, _texts in APP_CHECK.items():
+    GEO_PRIV[_l] += [('\n    ' + _x.replace('PetroGram', 'Geo-Rulers'), '') for _x in _texts]
 assert list(GEO_PRIV) == list(DOC_LANGS), 'georulers_texts.py: one list per language, in the order of DOC_LANGS'
 assert all(len(v) == len(GEO_PRIV['en']) for v in GEO_PRIV.values()), 'georulers_texts.py: the same changes in every language'
 
 
 # The terms of use: PetroGram's terms (terms.json) with the name changed and
-# what the Geo-Rulers app says differently, in its lib/strings_services.dart
+# what the OreGram app says differently, in its lib/strings_services.dart
 # and lib/zh/zh_services.dart: section 1 names mining standards (ISO, JORC,
 # NI 43-101), section 3 (market data) names its sources, and the date is
-# 25 November 2026 (GEO_TERMS_DAY). OreGram's app says the same (its terms
-# are Geo-Rulers' with the name changed). Every pair is (PetroGram's text,
-# Geo-Rulers' text); the build stops if a text is not found exactly once.
+# 25 November 2026 (GEO_TERMS_DAY). (These were the terms of the reference
+# app Geo-Rulers; the tool app Geo-Rulers has its own, solo_texts_more.py.)
+# Every pair is (PetroGram's text, OreGram's text); the build stops if a
+# text is not found exactly once.
 GEO_TERMS = {
 'en': [('Prices and rig counts come from public sources (U.S. EIA, Baker Hughes)',
         'Prices and counts of mines and quarries come from public sources (World Bank, USGS, EIA, MSHA)')],

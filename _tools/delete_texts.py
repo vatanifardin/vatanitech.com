@@ -7,12 +7,28 @@
 #   - three rows of TX (the page's label, title and description; English,
 #     Azerbaijani, Russian, like the rows of site_texts.py);
 #   - DEL: the text of the page, one block per language;
-#   - delete_secs(): the page's sections as HTML, for doc() in build.py.
+#   - delete_secs(): the page's sections as HTML, for doc() in build.py;
+#   - NOACC and no_account_secs(), with three more rows of TX: the page
+#     /geo-rulers/delete-account/, which only says that Geo-Rulers has no
+#     account (29 November 2026; the address stays, the store forms name it).
 #
 # Names of buttons and pages are the app's own (lib/strings_*.dart, lib/zh/).
 # Periods (30 days, 90 days) must stay the same as in the privacy policy and
 # in what the owner really does. {MAIL} becomes the email link with the
 # subject filled in, {PRIVACY} the address of the privacy policy.
+# By email (Way 2), anyone can write a false sender's address: so we write
+# back to the account's address and delete only once the person has
+# confirmed from it (29 November 2026); the 30 days count from that answer.
+# "Write back" means a new email to the address the account has in Firebase
+# (Authentication → Users), not Reply: a forged request can carry its own
+# Reply-To. The answer must pass SPF, DKIM and DMARC for that address's
+# domain (Gmail: Show original). The owner's steps are section 6 of
+# docs/ACCOUNT_SETUP.md in the PetroGram and OreGram repositories: keep them
+# saying the same.
+# Way 1 (in the app): another phone or tablet still signed in to the same
+# account can upload its copy again after the delete (its sign-in stays valid
+# for up to an hour), so the page asks to sign out there first (app_note,
+# 29 November 2026).
 
 DEL_SUBJECT = 'Delete my PetroGram account'     # the same in every language
 DEL_MAIL = (f'<a href="mailto:support@vatanitech.com?subject={quote(DEL_SUBJECT)}">'
@@ -28,26 +44,38 @@ TX.update({
                 'Vatani Tech-in PetroGram tətbiqində hesabı necə silmək olar, hansı məlumat silinir və hansı qalır.',
                 'Как удалить аккаунт в приложении PetroGram от Vatani Tech, какие данные удаляются и какие остаются.'),
 })
-for _k in ('delete-account', 'delete_title', 'delete_desc'):
+TX.update({    # Geo-Rulers' page: it has no account (NOACC below)
+'noacc': ('Deleting your data', 'Məlumatlarınızın silinməsi', 'Удаление данных'),
+'noacc_title': ('Geo-Rulers has no account · Vatani Tech',
+                'Geo-Rulers-da hesab yoxdur · Vatani Tech',
+                'В Geo-Rulers нет аккаунта · Vatani Tech'),
+'noacc_desc': ('Geo-Rulers by Vatani Tech has no account. How to delete what the app keeps on your phone. In seven languages.',
+               'Vatani Tech-in Geo-Rulers tətbiqində hesab yoxdur. Tətbiqin telefonunuzda saxladığı məlumatı necə silmək olar.',
+               'В приложении Geo-Rulers от Vatani Tech нет аккаунта. Как удалить то, что приложение хранит на телефоне.'),
+})
+for _k in ('delete-account', 'delete_title', 'delete_desc', 'noacc', 'noacc_title', 'noacc_desc'):
     assert len(TX[_k]) == len(LANGS) and all(TX[_k]), ('a text is missing in delete_texts.py', _k)
+
+DEL_DAY = 29    # November 2026: the date in "meta" of every block of DEL and NOACC (the build checks it for OreGram)
 
 DEL = {
 'en': dict(
   h1='Delete your PetroGram account',
-  meta='App: PetroGram · Developer: Vatani Tech<br>\n  Last updated: 28 November 2026',
+  meta='App: PetroGram · Developer: Vatani Tech<br>\n  Last updated: 29 November 2026',
   intro='An account in the PetroGram app is optional. If you created one, you can delete it at any time: in the app, or by email if you no longer have the app. A deleted account cannot be brought back.',
   h_app='Way 1: in the app',
   app_steps=[
     'Open PetroGram and go to <strong>Settings → Account and check mark</strong>.',
     'Tap <strong>Delete my account</strong> and confirm.',
   ],
-  app_note='The account and the data listed below are deleted at once. For safety, the app may first ask you to sign out and sign in again, or to confirm with Apple if you signed in with Apple.',
+  app_note='The account and the data listed below are deleted at once. If you are signed in to the same account on another phone or tablet, sign out there first (or uninstall the app there); otherwise that device can upload your data to the cloud again. For safety, the app may first ask you to sign out and sign in again, or to confirm with Apple if you signed in with Apple.',
   h_mail='Way 2: by email, without the app',
   mail_steps=[
     'Write to {MAIL} from the email address of your account.',
     'Use the subject "Delete my PetroGram account".',
+    'We write back to the email address of your account and ask you to confirm. Answer that email: we delete the account only once you have confirmed from that address, so that nobody else can have it deleted.',
   ],
-  mail_note='We delete the account within 30 days and send you a confirmation by email.',
+  mail_note='We delete the account within 30 days of your confirmation and let you know by email when it is done. Way 1, in the app, is quicker.',
   h_del='What is deleted',
   del_items=[
     '<strong>Your sign-in account:</strong> your email address and password. If you signed in with Google or Apple, also the link with Google or Apple, and the name and profile picture link that Google gives us at sign-in.',
@@ -71,20 +99,21 @@ DEL = {
 ),
 'az': dict(
   h1='PetroGram hesabınızın silinməsi',
-  meta='Tətbiq: PetroGram · Tərtibatçı: Vatani Tech<br>\n  Son yenilənmə: 28 noyabr 2026',
+  meta='Tətbiq: PetroGram · Tərtibatçı: Vatani Tech<br>\n  Son yenilənmə: 29 noyabr 2026',
   intro='PetroGram tətbiqində hesab könüllüdür. Hesab yaratmısınızsa, onu istənilən vaxt silə bilərsiniz: tətbiqdə və ya tətbiq artıq sizdə yoxdursa, e-poçtla. Silinmiş hesabı geri qaytarmaq olmur.',
   h_app='1-ci yol: tətbiqdə',
   app_steps=[
     'PetroGram-ı açın və <strong>Ayarlar → Hesab və təsdiq nişanı</strong> bölməsinə keçin.',
     '<strong>Hesabımı sil</strong> düyməsinə toxunun və təsdiqləyin.',
   ],
-  app_note='Hesab və aşağıda sadalanan məlumat dərhal silinir. Təhlükəsizlik üçün tətbiq əvvəlcə çıxıb yenidən daxil olmağınızı, Apple ilə daxil olmusunuzsa, Apple ilə təsdiqləməyinizi xahiş edə bilər.',
+  app_note='Hesab və aşağıda sadalanan məlumat dərhal silinir. Eyni hesaba başqa telefonda və ya planşetdə də daxil olmusunuzsa, əvvəlcə orada hesabdan çıxın (və ya tətbiqi orada silin); əks halda həmin cihaz məlumatlarınızı yenidən buluda yükləyə bilər. Təhlükəsizlik üçün tətbiq əvvəlcə çıxıb yenidən daxil olmağınızı, Apple ilə daxil olmusunuzsa, Apple ilə təsdiqləməyinizi xahiş edə bilər.',
   h_mail='2-ci yol: e-poçtla, tətbiq olmadan',
   mail_steps=[
     'Hesabınızın e-poçt ünvanından {MAIL} ünvanına yazın.',
     'Məktubun mövzusuna «Delete my PetroGram account» yazın.',
+    'Biz hesabınızın e-poçt ünvanına cavab yazıb təsdiq istəyirik. O məktuba cavab verin: hesabı yalnız siz həmin ünvandan təsdiqlədikdən sonra silirik ki, onu başqası sildirə bilməsin.',
   ],
-  mail_note='Hesabı 30 gün ərzində silirik və sizə e-poçtla təsdiq göndəririk.',
+  mail_note='Hesabı təsdiqinizdən sonra 30 gün ərzində silirik və iş bitəndə sizə e-poçtla xəbər veririk. 1-ci yol, tətbiqdə, daha tezdir.',
   h_del='Nə silinir',
   del_items=[
     '<strong>Daxil olma hesabınız:</strong> e-poçt ünvanınız və parolunuz. Google və ya Apple ilə daxil olmusunuzsa, Google və ya Apple ilə əlaqə, həmçinin Google-un daxil olarkən bizə verdiyi ad və profil şəklinin keçidi də silinir.',
@@ -108,20 +137,21 @@ DEL = {
 ),
 'ru': dict(
   h1='Удаление аккаунта PetroGram',
-  meta='Приложение: PetroGram · Разработчик: Vatani Tech<br>\n  Обновлено: 28 ноября 2026 г.',
+  meta='Приложение: PetroGram · Разработчик: Vatani Tech<br>\n  Обновлено: 29 ноября 2026 г.',
   intro='Аккаунт в приложении PetroGram не обязателен. Если вы его создали, его можно удалить в любой момент: в приложении или по почте, если приложения у вас уже нет. Удалённый аккаунт нельзя восстановить.',
   h_app='Способ 1: в приложении',
   app_steps=[
     'Откройте PetroGram и перейдите в <strong>Настройки → Аккаунт и галочка</strong>.',
     'Нажмите <strong>Удалить аккаунт</strong> и подтвердите.',
   ],
-  app_note='Аккаунт и перечисленные ниже данные удаляются сразу. Для безопасности приложение может сначала попросить выйти и войти снова, а если вы входили через Apple, подтвердить удаление через Apple.',
+  app_note='Аккаунт и перечисленные ниже данные удаляются сразу. Если вы вошли в тот же аккаунт на другом телефоне или планшете, сначала выйдите из него там (или удалите там приложение); иначе это устройство может снова загрузить ваши данные в облако. Для безопасности приложение может сначала попросить выйти и войти снова, а если вы входили через Apple, подтвердить удаление через Apple.',
   h_mail='Способ 2: по почте, без приложения',
   mail_steps=[
     'Напишите на {MAIL} с адреса электронной почты вашего аккаунта.',
     'Укажите тему письма «Delete my PetroGram account».',
+    'Мы ответим на адрес электронной почты вашего аккаунта и попросим подтвердить удаление. Ответьте на это письмо: мы удаляем аккаунт только после вашего подтверждения с этого адреса, чтобы никто другой не мог его удалить.',
   ],
-  mail_note='Мы удалим аккаунт в течение 30 дней и пришлём подтверждение по почте.',
+  mail_note='Мы удалим аккаунт в течение 30 дней после вашего подтверждения и сообщим по почте, когда это будет сделано. Способ 1, в приложении, быстрее.',
   h_del='Что удаляется',
   del_items=[
     '<strong>Аккаунт для входа:</strong> ваш адрес электронной почты и пароль. Если вы входили через Google или Apple, удаляется и связь с Google или Apple, а также имя и ссылка на фото профиля, которые Google передаёт нам при входе.',
@@ -145,20 +175,21 @@ DEL = {
 ),
 'ar': dict(
   h1='حذف حسابك في PetroGram',
-  meta='التطبيق: PetroGram · المطوّر: Vatani Tech<br>\n  آخر تحديث: 28 نوفمبر 2026',
+  meta='التطبيق: PetroGram · المطوّر: Vatani Tech<br>\n  آخر تحديث: 29 نوفمبر 2026',
   intro='الحساب في تطبيق PetroGram اختياري. إذا أنشأت حسابًا، يمكنك حذفه في أي وقت: من داخل التطبيق، أو بالبريد الإلكتروني إذا لم يعد التطبيق لديك. لا يمكن استرجاع الحساب بعد حذفه.',
   h_app='الطريقة 1: من داخل التطبيق',
   app_steps=[
     'افتح PetroGram وانتقل إلى <strong>الإعدادات ← الحساب وعلامة التوثيق</strong>.',
     'اضغط <strong>احذف حسابي</strong> ثم أكّد.',
   ],
-  app_note='يُحذف الحساب والبيانات المذكورة أدناه فورًا. وللأمان قد يطلب منك التطبيق أولًا تسجيل الخروج ثم الدخول مجددًا، أو التأكيد عبر Apple إذا سجّلت الدخول باستخدام Apple.',
+  app_note='يُحذف الحساب والبيانات المذكورة أدناه فورًا. إذا كنت مسجّل الدخول إلى الحساب نفسه على هاتف أو جهاز لوحي آخر، فسجّل الخروج هناك أولًا (أو احذف التطبيق منه)، وإلا فقد يرفع ذلك الجهاز بياناتك إلى السحابة من جديد. وللأمان قد يطلب منك التطبيق أولًا تسجيل الخروج ثم الدخول مجددًا، أو التأكيد عبر Apple إذا سجّلت الدخول باستخدام Apple.',
   h_mail='الطريقة 2: بالبريد الإلكتروني، بدون التطبيق',
   mail_steps=[
     'اكتب إلى {MAIL} من عنوان البريد الإلكتروني الخاص بحسابك.',
     'اكتب في موضوع الرسالة: «Delete my PetroGram account».',
+    'نردّ على عنوان البريد الإلكتروني الخاص بحسابك ونطلب منك التأكيد. أجب عن تلك الرسالة: لا نحذف الحساب إلا بعد أن تؤكد من ذلك العنوان، حتى لا يستطيع أحد غيرك حذفه.',
   ],
-  mail_note='نحذف الحساب خلال 30 يومًا ونرسل إليك تأكيدًا بالبريد الإلكتروني.',
+  mail_note='نحذف الحساب خلال 30 يومًا من تأكيدك ونخبرك بالبريد الإلكتروني عند الانتهاء. الطريقة 1، من داخل التطبيق، أسرع.',
   h_del='ما الذي يُحذف',
   del_items=[
     '<strong>حساب تسجيل الدخول:</strong> عنوان بريدك الإلكتروني وكلمة مرورك. وإذا سجّلت الدخول باستخدام Google أو Apple، يُحذف أيضًا الربط مع Google أو Apple، وكذلك الاسم ورابط صورة الملف الشخصي اللذان تعطيهما لنا Google عند تسجيل الدخول.',
@@ -182,20 +213,21 @@ DEL = {
 ),
 'es': dict(
   h1='Eliminar tu cuenta de PetroGram',
-  meta='Aplicación: PetroGram · Desarrollador: Vatani Tech<br>\n  Última actualización: 28 de noviembre de 2026',
+  meta='Aplicación: PetroGram · Desarrollador: Vatani Tech<br>\n  Última actualización: 29 de noviembre de 2026',
   intro='La cuenta en la app PetroGram es opcional. Si creaste una, puedes eliminarla en cualquier momento: en la app, o por correo si ya no tienes la app. Una cuenta eliminada no se puede recuperar.',
   h_app='Opción 1: en la app',
   app_steps=[
     'Abre PetroGram y ve a <strong>Ajustes → Cuenta e insignia</strong>.',
     'Pulsa <strong>Eliminar mi cuenta</strong> y confirma.',
   ],
-  app_note='La cuenta y los datos indicados más abajo se eliminan al instante. Por seguridad, la app puede pedirte antes que cierres sesión y vuelvas a entrar, o que confirmes con Apple si entraste con Apple.',
+  app_note='La cuenta y los datos indicados más abajo se eliminan al instante. Si tienes la sesión iniciada con la misma cuenta en otro teléfono o tableta, ciérrala antes allí (o desinstala allí la app); si no, ese dispositivo puede volver a subir tus datos a la nube. Por seguridad, la app puede pedirte antes que cierres sesión y vuelvas a entrar, o que confirmes con Apple si entraste con Apple.',
   h_mail='Opción 2: por correo, sin la app',
   mail_steps=[
     'Escribe a {MAIL} desde la dirección de correo de tu cuenta.',
     'Pon como asunto «Delete my PetroGram account».',
+    'Te escribimos a la dirección de correo de tu cuenta y te pedimos que lo confirmes. Responde a ese correo: solo eliminamos la cuenta cuando lo hayas confirmado desde esa dirección, para que nadie más pueda hacer que la eliminemos.',
   ],
-  mail_note='Eliminamos la cuenta en un plazo de 30 días y te enviamos una confirmación por correo.',
+  mail_note='Eliminamos la cuenta en un plazo de 30 días desde tu confirmación y te avisamos por correo cuando esté hecho. La opción 1, en la app, es más rápida.',
   h_del='Qué se elimina',
   del_items=[
     '<strong>Tu cuenta de inicio de sesión:</strong> tu dirección de correo y tu contraseña. Si entraste con Google o Apple, también el vínculo con Google o Apple, y el nombre y el enlace a la foto de perfil que Google nos da al iniciar sesión.',
@@ -219,20 +251,21 @@ DEL = {
 ),
 'fr': dict(
   h1='Supprimer votre compte PetroGram',
-  meta='Application : PetroGram · Développeur : Vatani Tech<br>\n  Dernière mise à jour : 28 novembre 2026',
+  meta='Application : PetroGram · Développeur : Vatani Tech<br>\n  Dernière mise à jour : 29 novembre 2026',
   intro='Le compte dans l’app PetroGram est facultatif. Si vous en avez créé un, vous pouvez le supprimer à tout moment : dans l’app, ou par e-mail si vous n’avez plus l’app. Un compte supprimé ne peut pas être récupéré.',
   h_app='Méthode 1 : dans l’app',
   app_steps=[
     'Ouvrez PetroGram et allez dans <strong>Paramètres → Compte et badge</strong>.',
     'Appuyez sur <strong>Supprimer mon compte</strong> et confirmez.',
   ],
-  app_note='Le compte et les données indiquées plus bas sont supprimés immédiatement. Par sécurité, l’app peut d’abord vous demander de vous déconnecter et de vous reconnecter, ou de confirmer avec Apple si vous vous êtes connecté avec Apple.',
+  app_note='Le compte et les données indiquées plus bas sont supprimés immédiatement. Si vous êtes connecté au même compte sur un autre téléphone ou une tablette, déconnectez-vous d’abord sur cet appareil (ou désinstallez-y l’app) ; sinon, cet appareil peut renvoyer vos données dans le cloud. Par sécurité, l’app peut d’abord vous demander de vous déconnecter et de vous reconnecter, ou de confirmer avec Apple si vous vous êtes connecté avec Apple.',
   h_mail='Méthode 2 : par e-mail, sans l’app',
   mail_steps=[
     'Écrivez à {MAIL} depuis l’adresse e-mail de votre compte.',
     'Indiquez comme objet « Delete my PetroGram account ».',
+    'Nous vous répondons à l’adresse e-mail de votre compte et vous demandons de confirmer. Répondez à cet e-mail : nous ne supprimons le compte qu’après votre confirmation depuis cette adresse, afin que personne d’autre ne puisse le faire supprimer.',
   ],
-  mail_note='Nous supprimons le compte dans un délai de 30 jours et vous envoyons une confirmation par e-mail.',
+  mail_note='Nous supprimons le compte dans un délai de 30 jours après votre confirmation et vous prévenons par e-mail lorsque c’est fait. La méthode 1, dans l’app, est plus rapide.',
   h_del='Ce qui est supprimé',
   del_items=[
     '<strong>Votre compte de connexion :</strong> votre adresse e-mail et votre mot de passe. Si vous vous êtes connecté avec Google ou Apple, le lien avec Google ou Apple est supprimé aussi, ainsi que le nom et le lien vers la photo de profil que Google nous transmet à la connexion.',
@@ -256,20 +289,21 @@ DEL = {
 ),
 'zh': dict(
   h1='删除您的 PetroGram 账号',
-  meta='应用：PetroGram · 开发者：Vatani Tech<br>\n  最后更新：2026 年 11 月 28 日',
+  meta='应用：PetroGram · 开发者：Vatani Tech<br>\n  最后更新：2026 年 11 月 29 日',
   intro='PetroGram 应用中的账号是可选的。如果您创建了账号，可以随时删除：在应用内删除；如果您已经没有应用，也可以通过电子邮件申请。账号删除后无法恢复。',
   h_app='方法一：在应用内',
   app_steps=[
     '打开 PetroGram，进入<strong>设置 → 账号与认证标记</strong>。',
     '点击<strong>删除我的账号</strong>并确认。',
   ],
-  app_note='账号和下面列出的数据会立即删除。为安全起见，应用可能会先要求您退出登录后重新登录；如果您通过 Apple 登录，则会要求您通过 Apple 再次确认。',
+  app_note='账号和下面列出的数据会立即删除。如果您在另一部手机或平板电脑上也登录了同一个账号，请先在那里退出登录（或在那里卸载应用）；否则该设备可能会把您的数据重新上传到云端。为安全起见，应用可能会先要求您退出登录后重新登录；如果您通过 Apple 登录，则会要求您通过 Apple 再次确认。',
   h_mail='方法二：通过电子邮件，无需应用',
   mail_steps=[
     '用您账号的电子邮件地址写信至 {MAIL}。',
     '邮件主题请写“Delete my PetroGram account”。',
+    '我们会回信到您账号的电子邮件地址，请您确认。请回复那封邮件：只有在您从该地址确认后，我们才会删除账号，这样其他人就无法让我们删除您的账号。',
   ],
-  mail_note='我们会在 30 天内删除账号，并通过电子邮件向您发送确认。',
+  mail_note='我们会在收到您的确认后 30 天内删除账号，完成后通过电子邮件通知您。方法一（在应用内）更快。',
   h_del='会删除的内容',
   del_items=[
     '<strong>您的登录账号：</strong>您的电子邮件地址和密码。如果您通过 Google 或 Apple 登录，还会删除与 Google 或 Apple 的关联，以及 Google 在登录时提供给我们的姓名和头像链接。',
@@ -350,4 +384,85 @@ def delete_secs(app='petrogram'):
   <p>{d['more']}</p>
 </section>'''
         out[l] = sec.replace('{MAIL}', DEL_MAIL).replace('{ASK}', DEL_ASK).replace('{PRIVACY}', privacy)
+    return out
+
+
+# /geo-rulers/delete-account/: Geo-Rulers has no account, so the page only
+# says so and tells how to delete what the app keeps on the phone (the list
+# of section 2 of its privacy policy, solo_texts_more.py). {PRIVACY} is the
+# address of that policy, {ASK} the email link.
+NOACC = {
+'en': dict(
+  h1='Geo-Rulers has no account',
+  meta='App: Geo-Rulers · Developer: Vatani Tech<br>\n  Last updated: 29 November 2026',
+  intro='Geo-Rulers has no account and no sign-in, so there is no account to delete. We hold no profile of you.',
+  phone='What the app keeps is saved on your phone: your settings, the ruler calibration, whether you bought "Remove ads", your ad consent choice, the draft of the message you are writing to us, messages to us not sent yet and any photo still in the app\'s own storage. To delete it, clear the app\'s data in your phone\'s settings or uninstall the app. The "Remove ads" purchase itself belongs to your Google Play or App Store account and stays.',
+  more='The <a href="{PRIVACY}">Geo-Rulers privacy policy</a> explains the crash reports, the usage statistics and the messages you send from the app, and how long they are kept. You can turn off crash reports and statistics in Settings → Privacy. To have a message you sent deleted, or with any question, write to {ASK}.',
+),
+'az': dict(
+  h1='Geo-Rulers-da hesab yoxdur',
+  meta='Tətbiq: Geo-Rulers · Tərtibatçı: Vatani Tech<br>\n  Son yenilənmə: 29 noyabr 2026',
+  intro='Geo-Rulers-da hesab yoxdur və hesaba daxil olmaq lazım deyil, ona görə də silinəcək hesab yoxdur. Biz sizin haqqınızda profil saxlamırıq.',
+  phone='Tətbiqin saxladığı məlumat telefonunuzdadır: ayarlarınız, xətkeşin kalibrləməsi, “Reklamı sil” alıb-almadığınız, reklam razılığı seçiminiz, bizə yazdığınız mesajın qaralaması, bizə hələ göndərilməmiş mesajlar və tətbiqin öz yaddaşında qalmış şəkil, əgər varsa. Bunları silmək üçün telefonun ayarlarında tətbiqin məlumatlarını təmizləyin və ya tətbiqi silin. “Reklamı sil” alışının özü Google Play və ya App Store hesabınıza aiddir və qalır.',
+  more='Xəta hesabatlarını, istifadə statistikasını, tətbiqdən göndərdiyiniz mesajları və onların nə qədər saxlandığını <a href="{PRIVACY}">Geo-Rulers məxfilik siyasəti</a> izah edir. Xəta hesabatlarını və statistikanı Ayarlar → Məxfilik bölməsində söndürə bilərsiniz. Göndərdiyiniz mesajın silinməsini istəyirsinizsə və ya sualınız varsa, {ASK} ünvanına yazın.',
+),
+'ru': dict(
+  h1='В Geo-Rulers нет аккаунта',
+  meta='Приложение: Geo-Rulers · Разработчик: Vatani Tech<br>\n  Последнее обновление: 29 ноября 2026 г.',
+  intro='В Geo-Rulers нет ни аккаунта, ни входа, поэтому удалять аккаунт не нужно. Мы не храним ваш профиль.',
+  phone='Всё, что хранит приложение, сохранено на вашем телефоне: настройки, калибровка линейки, купили ли вы «Убрать рекламу», ваш выбор согласия на рекламу, черновик сообщения, которое вы пишете нам, ещё не отправленные нам сообщения и фотография, если она ещё осталась в собственном хранилище приложения. Чтобы удалить всё это, очистите данные приложения в настройках телефона или удалите приложение. Сама покупка «Убрать рекламу» принадлежит вашему аккаунту Google Play или App Store и сохраняется.',
+  more='Отчёты о сбоях, статистика использования и сообщения, которые вы отправляете из приложения, а также сроки их хранения описаны в <a href="{PRIVACY}">политике конфиденциальности Geo-Rulers</a>. Отчёты о сбоях и статистику можно отключить в разделе Настройки → Конфиденциальность. Чтобы мы удалили отправленное вами сообщение, или если у вас есть вопрос, напишите на {ASK}.',
+),
+'ar': dict(
+  h1='لا يوجد حساب في Geo-Rulers',
+  meta='التطبيق: Geo-Rulers · المطوّر: Vatani Tech<br>\n  آخر تحديث: 29 نوفمبر 2026',
+  intro='لا يوجد في Geo-Rulers حساب ولا تسجيل دخول، لذلك لا يوجد حساب لحذفه. ولا نحتفظ بملف شخصي عنك.',
+  phone='ما يحتفظ به التطبيق محفوظ على هاتفك: إعداداتك، ومعايرة المسطرة، وما إذا كنت قد اشتريت «إزالة الإعلانات»، واختيارك بشأن الموافقة على الإعلانات، ومسودة الرسالة التي تكتبها لنا، والرسائل الموجّهة إلينا التي لم تُرسل بعد، وأي صورة ما زالت في مساحة التخزين الخاصة بالتطبيق. لحذف ذلك، امسح بيانات التطبيق من إعدادات هاتفك أو ألغِ تثبيت التطبيق. أما شراء «إزالة الإعلانات» نفسه فيتبع حسابك في Google Play أو App Store ويبقى.',
+  more='تشرح <a href="{PRIVACY}">سياسة الخصوصية لتطبيق Geo-Rulers</a> تقارير الأعطال وإحصاءات الاستخدام والرسائل التي ترسلها من التطبيق، ومدة الاحتفاظ بها. يمكنك إيقاف تقارير الأعطال والإحصاءات من الإعدادات ← الخصوصية. لحذف رسالة أرسلتها، أو لأي سؤال، راسلنا على {ASK}.',
+),
+'es': dict(
+  h1='Geo-Rulers no tiene cuentas',
+  meta='Aplicación: Geo-Rulers · Desarrollador: Vatani Tech<br>\n  Última actualización: 29 de noviembre de 2026',
+  intro='Geo-Rulers no tiene cuentas de usuario ni inicio de sesión, así que no hay ninguna cuenta que eliminar. No guardamos ningún perfil tuyo.',
+  phone='Lo que guarda la app está en tu teléfono: tus ajustes, la calibración de la regla, si compraste «Quitar anuncios», tu elección de consentimiento de anuncios, el borrador del mensaje que nos estás escribiendo, los mensajes para nosotros aún no enviados y cualquier foto que siga en el almacenamiento propio de la app. Para eliminarlo, borra los datos de la app en los ajustes del teléfono o desinstala la app. La compra de «Quitar anuncios» en sí pertenece a tu cuenta de Google Play o del App Store y se conserva.',
+  more='La <a href="{PRIVACY}">política de privacidad de Geo-Rulers</a> explica los informes de fallos, las estadísticas de uso y los mensajes que envías desde la app, y cuánto tiempo se guardan. Puedes desactivar los informes de fallos y las estadísticas en Ajustes → Privacidad. Para que eliminemos un mensaje que enviaste, o para cualquier pregunta, escribe a {ASK}.',
+),
+'fr': dict(
+  h1='Geo-Rulers n’a pas de compte',
+  meta='Application : Geo-Rulers · Développeur : Vatani Tech<br>\n  Dernière mise à jour : 29 novembre 2026',
+  intro='Geo-Rulers n’utilise aucun compte ni aucune connexion : il n’y a donc aucun compte à supprimer. Nous ne détenons aucun profil vous concernant.',
+  phone='Ce que l’app conserve est enregistré sur votre téléphone : vos réglages, l’étalonnage de la règle, si vous avez acheté « Supprimer les pubs », votre choix de consentement publicitaire, le brouillon du message que vous nous écrivez, les messages pour nous pas encore envoyés et toute photo restée dans le stockage propre de l’app. Pour les supprimer, effacez les données de l’app dans les réglages du téléphone ou désinstallez l’app. L’achat « Supprimer les pubs » lui-même appartient à votre compte Google Play ou App Store et est conservé.',
+  more='La <a href="{PRIVACY}">politique de confidentialité de Geo-Rulers</a> explique les rapports de plantage, les statistiques d’utilisation et les messages que vous envoyez depuis l’app, ainsi que leur durée de conservation. Vous pouvez désactiver les rapports de plantage et les statistiques dans Paramètres → Confidentialité. Pour faire supprimer un message que vous avez envoyé, ou pour toute question, écrivez à {ASK}.',
+),
+'zh': dict(
+  h1='Geo-Rulers 没有账号',
+  meta='应用：Geo-Rulers · 开发者：Vatani Tech<br>\n  最后更新：2026 年 11 月 29 日',
+  intro='Geo-Rulers 没有账号，也无需登录，因此没有需要删除的账号。我们不保存关于您的个人资料。',
+  phone='应用保存的内容都在您的手机上：您的设置、尺子的校准、您是否已购买“去除广告”、您的广告同意选择、您正在给我们写的留言草稿、尚未发送给我们的留言，以及仍留在应用自身存储中的照片（如有）。要删除这些内容，请在手机设置中清除应用数据，或卸载应用。“去除广告”购买本身属于您的 Google Play 或 App Store 账户，会继续保留。',
+  more='<a href="{PRIVACY}">Geo-Rulers 隐私政策</a>说明了崩溃报告、使用统计和您从应用发送的留言，以及它们的保存期限。您可以在“设置 → 隐私”中关闭崩溃报告和统计。如需删除您发送过的留言，或有任何疑问，请写信至 {ASK}。',
+),
+}
+assert list(NOACC) == list(DOC_LANGS), 'delete_texts.py: one block of NOACC per language, in the order of DOC_LANGS'
+for _l, _d in NOACC.items():
+    assert set(_d) == set(NOACC['en']) and all(_d.values()), ('a text is missing in NOACC', _l)
+    assert str(DEL_DAY) in _d['meta'], ('NOACC: the date is not DEL_DAY', _l)
+
+
+def no_account_secs(app='geo-rulers'):
+    """The sections of the page of an app without an account (language ->
+    HTML), like delete_secs(): the link to the privacy policy leads to the
+    same language."""
+    out = {}
+    for l, d in NOACC.items():
+        privacy = f'/{app}/privacy/#{l}' if L == 'en' else f'{PRE[L]}/{app}/privacy/'
+        rtl = ' dir="rtl"' if l == 'ar' else ''
+        hl = 'zh-Hans' if l == 'zh' else l
+        sec = f'''<section id="{l}" lang="{hl}"{rtl}>
+  <h1>{d['h1']}</h1>
+  <p class="meta">{d['meta']}</p>
+  <p>{d['intro']}</p>
+  <p>{d['phone']}</p>
+  <p>{d['more']}</p>
+</section>'''
+        out[l] = sec.replace('{ASK}', DEL_ASK).replace('{PRIVACY}', privacy)
     return out

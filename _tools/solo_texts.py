@@ -3,23 +3,40 @@
 # /<app>/terms/. Written for these apps as they are (they are not copies of
 # PetroGram's texts):
 #   - Petro-Rulers, the tool app: no account; ads, the "Remove ads" purchase,
-#     crash reports, statistics, the update check and messages as in
-#     PetroGram; photos stay on the phone. Its terms are the app's own words
-#     (lib/strings_services.dart of the Petro-Rulers repository): change
-#     them together.
+#     crash reports, statistics (nothing goes to PostHog before a "yes") and
+#     messages as in PetroGram; kept on the phone: the ruler calibration, the
+#     draft of the message being written (one per form, with the email
+#     address if given; deleted once the message is sent or saved for later)
+#     and the messages still waiting to be sent (at most 20, the oldest
+#     deleted first; no time limit, because the phone's clock may be wrong:
+#     lib/direct_message.dart); photos stay on the phone, and the app deletes
+#     its copy once a photo has been examined. No update check yet: the app
+#     starts Firebase, and with it the Remote Config check of
+#     lib/force_update.dart, only once its lib/firebase_options.dart holds
+#     the app's own Firebase project. That file is still empty, so the policy
+#     names no check (29 November 2026); read the note above the English
+#     policy before it is filled in.
+#     Its terms are the app's own words (lib/strings_services.dart and
+#     lib/zh/zh_services.dart of the Petro-Rulers repository): change them
+#     together. Its policy and terms in Arabic, Spanish, French and Chinese,
+#     and Geo-Rulers' (the same app, for rocks and minerals), are in
+#     solo_texts_more.py.
 #   - MarineGram: no internet use and no data at all (so far); the AR button
-#     of the 3D view opens the phone's own AR viewer, which uses the camera.
+#     of the 3D view (Android only) opens Google's AR viewer, which uses the camera.
 #   - Quran Guardians (first called Hafiz; key and folder "quran-guardians"
 #     since 28 November 2026): no ads, no account, no data. Recitations are downloaded (AlQuran
 #     Cloud); the city name for prayer times comes from the phone's own map
-#     service; optional gifts go through the stores; the microphone is used
-#     for the person's own recordings, kept on the phone. Its policy must
+#     service, asked with the position rounded to 0.01 degree (lib/place.dart,
+#     29 November 2026); optional gifts go through the stores; the microphone is used
+#     for the person's own recordings, kept on the phone. Downloaded
+#     recitations and recordings are kept out of the Google and iCloud
+#     backups (android/app/src/main/res/xml, ios/Runner/AppDelegate.swift);
+#     moving to a new phone can still copy them. Its policy must
 #     agree with the app's own "privacy" and "privacyLocation" texts
 #     (lib/strings.dart of the quran-guardians repository).
 # When an app changes what it stores or sends, change its text here, change
-# the date, and rebuild. The other languages of the apps (Arabic, Spanish,
-# French, Chinese for Petro-Rulers; Turkish, Persian, Arabic, Urdu,
-# Indonesian for Quran Guardians) are not written yet.
+# the date, and rebuild. The other languages of the apps (Turkish, Persian,
+# Arabic, Urdu, Indonesian for Quran Guardians) are not written yet.
 #
 # A text is plain lines: "# " the title, "@ " a small grey line, "## " a
 # heading, "- " a list item, anything else a paragraph. {MAIL} is the
@@ -27,19 +44,32 @@
 SOLO_DOCS = {
 'petro-rulers': {
   'privacy': {
+    # Section 8 ("Updates") says that the app asks no server whether an
+    # update is needed. That is true only while lib/firebase_options.dart of
+    # the Petro-Rulers and Geo-Rulers repositories is empty. Once it holds an
+    # app's own Firebase project, that app starts Firebase by itself and asks
+    # Remote Config at every start (lib/force_update.dart). Before such a
+    # build ships, sections 1, 8 and 10 of that app's policy must describe
+    # the check as PetroGram's policy does ("Update check": what the request
+    # carries, the IP address Google's servers receive, and that it cannot be
+    # turned off), in all seven languages (here and in solo_texts_more.py),
+    # with a new date. Geo-Rulers' policy is made from these texts.
     'en': r'''# Petro-Rulers Privacy Policy
-@ Effective date: 27 November 2026
+@ Effective date: 29 November 2026
 @ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 ## 1. Summary
-Petro-Rulers is a tool app for oil and gas sites, for Android and iPhone: a ruler, a protractor and a camera scanner that suggests the name of a valve or a piece of equipment. It has no account. The photos you take or choose are examined on your phone and are not sent anywhere (section 3). Anonymous crash reports (Sentry) and usage statistics (PostHog) help us fix and improve the app; they contain no name, email, photo or anything you type, and you can turn them off in Settings → Privacy (sections 6 and 7). Google AdMob shows banner ads to users who have not bought "Remove ads"; AdMob may collect device data for those ads, with your consent where the law requires it, and on iPhone Apple's advertising identifier is used only if you allow tracking (section 4). Google Play (Android) and the App Store (iPhone) handle the optional one-time "Remove ads" purchase (section 5). When it starts, the app asks Google Firebase whether an update is required (section 8).
+Petro-Rulers is a tool app for oil and gas sites, for Android and iPhone: a ruler, a protractor and a camera scanner that suggests the name of a valve or a piece of equipment. It has no account. The photos you take or choose are examined on your phone and are not sent anywhere (section 3). Anonymous crash reports (Sentry) and usage statistics (PostHog) help us fix and improve the app; they contain no name, email, photo or anything you type, and you can turn them off in Settings → Privacy (sections 6 and 7). Google AdMob shows banner ads to users who have not bought "Remove ads"; AdMob may collect device data for those ads, with your consent where the law requires it, and on iPhone Apple's advertising identifier is used only if you allow tracking (section 4). Google Play (Android) and the App Store (iPhone) handle the optional one-time "Remove ads" purchase (section 5).
 ## 2. Information stored on your device
 The app saves the following in your phone's local storage:
 - your settings: language, light or dark theme and your privacy choices;
+- the ruler calibration, if you calibrate the ruler: measurements of your screen that let the ruler show true lengths;
 - whether you bought "Remove ads", so the app stays ad-free offline;
-- your ad consent choice, stored by Google's consent tool (section 4).
-This information stays on your device. It is removed when you clear the app's data or uninstall the app. If backup is turned on for your phone, Android or iOS may include the app's saved data in your own Google or iCloud backup; we cannot see or access that backup.
+- your ad consent choice, stored by Google's consent tool (section 4);
+- the draft of the message you are writing to us in "Report a problem" or "Contact" (section 9), with your email address if you added one, so that it is not lost when you leave the form or the app is closed; it is deleted once the message is sent or saved to be sent later;
+- messages to us that could not be sent yet (section 9), for example without a connection: at most 20 (when there are more, the oldest are deleted first), each with its text, your email address if you added one, and the other details sent with a message. Each one waits until it is sent.
+This information stays on your device, except a waiting message, which is sent as soon as there is a connection. It is removed when you clear the app's data or uninstall the app. If backup is turned on for your phone, Android or iOS may include the app's saved data in your own Google or iCloud backup; we cannot see or access that backup.
 ## 3. Camera and photos
-The app uses the camera only when you take a photo to identify a valve or a piece of equipment, and opens a photo from your gallery only when you choose one. The photo is examined by a model inside the app, on your phone. It is not sent to us or to anyone else. The ruler and the protractor work on the phone itself and send nothing.
+The app uses the camera only when you take a photo to identify a valve or a piece of equipment, and opens a photo from your gallery only when you choose one. The photo is examined by a model inside the app, on your phone. The app keeps its copy of the photo only until it has been examined and then deletes it, and it does not save photos in your gallery. The photo is not sent to us or to anyone else. The ruler and the protractor work on the phone itself and send nothing.
 ## 4. Advertising (Google AdMob)
 Users who have not bought "Remove ads" see banner ads provided by Google AdMob (Google LLC, or Google Ireland Limited in the EEA, the UK and Switzerland). To show, measure and protect ads against fraud, the AdMob software in the app may collect and send to Google:
 - device identifiers, such as the Android advertising ID or, on iPhone, Apple's advertising identifier (IDFA) if you allow tracking;
@@ -53,13 +83,13 @@ Google processes this data under its own policies (policies.google.com/privacy).
 ## 6. Crash reports
 If the app crashes or meets a serious error, a technical report is sent to Sentry (Functional Software, Inc., EU data region): what went wrong and where in the app's code, the app version, the phone model and system version, with a random number for this installation. It contains no name, email, photo, IP address or location. Reports are kept for 90 days and used only to fix problems. You can turn them off in Settings → Privacy.
 ## 7. Anonymous usage statistics
-The app counts which pages are opened and the language the app is set to, and sends these counts to PostHog (PostHog Inc., EU Cloud) under a random number for this installation. It never sends names, emails, photos or anything you type. From the internet address (IP address) of the connection PostHog works out an approximate region (country and city, not your exact position); the address itself is not stored. We use the counts only to improve the app. Statistics are off until you allow them: the app asks once, and you can change your choice at any time in Settings → Privacy.
-## 8. Update check
-When the app starts, it asks Google Firebase (Remote Config) which is the oldest version of the app that may still be used, so that it can tell you when an update is necessary. The request carries a random number that Firebase creates for this installation, the app version, the system version, and the language, country and time zone set on your phone; it contains no name, no email and nothing you have typed. As with any internet connection, Google's servers receive your device's IP address. This check cannot be turned off.
+If you allow statistics, the app counts which pages are opened and the language the app is set to, and sends these counts to PostHog (PostHog Inc., EU Cloud) under a random number for this installation. PostHog's software in the app adds technical details of the phone to each count: the device maker and model, the system version, the screen size, the language and time zone set on the phone, the mobile network operator, the type of connection (Wi-Fi, mobile data or Bluetooth), the app version, whether the app runs on an emulator, whether it was installed from an app store and, on iPhone, whether it is a test version from TestFlight. It also counts when the app is installed, updated, opened and put in the background. The app never sends names, emails, photos or anything you type. From the internet address (IP address) of the connection PostHog works out an approximate region (country and city, not your exact position); the address itself is not stored. We use the counts only to improve the app. Statistics are off until you allow them, and nothing is sent to PostHog before that: the app asks once, and you can change your choice at any time in Settings → Privacy.
+## 8. Updates
+The app does not ask any server whether an update is needed. New versions of the app come through Google Play or the App Store.
 ## 9. Messages you send from the app
-In "Report a problem" and "Contact" you can write a message to us inside the app. When you press Send, your text, your email address if you choose to add one, the app version, the phone model and system version, the app's language and the name of the screen you were on are sent to Sentry (Functional Software, Inc., EU data region), where we read them. No photo, screenshot, location or IP address is stored. We use the message only to answer you and to fix or improve the app, and it is kept for up to 90 days. Nothing is sent unless you press Send.
+In "Report a problem" and "Contact" you can write a message to us inside the app. When you press Send, your text, your email address if you choose to add one, the app version, the phone model and system version, the app's language and the name of the screen you were on are sent to Sentry (Functional Software, Inc., EU data region), where we read them. No photo, screenshot, location or IP address is stored. We use the message only to answer you and to fix or improve the app, and it is kept for up to 90 days. Nothing is sent unless you press Send. Without a connection, the message waits on your phone and is sent when the connection is back (section 2).
 ## 10. Third-party services
-The app uses these services, each under its own privacy policy: Google AdMob (ads), Google Play and the App Store (the purchase), Sentry (crash reports and your messages), PostHog (statistics, only if you allow them) and Google Firebase Remote Config (the update check). We do not sell your data.
+The app uses these services, each under its own privacy policy: Google AdMob (ads), Google Play and the App Store (the purchase), Sentry (crash reports and your messages) and PostHog (statistics, only if you allow them). We do not sell your data.
 ## 11. Children
 The app is made for professionals and students and is not directed at children under 13. We do not knowingly collect personal data from children.
 ## 12. Your rights
@@ -69,18 +99,21 @@ We may update this policy when the app changes. The date at the top shows the la
 ## 14. Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
     'az': r'''# Petro-Rulers Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 27 noyabr 2026
+@ Qüvvəyə minmə tarixi: 29 noyabr 2026
 @ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 ## 1. Xülasə
-Petro-Rulers neft-qaz sahələri üçün Android və iPhone alət tətbiqidir: xətkeş, bucaqölçən və siyirtmənin və ya avadanlığın adını təklif edən kamera skaneri. Tətbiqdə hesab yoxdur. Çəkdiyiniz və ya seçdiyiniz şəkillər telefonunuzda təhlil olunur və heç yerə göndərilmir (bölmə 3). Anonim xəta hesabatları (Sentry) və istifadə statistikası (PostHog) tətbiqi düzəltməyə və yaxşılaşdırmağa kömək edir; onlarda ad, e-poçt, şəkil və ya yazdığınız heç nə olmur və onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz (bölmə 6 və 7). “Reklamı sil” almayan istifadəçilərə Google AdMob banner reklamları göstərir; AdMob bu reklamlar üçün cihaz məlumatlarını toplaya bilər (qanun tələb etdiyi yerdə razılığınızla), iPhone-da isə Apple-ın reklam identifikatoru yalnız izləməyə icazə verdiyiniz halda istifadə olunur (bölmə 4). İstəyə bağlı birdəfəlik “Reklamı sil” alışını Google Play (Android) və App Store (iPhone) həyata keçirir (bölmə 5). Tətbiq açılanda Google Firebase-dən yeniləmənin vacib olub-olmadığını soruşur (bölmə 8).
+Petro-Rulers neft-qaz sahələri üçün Android və iPhone alət tətbiqidir: xətkeş, bucaqölçən və siyirtmənin və ya avadanlığın adını təklif edən kamera skaneri. Tətbiqdə hesab yoxdur. Çəkdiyiniz və ya seçdiyiniz şəkillər telefonunuzda təhlil olunur və heç yerə göndərilmir (bölmə 3). Anonim xəta hesabatları (Sentry) və istifadə statistikası (PostHog) tətbiqi düzəltməyə və yaxşılaşdırmağa kömək edir; onlarda ad, e-poçt, şəkil və ya yazdığınız heç nə olmur və onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz (bölmə 6 və 7). “Reklamı sil” almayan istifadəçilərə Google AdMob banner reklamları göstərir; AdMob bu reklamlar üçün cihaz məlumatlarını toplaya bilər (qanun tələb etdiyi yerdə razılığınızla), iPhone-da isə Apple-ın reklam identifikatoru yalnız izləməyə icazə verdiyiniz halda istifadə olunur (bölmə 4). İstəyə bağlı birdəfəlik “Reklamı sil” alışını Google Play (Android) və App Store (iPhone) həyata keçirir (bölmə 5).
 ## 2. Cihazınızda saxlanılan məlumat
 Tətbiq telefonunuzun yerli yaddaşında bunları saxlayır:
 - ayarlarınız: dil, açıq və ya tünd rejim və məxfilik seçimləriniz;
+- xətkeşi kalibrləmisinizsə, onun kalibrləməsi: xətkeşin uzunluqları düzgün göstərməsi üçün ekranınızın ölçüləri;
 - “Reklamı sil” alıb-almadığınız (tətbiq oflayn da reklamsız qalsın deyə);
-- reklam razılığı seçiminiz: onu Google-un razılıq aləti saxlayır (bölmə 4).
-Bu məlumat cihazınızda qalır. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə o da silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
+- reklam razılığı seçiminiz: onu Google-un razılıq aləti saxlayır (bölmə 4);
+- “Problemi bildir” və ya “Əlaqə” bölməsində bizə yazdığınız mesajın qaralaması (bölmə 9), əlavə etmisinizsə e-poçt ünvanınızla birlikdə: formadan çıxdıqda və ya tətbiq bağlandıqda itməsin deyə saxlanılır və mesaj göndərilən və ya sonra göndərilmək üçün saxlanılan kimi silinir;
+- bizə yazdığınız, lakin hələ göndərilə bilməyən mesajlar (bölmə 9), məsələn, bağlantı olmadıqda: ən çoxu 20 mesaj (daha çox olduqda əvvəlcə ən köhnələri silinir), hər biri mətni, əlavə etmisinizsə e-poçt ünvanınız və mesajla göndərilən digər məlumatlarla. Hər mesaj göndərilənə qədər gözləyir.
+Bu məlumat cihazınızda qalır; yalnız gözləyən mesaj bağlantı yaranan kimi göndərilir. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə o da silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
 ## 3. Kamera və şəkillər
-Tətbiq kameradan yalnız siz siyirtməni və ya avadanlığı tanımaq üçün şəkil çəkəndə istifadə edir, qalereyadan isə yalnız özünüz seçdiyiniz şəkli açır. Şəkli tətbiqin içindəki model telefonunuzda təhlil edir. O, nə bizə, nə də başqa birinə göndərilir. Xətkeş və bucaqölçən telefonun özündə işləyir və heç nə göndərmir.
+Tətbiq kameradan yalnız siz siyirtməni və ya avadanlığı tanımaq üçün şəkil çəkəndə istifadə edir, qalereyadan isə yalnız özünüz seçdiyiniz şəkli açır. Şəkli tətbiqin içindəki model telefonunuzda təhlil edir. Tətbiq şəklin öz nüsxəsini yalnız təhlil bitənə qədər saxlayır, sonra onu silir; şəkilləri qalereyanıza yazmır. Şəkil nə bizə, nə də başqa birinə göndərilir. Xətkeş və bucaqölçən telefonun özündə işləyir və heç nə göndərmir.
 ## 4. Reklam (Google AdMob)
 “Reklamı sil” almayan istifadəçilər Google AdMob-un (Google LLC, AİZ, Böyük Britaniya və İsveçrədə isə Google Ireland Limited) təqdim etdiyi banner reklamlarını görürlər. Reklamları göstərmək, ölçmək və saxtakarlıqdan qorumaq üçün tətbiqdəki AdMob proqramı aşağıdakıları toplaya və Google-a göndərə bilər:
 - cihaz identifikatorları, məsələn, Android reklam identifikatoru və ya iPhone-da, izləməyə icazə versəniz, Apple-ın reklam identifikatoru (IDFA);
@@ -94,13 +127,13 @@ Google bu məlumatı öz siyasətlərinə uyğun emal edir (policies.google.com/
 ## 6. Xəta hesabatları
 Tətbiq dayandıqda və ya ciddi xəta baş verdikdə Sentry-yə (Functional Software, Inc., AB məlumat regionu) texniki hesabat göndərilir: nəyin səhv getdiyi və tətbiq kodunun harasında, tətbiqin versiyası, telefonun modeli və sistemin versiyası, eləcə də bu quraşdırma üçün təsadüfi nömrə. Hesabatda ad, e-poçt, şəkil, IP ünvanı və ya məkan olmur. Hesabatlar 90 gün saxlanılır və yalnız problemləri düzəltmək üçün istifadə olunur. Onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz.
 ## 7. Anonim istifadə statistikası
-Tətbiq hansı səhifələrin açıldığını və tətbiqin dilini sayır və bu sayları bu quraşdırma üçün təsadüfi nömrə ilə PostHog-a (PostHog Inc., EU Cloud) göndərir. Adlar, e-poçtlar, şəkillər və ya yazdıqlarınız heç vaxt göndərilmir. PostHog bağlantının internet ünvanından (IP ünvanı) təxmini regionu (ölkə və şəhər, dəqiq yeriniz yox) müəyyən edir; ünvanın özü saxlanılmır. Bu saylardan yalnız tətbiqi yaxşılaşdırmaq üçün istifadə edirik. Statistika siz icazə verənə qədər söndürülmüş olur: tətbiq bir dəfə soruşur, seçiminizi istənilən vaxt Ayarlar → Məxfilik bölməsində dəyişə bilərsiniz.
-## 8. Yeniləmə yoxlaması
-Tətbiq açılanda Google Firebase-dən (Remote Config) tətbiqin hələ istifadə oluna bilən ən köhnə versiyasını soruşur ki, yeniləmə vacib olanda sizə bildirsin. Sorğuda Firebase-in bu quraşdırma üçün yaratdığı təsadüfi nömrə, tətbiqin versiyası, sistemin versiyası və telefonunuzda qurulmuş dil, ölkə və saat qurşağı olur; ad, e-poçt və yazdığınız heç nə olmur. Hər internet bağlantısında olduğu kimi, Google-un serverləri cihazınızın IP ünvanını alır. Bu yoxlamanı söndürmək olmur.
+Statistikaya icazə versəniz, tətbiq hansı səhifələrin açıldığını və tətbiqin dilini sayır və bu sayları bu quraşdırma üçün təsadüfi nömrə ilə PostHog-a (PostHog Inc., EU Cloud) göndərir. Tətbiqdəki PostHog proqramı hər saya telefon haqqında texniki məlumat əlavə edir: cihazın istehsalçısı və modeli, sistemin versiyası, ekranın ölçüsü, telefonda qurulmuş dil və saat qurşağı, mobil operator, bağlantı növü (Wi-Fi, mobil internet və ya Bluetooth), tətbiqin versiyası, tətbiqin emulyatorda işləyib-işləmədiyi, onun tətbiq mağazasından quraşdırılıb-quraşdırılmadığı və iPhone-da TestFlight test versiyası olub-olmadığı. O, həmçinin tətbiqin quraşdırılmasını, yenilənməsini, açılmasını və arxa plana keçməsini sayır. Adlar, e-poçtlar, şəkillər və ya yazdıqlarınız heç vaxt göndərilmir. PostHog bağlantının internet ünvanından (IP ünvanı) təxmini regionu (ölkə və şəhər, dəqiq yeriniz yox) müəyyən edir; ünvanın özü saxlanılmır. Bu saylardan yalnız tətbiqi yaxşılaşdırmaq üçün istifadə edirik. Statistika siz icazə verənə qədər söndürülmüş olur və o vaxta qədər PostHog-a heç nə göndərilmir: tətbiq bir dəfə soruşur, seçiminizi istənilən vaxt Ayarlar → Məxfilik bölməsində dəyişə bilərsiniz.
+## 8. Yeniləmələr
+Tətbiq yeniləmənin lazım olub-olmadığını heç bir serverdən soruşmur. Tətbiqin yeni versiyaları Google Play və ya App Store vasitəsilə gəlir.
 ## 9. Tətbiqdən göndərdiyiniz mesajlar
-“Problemi bildir” və “Əlaqə” bölmələrində bizə tətbiqin daxilində mesaj yaza bilərsiniz. “Göndər” düyməsinə basdıqda mətniniz, istəsəniz əlavə etdiyiniz e-poçt ünvanınız, tətbiqin versiyası, telefonun modeli və sistemin versiyası, tətbiqin dili və olduğunuz ekranın adı Sentry-yə (Functional Software, Inc., AB məlumat regionu) göndərilir və biz onları orada oxuyuruq. Şəkil, ekran görüntüsü, məkan və ya IP ünvanı saxlanılmır. Mesajdan yalnız sizə cavab vermək və tətbiqi düzəltmək və ya yaxşılaşdırmaq üçün istifadə edirik; o, ən çoxu 90 gün saxlanılır. “Göndər” düyməsinə basmasanız, heç nə göndərilmir.
+“Problemi bildir” və “Əlaqə” bölmələrində bizə tətbiqin daxilində mesaj yaza bilərsiniz. “Göndər” düyməsinə basdıqda mətniniz, istəsəniz əlavə etdiyiniz e-poçt ünvanınız, tətbiqin versiyası, telefonun modeli və sistemin versiyası, tətbiqin dili və olduğunuz ekranın adı Sentry-yə (Functional Software, Inc., AB məlumat regionu) göndərilir və biz onları orada oxuyuruq. Şəkil, ekran görüntüsü, məkan və ya IP ünvanı saxlanılmır. Mesajdan yalnız sizə cavab vermək və tətbiqi düzəltmək və ya yaxşılaşdırmaq üçün istifadə edirik; o, ən çoxu 90 gün saxlanılır. “Göndər” düyməsinə basmasanız, heç nə göndərilmir. Bağlantı olmadıqda mesaj telefonunuzda gözləyir və bağlantı bərpa olunanda göndərilir (bölmə 2).
 ## 10. Üçüncü tərəf xidmətləri
-Tətbiq bu xidmətlərdən istifadə edir, hər birinin öz məxfilik siyasəti var: Google AdMob (reklam), Google Play və App Store (alış), Sentry (xəta hesabatları və mesajlarınız), PostHog (statistika, yalnız icazə versəniz) və Google Firebase Remote Config (yeniləmə yoxlaması). Məlumatlarınızı satmırıq.
+Tətbiq bu xidmətlərdən istifadə edir, hər birinin öz məxfilik siyasəti var: Google AdMob (reklam), Google Play və App Store (alış), Sentry (xəta hesabatları və mesajlarınız) və PostHog (statistika, yalnız icazə versəniz). Məlumatlarınızı satmırıq.
 ## 11. Uşaqlar
 Tətbiq mütəxəssislər və tələbələr üçün hazırlanıb və 13 yaşdan kiçik uşaqlar üçün nəzərdə tutulmayıb. Uşaqlardan bilərəkdən şəxsi məlumat toplamırıq.
 ## 12. Hüquqlarınız
@@ -110,18 +143,21 @@ Tətbiq dəyişdikdə bu siyasəti yeniləyə bilərik. Yuxarıdakı tarix son v
 ## 14. Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
     'ru': r'''# Политика конфиденциальности Petro-Rulers
-@ Дата вступления в силу: 27 ноября 2026 г.
+@ Дата вступления в силу: 29 ноября 2026 г.
 @ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
 ## 1. Кратко
-Petro-Rulers — приложение-инструмент для нефтегазовых объектов, для Android и iPhone: линейка, транспортир и сканер с камерой, который подсказывает название арматуры или оборудования. В приложении нет аккаунта. Фотографии, которые вы делаете или выбираете, анализируются на вашем телефоне и никуда не отправляются (раздел 3). Анонимные отчёты о сбоях (Sentry) и статистика использования (PostHog) помогают нам исправлять и улучшать приложение; в них нет имени, электронной почты, фотографий и того, что вы вводите, и их можно отключить в разделе Настройки → Конфиденциальность (разделы 6 и 7). Тем, кто не купил «Убрать рекламу», Google AdMob показывает баннерную рекламу; для этой рекламы AdMob может собирать данные об устройстве (с вашего согласия там, где этого требует закон), а на iPhone рекламный идентификатор Apple используется, только если вы разрешили отслеживание (раздел 4). Необязательную разовую покупку «Убрать рекламу» проводят Google Play (Android) и App Store (iPhone) (раздел 5). При запуске приложение спрашивает у Google Firebase, требуется ли обновление (раздел 8).
+Petro-Rulers — приложение-инструмент для нефтегазовых объектов, для Android и iPhone: линейка, транспортир и сканер с камерой, который подсказывает название арматуры или оборудования. В приложении нет аккаунта. Фотографии, которые вы делаете или выбираете, анализируются на вашем телефоне и никуда не отправляются (раздел 3). Анонимные отчёты о сбоях (Sentry) и статистика использования (PostHog) помогают нам исправлять и улучшать приложение; в них нет имени, электронной почты, фотографий и того, что вы вводите, и их можно отключить в разделе Настройки → Конфиденциальность (разделы 6 и 7). Тем, кто не купил «Убрать рекламу», Google AdMob показывает баннерную рекламу; для этой рекламы AdMob может собирать данные об устройстве (с вашего согласия там, где этого требует закон), а на iPhone рекламный идентификатор Apple используется, только если вы разрешили отслеживание (раздел 4). Необязательную разовую покупку «Убрать рекламу» проводят Google Play (Android) и App Store (iPhone) (раздел 5).
 ## 2. Данные, которые хранятся на вашем устройстве
 Приложение сохраняет в локальной памяти телефона:
 - ваши настройки: язык, светлую или тёмную тему и выбор параметров конфиденциальности;
+- калибровку линейки, если вы её откалибровали: размеры вашего экрана, чтобы линейка показывала верную длину;
 - купили ли вы «Убрать рекламу», чтобы приложение оставалось без рекламы и офлайн;
-- ваш выбор согласия на рекламу: его хранит инструмент согласия Google (раздел 4).
-Эти данные остаются на вашем устройстве. Они удаляются, когда вы очищаете данные приложения или удаляете приложение. Если на телефоне включено резервное копирование, Android или iOS могут включить сохранённые данные приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
+- ваш выбор согласия на рекламу: его хранит инструмент согласия Google (раздел 4);
+- черновик сообщения, которое вы пишете нам в разделе «Сообщить о проблеме» или «Связаться» (раздел 9), с адресом электронной почты, если вы его указали: он сохраняется, чтобы текст не пропал, когда вы выходите из формы или приложение закрывается, и удаляется, как только сообщение отправлено или сохранено для отправки позже;
+- сообщения нам, которые ещё не удалось отправить (раздел 9), например без соединения: не больше 20 (если их больше, сначала удаляются самые старые), каждое с текстом, адресом электронной почты (если вы его указали) и другими сведениями, которые отправляются с сообщением. Каждое ждёт, пока не будет отправлено.
+Эти данные остаются на вашем устройстве; только ожидающее сообщение отправляется, как только появится соединение. Они удаляются, когда вы очищаете данные приложения или удаляете приложение. Если на телефоне включено резервное копирование, Android или iOS могут включить сохранённые данные приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
 ## 3. Камера и фотографии
-Приложение использует камеру, только когда вы делаете снимок, чтобы определить арматуру или оборудование, и открывает фотографию из галереи, только когда вы сами её выбираете. Фотографию анализирует модель внутри приложения, на вашем телефоне. Она не отправляется ни нам, ни кому-либо ещё. Линейка и транспортир работают на самом телефоне и ничего не отправляют.
+Приложение использует камеру, только когда вы делаете снимок, чтобы определить арматуру или оборудование, и открывает фотографию из галереи, только когда вы сами её выбираете. Фотографию анализирует модель внутри приложения, на вашем телефоне. Приложение хранит свою копию фотографии только до конца анализа, а затем удаляет её; в галерею оно фотографии не сохраняет. Фотография не отправляется ни нам, ни кому-либо ещё. Линейка и транспортир работают на самом телефоне и ничего не отправляют.
 ## 4. Реклама (Google AdMob)
 Те, кто не купил «Убрать рекламу», видят баннерную рекламу, которую предоставляет Google AdMob (Google LLC, а в ЕЭЗ, Великобритании и Швейцарии — Google Ireland Limited). Чтобы показывать рекламу, измерять её и защищать от мошенничества, программа AdMob в приложении может собирать и отправлять в Google:
 - идентификаторы устройства, например рекламный идентификатор Android или, на iPhone, рекламный идентификатор Apple (IDFA), если вы разрешили отслеживание;
@@ -135,13 +171,13 @@ Google обрабатывает эти данные по собственным 
 ## 6. Отчёты о сбоях
 Если приложение аварийно закрывается или встречает серьёзную ошибку, технический отчёт отправляется в Sentry (Functional Software, Inc., регион хранения данных ЕС): что произошло и в каком месте кода, версия приложения, модель телефона и версия системы, а также случайный номер этой установки. В нём нет имени, электронной почты, фотографий, IP-адреса или местоположения. Отчёты хранятся 90 дней и используются только для исправления ошибок. Их можно отключить в разделе Настройки → Конфиденциальность.
 ## 7. Анонимная статистика использования
-Приложение считает, какие страницы открываются, и язык приложения и отправляет эти данные в PostHog (PostHog Inc., EU Cloud) под случайным номером этой установки. Оно никогда не отправляет имена, адреса почты, фотографии или то, что вы вводите. По интернет-адресу (IP-адресу) соединения PostHog определяет примерный регион (страну и город, не точное местоположение); сам адрес не сохраняется. Мы используем эти данные только для улучшения приложения. Статистика выключена, пока вы её не разрешите: приложение спрашивает один раз, а изменить выбор можно в любое время в разделе Настройки → Конфиденциальность.
-## 8. Проверка обновлений
-При запуске приложение спрашивает у Google Firebase (Remote Config), какая самая старая версия приложения ещё может использоваться, чтобы сообщить вам, когда обновление необходимо. В запросе передаются случайный номер, который Firebase создаёт для этой установки, версия приложения, версия системы, а также язык, страна и часовой пояс, заданные на телефоне; в нём нет имени, электронной почты и того, что вы вводили. Как и при любом интернет-соединении, серверы Google получают IP-адрес вашего устройства. Эту проверку нельзя отключить.
+Если вы разрешите статистику, приложение считает, какие страницы открываются, и язык приложения и отправляет эти данные в PostHog (PostHog Inc., EU Cloud) под случайным номером этой установки. Программа PostHog в приложении добавляет к каждой записи технические сведения о телефоне: производителя и модель устройства, версию системы, размер экрана, язык и часовой пояс, заданные на телефоне, оператора мобильной связи, тип подключения (Wi-Fi, мобильный интернет или Bluetooth), версию приложения, то, работает ли приложение на эмуляторе и установлено ли оно из магазина приложений, а на iPhone — является ли оно тестовой версией из TestFlight. Она также отмечает установку, обновление и открытие приложения и его переход в фоновый режим. Приложение никогда не отправляет имена, адреса почты, фотографии или то, что вы вводите. По интернет-адресу (IP-адресу) соединения PostHog определяет примерный регион (страну и город, не точное местоположение); сам адрес не сохраняется. Мы используем эти данные только для улучшения приложения. Статистика выключена, пока вы её не разрешите, и до этого в PostHog ничего не отправляется: приложение спрашивает один раз, а изменить выбор можно в любое время в разделе Настройки → Конфиденциальность.
+## 8. Обновления
+Приложение не спрашивает ни у какого сервера, нужно ли обновление. Новые версии приложения приходят через Google Play или App Store.
 ## 9. Сообщения, которые вы отправляете из приложения
-В разделах «Сообщить о проблеме» и «Связаться» можно написать нам прямо в приложении. Когда вы нажимаете «Отправить», ваш текст, адрес электронной почты (если вы решили его указать), версия приложения, модель телефона и версия системы, язык приложения и название экрана, на котором вы были, отправляются в Sentry (Functional Software, Inc., регион хранения данных ЕС), где мы их читаем. Фотографии, снимки экрана, местоположение и IP-адрес не сохраняются. Мы используем сообщение только для того, чтобы ответить вам и исправить или улучшить приложение; оно хранится не дольше 90 дней. Ничего не отправляется, пока вы не нажмёте «Отправить».
+В разделах «Сообщить о проблеме» и «Связаться» можно написать нам прямо в приложении. Когда вы нажимаете «Отправить», ваш текст, адрес электронной почты (если вы решили его указать), версия приложения, модель телефона и версия системы, язык приложения и название экрана, на котором вы были, отправляются в Sentry (Functional Software, Inc., регион хранения данных ЕС), где мы их читаем. Фотографии, снимки экрана, местоположение и IP-адрес не сохраняются. Мы используем сообщение только для того, чтобы ответить вам и исправить или улучшить приложение; оно хранится не дольше 90 дней. Ничего не отправляется, пока вы не нажмёте «Отправить». Без соединения сообщение ждёт на телефоне и отправляется, когда соединение появится (раздел 2).
 ## 10. Сторонние сервисы
-Приложение использует следующие сервисы, у каждого своя политика конфиденциальности: Google AdMob (реклама), Google Play и App Store (покупка), Sentry (отчёты о сбоях и ваши сообщения), PostHog (статистика, только с вашего разрешения) и Google Firebase Remote Config (проверка обновлений). Мы не продаём ваши данные.
+Приложение использует следующие сервисы, у каждого своя политика конфиденциальности: Google AdMob (реклама), Google Play и App Store (покупка), Sentry (отчёты о сбоях и ваши сообщения) и PostHog (статистика, только с вашего разрешения). Мы не продаём ваши данные.
 ## 11. Дети
 Приложение создано для специалистов и студентов и не предназначено для детей младше 13 лет. Мы сознательно не собираем персональные данные детей.
 ## 12. Ваши права
@@ -164,7 +200,7 @@ The app is free and shows ads. “Remove ads” is a one-time purchase handled b
 Texts, drawings and data in the app belong to the developer or their owners. You may share screenshots and results for personal, non-commercial use.
 ## 5. Changes and contact
 These terms may change with new versions of the app. Questions: use “Contact” in the app. Privacy: see the privacy policy.
-@ Last updated: 20 November 2026''',
+@ Last updated: 27 November 2026''',
     'az': r'''# Petro-Rulers – İstifadə şərtləri
 Petro-Rulers-dan istifadə etməklə bu şərtlərlə razılaşırsınız. Onlar qısadır və sadə dillə yazılıb.
 ## 1. Təxmini nəticələr
@@ -177,7 +213,7 @@ Tətbiq pulsuzdur və reklam göstərir. “Reklamı sil” Google Play və ya A
 Tətbiqdəki mətnlər, rəsmlər və məlumatlar tərtibatçıya və ya onların sahiblərinə məxsusdur. Ekran görüntülərini və nəticələri şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.
 ## 5. Dəyişikliklər və əlaqə
 Bu şərtlər tətbiqin yeni versiyaları ilə dəyişə bilər. Suallar üçün: tətbiqdə “Əlaqə” bölməsindən istifadə edin. Məxfilik: “Məxfilik siyasəti”nə baxın.
-@ Son yenilənmə: 20 noyabr 2026''',
+@ Son yenilənmə: 27 noyabr 2026''',
     'ru': r'''# Petro-Rulers – Условия использования
 Пользуясь Petro-Rulers, вы соглашаетесь с этими условиями. Они короткие и написаны простым языком.
 ## 1. Приблизительные результаты
@@ -190,20 +226,20 @@ Petro-Rulers измеряет с помощью экрана и датчиков
 Тексты, рисунки и данные в приложении принадлежат разработчику или их владельцам. Вы можете делиться скриншотами и результатами для личного некоммерческого использования.
 ## 5. Изменения и связь
 Эти условия могут меняться с новыми версиями приложения. Вопросы: используйте «Связаться» в приложении. Конфиденциальность: см. «Политику конфиденциальности».
-@ Последнее обновление: 20 ноября 2026 г.''',
+@ Последнее обновление: 27 ноября 2026 г.''',
   },
 },
 'marinegram': {
   'privacy': {
     'en': r'''# MarineGram Privacy Policy
-@ Effective date: 28 November 2026
+@ Effective date: 29 November 2026
 @ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 ## 1. Summary
 MarineGram is an offline pocket reference for marine work, for Android and iPhone. It is still being made. The app collects no personal data: it has no account, no ads, no usage statistics and no crash reports, and it does not use the internet.
 ## 2. Information stored on your device
 The app saves only its own settings in your phone's local storage. They stay on your device and are removed when you clear the app's data or uninstall the app. If backup is turned on for your phone, Android or iOS may include the app's settings in your own Google or iCloud backup; we cannot see or access that backup.
 ## 3. Internet use
-The app works fully offline and sends nothing. Its map, texts, drawings and 3D models are stored inside the app. The AR button of the 3D view, on phones that support it, opens the phone's own AR viewer (Apple's or Google's), which uses the camera to show the ship in your room; the app itself does not save or send any picture. If you open a link from the app, such as this policy, your phone's browser or email app opens; those apps have their own privacy practices.
+The app works fully offline and sends nothing. Its map, texts, drawings and 3D models are stored inside the app. The AR button of the 3D view, on Android phones that support it, opens the phone's own AR viewer (Google's), which uses the camera to show the ship in your room and has its own privacy practices; the app itself does not save or send any picture. If you open a link from the app, such as this policy, your phone's browser or email app opens; those apps have their own privacy practices.
 ## 4. Third-party services
 No third party receives data from the app.
 ## 5. Children
@@ -213,14 +249,14 @@ The app is in development. If a later version adds features that use the interne
 ## 7. Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
     'az': r'''# MarineGram Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 28 noyabr 2026
+@ Qüvvəyə minmə tarixi: 29 noyabr 2026
 @ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 ## 1. Xülasə
 MarineGram dənizçilik işi üçün Android və iPhone-da işləyən oflayn cib bələdçisidir. Tətbiq hələ hazırlanır. Tətbiq heç bir şəxsi məlumat toplamır: onda hesab, reklam, istifadə statistikası və xəta hesabatları yoxdur və o, internetdən istifadə etmir.
 ## 2. Cihazınızda saxlanılan məlumat
 Tətbiq telefonunuzun yerli yaddaşında yalnız öz ayarlarını saxlayır. Onlar cihazınızda qalır və tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin ayarlarını sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
 ## 3. İnternetdən istifadə
-Tətbiq tam oflayn işləyir və heç nə göndərmir. Xəritəsi, mətnləri, rəsmləri və 3D modelləri tətbiqin içində saxlanılır. 3D görünüşün AR düyməsi (onu dəstəkləyən telefonlarda) telefonun öz AR baxış proqramını (Apple və ya Google) açır; o, gəmini otağınızda göstərmək üçün kameradan istifadə edir. Tətbiqin özü heç bir şəkli saxlamır və göndərmir. Tətbiqdən bir keçid açsanız (məsələn, bu siyasəti), telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; onların öz məxfilik qaydaları var.
+Tətbiq tam oflayn işləyir və heç nə göndərmir. Xəritəsi, mətnləri, rəsmləri və 3D modelləri tətbiqin içində saxlanılır. 3D görünüşün AR düyməsi (onu dəstəkləyən Android telefonlarında) telefonun öz AR baxış proqramını (Google) açır; o, gəmini otağınızda göstərmək üçün kameradan istifadə edir və onun öz məxfilik qaydaları var. Tətbiqin özü heç bir şəkli saxlamır və göndərmir. Tətbiqdən bir keçid açsanız (məsələn, bu siyasəti), telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; onların öz məxfilik qaydaları var.
 ## 4. Üçüncü tərəf xidmətləri
 Heç bir üçüncü tərəf tətbiqdən məlumat almır.
 ## 5. Uşaqlar
@@ -230,14 +266,14 @@ Tətbiq hazırlanma mərhələsindədir. Sonrakı versiyaya internetdən istifad
 ## 7. Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
     'ru': r'''# Политика конфиденциальности MarineGram
-@ Дата вступления в силу: 28 ноября 2026 г.
+@ Дата вступления в силу: 29 ноября 2026 г.
 @ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
 ## 1. Кратко
 MarineGram — карманный офлайн-справочник по морскому делу для Android и iPhone. Приложение ещё создаётся. Оно не собирает персональные данные: в нём нет аккаунта, рекламы, статистики использования и отчётов о сбоях, и оно не использует интернет.
 ## 2. Данные, которые хранятся на вашем устройстве
 Приложение сохраняет в локальной памяти телефона только собственные настройки. Они остаются на вашем устройстве и удаляются, когда вы очищаете данные приложения или удаляете приложение. Если на телефоне включено резервное копирование, Android или iOS могут включить настройки приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
 ## 3. Использование интернета
-Приложение полностью работает офлайн и ничего не отправляет. Карта, тексты, рисунки и 3D-модели хранятся внутри приложения. Кнопка AR в 3D-просмотре (на телефонах, которые это поддерживают) открывает собственное средство просмотра AR телефона (Apple или Google), которое использует камеру, чтобы показать судно в вашей комнате; само приложение не сохраняет и не отправляет никаких изображений. Если вы открываете из приложения ссылку, например эту политику, открывается браузер или почтовое приложение телефона; у них свои правила конфиденциальности.
+Приложение полностью работает офлайн и ничего не отправляет. Карта, тексты, рисунки и 3D-модели хранятся внутри приложения. Кнопка AR в 3D-просмотре (на телефонах Android, которые это поддерживают) открывает собственное средство просмотра AR телефона (Google), которое использует камеру, чтобы показать судно в вашей комнате, и у которого свои правила конфиденциальности; само приложение не сохраняет и не отправляет никаких изображений. Если вы открываете из приложения ссылку, например эту политику, открывается браузер или почтовое приложение телефона; у них свои правила конфиденциальности.
 ## 4. Сторонние сервисы
 Ни одна третья сторона не получает данные из приложения.
 ## 5. Дети
@@ -286,7 +322,7 @@ MarineGram — справочный и учебный инструмент. Ег
 'quran-guardians': {
   'privacy': {
     'en': r'''# Quran Guardians Privacy Policy
-@ Effective date: 28 November 2026
+@ Effective date: 29 November 2026
 @ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 ## 1. Summary
 Quran Guardians (first called Hafiz) is a free app for reading and memorising the Quran, with recitations, a short tafsir, hadiths and prayer times, for Android and iPhone. What you do in the app stays on your phone. The app has no ads and no account, and it collects no data: no usage statistics and no crash reports. The internet is used for three things only: to download recitations when you choose to listen (section 3), to ask your phone's own map service for the name of your city if you use your location for prayer times (section 4), and for an optional gift through the App Store or Google Play (section 6).
@@ -298,12 +334,12 @@ The app saves the following in your phone's local storage:
 - what you enter on the Prayer tab: the prayers and fasts you tick, your tasbih counts and the figures you type into the zakat calculator;
 - your place for prayer times, if you use your location (section 4);
 - the recitations you have played or downloaded, and your own recordings (section 5).
-This information stays on your device; we cannot see it. In Settings you can delete your progress with “Reset memorization progress”, the saved recitations with “Delete saved audio” and your recordings with “Delete recordings”. Everything is removed when you clear the app's data or uninstall the app. “Save backup file” writes your progress, bookmarks, plan and settings into a file, and sharing a verse makes a picture; your phone's share sheet then opens and you choose where the file or the picture goes. The app itself sends them nowhere. If backup is turned on for your phone, Android or iOS may include the app's saved data in your own Google or iCloud backup; we cannot see or access that backup.
+This information stays on your device; we cannot see it. In Settings you can delete your progress with “Reset memorization progress”, the saved recitations with “Delete saved audio” and your recordings with “Delete recordings”. Everything is removed when you clear the app's data or uninstall the app. “Save backup file” writes your progress, bookmarks, plan and settings into a file, and sharing a verse makes a picture; your phone's share sheet then opens and you choose where the file or the picture goes. The app itself sends them nowhere. If backup is turned on for your phone, Android or iOS may include the app's saved data in your own Google or iCloud backup; we cannot see or access that backup. Downloaded recitations and your own recordings are kept out of the Google and iCloud backups; moving to a new phone with a cable or over Wi-Fi can still copy them.
 ## 3. Recitations (internet)
 When you play or download a recitation, the app downloads the audio from AlQuran Cloud (the Islamic Network, at cdn.islamic.network). The request says only which verse and which reciter. It contains no personal data. As with any internet connection, that server receives your device's IP address and handles it under its own rules (alquran.cloud). A recitation is downloaded once, saved on your phone and then played from there.
 Everything else (the text, the translations, the tafsir, the hadiths and the calculation of prayer times) works without an internet connection. If you open a link from the app, such as this policy or a source's website, your phone's browser or email app opens; those apps have their own privacy practices.
 ## 4. Location (prayer times and Qibla)
-Prayer times and the direction of the Qibla are calculated on your phone. If you tap “Use my location”, the app asks for your permission and reads your approximate location once. It is kept on your phone only and is never sent to us. To show the name of your city, the app asks your phone's own map service (Apple's on iPhone, Google's on Android) once; that service receives the position and handles it under its own privacy policy. The Qibla compass uses your phone's compass sensor.
+Prayer times and the direction of the Qibla are calculated on your phone. If you tap “Use my location”, the app asks for your permission and reads your approximate location once. It is kept on your phone only and is never sent to us. To show the name of your city, the app asks your phone's own map service (Apple's on iPhone, Google's on Android) once; that service receives your position rounded to about 1 km (0.01 degree) and handles it under its own privacy policy. The Qibla compass uses your phone's compass sensor.
 ## 5. Microphone, notifications and widgets
 The microphone is used only when you tap “Record” to record your own recitation. Recordings are saved in the app's own folder on your phone; they are never uploaded and are not part of the backup file. The daily reminder and the prayer notifications are planned by the app on your phone; no server sends them. The home-screen widgets (verse of the day, prayer times) show what the app has saved on your phone.
 ## 6. Gifts (App Store and Google Play)
@@ -319,7 +355,7 @@ We may update this policy when the app changes. The date at the top shows the la
 ## 11. Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
     'az': r'''# Quran Guardians Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 28 noyabr 2026
+@ Qüvvəyə minmə tarixi: 29 noyabr 2026
 @ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 ## 1. Xülasə
 Quran Guardians (Azərbaycan dilində “Quran Keşikçiləri”; əvvəlki adı Hafiz) Quranı oxumaq və əzbərləmək üçün Android və iPhone-da işləyən pulsuz tətbiqdir: tilavətlər, qısa təfsir, hədislər və namaz vaxtları ilə. Tətbiqdə etdikləriniz telefonunuzda qalır. Tətbiqdə reklam və hesab yoxdur, heç bir məlumat toplanmır: nə istifadə statistikası, nə də xəta hesabatları. İnternetdən yalnız üç halda istifadə olunur: dinləmək istədiyiniz tilavətləri yükləmək üçün (bölmə 3), namaz vaxtları üçün məkanınızı istifadə etdikdə şəhərinizin adını telefonun öz xəritə xidmətindən soruşmaq üçün (bölmə 4) və App Store və ya Google Play vasitəsilə istəyə bağlı hədiyyə üçün (bölmə 6).
@@ -331,12 +367,12 @@ Tətbiq telefonunuzun yerli yaddaşında bunları saxlayır:
 - “Namaz” bölməsində daxil etdikləriniz: qeyd etdiyiniz namazlar və oruclar, təsbeh saylarınız və zəkat kalkulyatoruna yazdığınız rəqəmlər;
 - namaz vaxtları üçün yeriniz, əgər məkanınızı istifadə etsəniz (bölmə 4);
 - dinlədiyiniz və ya yüklədiyiniz tilavətlər və öz səs yazılarınız (bölmə 5).
-Bu məlumat cihazınızda qalır; biz onu görə bilmirik. Ayarlarda irəliləyişinizi “Əzbər irəliləyişini sıfırla”, saxlanmış tilavətləri “Saxlanmış səsləri sil”, səs yazılarınızı isə “Yazıları sil” ilə silə bilərsiniz. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə hər şey silinir. “Ehtiyat faylını saxla” irəliləyişinizi, əlfəcinlərinizi, planınızı və ayarlarınızı bir fayla yazır, ayəni paylaşdıqda isə şəkil hazırlanır; sonra telefonunuzun paylaşma pəncərəsi açılır və faylın və ya şəklin hara gedəcəyini özünüz seçirsiniz. Tətbiqin özü onları heç yerə göndərmir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
+Bu məlumat cihazınızda qalır; biz onu görə bilmirik. Ayarlarda irəliləyişinizi “Əzbər irəliləyişini sıfırla”, saxlanmış tilavətləri “Saxlanmış səsləri sil”, səs yazılarınızı isə “Yazıları sil” ilə silə bilərsiniz. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə hər şey silinir. “Ehtiyat faylını saxla” irəliləyişinizi, əlfəcinlərinizi, planınızı və ayarlarınızı bir fayla yazır, ayəni paylaşdıqda isə şəkil hazırlanır; sonra telefonunuzun paylaşma pəncərəsi açılır və faylın və ya şəklin hara gedəcəyini özünüz seçirsiniz. Tətbiqin özü onları heç yerə göndərmir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik. Yüklənmiş tilavətlər və öz səs yazılarınız Google və iCloud ehtiyat nüsxələrinə daxil edilmir; yeni telefona kabel və ya Wi-Fi ilə köçəndə isə onlar yenə köçürülə bilər.
 ## 3. Tilavətlər (internet)
 Tilavəti dinlədikdə və ya yüklədikdə tətbiq səsi AlQuran Cloud-dan (Islamic Network, cdn.islamic.network) yükləyir. Sorğuda yalnız hansı ayə və hansı qari olduğu göstərilir. Onda şəxsi məlumat olmur. Hər internet bağlantısında olduğu kimi, həmin server cihazınızın IP ünvanını alır və onu öz qaydalarına uyğun emal edir (alquran.cloud). Tilavət bir dəfə yüklənir, telefonunuzda saxlanılır və sonra oradan səsləndirilir.
 Qalan hər şey (mətn, tərcümələr, təfsir, hədislər və namaz vaxtlarının hesablanması) internetsiz işləyir. Tətbiqdən bir keçid açsanız (məsələn, bu siyasəti və ya mənbənin saytını), telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; onların öz məxfilik qaydaları var.
 ## 4. Məkan (namaz vaxtları və Qiblə)
-Namaz vaxtları və Qiblə istiqaməti telefonunuzda hesablanır. “Məkanımı istifadə et” düyməsinə toxunsanız, tətbiq icazənizi soruşur və təxmini məkanınızı bir dəfə oxuyur. O, yalnız telefonunuzda saxlanılır və bizə heç vaxt göndərilmir. Şəhərinizin adını göstərmək üçün tətbiq telefonun öz xəritə xidmətinə (iPhone-da Apple, Android-də Google) bir dəfə sorğu göndərir; həmin xidmət mövqeyi alır və onu öz məxfilik siyasətinə uyğun emal edir. Qiblə kompası telefonunuzun kompas sensorundan istifadə edir.
+Namaz vaxtları və Qiblə istiqaməti telefonunuzda hesablanır. “Məkanımı istifadə et” düyməsinə toxunsanız, tətbiq icazənizi soruşur və təxmini məkanınızı bir dəfə oxuyur. O, yalnız telefonunuzda saxlanılır və bizə heç vaxt göndərilmir. Şəhərinizin adını göstərmək üçün tətbiq telefonun öz xəritə xidmətinə (iPhone-da Apple, Android-də Google) bir dəfə sorğu göndərir; həmin xidmət təxminən 1 km-ə qədər (0,01 dərəcə) yuvarlaqlaşdırılmış mövqeyinizi alır və onu öz məxfilik siyasətinə uyğun emal edir. Qiblə kompası telefonunuzun kompas sensorundan istifadə edir.
 ## 5. Mikrofon, bildirişlər və vidcetlər
 Mikrofondan yalnız öz tilavətinizi yazmaq üçün “Yaz” düyməsinə toxunduqda istifadə olunur. Səs yazıları telefonunuzda, tətbiqin öz qovluğunda saxlanılır; onlar heç yerə yüklənmir və ehtiyat faylına daxil edilmir. Gündəlik xatırlatmanı və namaz bildirişlərini tətbiq telefonunuzda özü planlaşdırır; onları heç bir server göndərmir. Əsas ekran vidcetləri (günün ayəsi, namaz vaxtları) tətbiqin telefonunuzda saxladıqlarını göstərir.
 ## 6. Hədiyyələr (App Store və Google Play)
@@ -352,7 +388,7 @@ Tətbiq dəyişdikdə bu siyasəti yeniləyə bilərik. Yuxarıdakı tarix son v
 ## 11. Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
     'ru': r'''# Политика конфиденциальности Quran Guardians
-@ Дата вступления в силу: 28 ноября 2026 г.
+@ Дата вступления в силу: 29 ноября 2026 г.
 @ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
 ## 1. Кратко
 Quran Guardians (по-русски «Хранители Корана»; прежнее название — Hafiz) — бесплатное приложение для чтения и заучивания Корана, с чтениями, кратким тафсиром, хадисами и временем намаза, для Android и iPhone. Всё, что вы делаете в приложении, остаётся на вашем телефоне. В приложении нет рекламы и аккаунта, оно не собирает данные: нет ни статистики использования, ни отчётов о сбоях. Интернет используется только в трёх случаях: чтобы скачать чтения, когда вы решаете их слушать (раздел 3); чтобы узнать название вашего города у картографической службы самого телефона, если вы используете местоположение для времени намаза (раздел 4); и для необязательного подарка через App Store или Google Play (раздел 6).
@@ -364,12 +400,12 @@ Quran Guardians (по-русски «Хранители Корана»; преж
 - то, что вы вводите на вкладке «Намаз»: отмеченные намазы и посты, счёт тасбиха и цифры, введённые в калькулятор закята;
 - ваше место для расчёта времени намаза, если вы используете местоположение (раздел 4);
 - чтения, которые вы прослушали или скачали, и ваши собственные записи (раздел 5).
-Эти данные остаются на вашем устройстве; мы их не видим. В настройках прогресс можно удалить кнопкой «Сбросить прогресс заучивания», сохранённые чтения — кнопкой «Удалить сохранённое аудио», а ваши записи — кнопкой «Удалить записи». Всё удаляется, когда вы очищаете данные приложения или удаляете приложение. Кнопка «Сохранить файл копии» записывает ваш прогресс, закладки, план и настройки в файл, а когда вы делитесь аятом, создаётся картинка; затем открывается системное меню «Поделиться», и вы сами выбираете, куда отправить файл или картинку. Само приложение никуда их не отправляет. Если на телефоне включено резервное копирование, Android или iOS могут включить сохранённые данные приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
+Эти данные остаются на вашем устройстве; мы их не видим. В настройках прогресс можно удалить кнопкой «Сбросить прогресс заучивания», сохранённые чтения — кнопкой «Удалить сохранённое аудио», а ваши записи — кнопкой «Удалить записи». Всё удаляется, когда вы очищаете данные приложения или удаляете приложение. Кнопка «Сохранить файл копии» записывает ваш прогресс, закладки, план и настройки в файл, а когда вы делитесь аятом, создаётся картинка; затем открывается системное меню «Поделиться», и вы сами выбираете, куда отправить файл или картинку. Само приложение никуда их не отправляет. Если на телефоне включено резервное копирование, Android или iOS могут включить сохранённые данные приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии. Скачанные чтения и ваши собственные записи не попадают в резервные копии Google и iCloud; при переносе данных на новый телефон по кабелю или по Wi-Fi они всё же могут быть скопированы.
 ## 3. Чтения (интернет)
 Когда вы слушаете или скачиваете чтение, приложение загружает аудио с AlQuran Cloud (Islamic Network, cdn.islamic.network). В запросе указано только, какой аят и какой чтец. В нём нет персональных данных. Как и при любом интернет-соединении, этот сервер получает IP-адрес вашего устройства и обрабатывает его по собственным правилам (alquran.cloud). Чтение скачивается один раз, сохраняется на телефоне и затем воспроизводится оттуда.
 Всё остальное (текст, переводы, тафсир, хадисы и расчёт времени намаза) работает без интернета. Если вы открываете из приложения ссылку, например эту политику или сайт источника, открывается браузер или почтовое приложение телефона; у них свои правила конфиденциальности.
 ## 4. Местоположение (время намаза и кибла)
-Время намаза и направление киблы рассчитываются на вашем телефоне. Если вы нажимаете «Моё местоположение», приложение спрашивает разрешение и один раз определяет ваше примерное местоположение. Оно хранится только на телефоне и никогда не отправляется нам. Чтобы показать название города, приложение один раз обращается к картографической службе самого телефона (Apple на iPhone, Google на Android); эта служба получает координаты и обрабатывает их по своей политике конфиденциальности. Компас киблы использует датчик компаса телефона.
+Время намаза и направление киблы рассчитываются на вашем телефоне. Если вы нажимаете «Моё местоположение», приложение спрашивает разрешение и один раз определяет ваше примерное местоположение. Оно хранится только на телефоне и никогда не отправляется нам. Чтобы показать название города, приложение один раз обращается к картографической службе самого телефона (Apple на iPhone, Google на Android); эта служба получает ваши координаты, округлённые примерно до 1 км (0,01 градуса), и обрабатывает их по своей политике конфиденциальности. Компас киблы использует датчик компаса телефона.
 ## 5. Микрофон, уведомления и виджеты
 Микрофон используется, только когда вы нажимаете «Записать», чтобы записать собственное чтение. Записи хранятся в папке приложения на телефоне; они никуда не загружаются и не входят в файл копии. Ежедневное напоминание и уведомления о намазе приложение планирует само на вашем телефоне; их не отправляет никакой сервер. Виджеты на главном экране (аят дня, время намаза) показывают то, что приложение сохранило на телефоне.
 ## 6. Подарки (App Store и Google Play)

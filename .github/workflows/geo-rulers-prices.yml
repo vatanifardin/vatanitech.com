@@ -9,8 +9,18 @@
 # https://<this site>/oregram/data/prices.json.
 #
 # Nobody has to do anything. If the World Bank file cannot be found or looks
-# wrong, the run fails (GitHub sends an email) and the old files stay.
+# wrong, the run fails (GitHub sends an email), nothing is published and the
+# apps keep the last good prices. The run's page shows the newest price of
+# every series, published -> new, and why a file was refused.
 # To run it by hand: Actions -> "Geo-Rulers monthly prices" -> Run workflow.
+# "accept_revised_history" is only for a real revision of past months by the
+# World Bank that someone has checked by hand (README.md, "When the price
+# robot fails").
+#
+# Two jobs. "build" downloads and reads the World Bank file with a token that
+# can only read; it hands the new file to "publish", which checks it again
+# (no spreadsheet is read there), commits it and pushes. Only the push and
+# the Pages request get the token that can write.
 name: Geo-Rulers monthly prices
 
 on:
@@ -19,45 +29,92 @@ on:
     - cron: '17 6 6 * *'   # the 6th, 06:17 UTC
     - cron: '17 6 16 * *'  # a second try in the middle of the month
   workflow_dispatch:
+    inputs:
+      accept_revised_history:
+        description: 'The World Bank really revised past months (checked by hand): do not compare them with the published file'
+        type: boolean
+        default: false
 
-# Only what is needed: write the two files to this repository, and ask
-# GitHub Pages to publish. The default token; no secrets.
+# Nothing more than reading, unless a job says otherwise. The default token;
+# no secrets.
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 concurrency:
   group: geo-rulers-prices
   cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.handover.outputs.changed }}
+      prices: ${{ steps.handover.outputs.prices }}
     steps:
-      - uses: actions/checkout@v4
+      # A commit, not a tag: a tag can be moved. Dependabot proposes updates.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Check the build script
         run: python3 -I _tools/geo-rulers/test_build_prices.py
 
       - name: Build prices.json from the current World Bank file
-        run: >
-          python3 -I _tools/geo-rulers/build_prices.py --fetch
-          --out geo-rulers/data/prices.json
+        env:
+          ACCEPT_REVISIONS: ${{ inputs.accept_revised_history }}
+        run: |
+          if [ "$ACCEPT_REVISIONS" = "true" ]; then set -- --accept-revisions; fi
+          python3 -I _tools/geo-rulers/build_prices.py --fetch --out geo-rulers/data/prices.json "$@"
 
       # Only after a good build: a failed build stops the run above, and
       # both old files stay.
-      - name: Copy the same file for OreGram
+      - name: Hand the file to the publish job
+        id: handover
         run: |
+          if git diff --quiet -- geo-rulers/data/prices.json && cmp -s geo-rulers/data/prices.json oregram/data/prices.json; then
+            echo "No change: nothing to publish."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "prices=$(base64 -w0 geo-rulers/data/prices.json)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # The same rules once more, on the file exactly as it will be
+      # committed: the apps' rules and the comparison with the published file.
+      - name: Check the new file and copy it to both places
+        env:
+          PRICES_B64: ${{ needs.build.outputs.prices }}
+          ACCEPT_REVISIONS: ${{ inputs.accept_revised_history }}
+        run: |
+          cp geo-rulers/data/prices.json "$RUNNER_TEMP/old.json"
+          printf '%s' "$PRICES_B64" | base64 -d > "$RUNNER_TEMP/new.json"
+          if [ "$ACCEPT_REVISIONS" = "true" ]; then set -- --accept-revisions; fi
+          python3 -I _tools/geo-rulers/build_prices.py --check "$RUNNER_TEMP/new.json" --against "$RUNNER_TEMP/old.json" "$@"
+          cp "$RUNNER_TEMP/new.json" geo-rulers/data/prices.json
           mkdir -p oregram/data
-          cp geo-rulers/data/prices.json oregram/data/prices.json
+          cp "$RUNNER_TEMP/new.json" oregram/data/prices.json
 
       - name: Commit the files if they changed
         id: commit
         run: |
           if git diff --quiet -- geo-rulers/data/prices.json oregram/data/prices.json; then
             echo "No change: nothing to commit."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           month=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['asOf'])" geo-rulers/data/prices.json)
@@ -65,13 +122,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add geo-rulers/data/prices.json oregram/data/prices.json
           git commit -m "Geo-Rulers and OreGram prices: monthly averages to ${month} (World Bank Pink Sheet)"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      # The token that can write is given to this step and the next only.
+      - name: Push to main
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
 
       # A push by this robot normally starts the Pages build by itself;
       # this asks for one as well, in case it does not.
       - name: Ask GitHub Pages to publish
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build not requested by hand; the push starts it."
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build not requested by hand; the push starts it."

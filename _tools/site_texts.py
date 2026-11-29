@@ -702,7 +702,7 @@ TX = {
 'cert_label': ('Certificate check', 'Sertifikatın yoxlanması', 'Проверка сертификата'),
 'cert_loading': ('Looking up the certificate…', 'Sertifikat axtarılır…', 'Ищем сертификат…'),
 'cert_h_ok': ('Certificate of <em class="s">completion.</em>', 'Bitirmə <em class="s">sertifikatı.</em>', 'Сертификат о <em class="s">прохождении.</em>'),
-'cert_valid': ('This certificate is in our records.', 'Bu sertifikat qeydlərimizdə var.', 'Этот сертификат есть в наших записях.'),
+'cert_valid': ('This certificate was put online by its holder.', 'Bu sertifikatı sahibi onlayn yerləşdirib.', 'Этот сертификат размещён онлайн его владельцем.'),
 'cert_h_none': ('No certificate <em class="s">found.</em>', 'Sertifikat <em class="s">tapılmadı.</em>', 'Сертификат <em class="s">не найден.</em>'),
 'cert_none': ('There is no certificate with this number. It may have been removed by its holder, or the link is not complete.', 'Bu nömrə ilə sertifikat yoxdur. Sahibi onu silmiş ola bilər və ya keçid natamamdır.', 'Сертификата с таким номером нет. Возможно, владелец удалил его или ссылка неполная.'),
 'cert_noid': ('Open this page from the link on a certificate: the link carries the certificate number.', 'Bu səhifəni sertifikatdakı keçiddən açın: keçiddə sertifikatın nömrəsi olur.', 'Откройте эту страницу по ссылке из сертификата: в ссылке есть его номер.'),
@@ -714,8 +714,19 @@ TX = {
 'cert_number': ('Certificate number', 'Sertifikatın nömrəsi', 'Номер сертификата'),
 'cert_issuer': ('Issued by', 'Verən', 'Кем выдан'),
 'cert_about_h': ('What this certificate means', 'Bu sertifikat nə deməkdir', 'Что означает этот сертификат'),
-'cert_about_1': ('The holder passed the timed 40-question exam on all subjects inside the app, with the result shown above. The pass mark for the certificate is 80%.', 'Sahibi tətbiqdəki bütün mövzular üzrə vaxtlı 40 suallıq imtahanı yuxarıda göstərilən nəticə ilə verib. Sertifikat üçün keçid balı 80%-dir.', 'Владелец сдал в приложении экзамен на время из 40 вопросов по всем темам с результатом, указанным выше. Проходной балл для сертификата: 80%.'),
+'cert_about_1': ("The app records the result on the holder's phone when the timed 40-question exam on all subjects is passed (pass mark 80%). Vatani Tech does not check the result.", 'Bütün mövzular üzrə vaxtlı 40 suallıq imtahandan keçəndə (keçid balı 80%) tətbiq nəticəni sahibinin telefonunda qeyd edir. Vatani Tech nəticəni yoxlamır.', 'Когда владелец сдаёт в приложении экзамен на время из 40 вопросов по всем темам (проходной балл 80%), приложение записывает результат на его телефоне. Vatani Tech не проверяет результат.'),
 'cert_about_2': ('The name was typed by the holder. Vatani Tech does not check identity, and the exam is taken without supervision.', 'Adı sahibi özü yazıb. Vatani Tech şəxsiyyəti yoxlamır və imtahan nəzarətsiz verilir.', 'Имя ввёл сам владелец. Vatani Tech не проверяет личность, а экзамен сдаётся без наблюдения.'),
 'cert_about_3': ('It is a certificate of completion of an in-app exam. It is not a professional qualification, licence or accreditation.', 'Bu, tətbiqdaxili imtahanın bitirilməsi haqqında sertifikatdır. Peşə ixtisası, lisenziya və ya akkreditasiya deyil.', 'Это сертификат о прохождении экзамена в приложении. Он не является профессиональной квалификацией, лицензией или аккредитацией.'),
 'cert_about_4': ('The holder can remove this page at any time in the app.', 'Sahibi bu səhifəni istənilən vaxt tətbiqdə silə bilər.', 'Владелец может удалить эту страницу в приложении в любой момент.'),
+# A record the page cannot check (assets/certificate.js): the "off" block, its
+# texts, and the "last updated" row of the card.
+'cert_updated': ('Last updated', 'Son yenilənmə', 'Последнее обновление'),
+'cert_h_off': ('The check is <em class="s">not available.</em>', 'Yoxlama <em class="s">mümkün deyil.</em>', 'Проверка <em class="s">недоступна.</em>'),
+'cert_closed': ('Certificates cannot be checked on this page at the moment, so this page can neither confirm nor rule out this certificate. Please try again later.', 'Hazırda bu səhifədə sertifikatları yoxlamaq mümkün deyil, ona görə də bu səhifə sertifikatı nə təsdiqləyə, nə də təkzib edə bilər. Daha sonra yenidən cəhd edin.', 'Сейчас на этой странице нельзя проверить сертификаты, поэтому страница не может ни подтвердить, ни опровергнуть этот сертификат. Попробуйте позже.'),
+'cert_framed': ('For safety, certificates are shown only on vatanitech.com itself. Open the link in a new tab.', 'Təhlükəsizlik üçün sertifikatlar yalnız vatanitech.com saytının özündə göstərilir. Keçidi yeni tabda açın.', 'В целях безопасности сертификаты показываются только на самом сайте vatanitech.com. Откройте ссылку в новой вкладке.'),
+'cert_noscript': ('This page needs JavaScript to look up the certificate. Turn JavaScript on and open the link again.', 'Sertifikatı axtarmaq üçün bu səhifəyə JavaScript lazımdır. JavaScript-i aktiv edin və keçidi yenidən açın.', 'Чтобы найти сертификат, этой странице нужен JavaScript. Включите JavaScript и откройте ссылку снова.'),
+# The dates of the card, always in UTC: the month names (as they stand in a
+# date, separated by spaces) and the order ({d} day, {m} month, {y} year).
+'cert_months': ('January February March April May June July August September October November December', 'yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr', 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'),
+'cert_dateform': ('{m} {d}, {y}', '{d} {m} {y}', '{d} {m} {y} г.'),
 }

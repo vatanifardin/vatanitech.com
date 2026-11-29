@@ -2,6 +2,8 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w0+pu5Dp75yBKtq+i/hs+nryfgb3ncl8DWuRqDqgx1k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petro-Rulers məxfilik siyasəti · Vatani Tech</title>
 <meta name="description" content="Petro-Rulers tətbiqinin məxfilik siyasəti.">
@@ -40,23 +42,26 @@
 </header>
 <main class="doc">
 <p class="label"><span class="n">Petro-Rulers /</span> Məxfilik siyasəti</p>
-<nav class="langs" aria-label="Dillər"><a href="/petro-rulers/privacy/">English</a><a href="#az" aria-current="true">Azərbaycanca</a><a href="/ru/petro-rulers/privacy/">Русский</a></nav>
+<nav class="langs" aria-label="Dillər"><a href="/petro-rulers/privacy/">English</a><a href="#az" aria-current="true">Azərbaycanca</a><a href="/ru/petro-rulers/privacy/">Русский</a><a href="/petro-rulers/privacy/#ar">العربية</a><a href="/petro-rulers/privacy/#es">Español</a><a href="/petro-rulers/privacy/#fr">Français</a><a href="/petro-rulers/privacy/#zh">简体中文</a></nav>
 <section id="az" lang="az">
 <h1>Petro-Rulers Məxfilik Siyasəti</h1>
-<p class="meta">Qüvvəyə minmə tarixi: 27 noyabr 2026</p>
+<p class="meta">Qüvvəyə minmə tarixi: 29 noyabr 2026</p>
 <p class="meta">Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan</p>
 <h2>1. Xülasə</h2>
-<p>Petro-Rulers neft-qaz sahələri üçün Android və iPhone alət tətbiqidir: xətkeş, bucaqölçən və siyirtmənin və ya avadanlığın adını təklif edən kamera skaneri. Tətbiqdə hesab yoxdur. Çəkdiyiniz və ya seçdiyiniz şəkillər telefonunuzda təhlil olunur və heç yerə göndərilmir (bölmə 3). Anonim xəta hesabatları (Sentry) və istifadə statistikası (PostHog) tətbiqi düzəltməyə və yaxşılaşdırmağa kömək edir; onlarda ad, e-poçt, şəkil və ya yazdığınız heç nə olmur və onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz (bölmə 6 və 7). “Reklamı sil” almayan istifadəçilərə Google AdMob banner reklamları göstərir; AdMob bu reklamlar üçün cihaz məlumatlarını toplaya bilər (qanun tələb etdiyi yerdə razılığınızla), iPhone-da isə Apple-ın reklam identifikatoru yalnız izləməyə icazə verdiyiniz halda istifadə olunur (bölmə 4). İstəyə bağlı birdəfəlik “Reklamı sil” alışını Google Play (Android) və App Store (iPhone) həyata keçirir (bölmə 5). Tətbiq açılanda Google Firebase-dən yeniləmənin vacib olub-olmadığını soruşur (bölmə 8).</p>
+<p>Petro-Rulers neft-qaz sahələri üçün Android və iPhone alət tətbiqidir: xətkeş, bucaqölçən və siyirtmənin və ya avadanlığın adını təklif edən kamera skaneri. Tətbiqdə hesab yoxdur. Çəkdiyiniz və ya seçdiyiniz şəkillər telefonunuzda təhlil olunur və heç yerə göndərilmir (bölmə 3). Anonim xəta hesabatları (Sentry) və istifadə statistikası (PostHog) tətbiqi düzəltməyə və yaxşılaşdırmağa kömək edir; onlarda ad, e-poçt, şəkil və ya yazdığınız heç nə olmur və onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz (bölmə 6 və 7). “Reklamı sil” almayan istifadəçilərə Google AdMob banner reklamları göstərir; AdMob bu reklamlar üçün cihaz məlumatlarını toplaya bilər (qanun tələb etdiyi yerdə razılığınızla), iPhone-da isə Apple-ın reklam identifikatoru yalnız izləməyə icazə verdiyiniz halda istifadə olunur (bölmə 4). İstəyə bağlı birdəfəlik “Reklamı sil” alışını Google Play (Android) və App Store (iPhone) həyata keçirir (bölmə 5).</p>
 <h2>2. Cihazınızda saxlanılan məlumat</h2>
 <p>Tətbiq telefonunuzun yerli yaddaşında bunları saxlayır:</p>
 <ul>
 <li>ayarlarınız: dil, açıq və ya tünd rejim və məxfilik seçimləriniz;</li>
+<li>xətkeşi kalibrləmisinizsə, onun kalibrləməsi: xətkeşin uzunluqları düzgün göstərməsi üçün ekranınızın ölçüləri;</li>
 <li>“Reklamı sil” alıb-almadığınız (tətbiq oflayn da reklamsız qalsın deyə);</li>
-<li>reklam razılığı seçiminiz: onu Google-un razılıq aləti saxlayır (bölmə 4).</li>
+<li>reklam razılığı seçiminiz: onu Google-un razılıq aləti saxlayır (bölmə 4);</li>
+<li>“Problemi bildir” və ya “Əlaqə” bölməsində bizə yazdığınız mesajın qaralaması (bölmə 9), əlavə etmisinizsə e-poçt ünvanınızla birlikdə: formadan çıxdıqda və ya tətbiq bağlandıqda itməsin deyə saxlanılır və mesaj göndərilən və ya sonra göndərilmək üçün saxlanılan kimi silinir;</li>
+<li>bizə yazdığınız, lakin hələ göndərilə bilməyən mesajlar (bölmə 9), məsələn, bağlantı olmadıqda: ən çoxu 20 mesaj (daha çox olduqda əvvəlcə ən köhnələri silinir), hər biri mətni, əlavə etmisinizsə e-poçt ünvanınız və mesajla göndərilən digər məlumatlarla. Hər mesaj göndərilənə qədər gözləyir.</li>
 </ul>
-<p>Bu məlumat cihazınızda qalır. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə o da silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.</p>
+<p>Bu məlumat cihazınızda qalır; yalnız gözləyən mesaj bağlantı yaranan kimi göndərilir. Tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə o da silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin saxladığı məlumatı sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.</p>
 <h2>3. Kamera və şəkillər</h2>
-<p>Tətbiq kameradan yalnız siz siyirtməni və ya avadanlığı tanımaq üçün şəkil çəkəndə istifadə edir, qalereyadan isə yalnız özünüz seçdiyiniz şəkli açır. Şəkli tətbiqin içindəki model telefonunuzda təhlil edir. O, nə bizə, nə də başqa birinə göndərilir. Xətkeş və bucaqölçən telefonun özündə işləyir və heç nə göndərmir.</p>
+<p>Tətbiq kameradan yalnız siz siyirtməni və ya avadanlığı tanımaq üçün şəkil çəkəndə istifadə edir, qalereyadan isə yalnız özünüz seçdiyiniz şəkli açır. Şəkli tətbiqin içindəki model telefonunuzda təhlil edir. Tətbiq şəklin öz nüsxəsini yalnız təhlil bitənə qədər saxlayır, sonra onu silir; şəkilləri qalereyanıza yazmır. Şəkil nə bizə, nə də başqa birinə göndərilir. Xətkeş və bucaqölçən telefonun özündə işləyir və heç nə göndərmir.</p>
 <h2>4. Reklam (Google AdMob)</h2>
 <p>“Reklamı sil” almayan istifadəçilər Google AdMob-un (Google LLC, AİZ, Böyük Britaniya və İsveçrədə isə Google Ireland Limited) təqdim etdiyi banner reklamlarını görürlər. Reklamları göstərmək, ölçmək və saxtakarlıqdan qorumaq üçün tətbiqdəki AdMob proqramı aşağıdakıları toplaya və Google-a göndərə bilər:</p>
 <ul>
@@ -72,13 +77,13 @@
 <h2>6. Xəta hesabatları</h2>
 <p>Tətbiq dayandıqda və ya ciddi xəta baş verdikdə Sentry-yə (Functional Software, Inc., AB məlumat regionu) texniki hesabat göndərilir: nəyin səhv getdiyi və tətbiq kodunun harasında, tətbiqin versiyası, telefonun modeli və sistemin versiyası, eləcə də bu quraşdırma üçün təsadüfi nömrə. Hesabatda ad, e-poçt, şəkil, IP ünvanı və ya məkan olmur. Hesabatlar 90 gün saxlanılır və yalnız problemləri düzəltmək üçün istifadə olunur. Onları Ayarlar → Məxfilik bölməsində söndürə bilərsiniz.</p>
 <h2>7. Anonim istifadə statistikası</h2>
-<p>Tətbiq hansı səhifələrin açıldığını və tətbiqin dilini sayır və bu sayları bu quraşdırma üçün təsadüfi nömrə ilə PostHog-a (PostHog Inc., EU Cloud) göndərir. Adlar, e-poçtlar, şəkillər və ya yazdıqlarınız heç vaxt göndərilmir. PostHog bağlantının internet ünvanından (IP ünvanı) təxmini regionu (ölkə və şəhər, dəqiq yeriniz yox) müəyyən edir; ünvanın özü saxlanılmır. Bu saylardan yalnız tətbiqi yaxşılaşdırmaq üçün istifadə edirik. Statistika siz icazə verənə qədər söndürülmüş olur: tətbiq bir dəfə soruşur, seçiminizi istənilən vaxt Ayarlar → Məxfilik bölməsində dəyişə bilərsiniz.</p>
-<h2>8. Yeniləmə yoxlaması</h2>
-<p>Tətbiq açılanda Google Firebase-dən (Remote Config) tətbiqin hələ istifadə oluna bilən ən köhnə versiyasını soruşur ki, yeniləmə vacib olanda sizə bildirsin. Sorğuda Firebase-in bu quraşdırma üçün yaratdığı təsadüfi nömrə, tətbiqin versiyası, sistemin versiyası və telefonunuzda qurulmuş dil, ölkə və saat qurşağı olur; ad, e-poçt və yazdığınız heç nə olmur. Hər internet bağlantısında olduğu kimi, Google-un serverləri cihazınızın IP ünvanını alır. Bu yoxlamanı söndürmək olmur.</p>
+<p>Statistikaya icazə versəniz, tətbiq hansı səhifələrin açıldığını və tətbiqin dilini sayır və bu sayları bu quraşdırma üçün təsadüfi nömrə ilə PostHog-a (PostHog Inc., EU Cloud) göndərir. Tətbiqdəki PostHog proqramı hər saya telefon haqqında texniki məlumat əlavə edir: cihazın istehsalçısı və modeli, sistemin versiyası, ekranın ölçüsü, telefonda qurulmuş dil və saat qurşağı, mobil operator, bağlantı növü (Wi-Fi, mobil internet və ya Bluetooth), tətbiqin versiyası, tətbiqin emulyatorda işləyib-işləmədiyi, onun tətbiq mağazasından quraşdırılıb-quraşdırılmadığı və iPhone-da TestFlight test versiyası olub-olmadığı. O, həmçinin tətbiqin quraşdırılmasını, yenilənməsini, açılmasını və arxa plana keçməsini sayır. Adlar, e-poçtlar, şəkillər və ya yazdıqlarınız heç vaxt göndərilmir. PostHog bağlantının internet ünvanından (IP ünvanı) təxmini regionu (ölkə və şəhər, dəqiq yeriniz yox) müəyyən edir; ünvanın özü saxlanılmır. Bu saylardan yalnız tətbiqi yaxşılaşdırmaq üçün istifadə edirik. Statistika siz icazə verənə qədər söndürülmüş olur və o vaxta qədər PostHog-a heç nə göndərilmir: tətbiq bir dəfə soruşur, seçiminizi istənilən vaxt Ayarlar → Məxfilik bölməsində dəyişə bilərsiniz.</p>
+<h2>8. Yeniləmələr</h2>
+<p>Tətbiq yeniləmənin lazım olub-olmadığını heç bir serverdən soruşmur. Tətbiqin yeni versiyaları Google Play və ya App Store vasitəsilə gəlir.</p>
 <h2>9. Tətbiqdən göndərdiyiniz mesajlar</h2>
-<p>“Problemi bildir” və “Əlaqə” bölmələrində bizə tətbiqin daxilində mesaj yaza bilərsiniz. “Göndər” düyməsinə basdıqda mətniniz, istəsəniz əlavə etdiyiniz e-poçt ünvanınız, tətbiqin versiyası, telefonun modeli və sistemin versiyası, tətbiqin dili və olduğunuz ekranın adı Sentry-yə (Functional Software, Inc., AB məlumat regionu) göndərilir və biz onları orada oxuyuruq. Şəkil, ekran görüntüsü, məkan və ya IP ünvanı saxlanılmır. Mesajdan yalnız sizə cavab vermək və tətbiqi düzəltmək və ya yaxşılaşdırmaq üçün istifadə edirik; o, ən çoxu 90 gün saxlanılır. “Göndər” düyməsinə basmasanız, heç nə göndərilmir.</p>
+<p>“Problemi bildir” və “Əlaqə” bölmələrində bizə tətbiqin daxilində mesaj yaza bilərsiniz. “Göndər” düyməsinə basdıqda mətniniz, istəsəniz əlavə etdiyiniz e-poçt ünvanınız, tətbiqin versiyası, telefonun modeli və sistemin versiyası, tətbiqin dili və olduğunuz ekranın adı Sentry-yə (Functional Software, Inc., AB məlumat regionu) göndərilir və biz onları orada oxuyuruq. Şəkil, ekran görüntüsü, məkan və ya IP ünvanı saxlanılmır. Mesajdan yalnız sizə cavab vermək və tətbiqi düzəltmək və ya yaxşılaşdırmaq üçün istifadə edirik; o, ən çoxu 90 gün saxlanılır. “Göndər” düyməsinə basmasanız, heç nə göndərilmir. Bağlantı olmadıqda mesaj telefonunuzda gözləyir və bağlantı bərpa olunanda göndərilir (bölmə 2).</p>
 <h2>10. Üçüncü tərəf xidmətləri</h2>
-<p>Tətbiq bu xidmətlərdən istifadə edir, hər birinin öz məxfilik siyasəti var: Google AdMob (reklam), Google Play və App Store (alış), Sentry (xəta hesabatları və mesajlarınız), PostHog (statistika, yalnız icazə versəniz) və Google Firebase Remote Config (yeniləmə yoxlaması). Məlumatlarınızı satmırıq.</p>
+<p>Tətbiq bu xidmətlərdən istifadə edir, hər birinin öz məxfilik siyasəti var: Google AdMob (reklam), Google Play və App Store (alış), Sentry (xəta hesabatları və mesajlarınız) və PostHog (statistika, yalnız icazə versəniz). Məlumatlarınızı satmırıq.</p>
 <h2>11. Uşaqlar</h2>
 <p>Tətbiq mütəxəssislər və tələbələr üçün hazırlanıb və 13 yaşdan kiçik uşaqlar üçün nəzərdə tutulmayıb. Uşaqlardan bilərəkdən şəxsi məlumat toplamırıq.</p>
 <h2>12. Hüquqlarınız</h2>
@@ -97,6 +102,7 @@
       <a href="/az/petro-rulers/">Petro-Rulers</a>
       <a href="/az/petro-rulers/privacy/">Məxfilik siyasəti</a>
       <a href="/az/petro-rulers/terms/">İstifadə şərtləri</a>
+      <a href="/az/privacy/">Saytın məxfiliyi</a>
       <a href="mailto:support@vatanitech.com">support@vatanitech.com</a>
     </nav>
     <nav class="foot-langs" aria-label="Dil"><a href="/petro-rulers/privacy/" lang="en" hreflang="en">English</a><a href="/az/petro-rulers/privacy/" lang="az" hreflang="az" aria-current="true">Azərbaycanca</a><a href="/ru/petro-rulers/privacy/" lang="ru" hreflang="ru">Русский</a></nav>

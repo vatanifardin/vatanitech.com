@@ -92,24 +92,48 @@ other languages.
   app's icon changes, make its 256 × 256 copy here again. The pages link
   every icon with a fingerprint (`app_icon()` in `_tools/build.py`), so a
   new one shows at once.
-- `certificate/`: the page that shows one certificate of completion
-  (28 November 2026). The PetroGram app links to it as
-  `/certificate/?id=pg-...` (also from a person's LinkedIn profile).
+- `certificate/`: the page that shows one certificate of completion (28
+  November 2026). The PetroGram app links to it as
+  `/certificate/?id=pg-...` (two letters, a dash and 20 small hex
+  characters; also from a person's LinkedIn profile).
   `assets/certificate.js` reads that one record in the visitor's browser
   from the app's public database (Firebase project `petrogram-9bc6a`,
   collection `certificates`; the rules are `firestore.rules` in the
-  PetroGram repository) and shows the name, result, date and number. The
-  page is closed to search engines and is not in the sitemap. A new app
-  with certificates gets a row in `APPS` at the top of that script. Never
-  move this page: its address is built into the app and saved on LinkedIn
-  profiles.
+  PetroGram repository): `GET .../documents/certificates/<number>` of the
+  Firestore REST API, fields `app`, `name`, `percent` and `issued`, and
+  the record's own `createTime` and `updateTime`. It shows the name,
+  result, date and number. The holder puts the record online, so the page
+  says that it was put online by its holder and that Vatani Tech does
+  not check the result (rows `cert_valid` and `cert_about_1`;
+  since 29 November 2026 it no longer says "in our records"). A "Last
+  updated" row shows when the record was written again more than a minute
+  after it was first put online (a new name or result). Dates are the UTC
+  day, followed by "(UTC)", the same for every visitor, written with the
+  page's own month names (`cert_months`, `cert_dateform`: Chrome has none
+  for Azerbaijani). Besides the card, the page has three states: "No
+  certificate found" (no such record, a broken number or a record without
+  those fields); "The check is not available" when the database refuses
+  the lookup (answer 401 or 403), after a network or server error, and
+  inside another site's frame (then nothing is looked up); and, without
+  JavaScript, a line that says the page needs it. The language links keep
+  the number (and nothing else of the address). Anyone who has a number
+  can read that one record; the rules refuse lists. The page is closed to
+  search engines and is not in the sitemap. A new app with certificates
+  gets a row in `APPS` at the top of that script. Never move this page:
+  its address is built into the app and saved on LinkedIn profiles.
+  Checks: `node --test _tools/test/certificate_page.test.mjs` (the script)
+  and `_tools/test/test_certificate_page_markup.py` (the built page; it
+  builds the site in a temporary copy).
 - `petrogram/`: the PetroGram page, its privacy policy and terms of use
   (7 languages on one page; the app links to these).
 - `geo-rulers/`: the Geo-Rulers page (the app is still being made: no
   store buttons, no screenshots yet; the slogans "Ore what?", "Mine your
   business." and "Dig it." stay in English in every language), its privacy
-  policy, terms of use and page for deleting an account (7 languages on
-  one page; the app links to these).
+  policy and terms of use (7 languages on one page; the app links to
+  these). Since 29 November 2026 they are the tool app's own texts (in
+  `_tools/solo_texts_more.py`), and `geo-rulers/delete-account/` only says
+  that the app has no account and how to delete what it keeps on the
+  phone; the address stays, because the store forms name it.
 - The pages of Geo-Rulers and OreGram are built like PetroGram's (since
   27 November 2026): a hero of light points (`data-shapes` in `geo()`:
   crystals and the Earth for OreGram, a protractor on a ruler and crystals
@@ -129,22 +153,34 @@ other languages.
   `_tools/solo_texts.py` (read the notes at its top: Petro-Rulers' terms
   are the app's own words, the policy of Quran Guardians follows the app's own privacy
   texts; since 28 November 2026 it also covers location, microphone and gifts). They have no account, so no page for deleting one. When an app
-  changes what it stores or sends, change its text and date there. The
-  apps' other languages are not written yet. MarineGram's page gives the app's own numbers as of 28 November 2026
+  changes what it stores or sends, change its text and date there.
+  Petro-Rulers' policy and terms are also in Arabic, Spanish, French and
+  Chinese, the app's other languages (29 November 2026), in
+  `_tools/solo_texts_more.py`, next to Geo-Rulers' texts: change all
+  languages together. The Petro-Rulers and Geo-Rulers policies say that
+  the app asks no server about updates (section 8). That stays true only
+  while the app's `lib/firebase_options.dart` is empty: once it holds the
+  app's own Firebase project, the app starts Firebase and the Remote Config
+  update check by itself. So, before such a build ships, sections 1, 8 and
+  10 of that app's policy must describe the check, in all seven languages,
+  with a new date (the note above the English policy in
+  `_tools/solo_texts.py`). The other apps' other languages are not written yet. MarineGram's page gives the app's own numbers as of 28 November 2026
   (1,130 terms, 36 ship types, 36 ship systems, a 3D model of every ship type): change them when the app changes. Quran Guardians' page shows the first
   verse of the Quran exactly as in the Tanzil text the app uses (`BASMALA`
   in `_tools/build.py`: never change it) with a link to tanzil.net.
-- `oregram/`: the same four pages for OreGram (26 November 2026), a twin
-  of Geo-Rulers: the same app and texts with another name, icon (ore on
-  gold) and colour (gold, `#B8860B`). Since 27 November 2026 Geo-Rulers'
-  page and tab describe the tool app (rows `gx_...` in
-  `_tools/site_texts.py`: its own lead, band and six cards); its privacy
-  policy, terms and delete page still follow the Geo-Rulers repository's
-  `master`, and must be redone when the tool version is merged there. The build makes them from the same
-  code and the same rows of text as Geo-Rulers' pages (the `PAGES` list in
-  `_tools/build.py`), with OreGram in place of Geo-Rulers.
-- `az/`, `ru/`: the same pages in Azerbaijani and Russian. Their privacy
-  and terms pages show that one language and link to the others.
+- `oregram/`: four pages for OreGram (26 November 2026): the app's page,
+  privacy policy, terms of use and page for deleting an account, with its
+  own name, icon (ore on gold) and colour (gold, `#B8860B`). OreGram began
+  as a twin of Geo-Rulers; since 27 November 2026 Geo-Rulers' page and tab
+  describe the tool app (rows `gx_...` in `_tools/site_texts.py`: its own
+  lead, band and six cards), and since 29 November 2026 its policy, terms
+  and delete page are its own too (above). The build makes OreGram's pages
+  with `geo()` and the `PAGES` list in `_tools/build.py`: its policy,
+  terms and delete page are PetroGram's with the differences in
+  `_tools/georulers_texts.py`.
+- `az/`, `ru/`: the same pages in Azerbaijani and Russian. Their privacy,
+  terms and delete pages show that one language and link to the others
+  (Arabic, Spanish, French and Chinese: their part of the English page).
 - `assets/`: `site.css` (all styles), `site.js` (the list of apps, scroll
   effects and the small animated feature tiles), `hero.js`, `land.js`
   (globe points), images. Shared by all three languages. The pages link
@@ -164,17 +200,22 @@ other languages.
     English, Azerbaijani, Russian. To change or add a text, edit it there
     and rebuild. The build stops if a language is missing.
   - `_tools/georulers_texts.py`: what the privacy policy, delete page and
-    terms of use of the two mining apps, Geo-Rulers and OreGram, say
-    differently from PetroGram's (name, date, what the app is about,
-    prices), in seven languages; the same differences for both apps (there
-    is no separate `oregram_texts.py`). Everything else in those three
-    pages is PetroGram's text, so a change to PetroGram's policy or terms
-    reaches both apps too; the build stops if a text to be replaced is no
-    longer found. Their terms must say what the apps' own terms say
+    terms of use of OreGram say differently from PetroGram's (name, date,
+    what the app is about, prices, and no App Check: PetroGram's policy
+    names it since 29 November 2026, `APP_CHECK` in
+    `_tools/privacy_texts.py`), in seven languages (Geo-Rulers had the
+    same pages until 29 November 2026; its texts are now in
+    `_tools/solo_texts_more.py`). Everything else in those three pages is
+    PetroGram's text, so a change to PetroGram's policy, terms or delete
+    page reaches OreGram too; the build stops if a text to be replaced is
+    no longer found. Its terms must say what the app's own terms say
     (`lib/strings_services.dart` and `lib/zh/zh_services.dart` in the
-    Geo-Rulers and OreGram repositories): change them together.
+    OreGram repository): change them together.
   - `python3 -I _tools/make_land.py` rebuilds the globe and map dots.
-- `CNAME`: the custom domain for GitHub Pages.
+- `CNAME`: the custom domain for GitHub Pages. **Never delete or change
+  `CNAME`, switch Pages off, or delete, rename or make private this
+  repository while the domain's DNS records still point at GitHub:
+  change or remove the DNS records first.**
 - `geo-rulers/data/prices.json` and `oregram/data/prices.json`: the
   monthly metal and mineral prices that the Geo-Rulers and OreGram apps
   read (World Bank "Pink Sheet" data, CC BY 4.0, adapted; monthly
@@ -182,26 +223,128 @@ other languages.
   rewrites them once a month**: the GitHub Actions workflow
   `.github/workflows/geo-rulers-prices.yml` runs on the 6th and the 16th,
   downloads the current World Bank file, runs
-  `_tools/geo-rulers/build_prices.py`, copies the result to
-  `oregram/data/prices.json` and commits both files if they changed. Nobody has to do anything. Because the robot commits to `main`,
+  `_tools/geo-rulers/build_prices.py`, checks the result once more,
+  copies it to `oregram/data/prices.json` and commits both files if they
+  changed. Nobody has to do anything. Because the robot commits to `main`,
   **always `git pull` before changing the site**. To run it by hand: on
   GitHub, Actions → "Geo-Rulers monthly prices" → Run workflow. If a run
-  fails, GitHub sends an email and the old file stays. The script's master
-  copy is in the Geo-Rulers repository (`tool/prices/`); copy it here
-  after changing it there. Never edit `prices.json` by hand, and do not
-  move it: each app has its address built in.
+  fails, GitHub sends an email and the old file stays (see "When the price
+  robot fails" below). The master copy of the script is this one,
+  `_tools/geo-rulers/build_prices.py` (with its tests,
+  `test_build_prices.py`); the OreGram repository keeps an identical copy
+  in `tool/prices/` (only the app's name differs in three lines): change
+  it here, then copy it there. (Geo-Rulers no longer has `tool/prices/`.)
+  Never edit `prices.json` by hand, and do not move it: each app has its
+  address built in.
 
 The build reads a few privacy texts (sections 6b to 6h of each policy; 6h, the certificate, only where the app has it) from
-the three app folders: PetroGram (`~/Developer/petrogram` on the Mac,
-`~/petrogram` on the PC), Geo-Rulers (`~/Developer/geo-rulers`,
-`~/geo-rulers`) and OreGram (`~/Developer/oregram`, `~/oregram`), from
-`docs/ACCOUNT_SETUP.md` part 3 and `docs/PRIVACY_ADDITIONS.md` of each. All
-three folders must be there and up to date (`git pull`). To read an app
-from another folder for one run, name it in `PETROGRAM_APP`,
-`GEO_RULERS_APP` or `OREGRAM_APP`:
-`GEO_RULERS_APP=/path/to/geo-rulers python3 -I _tools/build.py`. The PC has no
+two app folders: PetroGram (`~/Developer/petrogram` on the Mac,
+`~/petrogram` on the PC) and OreGram (`~/Developer/oregram`,
+`~/oregram`), from `docs/ACCOUNT_SETUP.md` part 3 and
+`docs/PRIVACY_ADDITIONS.md` of each (Geo-Rulers needs no folder since 29
+November 2026: its texts are on the site). Both folders must be there and
+up to date (`git pull`). To read an app from another folder for one run,
+name it in `PETROGRAM_APP` or `OREGRAM_APP`:
+`OREGRAM_APP=/path/to/oregram python3 -I _tools/build.py`. The PC has no
 Python of its own; the one inside the Android SDK works:
 `%LOCALAPPDATA%\Android\Sdk\ndk\<version>\toolchains\llvm\prebuilt\windows-x86_64\python3\python.exe -I _tools\build.py`.
+`python3 -I _tools/test/test_app_policies.py` builds the site in a
+temporary copy and checks the apps' policies, terms and delete pages; it
+needs `PETROGRAM_APP` and `OREGRAM_APP` set (it is skipped otherwise).
 
 Preview: `python3 -m http.server 8765` in this folder, then open
 http://localhost:8765 (and `/az/`, `/ru/`).
+
+## When the price robot fails
+
+The price robot (`.github/workflows/geo-rulers-prices.yml`) has two jobs.
+"build" downloads the World Bank file and builds `prices.json` with a token
+that can only read; "publish" checks the new file again (no spreadsheet is
+read there), copies it to both places, commits and pushes. Only the push
+and the request to GitHub Pages get the token that can write. The actions
+it uses are pinned to a commit (`@<40 characters> # v4`), and
+`.github/dependabot.yml` opens a pull request once a month when a newer
+version exists: read it, then merge it or close it.
+
+`build_prices.py` refuses a file, and nothing is published, when:
+
+- the link on the World Bank page, or a redirect of the download, leads
+  anywhere but an https address on worldbank.org (then the last known
+  address is used, or the run stops);
+- a price is 0 after rounding to 2 decimals, or above 1,000,000 (the
+  highest monthly average ever is 55,385, tin);
+- a unit is empty, longer than 24 characters, or has control or
+  direction marks;
+- the newest month has not ended yet (the World Bank's averages are of
+  finished months);
+- months already published change too much: for any series, the typical
+  (median) change is more than 10%, one month changes more than two-fold,
+  or more than three months change by more than a quarter or lose their
+  price;
+- a new month is more than three times, or less than a third of, the
+  month before it (the last published month included);
+- a series disappears, starts later or ends earlier, a unit changes, the
+  newest month is older than the published one or more than 6 months
+  newer;
+- the file breaks a rule of the apps' own reader (`check_app_rules`,
+  the same rules as `parsePriceFile` in OreGram's `lib/market_data.dart`:
+  keep the two in step).
+
+If a run fails, nothing is published and the apps keep the last good
+prices: there is no hurry. The run's page on GitHub (Actions → the failed
+run) shows a table of the newest price of every series, published → new,
+and the reason the file was refused. Ask a Claude session to read that run
+log and explain it before doing anything. A real revision of past months by
+the World Bank (checked by hand against the World Bank's own file and
+notes) can be let through once: Actions → "Geo-Rulers monthly prices" →
+Run workflow, tick "accept_revised_history". That skips only the
+comparison of the months already published; every other rule still
+applies. A published file dated in a month that has not ended (it can only
+come from a hand edit) is replaced by the next good file, with a warning.
+
+Tests (Python 3 only, no network, from this folder):
+
+- `python3 -I -B _tools/geo-rulers/test_build_prices.py`: the price
+  script (the robot runs it before every build).
+- `python3 -I -B _tools/test/test_price_workflow_is_locked_down.py`: the
+  workflow keeps its pins, its read-only build job and no token on disk.
+- `python3 -I -B _tools/test/test_no_private_details.py`: no private
+  e-mail address in the repository and no home folder in the scripts.
+- `python3 -I -B _tools/test/test_pages_have_csp.py`,
+  `_tools/test/test_site_privacy_page.py` and
+  `_tools/test/test_build_refuses_markup_in_app_docs.py`: these build
+  the site in a temporary folder (the PetroGram and OreGram app folders
+  must be there, as for `build.py`) and check every page.
+- `_tools/test/test_certificate_page_markup.py` and
+  `_tools/test/test_app_policies.py` build the site the same way (see
+  `certificate/` and the app folders above).
+- All of `_tools/test/` at once:
+  `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`
+  (about two minutes; `certificate_page.test.mjs` runs with Node.js, see
+  `certificate/` above).
+
+## Content-Security-Policy and the website's privacy notice
+
+GitHub Pages cannot send security headers, so every page carries its rules
+for the browser in a `<meta http-equiv="Content-Security-Policy">` right
+after `<meta charset>`, plus a Referrer-Policy (`csp()` and `page()` in
+`_tools/build.py`). Scripts run only from this site and from the page's
+own inline scripts, which the build names by their SHA-256; only
+`/certificate/` may send requests (connect-src) to another site
+(firestore.googleapis.com); every page also loads its fonts from Google
+Fonts (style-src, font-src). **Any new inline script, or any new outside
+host (a font, a script, an image, a request), must be added in
+`page()`/`csp()`**, or the browser blocks it;
+`_tools/test/test_pages_have_csp.py` fails until it is.
+HSTS, frame-ancestors and nosniff cannot be set from a page: they need a
+proxy in front of GitHub Pages (owner's choice).
+
+`/privacy/` (with `/az/privacy/` and `/ru/privacy/`, linked from every
+footer and listed in the sitemap) is the privacy notice of the website
+itself. Its text is `_tools/site_privacy_texts.py`. Keep it in step with
+what the site loads: a new outside host gets a section there in all three
+languages and a new date (`_tools/test/test_site_privacy_page.py` checks
+that every host the pages may use is named). If the fonts are ever served
+from this site, delete only the section "Fonts (Google Fonts)" there (in
+all three languages), and in `csp()` remove `https://fonts.googleapis.com`
+and make `font-src 'self'`.

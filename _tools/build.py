@@ -27,9 +27,8 @@ def app_folder(folder, env):
     """The folder of an app (some privacy texts are read from its docs): the
     Mac keeps it in ~/Developer/<folder>, the PC in ~/<folder>. Another place
     can be given for one run in the environment variable <env>, for example
-    GEO_RULERS_APP=/path/to/geo-rulers python3 -I _tools/build.py"""
-    places = [Path('/Users/fardinvatani/Developer') / folder,
-              Path.home() / 'Developer' / folder, Path.home() / folder]
+    OREGRAM_APP=/path/to/oregram python3 -I _tools/build.py"""
+    places = [Path.home() / 'Developer' / folder, Path.home() / folder]
     if os.environ.get(env):
         places = [Path(os.environ[env]).expanduser()]
     return next((p for p in places if (p / 'docs').is_dir()), None)
@@ -145,6 +144,28 @@ def app_icon(slug):
     return own(f'/assets/img/{slug}-icon.png')
 
 
+def csp(inline, connect):
+    """The page's rules for the browser (Content-Security-Policy, as a <meta>:
+    GitHub Pages cannot send it as a header), and how much of the address it
+    tells other sites (Referrer-Policy). Scripts run only from this site and
+    from the page's own inline scripts, each named by the SHA-256 of its exact
+    text ([inline]): any other inline script, such as one smuggled into a
+    text, does not run. Styles from here, from Google Fonts and from the
+    pages' style="..." attributes; fonts from Google Fonts; images from here
+    and data: (site.css draws one); requests only to [connect]; no <base>,
+    forms or plugins. A new inline script or another outside host must be
+    added here (README.md), and /privacy/ must say what the site loads."""
+    import base64
+    hashes = ''.join(" 'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode('ascii')
+                     for s in inline)
+    rules = (f"default-src 'self'; script-src 'self'{hashes}; "
+             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+             "font-src https://fonts.gstatic.com; img-src 'self' data:; "
+             f"connect-src {connect}; base-uri 'none'; form-action 'none'; object-src 'none'")
+    return (f'<meta http-equiv="Content-Security-Policy" content="{rules}">\n'
+            '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
+
+
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
@@ -154,6 +175,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     if name:
         title, desc = (x.replace('PetroGram', name).replace('Geo-Rulers', name) for x in (title, desc))
     tags = ''.join(f'<script src="{own(s)}" defer></script>\n' for s in scripts)
+    inline = []  # the text of every inline script of the page, for csp()
     if found:   # tell search engines where the page is and where its other languages are
         seo = (f'<link rel="canonical" href="{SITE}{u(path)}">\n'
                # proves to Google Search Console that the site is ours (not a secret)
@@ -167,14 +189,17 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
         if L == 'en':
             # GitHub Pages shows this one page for every wrong address, so a
             # wrong address under /az/ or /ru/ is sent on to that language's own page.
-            seo += ('<script>(function(){var m=location.pathname.match(/^\\/(az|ru)(\\/|$)/);'
-                    "if(m&&!/\\/404\\.html$/.test(location.pathname))location.replace('/'+m[1]+'/404.html')})()</script>\n")
+            inline.append('(function(){var m=location.pathname.match(/^\\/(az|ru)(\\/|$)/);'
+                          "if(m&&!/\\/404\\.html$/.test(location.pathname))location.replace('/'+m[1]+'/404.html')})()")
+            seo += f'<script>{inline[-1]}</script>\n'
     # The footer leads to PetroGram's pages; on the pages of another app, to
-    # that app's own page, privacy policy and terms of use.
+    # that app's own page, privacy policy and terms of use. Every page also
+    # links the website's own privacy notice (/privacy/).
     fname, fapp = (name or NAME[app], app) if app else ('PetroGram', 'petrogram')
     foot = f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
       <a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
-      <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>'''
+      <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
+      <a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
     # An app's pages wear the app's own accent colour.
     tint = ' style="--acc:{};--acc2:{}"'.format(*ACCENT[app]) if app in ACCENT else ''
     # The page's first script. "js": things wait to appear as you scroll, as
@@ -184,15 +209,20 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     # "js-one": of the apps on the home page only the open one shows, until
     # every script has had its turn; then the list's own "on" keeps it so, or,
     # if site.js did not set the list up, every app shows (assets/site.css).
-    first = ("<script>(function(h){h.classList.add('js','js-one');"
-             "function late(){if(!window.VL_READY)h.classList.remove('js')}setTimeout(late,4000);"
-             "document.addEventListener('DOMContentLoaded',function(){h.classList.remove('js-one');late()})"
-             "})(document.documentElement)</script>")
+    inline.append("(function(h){h.classList.add('js','js-one');"
+                  "function late(){if(!window.VL_READY)h.classList.remove('js')}setTimeout(late,4000);"
+                  "document.addEventListener('DOMContentLoaded',function(){h.classList.remove('js-one');late()})"
+                  "})(document.documentElement)")
+    first = f'<script>{inline[-1]}</script>'
+    # Only the certificate page sends requests (connect-src) to another site:
+    # the record, from the app's database (assets/certificate.js). Fonts come
+    # from Google Fonts on every page (csp()).
+    connect = 'https://firestore.googleapis.com' if path == '/certificate/' else "'none'"
     return f'''<!doctype html>
 <html lang="{L}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{csp(inline, connect)}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#04060c">
@@ -596,9 +626,12 @@ def num(slug):
 # The apps with their own pages (all mining apps, with the texts of
 # Geo-Rulers): the app's folder on the computer, the environment variable
 # that can name another folder for one run (see app_folder), and the name as
-# the big heading of its page.
+# the big heading of its page. OreGram's privacy policy, terms and delete
+# page are PetroGram's with its own differences (georulers_texts.py), so the
+# build reads its folder. Geo-Rulers, the tool app, has texts of its own
+# (solo_texts_more.py) and no account, so no folder (29 November 2026).
 PAGES = {
-    'geo-rulers': ('geo-rulers', 'GEO_RULERS_APP', 'Geo-<em class="s">Rulers</em>'),
+    'geo-rulers': (None, None, 'Geo-<em class="s">Rulers</em>'),
     'oregram': ('oregram', 'OREGRAM_APP', 'Ore<em class="s">Gram</em>'),
 }
 
@@ -1003,7 +1036,7 @@ def geo(slug):
   <div class="wrap">
     <div class="grid3">
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup_p')}</p></div>
-      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a><br><a href="{u(f'/{slug}/delete-account/')}">{t('delete-account')} →</a></p></div>
+      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a>{'' if k == 'gx' else f'<br><a href="{u(f"/{slug}/delete-account/")}">{t("delete-account")} →</a>'}</p></div>
       <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
     </div>
   </div>
@@ -1094,20 +1127,27 @@ def solo(slug):
 </main>'''
 
 
-# The privacy policy or the terms of use of an app in SOLO (kind: "privacy"
-# or "terms"), from solo_texts.py: three languages on the English page, one
-# on the others, like PetroGram's.
+# The privacy policy or the terms of use of an app in SOLO, or of Geo-Rulers
+# (kind: "privacy" or "terms"), from solo_texts.py and solo_texts_more.py:
+# every language the text has on the English page (the site's three, or all
+# seven of the app, as for Petro-Rulers and Geo-Rulers), one on the others,
+# like PetroGram's.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
+exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
 
 
 def solo_doc(slug, kind):
+    texts = SOLO_DOCS[slug][kind]
+    langs = [l for l in DOC_LANGS if l in texts]    # in the order of the language menu
+    assert langs[:len(LANGS)] == list(LANGS) and len(langs) == len(texts), ('solo_doc', slug, kind, list(texts))
+
     def section(l):
         parts, items = [], []
         def flush():
             if items:
                 parts.append('<ul>\n' + '\n'.join(f'<li>{x}</li>' for x in items) + '\n</ul>')
                 items.clear()
-        for line in SOLO_DOCS[slug][kind][l].split('\n'):
+        for line in texts[l].split('\n'):
             x = html.escape(line[2:] if line[:2] in ('# ', '@ ', '- ') else line[3:] if line.startswith('## ') else line, quote=False)
             x = x.replace('{MAIL}', MAILTO)
             if line.startswith('- '):
@@ -1117,21 +1157,32 @@ def solo_doc(slug, kind):
             parts.append(f'<h1>{x}</h1>' if line.startswith('# ') else f'<h2>{x}</h2>' if line.startswith('## ')
                          else f'<p class="meta">{x}</p>' if line.startswith('@ ') else f'<p>{x}</p>')
         flush()
-        return f'<section id="{l}" lang="{l}">\n' + '\n'.join(parts) + '\n</section>'
+        hl = 'zh-Hans' if l == 'zh' else l       # as PetroGram's pages write them
+        rtl = ' dir="rtl"' if l == 'ar' else ''
+        return f'<section id="{l}" lang="{hl}"{rtl}>\n' + '\n'.join(parts) + '\n</section>'
 
     def link(l):
         if L == 'en':
             return f'<a href="#{l}">'
         if l == L:
             return f'<a href="#{l}" aria-current="true">'
-        return f'<a href="{PRE[l]}/{slug}/{kind}/">'
+        if l in PRE:
+            return f'<a href="{PRE[l]}/{slug}/{kind}/">'
+        return f'<a href="/{slug}/{kind}/#{l}">'   # a language that is only on the English page
     nav = (f'<nav class="langs" aria-label="{e("doc_langs")}">'
-           + ''.join(link(l) + DOC_LANGS[l] + '</a>' for l in LANGS) + '</nav>')
+           + ''.join(link(l) + DOC_LANGS[l] + '</a>' for l in langs) + '</nav>')
     return f'''<main class="doc">
 <p class="label"><span class="n">{NAME[slug]} /</span> {t(kind)}</p>
 {nav}
-{chr(10).join(section(l) for l in (LANGS if L == 'en' else [L]))}
+{chr(10).join(section(l) for l in (langs if L == 'en' else [L]))}
 </main>'''
+
+
+def solo_privacy_key(slug):
+    """The rows of the title and description of a privacy policy made by
+    solo_doc(): "privacy_..." says that it is in seven languages,
+    "sprivacy_..." does not."""
+    return 'privacy' if len(SOLO_DOCS[slug]['privacy']) == len(DOC_LANGS) else 'sprivacy'
 
 
 # ------------------------------------------------------ privacy and terms
@@ -1155,13 +1206,14 @@ def langnav(slug, app='petrogram'):
             + ''.join(link(l) + n + '</a>' for l, n in DOC_LANGS.items()) + '</nav>')
 
 
-def doc(slug, sections, app='petrogram', name='PetroGram'):
+def doc(slug, sections, app='petrogram', name='PetroGram', label=None):
     """A long text page: all languages in English, one language elsewhere.
-    app and name: the app's folder on the site and the name people see."""
+    app and name: the app's folder on the site and the name people see;
+    label: the row of the small heading, if not the page's own (slug)."""
     shown = list(sections.values()) if L == 'en' else [sections[L]]
     sep = '\n' if slug == 'terms' else '\n\n'
     return f'''<main class="doc">
-<p class="label"><span class="n">{name} /</span> {t(slug)}</p>
+<p class="label"><span class="n">{name} /</span> {t(label or slug)}</p>
 {langnav(slug, app)}
 {sep.join(shown)}
 </main>'''
@@ -1208,7 +1260,7 @@ def block_6b(app, lang_label):
     txt = ' '.join(md[i:j].split('\n')).split('** ', 1)[1]
     num, rest = txt.split(' ', 1)
     title, body = rest.split('. ', 1)
-    return f'<h2>{num.rstrip(".")}. {html.escape(title)}</h2>\n  <p>{html.escape(body)}</p>'
+    return f'<h2>{section_number(num, app)}. {html.escape(title)}</h2>\n  <p>{html.escape(body)}</p>'
 
 
 def blocks_6c(app, heading):
@@ -1216,11 +1268,64 @@ def blocks_6c(app, heading):
     i = md.index(f'## {heading}\n')
     j = md.find('\n## ', i + 3)
     chunk = md[i:j if j > 0 else None]
-    out = [f'<h2>{m.group(1).rstrip(".")}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
+    out = [f'<h2>{section_number(m.group(1), app)}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
            for m in re.finditer(r'\*\*(6\S+?)\s(.+?)[.。]\*\*\s(.+)', chunk)]
     # 6c to 6g, and 6h (the certificate) in the apps that have it.
     assert len(out) in (5, 6), (heading, len(out))
     return '\n\n  '.join(out)
+
+
+def section_number(token, app):
+    """The number of a section read from an app's docs ("6b.", "6ج.", "6هـ."),
+    without its full stop and made safe for the page. The docs come from
+    another repository: the build stops on anything that is not 6 and one
+    to three letters, before any page is written."""
+    num = token.rstrip('.')
+    if not re.fullmatch(r'6\w{1,3}', num):
+        raise SystemExit(f'build stopped: the section number {token!r} in the docs of {app} '
+                         'is not "6" and one to three letters; correct the docs and build again')
+    return html.escape(num)
+
+
+# The website's own privacy notice (/privacy/, in the three languages), from
+# site_privacy_texts.py: it says what the site loads and from where, so it
+# changes with page() and csp() (README.md).
+exec(rd(T / 'site_privacy_texts.py'))  # defines SITE_PRIVACY and its rows of TX
+
+
+def site_privacy():
+    """The page of the website's privacy notice in the language being built.
+    Lines as in solo_texts.py ("# " heading, "## " section, "@ " date line,
+    "- " list item); [text](address) is a link, an address of this site gets
+    the language's prefix; {APPS} lists the apps' own privacy policies."""
+    apps = [('petrogram', 'PetroGram')] + [(s, NAME[s]) for s in list(PAGES) + list(SOLO)]
+    lines = []
+    for line in SITE_PRIVACY[L].strip().split('\n'):
+        lines += [f'- [{n}](/{s}/privacy/)' for s, n in apps] if line == '{APPS}' else [line]
+
+    def link(m):
+        href = m.group(2) if m.group(2).startswith('https://') else u(m.group(2))
+        return f'<a href="{href}">{m.group(1)}</a>'
+    parts, items = [], []
+    for line in lines:
+        x = html.escape(line[2:] if line[:2] in ('# ', '@ ', '- ') else line[3:] if line.startswith('## ') else line, quote=False)
+        x = re.sub(r'\[([^\]]+)\]\(([^)\s"]+)\)', link, x).replace('{MAIL}', MAILTO)
+        if line.startswith('- '):
+            items.append(f'<li>{x}</li>')
+            continue
+        if items:
+            parts.append('<ul>\n' + '\n'.join(items) + '\n</ul>')
+            items = []
+        parts.append(f'<h1>{x}</h1>' if line.startswith('# ') else f'<h2>{x}</h2>' if line.startswith('## ')
+                     else f'<p class="meta">{x}</p>' if line.startswith('@ ') else f'<p>{x}</p>')
+    if items:
+        parts.append('<ul>\n' + '\n'.join(items) + '\n</ul>')
+    return f'''<main class="doc">
+<p class="label"><span class="n">Vatani Tech /</span> {t('sitepriv')}</p>
+<section id="{L}" lang="{L}">
+{chr(10).join(parts)}
+</section>
+</main>'''
 
 
 def policy(app):
@@ -1255,23 +1360,29 @@ def policy(app):
 
 privacy_secs = policy(APP)
 
-exec(rd(T / 'delete_texts.py'))   # defines delete_secs() and its rows of TX
+exec(rd(T / 'delete_texts.py'))   # defines delete_secs(), no_account_secs() and their rows of TX
 
-# Geo-Rulers and OreGram (PAGES): the same policy with the sections 6b to 6g
-# of each app's own folder, then the differences listed in georulers_texts.py
-# (the same for both apps); and the terms of use with those differences.
+# OreGram (PAGES, with an app folder): PetroGram's policy with the sections
+# 6b to 6g of the app's own folder, then the differences listed in
+# georulers_texts.py; and the terms of use with those differences.
+# Geo-Rulers (no folder) has texts of its own: solo_doc(), and its page
+# delete-account/ says that it has no account (no_account_secs()).
 exec(rd(T / 'georulers_texts.py'))  # defines name_grammar(), geo_adapt(), GEO_PRIV, GEO_DELETE, GEO_TERMS
 NAME = {a[0]: a[1] for a in SOON}
 geo_privacy_secs, geo_terms_secs = {}, {}
 for _slug, (_folder, _env, _h1) in PAGES.items():
+    if _slug in SOLO_DOCS:          # Geo-Rulers: texts of its own
+        continue
     _dir = app_folder(_folder, _env)
     assert _dir, f'{NAME[_slug]} app folder not found'
-    geo_privacy_secs[_slug] = {l: geo_adapt(sec, GEO_PRIV[l], l, 28, NAME[_slug]) for l, sec in policy(_dir).items()}
+    geo_privacy_secs[_slug] = {l: geo_adapt(sec, GEO_PRIV[l], l, PRIV_DAY, NAME[_slug]) for l, sec in policy(_dir).items()}
     geo_terms_secs[_slug] = terms(NAME[_slug], GEO_TERMS)
 
 
 def geo_delete_secs(slug):
-    return {l: geo_adapt(sec, GEO_DELETE.get(l, []), l, 28, NAME[slug])
+    # The page keeps PetroGram's date (DEL_DAY in delete_texts.py), not the
+    # date of OreGram's privacy policy (GEO_DAY).
+    return {l: geo_adapt(sec, GEO_DELETE.get(l, []), l, DEL_DAY, NAME[slug], DEL_DAY)
             for l, sec in delete_secs(slug).items()}
 
 
@@ -1286,16 +1397,24 @@ def notfound():
 def certificate():
     """The page that shows one certificate of completion. The record is read
     in the visitor's browser (assets/certificate.js) from the app's public
-    database, by the number in the address: /certificate/?id=pg-..."""
+    database, by the number in the address: /certificate/?id=pg-...
+    One block shows at a time: loading, none (no such certificate), off (the
+    check cannot be made: the database refuses it, a network error, or the
+    page is inside another site's frame) and ok. The "last updated" row shows
+    only when the record was written again after it was first put online."""
     row = lambda key, cls: f'<div class="cert-row"><dt>{t(key)}</dt><dd class="{cls}"></dd></div>'
-    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}">
+    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-closed="{e('cert_closed')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
 <p class="label"><span class="n">Vatani Tech /</span> {t('cert_label')}</p>
 <div class="cert-state" data-state="loading">
   <p class="cert-wait">{t('cert_loading')}</p>
-  <noscript><p>{t('cert_error')}</p></noscript>
+  <noscript><p>{t('cert_noscript')}</p></noscript>
 </div>
 <div class="cert-state" data-state="none" hidden>
   <h1>{t('cert_h_none')}</h1>
+  <p class="cert-why"></p>
+</div>
+<div class="cert-state" data-state="off" hidden>
+  <h1>{t('cert_h_off')}</h1>
   <p class="cert-why"></p>
 </div>
 <div class="cert-state" data-state="ok" hidden>
@@ -1306,6 +1425,7 @@ def certificate():
     {row('cert_for', 'c-course')}
     {row('cert_result', 'c-result')}
     {row('cert_date', 'c-date')}
+    <div class="cert-row cert-updated" hidden><dt>{t('cert_updated')}</dt><dd class="c-updated"></dd></div>
     {row('cert_number', 'c-id')}
     <div class="cert-row"><dt>{t('cert_issuer')}</dt><dd>Vatani Tech · <a class="c-app" href="{u('/petrogram/')}"></a></dd></div>
   </dl>
@@ -1327,26 +1447,32 @@ JS = ['/assets/site.js']
 for L in LANGS:
     out = OUT / PRE[L].lstrip('/')
     wr(out / 'index.html', page('home', home(), '/', JS + ['/assets/land.js', '/assets/hero.js']))
+    wr(out / 'privacy/index.html', page('sitepriv', site_privacy(), '/privacy/', JS))
     wr(out / 'petrogram/index.html', page('pg', petro(), '/petrogram/', JS + ['/assets/hero.js']))
     wr(out / 'petrogram/terms/index.html', page('terms', doc('terms', terms_secs), '/petrogram/terms/', JS))
     wr(out / 'petrogram/privacy/index.html', page('privacy', doc('privacy', privacy_secs), '/petrogram/privacy/', JS))
     wr(out / 'petrogram/delete-account/index.html',
        page('delete', doc('delete-account', delete_secs()), '/petrogram/delete-account/', JS))
     # Geo-Rulers and OreGram: each one's page, and its privacy policy, delete
-    # page and terms of use.
+    # page and terms of use. Geo-Rulers' texts are its own (SOLO_DOCS), and
+    # its delete page only says that it has no account (the address stays:
+    # the store forms name it).
     for slug in PAGES:
         name = NAME[slug]
+        texts_of_its_own = slug in SOLO_DOCS
         wr(out / slug / 'index.html',
            page('gx' if SOON_BY[slug][2] == 'gx' else 'gr', geo(slug), f'/{slug}/', JS + ['/assets/land.js', '/assets/hero.js'], name=name, app=slug))
         wr(out / slug / 'privacy/index.html',
+           page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=name, app=slug) if texts_of_its_own else
            page('privacy', doc('privacy', geo_privacy_secs[slug], slug, name), f'/{slug}/privacy/', JS, name=name, app=slug))
         wr(out / slug / 'delete-account/index.html',
+           page('noacc', doc('delete-account', no_account_secs(slug), slug, name, 'noacc'), f'/{slug}/delete-account/', JS, name=name, app=slug) if texts_of_its_own else
            page('delete', doc('delete-account', geo_delete_secs(slug), slug, name), f'/{slug}/delete-account/', JS, name=name, app=slug))
         wr(out / slug / 'terms/index.html',
-           page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
+           page('terms', solo_doc(slug, 'terms') if texts_of_its_own else doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
     # Petro-Rulers, MarineGram and Quran Guardians: each one's page, privacy policy and terms of use.
     for slug in SOLO:
-        wr(out / slug / 'privacy/index.html', page('sprivacy', solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
+        wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], solo(slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
@@ -1358,7 +1484,7 @@ for L in LANGS:
        .replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1))
 
 # The list of pages for search engines, each with its other languages.
-PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/']
+PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
 rows = ''.join(

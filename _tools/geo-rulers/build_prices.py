@@ -9,25 +9,42 @@ JSON file.
   python3 -I tool/prices/build_prices.py --xlsx data_src/worldbank/CMO-Historical-Data-Monthly.xlsx --out assets/market/prices.json
   python3 -I build_prices.py --fetch --out geo-rulers/data/prices.json
 
+  python3 -I build_prices.py --check new.json --against old.json
+
 --fetch finds the address of the current file on the World Bank page
-(it changes about once a year), downloads it and builds from it.
+(it changes about once a year), downloads it and builds from it. It
+takes the file only from https addresses on worldbank.org (also after a
+redirect).
 --print-url only prints the address that --fetch would use.
+--check only checks a finished prices.json, with --against the file
+already published: nothing is downloaded, read from a spreadsheet or
+written. The monthly workflow runs it once more before it commits.
+--accept-revisions: the World Bank really revised past months (checked
+by hand); the comparison of the months both files have is skipped.
 
 Python 3 standard library only. The spreadsheet is treated as untrusted
 data: it is read as a zip of XML files, nothing in it is run.
 
 The script fails loudly (exit code 1, nothing written) when the result
-looks wrong: a series is missing, a value is not positive, the newest
-month is older than in the file already there, or the file shrank.
+looks wrong: a series is missing, a value is not positive (also after
+rounding) or implausibly large, a unit is not one the apps can show, the
+newest month has not ended yet or is older than in the file already
+there, the file shrank, published months changed a lot, or a new month
+moves more than three-fold (check_against). Every file also has to pass
+the rules of the apps' own reader (check_app_rules).
 """
 
 import argparse
 import datetime
 import io
 import json
+import math
 import os
 import re
+import statistics
 import sys
+import unicodedata
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -46,6 +63,17 @@ MAX_XML = 64 * 1024 * 1024  # largest unpacked part we are willing to read
 
 # The first month kept in the output.
 START = (1960, 1)
+
+# The highest monthly average ever in the file is 55,385 (tin, $/mt): a
+# price above this is a broken file, not a market.
+MAX_PRICE = 1e6
+# The longest unit the apps show ("$/troy oz" has 9 characters).
+MAX_UNIT = 24
+# A new month's price is at most this many times, or this fraction of,
+# the month before. The file has two larger moves, both long ago
+# (phosphate rock 1977 x4.0, urea 1974 x4.4), so only new months are held
+# to it.
+MAX_STEP = 3
 
 # Our id -> the column name in the spreadsheet (compared in lower case,
 # without the "*" marks and extra spaces). Every one must be found.
@@ -183,8 +211,35 @@ def parse_month(text):
     return month_index(int(m.group(1)), int(m.group(2)))
 
 
-def build(xlsx_bytes):
-    """The prices.json content (a dict) from the bytes of the xlsx file."""
+def utc_today():
+    """Today's date in UTC (tests replace it, or pass today=)."""
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def this_month(today=None):
+    """The month of [today] (default: now, UTC) as a month index."""
+    t = today or utc_today()
+    return month_index(t.year, t.month)
+
+
+def _length(text):
+    """The length of a text as the apps count it (UTF-16 code units)."""
+    return len(text.encode('utf-16-le', 'surrogatepass')) // 2
+
+
+def check_unit(sid, unit):
+    """A unit must be short plain text: the apps refuse a whole file with a
+    unit longer than 24 characters, and a control or direction mark (Unicode
+    categories Cc and Cf) could make a number on the screen read wrong."""
+    marks = [ch for ch in unit if unicodedata.category(ch) in ('Cc', 'Cf')]
+    if not unit.strip() or _length(unit) > MAX_UNIT or marks:
+        raise BuildError('unit of "%s" is not one the apps can show: %r'
+                         % (sid, unit))
+
+
+def build(xlsx_bytes, today=None):
+    """The prices.json content (a dict) from the bytes of the xlsx file.
+    [today]: the date to check the newest month against (default: now)."""
     rows = read_sheet(xlsx_bytes)
     wanted = {col: sid for sid, col in SERIES}
 
@@ -214,6 +269,7 @@ def build(xlsx_bytes):
         if not m:
             raise BuildError('no unit for "%s" (found "%s")' % (sid, unit))
         units[sid] = re.sub(r'\s+', ' ', m.group(1)).strip()
+        check_unit(sid, units[sid])
 
     released = None
     for cells in rows[:header_at]:
@@ -255,6 +311,14 @@ def build(xlsx_bytes):
                 raise BuildError('price not positive: %s (%s, %s)'
                                  % (text, sid, cells.get(0)))
             v = round(v, 2)
+            # Again after rounding: 0.004 would be written as 0, and the
+            # apps refuse a file with a price of 0.
+            if not v > 0:
+                raise BuildError('price is 0 after rounding to 2 decimals: '
+                                 '%s (%s, %s)' % (text, sid, cells.get(0)))
+            if v > MAX_PRICE:
+                raise BuildError('price too large: %s (%s, %s)'
+                                 % (text, sid, cells.get(0)))
             values[sid].append(int(v) if v == int(v) else v)
     months = len(values[SERIES[0][0]])
     if months < 24:
@@ -302,19 +366,194 @@ def build(xlsx_bytes):
     }
     if released:
         out['source']['released'] = released
+    check_output(out, today)
     return out
+
+
+def _positive_number(x):
+    """A price as the apps take it: a finite number above 0 (not true or
+    false, which JSON readers in Python count as numbers)."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return False
+    try:
+        x = float(x)
+    except OverflowError:
+        return False
+    return math.isfinite(x) and x > 0
+
+
+def check_output(data, today=None):
+    """This script's own rules for a finished file, stricter than the apps'
+    reader (check_app_rules): only the series this script makes, units the
+    apps can show, every price above 0 and at most MAX_PRICE, and the asOf
+    month is the newest month of the series and has ended (an average of
+    a month exists only after it)."""
+    known = {sid for sid, _ in SERIES}
+    as_of = parse_month(data['asOf'])
+    newest = None
+    for sid, s in data['series'].items():
+        if sid not in known:
+            raise BuildError('series "%s" is not one this script makes' % sid)
+        check_unit(sid, s['unit'])
+        start = parse_month(s['start'])
+        for i, v in enumerate(s['values']):
+            if v is not None and not (_positive_number(v) and v <= MAX_PRICE):
+                raise BuildError('price of "%s" in %s is %r, not between 0 '
+                                 'and %d' % (sid, month_text(start + i), v,
+                                             MAX_PRICE))
+        end = start + len(s['values']) - 1
+        newest = end if newest is None else max(newest, end)
+    if newest != as_of:
+        raise BuildError('asOf %s is not the newest month of the series'
+                         % data['asOf'])
+    if as_of >= this_month(today):
+        raise BuildError('newest month %s has not ended yet (today is %s, UTC)'
+                         % (data['asOf'], (today or utc_today()).isoformat()))
+
+
+# ---------- the rules of the apps' reader ----------
+# The apps read this file with parsePriceFile (lib/market_data.dart). A
+# file that breaks one of its rules is refused whole on every phone, so it
+# must never be published. Keep these in step with that function.
+APP_MAX_CHARS = 2 * 1024 * 1024
+APP_MIN_SERIES = 5
+APP_MAX_VALUES = 3000
+APP_MONTH_RE = re.compile(r'([0-9]{4})-([0-9]{2})')
+
+
+def _app_month(text):
+    """A month as the apps read it ("2026-10"), or None."""
+    m = APP_MONTH_RE.fullmatch(text) if isinstance(text, str) else None
+    if not m or not 1 <= int(m.group(2)) <= 12 or int(m.group(1)) < 1900:
+        return None
+    return month_index(int(m.group(1)), int(m.group(2)))
+
+
+def _no_constant(name):
+    raise ValueError('%s is not JSON' % name)  # NaN, Infinity
+
+
+def check_app_rules(text, today=None):
+    """Raises BuildError unless the apps would take [text] (a prices.json)
+    as a new download on [today] (default: now, UTC); returns the parsed
+    file. Every series is checked, also one the apps would not show."""
+    if _length(text) > APP_MAX_CHARS:
+        raise BuildError('the file is too large for the apps')
+    try:
+        data = json.loads(text, parse_constant=_no_constant)
+    except ValueError:
+        raise BuildError('the file is not valid JSON')
+    if not isinstance(data, dict):
+        raise BuildError('not a price file')
+    if type(data.get('v')) is not int or data['v'] != FORMAT_VERSION:
+        raise BuildError('unknown version %r' % (data.get('v'),))
+    declared = _app_month(data.get('asOf'))
+    if declared is None:
+        raise BuildError('no "asOf" month')
+    series = data.get('series')
+    if not isinstance(series, dict):
+        raise BuildError('no series')
+    known = {sid for sid, _ in SERIES}
+    count, newest = 0, None
+    for sid, s in series.items():
+        if not isinstance(s, dict):
+            raise BuildError('%s: not a series' % sid)
+        unit = s.get('unit')
+        if not isinstance(unit, str) or not unit.strip() or _length(unit) > MAX_UNIT:
+            raise BuildError('%s: no unit' % sid)
+        start = _app_month(s.get('start'))
+        if start is None:
+            raise BuildError('%s: no start month' % sid)
+        values = s.get('values')
+        if not isinstance(values, list) or not values or len(values) > APP_MAX_VALUES:
+            raise BuildError('%s: no values' % sid)
+        for x in values:
+            if x is not None and not _positive_number(x):
+                raise BuildError('%s: bad price %r' % (sid, x))
+        if values[0] is None or values[-1] is None:
+            raise BuildError('%s: starts or ends with a gap' % sid)
+        count += sid in known
+        end = start + len(values) - 1
+        newest = end if newest is None else max(newest, end)
+    if count < APP_MIN_SERIES:
+        raise BuildError('only %d known series' % count)
+    if newest > declared:
+        raise BuildError('prices after "asOf"')
+    if newest > this_month(today):
+        raise BuildError('prices from the future')
+    return data
 
 
 # ---------- checks against the file already there ----------
 
-def check_against(old, new):
-    """Raises BuildError when [new] would be a step back from [old]."""
+def _prices_by_month(s):
+    """{month index: price} of one series, without gaps (and without a
+    value no app takes, such as a 0 written by an older script)."""
+    start = parse_month(s['start'])
+    return {start + i: v for i, v in enumerate(s['values'])
+            if v is not None and _positive_number(v)}
+
+
+def _check_revisions(sid, old, new):
+    """(1) The months both files have. The World Bank corrects recent
+    months by a few percent; a file that changes the past a lot is a
+    broken file (or not the World Bank's)."""
+    a, b = _prices_by_month(old), _prices_by_month(new)
+    both = sorted(m for m in a if m in b)
+    if not both:
+        return
+    ratios = [b[m] / a[m] for m in both]
+    median = statistics.median(ratios)
+    if not 0.9 <= median <= 1.1:
+        raise BuildError('the published prices of "%s" would change %.3g-fold '
+                         '(median of %d months)' % (sid, median, len(both)))
+    for m, r in zip(both, ratios):
+        if not 0.5 <= r <= 2:
+            raise BuildError('the published price of "%s" for %s would change '
+                             'from %s to %s' % (sid, month_text(m), a[m], b[m]))
+    far = [m for m, r in zip(both, ratios) if not 0.75 <= r <= 1.33]
+    lost = [m for m in a if m not in b]
+    if len(far) + len(lost) > 3:
+        raise BuildError('%d published months of "%s" would change by more '
+                         'than a quarter or lose their price (first %s)'
+                         % (len(far) + len(lost), sid,
+                            month_text(min(far + lost))))
+
+
+def _check_steps(sid, new, after, before):
+    """(2) Every month of [new] after month [after]: at most MAX_STEP times,
+    or 1/MAX_STEP of, the price before it. The first one is compared with
+    [before], the last published (month, price), when there is one."""
+    prev = None
+    for m, v in sorted(_prices_by_month(new).items()):
+        if m > after:
+            ref = before if (before is not None and (prev is None or prev[0] <= after)) else prev
+            if ref is not None and not ref[1] / MAX_STEP <= v <= ref[1] * MAX_STEP:
+                raise BuildError('price of "%s" moves from %s (%s) to %s (%s); '
+                                 'check by hand' % (sid, ref[1], month_text(ref[0]),
+                                                    v, month_text(m)))
+        prev = (m, v)
+
+
+def check_against(old, new, today=None, accept_revisions=False):
+    """Raises BuildError when [new] would be a step back from [old], the
+    file already there, or does not fit with its prices: (1) the months both
+    have may change only a little (skipped with [accept_revisions], for a
+    real revision checked by hand) and (2) every new month moves at most
+    three-fold from the month before, the last published one included."""
     try:
         old_as_of = parse_month(old['asOf'])
         old_series = old['series']
     except (KeyError, TypeError):
         raise BuildError('the existing output file is not a prices file; '
                          'delete it by hand if it should be replaced')
+    # A file dated in a month that has not ended was never honest. Keeping
+    # it would refuse every honest file after it ("older than"), so the new
+    # file replaces it; its own rules (check_output) still apply.
+    if old_as_of >= this_month(today):
+        warn('the file already there is dated %s, a month that has not '
+             'ended: it is replaced, not compared' % old['asOf'])
+        return
     new_as_of = parse_month(new['asOf'])
     if new_as_of < old_as_of:
         raise BuildError('newest month %s is older than the %s already there'
@@ -334,6 +573,15 @@ def check_against(old, new):
         if (parse_month(n['start']) + len(n['values'])
                 < parse_month(o['start']) + len(o['values'])):
             raise BuildError('series "%s" would end earlier' % sid)
+        if not accept_revisions:
+            _check_revisions(sid, o, n)
+        published = _prices_by_month(o)
+        last = max(published) if published else None
+        _check_steps(sid, n, old_as_of if last is None else last,
+                     None if last is None else (last, published[last]))
+    for sid, n in new['series'].items():
+        if sid not in old_series:  # a series new in this file
+            _check_steps(sid, n, old_as_of, None)
     # A price that moves more than five-fold in a month is a broken file.
     for sid, n in new['series'].items():
         v = [x for x in n['values'][-3:] if x is not None]
@@ -348,18 +596,97 @@ def encode(data):
                       sort_keys=False) + '\n'
 
 
+# ---------- what a run says ----------
+
+def _summary(lines):
+    """Adds lines to the page of a GitHub Actions run (GITHUB_STEP_SUMMARY),
+    when the script runs there."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if path:
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+
+
+def warn(text):
+    print('warning: %s' % text, file=sys.stderr)
+    _summary(['', '**Warning:** %s' % text])
+
+
+def latest(s):
+    """(month text, price) of the newest price of one series."""
+    for i in range(len(s['values']) - 1, -1, -1):
+        if s['values'][i] is not None:
+            return month_text(parse_month(s['start']) + i), s['values'][i]
+    return None
+
+
+def report(old, new, error=None):
+    """Prints the newest price of every series, published -> new, and the
+    same as a table on the run's page; [error]: why the file was refused."""
+    rows = []
+    published = old.get('series') if isinstance(old, dict) else None
+    for sid, n in new['series'].items():
+        o = published.get(sid) if isinstance(published, dict) else None
+        a = latest(o) if isinstance(o, dict) else None
+        b = latest(n)
+        rows.append((sid, '%s (%s)' % (a[1], a[0]) if a else '-',
+                     '%s (%s)' % (b[1], b[0]) if b else '-'))
+    print('newest prices, published -> new:')
+    for sid, a, b in rows:
+        print('  %s: %s -> %s' % (sid, a, b))
+    lines = ['### prices.json to %s' % new['asOf'], '',
+             '| series | published | new |', '|---|---|---|']
+    lines += ['| %s | %s | %s |' % r for r in rows]
+    if error:
+        lines += ['', '**Refused:** %s. Nothing was published; the apps keep '
+                  'the last good prices.' % error]
+    _summary(lines)
+
+
 # ---------- finding and downloading the current file ----------
 
+def trusted_url(url):
+    """True only for an https address on worldbank.org or one of its
+    subdomains: the only place the file is taken from, also after a
+    redirect (never plain http, another host, a user name or another port)."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError:
+        return False
+    return (parts.scheme == 'https' and host is not None
+            and (host == 'worldbank.org' or host.endswith('.worldbank.org'))
+            and port in (None, 443) and parts.username is None
+            and parts.password is None)
+
+
+class TrustedRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only to another trusted address (trusted_url)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not trusted_url(newurl):
+            raise BuildError('refusing a redirect from %s to %s'
+                             % (req.full_url, newurl))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(TrustedRedirects)
+
+
 def _get(url, limit):
-    if not url.lower().startswith('https://'):
-        raise BuildError('refusing a non-https address: ' + url)
+    if not trusted_url(url):
+        raise BuildError('refusing an address outside https://*.worldbank.org: '
+                         + url)
     req = urllib.request.Request(url, headers={
         'User-Agent': USER_AGENT,
         'Accept': '*/*',
     })
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with OPENER.open(req, timeout=60) as resp:
         if resp.status != 200:
             raise BuildError('HTTP %s from %s' % (resp.status, url))
+        if not trusted_url(resp.geturl()):
+            raise BuildError('the answer came from %s, outside '
+                             'https://*.worldbank.org' % resp.geturl())
         data = resp.read(limit + 1)
     if len(data) > limit:
         raise BuildError('answer from %s is larger than %d bytes' % (url, limit))
@@ -372,14 +699,16 @@ LINK_RE = re.compile(
 
 
 def find_url():
-    """The address of the current monthly file, and where it came from."""
+    """The address of the current monthly file, and where it came from: the
+    first link on the World Bank page that is on a World Bank host."""
     try:
         html = _get(PAGE_URL, 4 * 1024 * 1024).decode('utf-8', 'replace')
-        links = LINK_RE.findall(html.replace('\\/', '/'))
+        found = LINK_RE.findall(html.replace('\\/', '/'))
+        links = [u for u in found if trusted_url(u)]
         if links:
             return links[0], 'World Bank page'
-        print('warning: no link to %s on %s' % (FILE_NAME, PAGE_URL),
-              file=sys.stderr)
+        print('warning: no link to %s on a World Bank host on %s (%d elsewhere)'
+              % (FILE_NAME, PAGE_URL, len(found)), file=sys.stderr)
     except Exception as e:  # network errors: use the last known address
         print('warning: could not read %s (%s)' % (PAGE_URL, e), file=sys.stderr)
     return LAST_KNOWN_URL, 'last known address'
@@ -402,7 +731,25 @@ def fetch():
 
 # ---------- main ----------
 
-def main(argv=None):
+def _read_text(path):
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise BuildError('cannot read %s (%s)' % (path, e))
+
+
+def _read_old(path):
+    """The file already published, as data."""
+    try:
+        return json.loads(_read_text(path))
+    except ValueError:
+        raise BuildError('the existing %s is not JSON; delete it by '
+                         'hand if it should be replaced' % path)
+
+
+def main(argv=None, today=None):
+    """[today]: the date the checks use (default: now, UTC); for tests."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument('--xlsx', help='path of CMO-Historical-Data-Monthly.xlsx')
@@ -410,14 +757,40 @@ def main(argv=None):
                      help='find and download the current file')
     src.add_argument('--print-url', action='store_true',
                      help='print the address --fetch would download, and stop')
+    src.add_argument('--check', metavar='FILE',
+                     help='only check a finished prices.json; nothing is written')
     p.add_argument('--out', help='path of prices.json to write')
+    p.add_argument('--against', metavar='OLD',
+                   help='with --check: the prices.json already published')
+    p.add_argument('--accept-revisions', action='store_true',
+                   help='the World Bank revised past months (checked by hand): '
+                        'do not compare the months both files have')
     args = p.parse_args(argv)
 
+    old = new = None
     try:
         if args.print_url:
             url, origin = find_url()
             print('%s (%s)' % (url, origin))
             return 0
+        if args.check:
+            if args.out:
+                raise BuildError('--check writes nothing: leave out --out')
+            text = _read_text(args.check)
+            new = check_app_rules(text, today)
+            check_output(new, today)
+            if text != encode(new):
+                raise BuildError('%s is not written the way this script '
+                                 'writes prices.json' % args.check)
+            if args.against:
+                old = _read_old(args.against)
+                check_against(old, new, today, args.accept_revisions)
+            report(old, new)
+            print('ok: %s passes every check (%d series, to %s)'
+                  % (args.check, len(new['series']), new['asOf']))
+            return 0
+        if args.against:
+            raise BuildError('--against is only for --check')
         if not args.out:
             raise BuildError('--out is needed')
         if args.fetch:
@@ -425,18 +798,15 @@ def main(argv=None):
         else:
             with open(args.xlsx, 'rb') as f:
                 raw = f.read()
-        new = build(raw)
+        new = build(raw, today)
         text = encode(new)
+        check_app_rules(text, today)
         old_text = None
         if os.path.exists(args.out):
-            with open(args.out, 'r', encoding='utf-8') as f:
-                old_text = f.read()
-            try:
-                old = json.loads(old_text)
-            except ValueError:
-                raise BuildError('the existing %s is not JSON; delete it by '
-                                 'hand if it should be replaced' % args.out)
-            check_against(old, new)
+            old_text = _read_text(args.out)
+            old = _read_old(args.out)
+            check_against(old, new, today, args.accept_revisions)
+        report(old, new)
         n = len(new['series'])
         if old_text == text:
             print('no change: %s is already up to date (%d series, to %s)'
@@ -454,6 +824,14 @@ def main(argv=None):
     except BuildError as e:
         print('ERROR: %s' % e, file=sys.stderr)
         print('Nothing was written.', file=sys.stderr)
+        if isinstance(new, dict) and isinstance(new.get('series'), dict):
+            try:
+                report(old, new, error=str(e))
+            except Exception:  # a broken file: the error above says enough
+                pass
+        else:
+            _summary(['', '**Refused:** %s. Nothing was published; the apps '
+                      'keep the last good prices.' % e])
         return 1
 
 

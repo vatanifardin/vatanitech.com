@@ -1,0 +1,10 @@
+# Once a month Dependabot looks for new versions of the GitHub Actions the
+# workflows use (they are pinned to a commit, see the "# v4" comments) and
+# opens a pull request for each one. Read it, then merge it or close it:
+# nothing changes by itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: monthly
