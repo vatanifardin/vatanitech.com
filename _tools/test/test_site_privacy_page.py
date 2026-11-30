@@ -55,7 +55,11 @@ class SitePrivacyPageTest(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="https://vatanitech.com{address}">', text)
             main = text[text.index('<main'):text.index('</main>')]
             self.assertRegex(main, r'<h1>[^<]+</h1>')
-            for word in ('GitHub Pages', 'Google Fonts', 'support@vatanitech.com',
+            # The fonts are served from this site since 30 November 2026, so
+            # the notice no longer names Google Fonts.
+            self.assertNotIn('Google Fonts', main, lang)
+            self.assertNotIn('fonts.g', main, lang)
+            for word in ('GitHub Pages', 'Firestore', 'support@vatanitech.com',
                          'href="%s/petrogram/privacy/"' % address[:-len('/privacy/')],
                          'GDPR', '2026'):
                 self.assertIn(word, main, (lang, word))
@@ -78,7 +82,7 @@ class SitePrivacyPageTest(unittest.TestCase):
         for path in WRITTEN:
             csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', read(path))
             hosts |= set(re.findall(r'https://([A-Za-z0-9.-]+)', csp.group(1)))
-        self.assertIn('fonts.googleapis.com', hosts)
+        self.assertEqual(hosts, {'firestore.googleapis.com'})
         for address in PRIVACY.values():
             text = read(COPY / address.strip('/') / 'index.html')
             main = text[text.index('<main'):text.index('</main>')]

@@ -183,7 +183,8 @@ other languages.
   (Arabic, Spanish, French and Chinese: their part of the English page).
 - `assets/`: `site.css` (all styles), `site.js` (the list of apps, scroll
   effects and the small animated feature tiles), `hero.js`, `land.js`
-  (globe points), images. Shared by all three languages. The pages link
+  (globe points), images, and the fonts (`fonts.css` and `fonts/`, see
+  "Fonts" below). Shared by all three languages. The pages link
   the style sheet and the scripts with a short fingerprint of what is in
   them (`site.css?v=1a2b3c4d`, `own()` in `_tools/build.py`), so that a
   browser never puts a new page together with an old copy it kept:
@@ -331,8 +332,8 @@ after `<meta charset>`, plus a Referrer-Policy (`csp()` and `page()` in
 `_tools/build.py`). Scripts run only from this site and from the page's
 own inline scripts, which the build names by their SHA-256; only
 `/certificate/` may send requests (connect-src) to another site
-(firestore.googleapis.com); every page also loads its fonts from Google
-Fonts (style-src, font-src). **Any new inline script, or any new outside
+(firestore.googleapis.com); fonts come only from this site (font-src
+'self', since 30 November 2026). **Any new inline script, or any new outside
 host (a font, a script, an image, a request), must be added in
 `page()`/`csp()`**, or the browser blocks it;
 `_tools/test/test_pages_have_csp.py` fails until it is.
@@ -344,7 +345,29 @@ footer and listed in the sitemap) is the privacy notice of the website
 itself. Its text is `_tools/site_privacy_texts.py`. Keep it in step with
 what the site loads: a new outside host gets a section there in all three
 languages and a new date (`_tools/test/test_site_privacy_page.py` checks
-that every host the pages may use is named). If the fonts are ever served
-from this site, delete only the section "Fonts (Google Fonts)" there (in
-all three languages), and in `csp()` remove `https://fonts.googleapis.com`
-and make `font-src 'self'`.
+that every host the pages may use is named).
+
+## Fonts
+
+The four fonts (Inter 400–700, Instrument Serif italic for English,
+Playfair Display italic for Azerbaijani and Russian, JetBrains Mono 500)
+are served from this site since 30 November 2026, so no visitor's browser
+contacts Google (a German court fined a site for sending visitors' IP
+addresses to Google Fonts). `assets/fonts.css` holds their `@font-face`
+rules, one per font and alphabet, with Google's `unicode-range`, so a
+browser downloads only the files a page needs; the `.woff2` files and each
+font's licence (SIL Open Font License, `OFL-*.txt`, which must stay next to
+the files) are in `assets/fonts/`. `fonts()` in `_tools/build.py` links the
+style sheet with its fingerprint, and `csp()` allows fonts only from here;
+`_tools/test/test_pages_have_csp.py` fails if a page names Google's font
+servers again or a font file or licence is missing.
+
+They were made once, on the Mac: Google's style sheet for the same fonts
+(`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Playfair+Display:ital@1&family=JetBrains+Mono:wght@500&display=swap`,
+asked with a current Chrome's User-Agent so that it answers with `.woff2`
+files), each file in it downloaded and renamed
+`<font>-<style>-<alphabet>.woff2`, its address in the rules changed to
+`/assets/fonts/...`, and the licences taken from
+`github.com/google/fonts` (`ofl/<font>/OFL.txt`). A new font or weight is
+added the same way; then rebuild. Do not link Google Fonts again: the
+website's privacy notice no longer names it.

@@ -6,9 +6,9 @@
 # It must say what the pages load from other places, so it changes with
 # page() and csp() in build.py: a new outside host (a font, a script, a
 # request) is named here too, and its date is changed. Each outside service
-# has a section of its own: when the fonts are served from this site one
-# day, only the section "Fonts (Google Fonts)" is deleted, in all three
-# languages. The sections have no numbers for the same reason.
+# has a section of its own, so one can be added or deleted alone (the
+# section "Fonts (Google Fonts)" was deleted on 30 November 2026, when the
+# fonts moved to this site). The sections have no numbers for that reason.
 #
 # Lines: "# " heading, "@ " date line, "## " section, "- " list item,
 # [text](address) a link (an address of this site gets the language's
@@ -27,19 +27,16 @@ for _k in ('sitepriv', 'sitepriv_title', 'sitepriv_desc'):
     assert len(TX[_k]) == len(LANGS) and all(TX[_k]), ('a text is missing in site_privacy_texts.py', _k)
 
 GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
-GOOGLE_PRIVACY = 'https://policies.google.com/privacy'
 
 SITE_PRIVACY = {
 'en': f'''# Website privacy
-@ Effective date: 29 November 2026
+@ Effective date: 30 November 2026
 @ Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 This notice is about this website, vatanitech.com. Each of our apps has its own privacy policy (see "The apps" below).
 ## What the website does not do
 The website sets no cookies and keeps nothing about you in your browser. It has no analytics, no advertising, no tracking and no forms, and it never asks you for personal data.
 ## Hosting (GitHub Pages)
 The website is hosted by GitHub Pages (GitHub, Inc.). When you open a page, your browser connects to GitHub's servers, which receive your IP address and the usual details of a request, such as the address of the page, the time and the type of your browser. GitHub logs the IP addresses of visitors for security; see the [GitHub General Privacy Statement]({GITHUB_PRIVACY}). We do not receive these logs.
-## Fonts (Google Fonts)
-The pages use fonts from Google Fonts: your browser loads them from Google's servers (fonts.googleapis.com and fonts.gstatic.com), so Google receives your IP address and the details your browser sends with each request, such as its type and language. Google handles them under its own [privacy policy]({GOOGLE_PRIVACY}).
 ## Certificate check
 The page /certificate/ shows a certificate of completion from the PetroGram app. Your browser reads that one certificate, by the number in the page's address, from the app's database at Google Firebase (Cloud Firestore, firestore.googleapis.com), so Google receives your IP address and that number. The page writes nothing. What a certificate holds and who can see it is explained in [PetroGram's privacy policy](/petrogram/privacy/) (section 6h).
 ## Email
@@ -54,15 +51,13 @@ We update this notice when the website changes what it loads. The date at the to
 ## Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {{MAIL}}''',
 'az': f'''# Saytın məxfiliyi
-@ Qüvvəyə minmə tarixi: 29 noyabr 2026
+@ Qüvvəyə minmə tarixi: 30 noyabr 2026
 @ Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 Bu bildiriş vatanitech.com saytının özü haqqındadır. Tətbiqlərimizin hər birinin öz məxfilik siyasəti var (aşağıda, “Tətbiqlər” bölməsinə baxın).
 ## Saytın etmədikləri
 Sayt kuki (cookie) faylları yazmır və brauzerinizdə sizin haqqınızda heç nə saxlamır. Saytda analitika, reklam, izləmə və forma yoxdur, sayt sizdən heç vaxt şəxsi məlumat istəmir.
 ## Hostinq (GitHub Pages)
 Sayt GitHub Pages-də (GitHub, Inc.) yerləşir. Səhifəni açanda brauzeriniz GitHub-ın serverlərinə qoşulur və onlar IP ünvanınızı və sorğunun adi məlumatlarını (səhifənin ünvanı, vaxt, brauzerinizin növü) alır. GitHub təhlükəsizlik üçün ziyarətçilərin IP ünvanlarını qeydə alır; [GitHub-ın ümumi məxfilik bəyanatına]({GITHUB_PRIVACY}) baxın. Bu qeydlər bizə verilmir.
-## Şriftlər (Google Fonts)
-Səhifələr Google Fonts şriftlərindən istifadə edir: brauzeriniz onları Google-un serverlərindən (fonts.googleapis.com və fonts.gstatic.com) yükləyir, buna görə Google IP ünvanınızı və brauzerinizin hər sorğu ilə göndərdiyi məlumatları (məsələn, onun növünü və dilini) alır. Google onları öz [məxfilik siyasətinə]({GOOGLE_PRIVACY}) uyğun emal edir.
 ## Sertifikatın yoxlanması
 /certificate/ səhifəsi PetroGram tətbiqinin bitirmə sertifikatını göstərir. Brauzeriniz həmin bir sertifikatı səhifə ünvanındakı nömrəyə görə tətbiqin Google Firebase (Cloud Firestore, firestore.googleapis.com) bazasından oxuyur, buna görə Google IP ünvanınızı və bu nömrəni alır. Səhifə heç nə yazmır. Sertifikatda nə olduğu və onu kimin görə bildiyi [PetroGram-ın məxfilik siyasətində](/petrogram/privacy/) (bölmə 6h) izah olunur.
 ## E-poçt
@@ -77,15 +72,13 @@ Sayt yüklədiklərini dəyişəndə bu bildirişi yeniləyirik. Yuxarıdakı ta
 ## Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {{MAIL}}''',
 'ru': f'''# Конфиденциальность сайта
-@ Дата вступления в силу: 29 ноября 2026 г.
+@ Дата вступления в силу: 30 ноября 2026 г.
 @ Vatani Tech (Fardin Vatani), Баку, Азербайджан
 Это уведомление касается самого сайта vatanitech.com. У каждого нашего приложения своя политика конфиденциальности (см. ниже раздел «Приложения»).
 ## Чего сайт не делает
 Сайт не устанавливает cookie и ничего не хранит о вас в браузере. На нём нет аналитики, рекламы, отслеживания и форм, и он никогда не просит у вас персональные данные.
 ## Хостинг (GitHub Pages)
 Сайт размещён на GitHub Pages (GitHub, Inc.). Когда вы открываете страницу, браузер подключается к серверам GitHub, и они получают ваш IP-адрес и обычные сведения о запросе: адрес страницы, время и тип браузера. GitHub в целях безопасности записывает IP-адреса посетителей; см. [общее заявление GitHub о конфиденциальности]({GITHUB_PRIVACY}). Эти записи нам не передаются.
-## Шрифты (Google Fonts)
-Страницы используют шрифты Google Fonts: браузер загружает их с серверов Google (fonts.googleapis.com и fonts.gstatic.com), поэтому Google получает ваш IP-адрес и сведения, которые браузер передаёт с каждым запросом, например свой тип и язык. Google обрабатывает их по своей [политике конфиденциальности]({GOOGLE_PRIVACY}).
 ## Проверка сертификата
 Страница /certificate/ показывает сертификат о прохождении из приложения PetroGram. Браузер читает этот один сертификат по номеру в адресе страницы из базы данных приложения в Google Firebase (Cloud Firestore, firestore.googleapis.com), поэтому Google получает ваш IP-адрес и этот номер. Страница ничего не записывает. Что содержит сертификат и кто может его видеть, объясняется в [политике конфиденциальности PetroGram](/petrogram/privacy/) (раздел 6h).
 ## Электронная почта

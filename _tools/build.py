@@ -90,12 +90,13 @@ MARK = ('<svg viewBox="0 0 120 100" aria-hidden="true">'
 
 
 def fonts():
-    # The italic accent font, Instrument Serif, has no Cyrillic letters and no
-    # Azerbaijani "ə", so those two languages use Playfair Display instead.
-    serif = 'Instrument+Serif:ital@1' if L == 'en' else 'Playfair+Display:ital@1'
-    return ('<link rel="preconnect" href="https://fonts.googleapis.com">'
-            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            f'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family={serif}&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">')
+    # The fonts are served from this site (assets/fonts.css and
+    # assets/fonts/, since 30 November 2026), so no visitor's browser
+    # contacts Google. One style sheet for every language: a browser
+    # downloads only the font files a page uses. (The italic accent font,
+    # Instrument Serif, has no Cyrillic letters and no Azerbaijani "ə", so
+    # site.css gives those two languages Playfair Display instead.)
+    return f'<link href="{own("/assets/fonts.css")}" rel="stylesheet">'
 
 
 def ico(body):
@@ -150,8 +151,8 @@ def csp(inline, connect):
     tells other sites (Referrer-Policy). Scripts run only from this site and
     from the page's own inline scripts, each named by the SHA-256 of its exact
     text ([inline]): any other inline script, such as one smuggled into a
-    text, does not run. Styles from here, from Google Fonts and from the
-    pages' style="..." attributes; fonts from Google Fonts; images from here
+    text, does not run. Styles from here and from the pages' style="..."
+    attributes; fonts only from here (assets/fonts/); images from here
     and data: (site.css draws one); requests only to [connect]; no <base>,
     forms or plugins. A new inline script or another outside host must be
     added here (README.md), and /privacy/ must say what the site loads."""
@@ -159,8 +160,8 @@ def csp(inline, connect):
     hashes = ''.join(" 'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode('ascii')
                      for s in inline)
     rules = (f"default-src 'self'; script-src 'self'{hashes}; "
-             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-             "font-src https://fonts.gstatic.com; img-src 'self' data:; "
+             "style-src 'self' 'unsafe-inline'; "
+             "font-src 'self'; img-src 'self' data:; "
              f"connect-src {connect}; base-uri 'none'; form-action 'none'; object-src 'none'")
     return (f'<meta http-equiv="Content-Security-Policy" content="{rules}">\n'
             '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
@@ -216,7 +217,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
     first = f'<script>{inline[-1]}</script>'
     # Only the certificate page sends requests (connect-src) to another site:
     # the record, from the app's database (assets/certificate.js). Fonts come
-    # from Google Fonts on every page (csp()).
+    # from this site (fonts(), csp()).
     connect = 'https://firestore.googleapis.com' if path == '/certificate/' else "'none'"
     return f'''<!doctype html>
 <html lang="{L}">

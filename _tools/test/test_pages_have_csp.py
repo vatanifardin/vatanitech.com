@@ -180,10 +180,39 @@ class PagesHaveCspTest(unittest.TestCase):
         self.assertEqual(sum(1 for p in WRITTEN if is_certificate(p)), 3)
 
     def test_the_style_sheet_loads_nothing_from_outside(self):
-        css = (COPY / 'assets/site.css').read_text(encoding='utf-8')
-        self.assertNotIn('@import', css)
-        for url in re.findall(r'url\(\s*["\']?([^"\')]+)', css):
-            self.assertTrue(url.startswith(('data:', '#', '/')) or origin(url) is None, url)
+        for name in ('site.css', 'fonts.css'):
+            css = (COPY / 'assets' / name).read_text(encoding='utf-8')
+            self.assertNotIn('@import', css)
+            for url in re.findall(r'url\(\s*["\']?([^"\')]+)', css):
+                self.assertTrue(url.startswith(('data:', '#', '/')) or origin(url) is None, (name, url))
+
+    def test_fonts_come_only_from_this_site(self):
+        # Since 30 November 2026 no page lets a visitor's browser contact
+        # Google for fonts (README.md, "Fonts"): every page links the site's
+        # own font style sheet, and its policy allows fonts only from here.
+        for path in WRITTEN:
+            text = path.read_text(encoding='utf-8')
+            for host in ('fonts.googleapis.com', 'fonts.gstatic.com'):
+                self.assertNotIn(host, text, path)
+            rules = policy(next(e[1] for e in Page(text).events if e[0] == 'csp'))
+            self.assertEqual(rules['font-src'], ["'self'"], path)
+            self.assertEqual(rules['style-src'], ["'self'", "'unsafe-inline'"], path)
+            self.assertRegex(text, r'<link href="/assets/fonts\.css\?v=[0-9a-f]{8}" rel="stylesheet">', path)
+
+    def test_every_font_file_is_here_with_its_licence(self):
+        css = (COPY / 'assets/fonts.css').read_text(encoding='utf-8')
+        site = (COPY / 'assets/site.css').read_text(encoding='utf-8')
+        urls = re.findall(r'url\(([^)]+)\)', css)
+        self.assertGreaterEqual(len(urls), 4)
+        for url in urls:
+            self.assertRegex(url, r'^/assets/fonts/[a-z0-9-]+\.woff2$')
+            self.assertEqual((COPY / url.lstrip('/')).read_bytes()[:4], b'wOF2', url)
+        # Every font site.css asks for has its files and its licence here.
+        for family in ('Inter', 'Instrument Serif', 'Playfair Display', 'JetBrains Mono'):
+            self.assertIn(f'"{family}"', site)
+            self.assertIn(f"font-family: '{family}'", css)
+            licence = COPY / 'assets/fonts' / f"OFL-{family.replace(' ', '-')}.txt"
+            self.assertIn('SIL OPEN FONT LICENSE', licence.read_text(encoding='utf-8'), family)
 
 
 if __name__ == '__main__':
