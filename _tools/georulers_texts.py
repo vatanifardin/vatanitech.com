@@ -168,6 +168,38 @@ GEO_TERMS = {
 }
 assert list(GEO_TERMS) == list(DOC_LANGS), 'georulers_texts.py: one list of terms changes per language, in the order of DOC_LANGS'
 
+# PetroGram's terms changed on 1 December 2026 (section 4: no tolerance for
+# offensive names, reports reviewed within 24 hours; asked by Apple). OreGram's
+# app has not changed, so its page keeps the old section 4 (GEO_TM_4) and its
+# own date. When OreGram's app takes the new section 4, delete these.
+PETRO_TERMS_DATE = {
+    'en': '1 December 2026',
+    'az': '1 dekabr 2026',
+    'ru': '1 декабря 2026 г.',
+    'ar': '1 ديسمبر 2026',
+    'es': '1 de diciembre de 2026',
+    'fr': '1er décembre 2026',
+    'zh': '2026 年 12 月 1 日',
+}
+PETRO_TM_4 = {
+    'en': 'The account and the scoreboard are optional. Choose a respectful name. There is no tolerance for offensive or abusive names: anyone can report them, we review reports within 24 hours, remove the name and can take the person off the scoreboard. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
+    'az': 'Hesab və reytinq cədvəli istəyə bağlıdır. Hörmətli ad seçin. Təhqiredici və ya kobud adlara yol verilmir: hər kəs onlar barədə şikayət edə bilər, şikayətləri 24 saat ərzində yoxlayırıq, adı silirik və şəxsi reytinqdən çıxara bilərik. Mavi təsdiq nişanı yalnız şirkət e-poçt ünvanının təsdiq edildiyini göstərir, vəzifəni və ya ixtisası deyil. Hesabınızı istənilən vaxt tətbiqdə silə bilərsiniz.',
+    'ru': 'Аккаунт и таблица лидеров необязательны. Выберите уважительное имя. Оскорбительные и грубые имена недопустимы: на них может пожаловаться любой, мы проверяем жалобы в течение 24 часов, удаляем имя и можем исключить автора из рейтинга. Синяя галочка лишь показывает, что корпоративный адрес почты подтверждён, а не должность или квалификацию. Вы можете удалить аккаунт в приложении в любой момент.',
+    'ar': 'الحساب ولوحة المتصدرين اختياريان. اختر اسمًا لائقًا. لا تسامح مع الأسماء المسيئة أو البذيئة: يمكن لأي شخص الإبلاغ عنها، ونراجع البلاغات خلال 24 ساعة، ونحذف الاسم ويمكننا إزالة صاحبه من لوحة المتصدرين. علامة التوثيق الزرقاء تعني فقط أن عنوان بريد الشركة قد تم تأكيده، وليست دليلًا على وظيفة أو مؤهل. يمكنك حذف حسابك في أي وقت من داخل التطبيق.',
+    'es': 'La cuenta y la clasificación son opcionales. Elige un nombre respetuoso. No se tolera ningún nombre ofensivo o abusivo: cualquiera puede denunciarlo, revisamos las denuncias en 24 horas, eliminamos el nombre y podemos retirar a la persona de la clasificación. La insignia azul solo indica que se confirmó un correo de empresa, no un puesto ni una cualificación. Puedes eliminar tu cuenta en cualquier momento desde la app.',
+    'fr': 'Le compte et le classement sont facultatifs. Choisissez un nom respectueux. Aucun nom offensant ou injurieux n’est toléré : chacun peut le signaler, nous examinons les signalements sous 24 heures, supprimons le nom et pouvons retirer la personne du classement. Le badge bleu indique seulement qu’une adresse e-mail d’entreprise a été confirmée, pas un poste ni une qualification. Vous pouvez supprimer votre compte à tout moment dans l’app.',
+    'zh': '账号和排行榜都是可选的。请选择一个得体的名字。我们对冒犯性或侮辱性的名字零容忍：任何人都可以举报，我们会在 24 小时内处理举报、删除该名字，并可将该用户移出排行榜。蓝色认证标记只表示公司邮箱已验证，不代表职位或资质。你可以随时在应用中删除账号。',
+}
+GEO_TM_4 = {
+    'en': 'The account and the scoreboard are optional. Choose a respectful name; offensive names can be reported and removed. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
+    'az': 'Hesab və reytinq cədvəli istəyə bağlıdır. Hörmətli ad seçin; təhqiredici adlar barədə şikayət edilə və onlar silinə bilər. Mavi təsdiq nişanı yalnız şirkət e-poçt ünvanının təsdiq edildiyini göstərir, vəzifəni və ya ixtisası deyil. Hesabınızı istənilən vaxt tətbiqdə silə bilərsiniz.',
+    'ru': 'Аккаунт и таблица лидеров необязательны. Выберите уважительное имя: на оскорбительные имена можно пожаловаться, и они будут удалены. Синяя галочка лишь показывает, что корпоративный адрес почты подтверждён, а не должность или квалификацию. Вы можете удалить аккаунт в приложении в любой момент.',
+    'ar': 'الحساب ولوحة المتصدرين اختياريان. اختر اسمًا لائقًا؛ إذ يمكن الإبلاغ عن الأسماء المسيئة وحذفها. علامة التوثيق الزرقاء تعني فقط أن عنوان بريد الشركة قد تم تأكيده، وليست دليلًا على وظيفة أو مؤهل. يمكنك حذف حسابك في أي وقت من داخل التطبيق.',
+    'es': 'La cuenta y la clasificación son opcionales. Elige un nombre respetuoso; los nombres ofensivos pueden denunciarse y eliminarse. La insignia azul solo indica que se confirmó un correo de empresa, no un puesto ni una cualificación. Puedes eliminar tu cuenta en cualquier momento desde la app.',
+    'fr': 'Le compte et le classement sont facultatifs. Choisissez un nom respectueux ; les noms offensants peuvent être signalés et supprimés. Le badge bleu indique seulement qu’une adresse e-mail d’entreprise a été confirmée, pas un poste ni une qualification. Vous pouvez supprimer votre compte à tout moment dans l’app.',
+    'zh': '账号和排行榜都是可选的。请选择一个得体的名字；冒犯性的名字可被举报并删除。蓝色认证标记只表示公司邮箱已验证，不代表职位或资质。你可以随时在应用中删除账号。',
+}
+
 GEO_TERMS_DAY = 25   # November 2026: the date of the app's terms of use
 for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('az', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
@@ -176,7 +208,10 @@ for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('es', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('fr', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('zh', ('（API、ISO、IWCF…）', '（ISO、JORC、NI 43-101…）'))]:
-    # section 1: the standards; the date (PetroGram's terms are of 20 November)
-    GEO_TERMS[_l] += [_std, (GEO_DATE[_l].format(20), GEO_DATE[_l].format(GEO_TERMS_DAY))]
+    # section 1: the standards; the date (PetroGram's terms are of 1 December,
+    # PETRO_TERMS_DATE; OreGram's stay of 25 November)
+    GEO_TERMS[_l] += [_std, (PETRO_TERMS_DATE[_l], GEO_DATE[_l].format(GEO_TERMS_DAY))]
+    # section 4: OreGram's app keeps the wording PetroGram had until 1 December
+    GEO_TERMS[_l].append((PETRO_TM_4[_l], GEO_TM_4[_l]))
 # The app writes "company’s" with a curly apostrophe.
 GEO_TERMS['en'].append(("your company's procedures", 'your company’s procedures'))
