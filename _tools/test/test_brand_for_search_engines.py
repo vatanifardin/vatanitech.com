@@ -87,7 +87,7 @@ class BrandForSearchEnginesTest(unittest.TestCase):
             org, site = nodes['Organization'], nodes['WebSite']
             self.assertEqual(org['name'], 'Vatani Tech')
             self.assertEqual(org['url'], 'https://vatanitech.com/')
-            self.assertEqual(org['email'], 'fardin@vatanitech.com')
+            self.assertEqual(org['email'], 'support@vatanitech.com')
             self.assertEqual(org['founder'], {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': [
                 'https://www.linkedin.com/in/fardin-vatani', 'https://github.com/vatanifardin']})
             self.assertEqual(org['address'], {'@type': 'PostalAddress', 'addressCountry': 'AZ'})

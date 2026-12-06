@@ -189,7 +189,7 @@ def brand_data():
         'url': f'{SITE}/',
         'logo': {'@type': 'ImageObject', 'url': f'{SITE}/assets/img/icon-512.png', 'width': 512, 'height': 512},
         'image': f'{SITE}/assets/img/icon-512.png',
-        'email': 'fardin@vatanitech.com',
+        'email': 'support@vatanitech.com',   # the address the pages show (owner, 6 December 2026)
         'founder': {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': FOUNDER_SAME_AS},
         # The country only (owner, 6 December 2026): the pages say Baku, and
         # the company is to be registered in Ganja.
