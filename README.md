@@ -116,10 +116,13 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   Before, the page read the record straight from the app's database (the
   Firestore REST API); that stopped because App Check, which PetroGram's
   database will require, blocks browsers. The page shows the name,
-  result, date and number. The holder puts the record online, so the page
-  says that it was put online by its holder and that Vatani Tech does
-  not check the result (rows `cert_valid` and `cert_about_1`;
-  since 29 November 2026 it no longer says "in our records"). The
+  result, date and number. Since PetroGram's security release the
+  certificate exam is taken online in the app and marked by PetroGram's
+  server (not on the phone), and the server issues the number and its
+  date; the page says so and that it shows what the server holds for that
+  number (rows `cert_valid` and `cert_about_1`, December 2026; until
+  then they said the holder put the record online and Vatani Tech did not
+  check the result, and before 29 November 2026 "in our records"). The
   function's answer has no time of the last change, so the card has no
   "Last updated" row since December 2026 (rows `cert_updated` and
   `cert_closed` went with the database read). Dates are the UTC

@@ -7,8 +7,9 @@
 // certificate and nothing else: 200 {app, cert, name, percent, issued},
 // 404 for no such number, 400 for a malformed one, 429 when one address
 // asks too often.
-// The record is put online by its holder: this page shows what it holds,
-// it does not check the exam (see the texts cert_valid and cert_about_1).
+// The exam is marked by PetroGram's server, which issues the number and its
+// date: this page shows what the server holds for that number (see the
+// texts cert_valid and cert_about_1).
 (function () {
   'use strict';
   var APPS = {

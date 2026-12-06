@@ -183,28 +183,36 @@ class CertificatePage(unittest.TestCase):
             self.assertNotIn('data-closed', main.attrs)
             self.assertNotIn('firestore', html.lower())
 
-    def test_the_page_does_not_say_that_the_exam_was_checked(self):
-        old = {'en': ('in our records', 'The holder passed'),
-               'az': ('qeydlərimizdə', 'nəticə ilə verib'),
-               'ru': ('в наших записях', 'Владелец сдал')}
+    def test_the_page_says_the_server_marks_the_exam_and_issues_the_certificate(self):
+        # Since December 2026 the certificate exam is taken online in the app
+        # and marked by PetroGram's server, which gives the number and date;
+        # the page shows what the server holds. The old wording (the result
+        # recorded on the phone, not checked, put online by its holder, and
+        # before 29 November 2026 "in our records") is gone in every language.
+        old = {'en': ('in our records', 'The holder passed', "on the holder's phone",
+                      'does not check the result', 'put online by its holder'),
+               'az': ('qeydlərimizdə', 'nəticə ilə verib', 'telefonunda qeyd edir',
+                      'nəticəni yoxlamır', 'onlayn yerləşdirib'),
+               'ru': ('в наших записях', 'Владелец сдал', 'на его телефоне',
+                      'не проверяет результат', 'размещён онлайн его владельцем')}
+        new = {'en': ('server', 'marked by', 'not on the phone', 'online'),
+               'az': ('server', 'qiymətləndirilir', 'telefonda deyil', 'onlayn'),
+               'ru': ('сервер', 'проверяется', 'а не на телефоне', 'онлайн')}
         for i, html, _, main in self.each():
+            lang = LANGS[i]
             ok = self.state(main, 'ok')
-            self.assertEqual(ok.one('cert-valid').text().replace('✓', '').strip(), self.tx['cert_valid'][i])
-            self.assertEqual(ok.find(tag='li')[0].text(), plain(self.tx['cert_about_1'][i]))
-            for phrase in old[LANGS[i]]:
-                self.assertFalse(phrase in html, phrase)
-
-    def test_the_line_under_the_title_says_only_who_put_it_online(self):
-        # The page shows what the record holds and no more: since 29 November
-        # 2026 this line no longer says "from the app" (row cert_valid).
-        said = {'en': ('by its holder', 'from the app'),
-                'az': ('sahibi', 'tətbiqdən'),
-                'ru': ('его владельцем', 'через приложение')}
-        for i, _, _, main in self.each():
-            line = self.state(main, 'ok').one('cert-valid').text()
-            holder, old = said[LANGS[i]]
-            self.assertIn(holder, line)
-            self.assertNotIn(old, line)
+            valid = ok.one('cert-valid').text().replace('✓', '').strip()
+            about = ok.find(tag='li')[0].text()
+            self.assertEqual(valid, self.tx['cert_valid'][i])
+            self.assertEqual(about, plain(self.tx['cert_about_1'][i]))
+            self.assertIn(new[lang][0], valid.lower(), lang)
+            for phrase in new[lang]:
+                self.assertIn(phrase, about, (lang, phrase))
+            # The exam itself is unchanged: timed, 40 questions, pass mark 80%.
+            for fact in ('40', '80%'):
+                self.assertIn(fact, about, (lang, fact))
+            for phrase in old[lang]:
+                self.assertNotIn(phrase, html, (lang, phrase))
 
     def test_the_page_stays_out_of_search_engines(self):
         for _, html, _, _ in self.each():
