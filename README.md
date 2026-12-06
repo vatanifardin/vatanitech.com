@@ -268,7 +268,7 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   Never edit `prices.json` by hand, and do not move it: each app has its
   address built in.
 
-The build reads a few privacy texts (sections 6b to 6h of each policy; 6h, the certificate, only where the app has it) from
+The build reads a few privacy texts (sections 6b to 6i of each policy; 6h, the certificate, only where the app has it; 6i, camera, photos and Pro data on the phone, only in PetroGram: the build takes it since 6 December 2026, and the pages get it when they are built with PetroGram's docs that have it, after its branch with the Pro tools is merged; owner, 6 December 2026) from
 two app folders: PetroGram (`~/Developer/petrogram` on the Mac,
 `~/petrogram` on the PC) and OreGram (`~/Developer/oregram`,
 `~/oregram`), from `docs/ACCOUNT_SETUP.md` part 3 and
@@ -356,6 +356,10 @@ Tests (Python 3 only, no network, from this folder):
   the same way: the JSON-LD of the home pages, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the
   sitemap's days.
+- `python3 -I -B _tools/test/test_petrogram_section_6i.py` builds it the
+  same way, with a copy of PetroGram's docs that has a section 6i in every
+  language: 6i comes right after 6h in PetroGram's policy (6ط in Arabic),
+  and an eighth section stops the build.
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`
   (about two minutes; `certificate_page.test.mjs` runs with Node.js, see

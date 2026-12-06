@@ -26,6 +26,13 @@
 # scoreboard. The date of the policy (PRIV_DAY). Sections 6b to 6h come from
 # the app folders as before (the certificate number now comes from a random
 # key kept with the account, 6h).
+# 6 December 2026: PetroGram's docs/PRIVACY_ADDITIONS.md has a section 6i
+# (camera, photos and Pro data, kept on the phone) and a longer 6f (Pro data
+# is never synced) on its feature/security-server branch; build.py takes up
+# to seven sections from 6c on. The pages here keep master's text until that
+# branch is merged and the site is built again (owner). Nothing
+# here changed: 6i sends nothing, so the summary and sections 3, 8 and 10
+# stay as they are.
 
 CONTACT =('<p>Fardin Vatani<br>', '<p>Vatani Tech (Fardin Vatani)<br>')
 

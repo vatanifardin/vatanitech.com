@@ -1318,8 +1318,12 @@ def blocks_6c(app, heading):
     chunk = md[i:j if j > 0 else None]
     out = [f'<h2>{section_number(m.group(1), app)}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
            for m in re.finditer(r'\*\*(6\S+?)\s(.+?)[.。]\*\*\s(.+)', chunk)]
-    # 6c to 6g, and 6h (the certificate) in the apps that have it.
-    assert len(out) in (5, 6), (heading, len(out))
+    # 6c to 6g, 6h (the certificate) in the apps that have it, and 6i
+    # (camera, photos and Pro data on the phone) in PetroGram since
+    # 6 December 2026.
+    if not 5 <= len(out) <= 7:
+        raise SystemExit(f'build stopped: {len(out)} sections from 6c on under "{heading}" in the docs of {app} '
+                         '(5 to 7 expected, 6c to 6i); correct the docs, or teach blocks_6c the new section')
     return '\n\n  '.join(out)
 
 
