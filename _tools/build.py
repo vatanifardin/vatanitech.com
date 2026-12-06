@@ -167,6 +167,47 @@ def csp(inline, connect):
             '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
 
 
+# Who the studio is, for search engines (schema.org JSON-LD on the home page
+# of every language, brand_data()): so that Google knows "Vatani Tech" as a
+# name and stops changing it to "Watani Tech" (6 December 2026). The logo is
+# the square icon of branding/vatani-tech (icon-512.png, also og:image). The
+# founder's own profiles are the founder's sameAs, not the studio's.
+BRAND = 'Vatani Tech'
+ORG_SAME_AS = []   # the studio's own profiles (the LinkedIn company page: asked of the owner)
+FOUNDER_SAME_AS = ['https://www.linkedin.com/in/fardin-vatani', 'https://github.com/vatanifardin']
+
+
+def brand_data():
+    """The text of the home page's <script type="application/ld+json">: the
+    studio (Organization) and the website (WebSite). "</" is written "<\\/",
+    so that no text can end the script early."""
+    org = {
+        '@type': 'Organization',
+        '@id': f'{SITE}/#organization',
+        'name': BRAND,
+        'alternateName': 'VataniTech',
+        'url': f'{SITE}/',
+        'logo': {'@type': 'ImageObject', 'url': f'{SITE}/assets/img/icon-512.png', 'width': 512, 'height': 512},
+        'image': f'{SITE}/assets/img/icon-512.png',
+        'email': 'fardin@vatanitech.com',
+        'founder': {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': FOUNDER_SAME_AS},
+        'address': {'@type': 'PostalAddress', 'addressLocality': 'Ganja', 'addressCountry': 'AZ'},
+    }
+    if ORG_SAME_AS:
+        org['sameAs'] = ORG_SAME_AS
+    site = {
+        '@type': 'WebSite',
+        '@id': f'{SITE}/#website',
+        'name': BRAND,
+        'alternateName': 'VataniTech',
+        'url': f'{SITE}/',
+        'inLanguage': list(LANGS),
+        'publisher': {'@id': f'{SITE}/#organization'},
+    }
+    text = json.dumps({'@context': 'https://schema.org', '@graph': [org, site]}, ensure_ascii=False, separators=(',', ':'))
+    return text.replace('</', '<\\/')
+
+
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
@@ -189,6 +230,11 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
                + ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PRE[l]}{path}">\n' for l in LANGS)
                + f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n')
         switch = lang_links(path)
+        if path == '/':   # the home page says who the studio is (brand_data())
+            # Not run by the browser (a data block), but named in the policy
+            # all the same, as every inline script of the site is.
+            inline.append(brand_data())
+            seo += f'<script type="application/ld+json">{inline[-1]}</script>\n'
     else:       # the "not found" page: its language menu leads to the home pages
         seo = '<meta name="robots" content="noindex">\n'
         switch = lang_links('/')
@@ -232,6 +278,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#04060c">
+<meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://vatanitech.com/assets/img/icon-512.png">
@@ -802,7 +849,7 @@ def home():
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t('hero_pill')}</span>
-      <h1 class="rv" style="--d:.08s">{t('hero_h1')}</h1>
+      <h1 class="rv" style="--d:.08s">{t('hero_h1')} <span class="h1-name" lang="en"><b>Vatani</b> <span>Tech</span></span></h1>
       <p class="lead rv" style="--d:.16s">{t('hero_lead')}</p>
       <div class="actions rv" style="--d:.24s">
         <a class="btn solid" href="#apps">{t('hero_cta1')} <span class="arr">→</span></a>
@@ -1509,8 +1556,58 @@ for L in LANGS:
 PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
+
+
+# When each page of the sitemap last changed (<lastmod>, 6 December 2026).
+# LASTMOD keeps, for every address, a fingerprint of what a reader of the
+# page sees (content_of()) and the day it last changed. A build that finds
+# another fingerprint gives that page today's date; a page as before keeps
+# its day, so building again changes nothing. Changes a reader does not see
+# (the <head>: the policy, og: tags, structured data; or the fingerprint of
+# a new site.css) do not count. The first days came from the git history
+# (the last commit that changed what a reader sees). Never edit it by hand.
+LASTMOD = T / 'lastmod.json'
+
+
+def content_of(text):
+    """What a reader of a built page sees: its title, its description and its
+    <body>, without the fingerprints of the site's own files ("?v=1a2b3c4d",
+    own()). Its SHA-1."""
+    title = re.search(r'<title>(.*?)</title>', text, re.S)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', text)
+    body = text[text.find('<body'):]
+    seen = '\n'.join([title.group(1) if title else '', desc.group(1) if desc else '',
+                      re.sub(r'\?v=[0-9a-f]{8}', '', body)])
+    return hashlib.sha1(seen.encode('utf-8')).hexdigest()
+
+
+def last_changed():
+    """{address: day} for every page of the sitemap, and LASTMOD brought up to date."""
+    import datetime
+    today = datetime.date.today().isoformat()
+    try:
+        known = json.loads(rd(LASTMOD))
+    except (OSError, ValueError):
+        known = {}   # no file or a damaged one: every page counts as changed today
+    days, keep = {}, {}
+    for p in PATHS:
+        for l in LANGS:
+            addr = PRE[l] + p
+            seen = content_of(rd(OUT / addr.strip('/') / 'index.html'))
+            old = known.get(addr)
+            ok = isinstance(old, list) and len(old) == 2 and old[0] == seen and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(old[1]))
+            # a day after today (the computer's clock was ahead) never stays
+            keep[addr] = [seen, min(old[1], today) if ok else today]
+            days[addr] = keep[addr][1]
+    text = json.dumps(keep, indent=1, sort_keys=True) + '\n'
+    if not LASTMOD.exists() or rd(LASTMOD) != text:
+        wr(LASTMOD, text)
+    return days
+
+
+DAYS = last_changed()
 rows = ''.join(
-    f'  <url><loc>{SITE}{PRE[l]}{p}</loc>'
+    f'  <url><loc>{SITE}{PRE[l]}{p}</loc><lastmod>{DAYS[PRE[l] + p]}</lastmod>'
     + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE}{PRE[x]}{p}"/>' for x in LANGS)
     + '</url>\n' for p in PATHS for l in LANGS)
 wr(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'

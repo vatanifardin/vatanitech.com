@@ -228,6 +228,19 @@ other languages.
     (`lib/strings_services.dart` and `lib/zh/zh_services.dart` in the
     OreGram repository): change them together.
   - `python3 -I _tools/make_land.py` rebuilds the globe and map dots.
+  - Search engines (6 December 2026, so that Google knows "Vatani Tech" as
+    a name instead of changing it to "Watani Tech"): the home page of each
+    language carries schema.org JSON-LD for the studio (Organization) and the
+    site (WebSite), `brand_data()` in `_tools/build.py` (the logo is
+    `assets/img/icon-512.png`; the studio's own profiles go in
+    `ORG_SAME_AS`, the founder's in `FOUNDER_SAME_AS`); every page names the
+    site in `og:site_name`; the home page's heading ends with the name
+    "Vatani Tech".
+  - `sitemap.xml` gives every address a `<lastmod>`: the day what a reader
+    sees on the page (title, description, body) last changed. The build
+    keeps a fingerprint and day per address in `_tools/lastmod.json`
+    (commit it with the pages; never edit it by hand). A change only to the
+    `<head>` or to `site.css` does not move the day.
 - `CNAME`: the custom domain for GitHub Pages. **Never delete or change
   `CNAME`, switch Pages off, or delete, rename or make private this
   repository while the domain's DNS records still point at GitHub:
@@ -337,6 +350,10 @@ Tests (Python 3 only, no network, from this folder):
 - `python3 -I -B _tools/test/test_petro_rulers_left_the_site.py` builds
   it the same way: no Petro-Rulers on the home page, PetroGram App 01, the
   numbers band, and Petro-Rulers' old addresses (see `petro-rulers/` above).
+- `python3 -I -B _tools/test/test_brand_for_search_engines.py` builds it
+  the same way: the JSON-LD of the home pages, `og:site_name` on every page,
+  the name in the home page's heading, the links to PetroGram's page and the
+  sitemap's days.
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`
   (about two minutes; `certificate_page.test.mjs` runs with Node.js, see
