@@ -19,6 +19,9 @@ import unittest
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}        # the site's languages
 DOC_LANGS = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
+# The apps whose pages are removed before the build (see setUpModule).
+# Petro-Rulers left the site on 6 December 2026: its old addresses are now
+# pages that lead to PetroGram's (test_petro_rulers_left_the_site.py).
 APPS = ('petrogram', 'petro-rulers', 'geo-rulers', 'oregram', 'marinegram', 'quran-guardians')
 TMP = OUT = None
 
@@ -51,7 +54,7 @@ def tearDownModule():
 
 
 def page(path, l='en', root=None):
-    """The page at the address path ('petro-rulers/privacy'), in language l,
+    """The page at the address path ('geo-rulers/privacy'), in language l,
     as built here (or as it is in the folder root)."""
     with open(os.path.join(root or OUT, PRE[l] + path, 'index.html'), encoding='utf-8') as f:
         return f.read()
@@ -77,13 +80,11 @@ class Case(unittest.TestCase):
 
 
 class SevenLanguages(Case):
-    """Petro-Rulers and Geo-Rulers have their policy and terms in the
-    languages of the apps: all of them on the English page, Arabic from right
+    """Geo-Rulers has its policy and terms in the languages of the app: all of them on the English page, Arabic from right
     to left, and a menu that leads to each one."""
 
     def test_english_page_has_every_language(self):
-        for path in ('petro-rulers/privacy', 'petro-rulers/terms', 'geo-rulers/privacy',
-                     'geo-rulers/terms', 'geo-rulers/delete-account'):
+        for path in ('geo-rulers/privacy', 'geo-rulers/terms', 'geo-rulers/delete-account'):
             secs = sections(main(page(path)))
             self.assertEqual(list(secs), DOC_LANGS, path)
             self.assertEqual(secs['ar'][0], '<section id="ar" lang="ar" dir="rtl">', path)
@@ -92,50 +93,20 @@ class SevenLanguages(Case):
             self.has(nav, [f'href="#{l}"' for l in DOC_LANGS], path)
 
     def test_azerbaijani_and_russian_pages_link_the_others(self):
-        for path in ('petro-rulers/privacy', 'geo-rulers/terms', 'geo-rulers/delete-account'):
+        for path in ('geo-rulers/privacy', 'geo-rulers/terms', 'geo-rulers/delete-account'):
             for l in ('az', 'ru'):
                 html = page(path, l)
                 self.assertEqual(list(sections(main(html))), [l], (path, l))
                 self.has(html, [f'href="/{path}/#{x}"' for x in ('ar', 'es', 'fr', 'zh')], (path, l))
 
     def test_policy_description_counts_the_languages(self):
-        for path in ('petro-rulers/privacy', 'geo-rulers/privacy'):
+        for path in ('geo-rulers/privacy',):
             self.has(re.search(r'<meta name="description"[^>]*>', page(path)).group(0), ['in seven languages'], path)
 
 
-class PetroRulersPolicy(Case):
-    """The policy says what the Petro-Rulers app really keeps and sends."""
-
-    def test_no_update_check_and_no_firebase(self):
-        for l in PRE:
-            self.lacks(main(page('petro-rulers/privacy', l)),
-                       ('Remote Config', 'Firebase', 'cannot be turned off', 'söndürmək olmur', 'нельзя отключить'), l)
-
-    def test_names_what_is_kept_and_sent(self):
-        words = {
-            'en': ('ruler calibration', 'at most 20', 'deletes it', 'device maker and model',
-                   'nothing is sent to PostHog before that'),
-            'az': ('kalibrləməsi', 'ən çoxu 20', 'sonra onu silir', 'cihazın istehsalçısı və modeli',
-                   'PostHog-a heç nə göndərilmir'),
-            'ru': ('калибровку линейки', 'не больше 20', 'затем удаляет её', 'производителя и модель устройства',
-                   'в PostHog ничего не отправляется'),
-        }
-        for l, want in words.items():
-            self.has(main(page('petro-rulers/privacy', l)), want + ('Vatani Tech (Fardin Vatani)',), l)
-
-    def test_terms_have_the_apps_date(self):
-        dates = {'en': '27 November 2026', 'az': '27 noyabr 2026', 'ru': '27 ноября 2026 г.',
-                 'ar': '27 نوفمبر 2026', 'es': '27 de noviembre de 2026', 'fr': '27 novembre 2026',
-                 'zh': '2026 年 11 月 27 日'}
-        for l in PRE:
-            self.has(main(page('petro-rulers/terms', l)), [dates[l]], l)
-        for l, (_, text) in sections(main(page('petro-rulers/terms'))).items():
-            self.has(re.search(r'<p class="meta">(.*?)</p>', text, re.S).group(1), [dates[l]], l)
-
-
 class MessagesKeptOnThePhone(Case):
-    """Section 2 of the Petro-Rulers and Geo-Rulers policies says what the
-    apps keep of a message to us (lib/direct_message.dart of both apps): the
+    """Section 2 of the Geo-Rulers policy says what the app keeps of a
+    message to us (lib/direct_message.dart of the app): the
     draft of the message being written, and at most 20 waiting messages, the
     oldest deleted first, with no time limit (the phone's clock may be
     wrong). Geo-Rulers' delete page names the draft too."""
@@ -158,7 +129,7 @@ class MessagesKeptOnThePhone(Case):
         self.lacks(text, [self.DAYS[l]], where)
 
     def test_policies_name_the_draft_and_no_time_limit(self):
-        for app in ('petro-rulers', 'geo-rulers'):
+        for app in ('geo-rulers',):
             secs = sections(main(page(f'{app}/privacy')))
             self.assertEqual(list(secs), DOC_LANGS, app)
             for l, (_, text) in secs.items():
