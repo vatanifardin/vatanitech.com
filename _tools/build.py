@@ -173,7 +173,7 @@ def csp(inline, connect):
 # the square icon of branding/vatani-tech (icon-512.png, also og:image). The
 # founder's own profiles are the founder's sameAs, not the studio's.
 BRAND = 'Vatani Tech'
-ORG_SAME_AS = []   # the studio's own profiles (the LinkedIn company page: asked of the owner)
+ORG_SAME_AS = ['https://www.linkedin.com/company/vatani-tech/']   # the studio's own profiles (owner, 6 December 2026)
 FOUNDER_SAME_AS = ['https://www.linkedin.com/in/fardin-vatani', 'https://github.com/vatanifardin']
 
 
