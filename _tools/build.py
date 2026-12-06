@@ -191,7 +191,9 @@ def brand_data():
         'image': f'{SITE}/assets/img/icon-512.png',
         'email': 'fardin@vatanitech.com',
         'founder': {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': FOUNDER_SAME_AS},
-        'address': {'@type': 'PostalAddress', 'addressLocality': 'Ganja', 'addressCountry': 'AZ'},
+        # The country only (owner, 6 December 2026): the pages say Baku, and
+        # the company is to be registered in Ganja.
+        'address': {'@type': 'PostalAddress', 'addressCountry': 'AZ'},
     }
     if ORG_SAME_AS:
         org['sameAs'] = ORG_SAME_AS
