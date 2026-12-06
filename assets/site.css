@@ -508,7 +508,9 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; padding-top: 40px; padding-bottom: 30px; }
 .site-footer nav { display: flex; gap: 22px; flex-wrap: wrap; margin-left: auto; }
 .site-footer a { color: var(--muted); }
-.site-footer .foot-langs { margin-left: 0; flex-basis: 100%; padding-top: 18px; border-top: 1px solid var(--line); }
+.site-footer .foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; flex-basis: 100%; padding-top: 18px; border-top: 1px solid var(--line); }
+.site-footer .foot-langs { margin-left: 0; }
+.site-footer .made { color: var(--muted); }
 .site-footer .foot-langs a[aria-current] { color: var(--text); }
 .wordmark { font-size: clamp(70px, 17.5vw, 270px); font-weight: 700; letter-spacing: -.06em; line-height: .8; text-align: center; white-space: nowrap; user-select: none; margin-bottom: -.12em;
   background: linear-gradient(180deg, rgba(120,140,210,.3), rgba(120,140,210,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }

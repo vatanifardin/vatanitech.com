@@ -316,7 +316,10 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
       {foot}
       <a href="mailto:support@vatanitech.com">support@vatanitech.com</a>
     </nav>
-    <nav class="foot-langs" aria-label="{e('lang')}">{switch}</nav>
+    <div class="foot-base">
+      <nav class="foot-langs" aria-label="{e('lang')}">{switch}</nav>
+      <span class="made">{t('foot_made')}</span>
+    </div>
   </div>
   <div class="wordmark" aria-hidden="true">Vatani Tech</div>
 </footer>

@@ -17,6 +17,7 @@ TX = {
 'lang': ('Language', 'Dil', 'Язык'),
 'nav_footer': ('Footer', 'Aşağı menyu', 'Нижнее меню'),
 'foot_place': ('Baku, Azerbaijan', 'Bakı, Azərbaycan', 'Баку, Азербайджан'),
+'foot_made': ('Proudly made in Azerbaijan', 'Azərbaycanda qürurla hazırlanıb', 'С гордостью сделано в Азербайджане'),
 'privacy': ('Privacy policy', 'Məxfilik siyasəti', 'Политика конфиденциальности'),
 'terms': ('Terms of use', 'İstifadə şərtləri', 'Условия использования'),
 # The little message after a click on an email link (the address follows).

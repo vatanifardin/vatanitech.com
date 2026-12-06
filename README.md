@@ -6,7 +6,9 @@ framework, nothing to install.
 The site is in three languages. English is the top of the site, Azerbaijani
 is the same pages under `/az/` and Russian under `/ru/`. The language menu
 in the header (and the links in the footer) lead to the same page in the
-other languages.
+other languages. Beside those footer links, every page says "Proudly made
+in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
+6 December 2026).
 
 - `index.html`: home. The hero is a cloud of light points that forms the
   logo, a turning Earth (real coastlines from PetroGram's own map), an
