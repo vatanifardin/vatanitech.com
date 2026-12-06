@@ -660,7 +660,8 @@ TX = {
 'moved_go_privacy': ('PetroGram privacy policy →', 'PetroGram məxfilik siyasəti →', 'Политика конфиденциальности PetroGram →'),
 'moved_go_terms': ('PetroGram terms of use →', 'PetroGram istifadə şərtləri →', 'Условия использования PetroGram →'),
 # The page that shows a certificate of completion: /certificate/?id=<number>
-# (the PetroGram app links to it; assets/certificate.js reads the record).
+# (the PetroGram app links to it; assets/certificate.js looks the number up
+# through PetroGram's server function certificateLookup).
 'cert_title': ('Certificate check · Vatani Tech', 'Sertifikatın yoxlanması · Vatani Tech', 'Проверка сертификата · Vatani Tech'),
 'cert_desc': ('Check a certificate of completion from a Vatani Tech app.', 'Vatani Tech tətbiqinin bitirmə sertifikatını yoxlayın.', 'Проверьте сертификат о прохождении из приложения Vatani Tech.'),
 'cert_label': ('Certificate check', 'Sertifikatın yoxlanması', 'Проверка сертификата'),
@@ -682,11 +683,13 @@ TX = {
 'cert_about_2': ('The name was typed by the holder. Vatani Tech does not check identity, and the exam is taken without supervision.', 'Adı sahibi özü yazıb. Vatani Tech şəxsiyyəti yoxlamır və imtahan nəzarətsiz verilir.', 'Имя ввёл сам владелец. Vatani Tech не проверяет личность, а экзамен сдаётся без наблюдения.'),
 'cert_about_3': ('It is a certificate of completion of an in-app exam. It is not a professional qualification, licence or accreditation.', 'Bu, tətbiqdaxili imtahanın bitirilməsi haqqında sertifikatdır. Peşə ixtisası, lisenziya və ya akkreditasiya deyil.', 'Это сертификат о прохождении экзамена в приложении. Он не является профессиональной квалификацией, лицензией или аккредитацией.'),
 'cert_about_4': ('The holder can remove this page at any time in the app.', 'Sahibi bu səhifəni istənilən vaxt tətbiqdə silə bilər.', 'Владелец может удалить эту страницу в приложении в любой момент.'),
-# A record the page cannot check (assets/certificate.js): the "off" block, its
-# texts, and the "last updated" row of the card.
-'cert_updated': ('Last updated', 'Son yenilənmə', 'Последнее обновление'),
+# A certificate the page cannot check now (assets/certificate.js): the "off"
+# block and its texts. Too many lookups (429), a server or network error all
+# show cert_error ("try again"). Since December 2026 the page asks PetroGram's
+# server function, whose answer has no time of the last change: the rows
+# cert_updated ("Last updated") and cert_closed (the database refused the
+# lookup) went with the direct database read.
 'cert_h_off': ('The check is <em class="s">not available.</em>', 'Yoxlama <em class="s">mümkün deyil.</em>', 'Проверка <em class="s">недоступна.</em>'),
-'cert_closed': ('Certificates cannot be checked on this page at the moment, so this page can neither confirm nor rule out this certificate. Please try again later.', 'Hazırda bu səhifədə sertifikatları yoxlamaq mümkün deyil, ona görə də bu səhifə sertifikatı nə təsdiqləyə, nə də təkzib edə bilər. Daha sonra yenidən cəhd edin.', 'Сейчас на этой странице нельзя проверить сертификаты, поэтому страница не может ни подтвердить, ни опровергнуть этот сертификат. Попробуйте позже.'),
 'cert_framed': ('For safety, certificates are shown only on vatanitech.com itself. Open the link in a new tab.', 'Təhlükəsizlik üçün sertifikatlar yalnız vatanitech.com saytının özündə göstərilir. Keçidi yeni tabda açın.', 'В целях безопасности сертификаты показываются только на самом сайте vatanitech.com. Откройте ссылку в новой вкладке.'),
 'cert_noscript': ('This page needs JavaScript to look up the certificate. Turn JavaScript on and open the link again.', 'Sertifikatı axtarmaq üçün bu səhifəyə JavaScript lazımdır. JavaScript-i aktiv edin və keçidi yenidən açın.', 'Чтобы найти сертификат, этой странице нужен JavaScript. Включите JavaScript и откройте ссылку снова.'),
 # The dates of the card, always in UTC: the month names (as they stand in a

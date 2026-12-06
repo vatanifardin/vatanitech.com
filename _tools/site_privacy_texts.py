@@ -30,7 +30,7 @@ GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github
 
 SITE_PRIVACY = {
 'en': f'''# Website privacy
-@ Effective date: 30 November 2026
+@ Effective date: 6 December 2026
 @ Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 This notice is about this website, vatanitech.com. Each of our apps has its own privacy policy (see "The apps" below).
 ## What the website does not do
@@ -38,7 +38,7 @@ The website sets no cookies and keeps nothing about you in your browser. It has 
 ## Hosting (GitHub Pages)
 The website is hosted by GitHub Pages (GitHub, Inc.). When you open a page, your browser connects to GitHub's servers, which receive your IP address and the usual details of a request, such as the address of the page, the time and the type of your browser. GitHub logs the IP addresses of visitors for security; see the [GitHub General Privacy Statement]({GITHUB_PRIVACY}). We do not receive these logs.
 ## Certificate check
-The page /certificate/ shows a certificate of completion from the PetroGram app. Your browser reads that one certificate, by the number in the page's address, from the app's database at Google Firebase (Cloud Firestore, firestore.googleapis.com), so Google receives your IP address and that number. The page writes nothing. What a certificate holds and who can see it is explained in [PetroGram's privacy policy](/petrogram/privacy/) (section 6h).
+The page /certificate/ shows a certificate of completion from the PetroGram app. Your browser asks PetroGram's server for that one certificate, by the number in the page's address: the server function certificateLookup at Google Firebase (Cloud Functions, in Google's europe-west1 region in Belgium; europe-west1-petrogram-9bc6a.cloudfunctions.net), so Google receives your IP address and that number. The server reads the certificate from the app's database (Cloud Firestore) and answers only what the page shows: the name, the result, the date and the number. To stop misuse, it counts the lookups from each IP address, and keeps the address only as a hash (a code that cannot be turned back into it). The page writes nothing. What a certificate holds and who can see it is explained in [PetroGram's privacy policy](/petrogram/privacy/) (section 6h).
 ## Email
 The email addresses on the website are links that open your own email app; a click also copies the address, so that you can paste it if no email app opens. If you write to us, we receive your message and your email address and use them only to answer you.
 ## The apps
@@ -51,7 +51,7 @@ We update this notice when the website changes what it loads. The date at the to
 ## Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {{MAIL}}''',
 'az': f'''# Saytın məxfiliyi
-@ Qüvvəyə minmə tarixi: 30 noyabr 2026
+@ Qüvvəyə minmə tarixi: 6 dekabr 2026
 @ Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 Bu bildiriş vatanitech.com saytının özü haqqındadır. Tətbiqlərimizin hər birinin öz məxfilik siyasəti var (aşağıda, “Tətbiqlər” bölməsinə baxın).
 ## Saytın etmədikləri
@@ -59,7 +59,7 @@ Sayt kuki (cookie) faylları yazmır və brauzerinizdə sizin haqqınızda heç 
 ## Hostinq (GitHub Pages)
 Sayt GitHub Pages-də (GitHub, Inc.) yerləşir. Səhifəni açanda brauzeriniz GitHub-ın serverlərinə qoşulur və onlar IP ünvanınızı və sorğunun adi məlumatlarını (səhifənin ünvanı, vaxt, brauzerinizin növü) alır. GitHub təhlükəsizlik üçün ziyarətçilərin IP ünvanlarını qeydə alır; [GitHub-ın ümumi məxfilik bəyanatına]({GITHUB_PRIVACY}) baxın. Bu qeydlər bizə verilmir.
 ## Sertifikatın yoxlanması
-/certificate/ səhifəsi PetroGram tətbiqinin bitirmə sertifikatını göstərir. Brauzeriniz həmin bir sertifikatı səhifə ünvanındakı nömrəyə görə tətbiqin Google Firebase (Cloud Firestore, firestore.googleapis.com) bazasından oxuyur, buna görə Google IP ünvanınızı və bu nömrəni alır. Səhifə heç nə yazmır. Sertifikatda nə olduğu və onu kimin görə bildiyi [PetroGram-ın məxfilik siyasətində](/petrogram/privacy/) (bölmə 6h) izah olunur.
+/certificate/ səhifəsi PetroGram tətbiqinin bitirmə sertifikatını göstərir. Brauzeriniz həmin bir sertifikatı səhifə ünvanındakı nömrəyə görə PetroGram-ın serverindən istəyir: Google Firebase-dəki certificateLookup server funksiyasından (Cloud Functions, Google-un Belçikadakı europe-west1 regionu; europe-west1-petrogram-9bc6a.cloudfunctions.net), buna görə Google IP ünvanınızı və bu nömrəni alır. Server sertifikatı tətbiqin bazasından (Cloud Firestore) oxuyur və yalnız səhifənin göstərdiklərini qaytarır: ad, nəticə, tarix və nömrə. Sui-istifadənin qarşısını almaq üçün server hər IP ünvanından gələn sorğuları sayır və ünvanı yalnız heş şəklində (geri çevrilə bilməyən kod kimi) saxlayır. Səhifə heç nə yazmır. Sertifikatda nə olduğu və onu kimin görə bildiyi [PetroGram-ın məxfilik siyasətində](/petrogram/privacy/) (bölmə 6h) izah olunur.
 ## E-poçt
 Saytdakı e-poçt ünvanları öz e-poçt tətbiqinizi açan keçidlərdir; klik ünvanı həm də kopyalayır ki, e-poçt tətbiqi açılmasa, onu yapışdıra biləsiniz. Bizə yazsanız, mesajınızı və e-poçt ünvanınızı alırıq və onlardan yalnız sizə cavab vermək üçün istifadə edirik.
 ## Tətbiqlər
@@ -72,7 +72,7 @@ Sayt yüklədiklərini dəyişəndə bu bildirişi yeniləyirik. Yuxarıdakı ta
 ## Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {{MAIL}}''',
 'ru': f'''# Конфиденциальность сайта
-@ Дата вступления в силу: 30 ноября 2026 г.
+@ Дата вступления в силу: 6 декабря 2026 г.
 @ Vatani Tech (Fardin Vatani), Баку, Азербайджан
 Это уведомление касается самого сайта vatanitech.com. У каждого нашего приложения своя политика конфиденциальности (см. ниже раздел «Приложения»).
 ## Чего сайт не делает
@@ -80,7 +80,7 @@ Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {{MAIL}}''',
 ## Хостинг (GitHub Pages)
 Сайт размещён на GitHub Pages (GitHub, Inc.). Когда вы открываете страницу, браузер подключается к серверам GitHub, и они получают ваш IP-адрес и обычные сведения о запросе: адрес страницы, время и тип браузера. GitHub в целях безопасности записывает IP-адреса посетителей; см. [общее заявление GitHub о конфиденциальности]({GITHUB_PRIVACY}). Эти записи нам не передаются.
 ## Проверка сертификата
-Страница /certificate/ показывает сертификат о прохождении из приложения PetroGram. Браузер читает этот один сертификат по номеру в адресе страницы из базы данных приложения в Google Firebase (Cloud Firestore, firestore.googleapis.com), поэтому Google получает ваш IP-адрес и этот номер. Страница ничего не записывает. Что содержит сертификат и кто может его видеть, объясняется в [политике конфиденциальности PetroGram](/petrogram/privacy/) (раздел 6h).
+Страница /certificate/ показывает сертификат о прохождении из приложения PetroGram. Браузер запрашивает этот один сертификат по номеру в адресе страницы у сервера PetroGram: у серверной функции certificateLookup в Google Firebase (Cloud Functions, регион Google europe-west1 в Бельгии; europe-west1-petrogram-9bc6a.cloudfunctions.net), поэтому Google получает ваш IP-адрес и этот номер. Сервер читает сертификат из базы данных приложения (Cloud Firestore) и возвращает только то, что показывает страница: имя, результат, дату и номер. Чтобы предотвратить злоупотребления, сервер считает запросы с каждого IP-адреса и хранит адрес только в виде хеша (кода, по которому адрес нельзя восстановить). Страница ничего не записывает. Что содержит сертификат и кто может его видеть, объясняется в [политике конфиденциальности PetroGram](/petrogram/privacy/) (раздел 6h).
 ## Электронная почта
 Адреса электронной почты на сайте — это ссылки, которые открывают ваше почтовое приложение; щелчок также копирует адрес, чтобы его можно было вставить, если почтовое приложение не откроется. Если вы нам пишете, мы получаем ваше сообщение и адрес почты и используем их только для ответа вам.
 ## Приложения

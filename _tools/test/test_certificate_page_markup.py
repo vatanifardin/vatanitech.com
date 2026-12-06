@@ -124,7 +124,7 @@ class CertificatePage(unittest.TestCase):
 
     def test_every_text_the_script_shows_is_on_the_page(self):
         keys = set(re.findall(r'main\.dataset\.(\w+)', self.script))
-        self.assertTrue({'noid', 'none', 'error', 'closed', 'framed', 'months', 'dateform'} <= keys, keys)
+        self.assertEqual(keys, {'noid', 'none', 'error', 'framed', 'months', 'dateform'})
         for i, _, _, main in self.each():
             for key in keys:
                 self.assertEqual(main.attrs.get('data-' + key), self.tx['cert_' + key][i], key)
@@ -136,7 +136,7 @@ class CertificatePage(unittest.TestCase):
         states = set(re.findall(r"show\('(\w+)'", self.script))
         self.assertEqual(states, {'none', 'off', 'ok'})
         cells = set(re.findall(r"put\('([\w-]+)'", self.script))
-        self.assertTrue({'c-name', 'c-course', 'c-result', 'c-date', 'c-id', 'c-updated'} <= cells, cells)
+        self.assertEqual(cells, {'c-name', 'c-course', 'c-result', 'c-date', 'c-id'})
         classes = set(re.findall(r"querySelector(?:All)?\('\.([\w-]+)'\)", self.script))
         self.assertIn("'.lang-menu a, .foot-langs a'", self.script)
         for i, _, root, main in self.each():
@@ -163,20 +163,25 @@ class CertificatePage(unittest.TestCase):
             off, none = self.state(main, 'off'), self.state(main, 'none')
             self.assertEqual(off.one(tag='h1').text(), plain(self.tx['cert_h_off'][i]))
             self.assertNotEqual(off.one(tag='h1').text(), none.one(tag='h1').text())
-            # A refused lookup has its own text, not the one of a passing error.
-            self.assertNotEqual(main.attrs['data-closed'], main.attrs['data-error'])
-        self.assertNotIn('in a moment', self.tx['cert_closed'][0])
+            # Too many lookups, a server error or no connection: the text says
+            # to try again later, in every language.
+            self.assertEqual(main.attrs['data-error'], self.tx['cert_error'][i])
+        self.assertIn('try again', self.tx['cert_error'][0])
 
-    def test_the_last_updated_row_waits_hidden_under_the_date(self):
-        for i, _, _, main in self.each():
-            card = self.state(main, 'ok').one('cert-card', tag='dl')
-            rows = [n for n in card.kids if isinstance(n, Node)]
-            row = card.one('cert-updated')
-            self.assertIn('hidden', row.attrs)
-            self.assertEqual(row.one(tag='dt').text(), self.tx['cert_updated'][i])
-            row.one('c-updated', tag='dd')
-            date_row = next(r for r in rows if r.find('c-date'))
-            self.assertEqual(rows.index(row), rows.index(date_row) + 1)
+    def test_the_lookup_goes_through_petrograms_server(self):
+        # Since December 2026 the page asks PetroGram's server function
+        # certificateLookup, not the database; its answer has no time of the
+        # last change, so the "last updated" row and the "refused" text
+        # (a database answer) are gone.
+        self.assertIn('https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup', self.script)
+        self.assertNotIn('firestore', self.script.lower())
+        for key in ('cert_updated', 'cert_closed'):
+            self.assertNotIn(key, self.tx)
+        for _, html, _, main in self.each():
+            self.assertFalse(main.find('cert-updated'))
+            self.assertFalse(main.find('c-updated'))
+            self.assertNotIn('data-closed', main.attrs)
+            self.assertNotIn('firestore', html.lower())
 
     def test_the_page_does_not_say_that_the_exam_was_checked(self):
         old = {'en': ('in our records', 'The holder passed'),

@@ -59,7 +59,11 @@ class SitePrivacyPageTest(unittest.TestCase):
             # the notice no longer names Google Fonts.
             self.assertNotIn('Google Fonts', main, lang)
             self.assertNotIn('fonts.g', main, lang)
-            for word in ('GitHub Pages', 'Firestore', 'support@vatanitech.com',
+            # The certificate page asks PetroGram's server function, not
+            # the database itself (December 2026).
+            self.assertNotIn('firestore.googleapis.com', main, lang)
+            self.assertNotIn('30 November 2026', main, lang)
+            for word in ('GitHub Pages', 'certificateLookup', 'support@vatanitech.com',
                          'href="%s/petrogram/privacy/"' % address[:-len('/privacy/')],
                          'GDPR', '2026'):
                 self.assertIn(word, main, (lang, word))
@@ -82,7 +86,7 @@ class SitePrivacyPageTest(unittest.TestCase):
         for path in WRITTEN:
             csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', read(path))
             hosts |= set(re.findall(r'https://([A-Za-z0-9.-]+)', csp.group(1)))
-        self.assertEqual(hosts, {'firestore.googleapis.com'})
+        self.assertEqual(hosts, {'europe-west1-petrogram-9bc6a.cloudfunctions.net'})
         for address in PRIVACY.values():
             text = read(COPY / address.strip('/') / 'index.html')
             main = text[text.index('<main'):text.index('</main>')]

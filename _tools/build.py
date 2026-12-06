@@ -145,6 +145,12 @@ def app_icon(slug):
     return own(f'/assets/img/{slug}-icon.png')
 
 
+# PetroGram's server functions (Firebase Cloud Functions, region
+# europe-west1). The certificate page asks certificateLookup there and
+# nowhere else (connect-src; assets/certificate.js has the full address).
+CERT_LOOKUP_ORIGIN = 'https://europe-west1-petrogram-9bc6a.cloudfunctions.net'
+
+
 def csp(inline, connect):
     """The page's rules for the browser (Content-Security-Policy, as a <meta>:
     GitHub Pages cannot send it as a header), and how much of the address it
@@ -269,9 +275,10 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
                   "})(document.documentElement)")
     first = f'<script>{inline[-1]}</script>'
     # Only the certificate page sends requests (connect-src) to another site:
-    # the record, from the app's database (assets/certificate.js). Fonts come
-    # from this site (fonts(), csp()).
-    connect = 'https://firestore.googleapis.com' if path == '/certificate/' else "'none'"
+    # the certificate, from PetroGram's server function certificateLookup
+    # (assets/certificate.js; since December 2026, before it read the app's
+    # database directly). Fonts come from this site (fonts(), csp()).
+    connect = CERT_LOOKUP_ORIGIN if path == '/certificate/' else "'none'"
     return f'''<!doctype html>
 <html lang="{L}">
 <head>
@@ -1318,12 +1325,13 @@ def blocks_6c(app, heading):
     chunk = md[i:j if j > 0 else None]
     out = [f'<h2>{section_number(m.group(1), app)}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
            for m in re.finditer(r'\*\*(6\S+?)\s(.+?)[.。]\*\*\s(.+)', chunk)]
-    # 6c to 6g, 6h (the certificate) in the apps that have it, and 6i
-    # (camera, photos and Pro data on the phone) in PetroGram since
-    # 6 December 2026.
-    if not 5 <= len(out) <= 7:
+    # 6c to 6g, 6h (the certificate) in the apps that have it, 6i (camera,
+    # photos and Pro data on the phone) in PetroGram since 6 December 2026,
+    # and 6j (PetroGram's server functions, planned by its security work of
+    # 6 December 2026).
+    if not 5 <= len(out) <= 8:
         raise SystemExit(f'build stopped: {len(out)} sections from 6c on under "{heading}" in the docs of {app} '
-                         '(5 to 7 expected, 6c to 6i); correct the docs, or teach blocks_6c the new section')
+                         '(5 to 8 expected, 6c to 6j); correct the docs, or teach blocks_6c the new section')
     return '\n\n  '.join(out)
 
 
@@ -1470,15 +1478,17 @@ def moved_page(target, go):
 
 
 def certificate():
-    """The page that shows one certificate of completion. The record is read
-    in the visitor's browser (assets/certificate.js) from the app's public
-    database, by the number in the address: /certificate/?id=pg-...
-    One block shows at a time: loading, none (no such certificate), off (the
-    check cannot be made: the database refuses it, a network error, or the
-    page is inside another site's frame) and ok. The "last updated" row shows
-    only when the record was written again after it was first put online."""
+    """The page that shows one certificate of completion. The visitor's
+    browser looks it up (assets/certificate.js) by the number in the
+    address, /certificate/?id=pg-..., through PetroGram's server function
+    certificateLookup (CERT_LOOKUP_ORIGIN; since December 2026).
+    One block shows at a time: loading, none (no such certificate, or a
+    malformed number), off (the check cannot be made now: too many lookups,
+    a server or network error, or the page is inside another site's frame)
+    and ok. The server's answer has no time of the last change, so the card
+    has no "last updated" row since December 2026."""
     row = lambda key, cls: f'<div class="cert-row"><dt>{t(key)}</dt><dd class="{cls}"></dd></div>'
-    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-closed="{e('cert_closed')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
+    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
 <p class="label"><span class="n">Vatani Tech /</span> {t('cert_label')}</p>
 <div class="cert-state" data-state="loading">
   <p class="cert-wait">{t('cert_loading')}</p>
@@ -1500,7 +1510,6 @@ def certificate():
     {row('cert_for', 'c-course')}
     {row('cert_result', 'c-result')}
     {row('cert_date', 'c-date')}
-    <div class="cert-row cert-updated" hidden><dt>{t('cert_updated')}</dt><dd class="c-updated"></dd></div>
     {row('cert_number', 'c-id')}
     <div class="cert-row"><dt>{t('cert_issuer')}</dt><dd>Vatani Tech · <a class="c-app" href="{u('/petrogram/')}"></a></dd></div>
   </dl>

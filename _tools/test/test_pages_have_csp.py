@@ -3,7 +3,10 @@
 Referrer-Policy (page() in build.py), before any script or style sheet; the
 policy names the SHA-256 of each inline script of that page and allows every
 outside address the page and its scripts use, and nothing more: only
-/certificate/ may ask firestore.googleapis.com for anything. The site is
+/certificate/ may send requests to another site, and only to PetroGram's
+server functions (europe-west1-petrogram-9bc6a.cloudfunctions.net, where
+certificateLookup answers; since December 2026 it no longer asks
+firestore.googleapis.com). The site is
 copied to a temporary folder and built there (app folders as for build.py:
 PETROGRAM_APP, OREGRAM_APP, or ~/Developer/<app>, ~/<app>).
   python3 -I -B _tools/test/test_pages_have_csp.py
@@ -171,12 +174,15 @@ class PagesHaveCspTest(unittest.TestCase):
                     for host in set(re.findall(r'https?://[A-Za-z0-9.-]+', code)):
                         self.assertIn(host, rules['connect-src'], (path, url, host))
 
-    def test_only_the_certificate_page_may_ask_firestore(self):
+    def test_only_the_certificate_page_may_ask_the_lookup_function(self):
         for path in WRITTEN:
-            page = Page(path.read_text(encoding='utf-8'))
+            text = path.read_text(encoding='utf-8')
+            page = Page(text)
             rules = policy(next(e[1] for e in page.events if e[0] == 'csp'))
-            want = ['https://firestore.googleapis.com'] if is_certificate(path) else ["'none'"]
+            want = ['https://europe-west1-petrogram-9bc6a.cloudfunctions.net'] if is_certificate(path) else ["'none'"]
             self.assertEqual(rules['connect-src'], want, path)
+            # The browser no longer reads the database itself.
+            self.assertNotIn('firestore.googleapis.com', text, path)
         self.assertEqual(sum(1 for p in WRITTEN if is_certificate(p)), 3)
 
     def test_the_style_sheet_loads_nothing_from_outside(self):

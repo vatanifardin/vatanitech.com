@@ -3,9 +3,10 @@
 //   node --test _tools/test/certificate_page.test.mjs
 // No packages and no network: the script runs in a small stand-in for the
 // page (the same blocks, rows and links that certificate() in
-// _tools/build.py writes), with a stand-in fetch() that answers like the
-// Firestore REST API. test_certificate_page_markup.py checks that the real
-// page has every part the script reads.
+// _tools/build.py writes), with a stand-in fetch() that answers like
+// PetroGram's server function certificateLookup (200, 400, 404, 429).
+// test_certificate_page_markup.py checks that the real page has every part
+// the script reads.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,12 +14,13 @@ import vm from 'node:vm';
 
 const SCRIPT = fs.readFileSync(new URL('../../assets/certificate.js', import.meta.url), 'utf8');
 const ID = 'pg-0123456789abcdef0123';
-const URL_OF = (id) => 'https://firestore.googleapis.com/v1/projects/petrogram-9bc6a/databases/(default)/documents/certificates/' + id;
+const LOOKUP = 'https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup';
+const URL_OF = (id) => LOOKUP + '?id=' + id;
 
 // The texts the page hands to the script (data- attributes of main.cert).
 const TEXTS = {
   noid: 'NOID text', none: 'NONE text', error: 'ERROR text: try again in a moment',
-  closed: 'CLOSED text', framed: 'FRAMED text',
+  framed: 'FRAMED text',
 };
 // The month names and the order of a date, as _tools/site_texts.py has them
 // (English, Azerbaijani, Russian).
@@ -93,7 +95,7 @@ function makePage(lang, dates = true) {
   const links = () => ['en', 'az', 'ru'].map((l) => h('a', { href: (l === 'en' ? '' : '/' + l) + '/certificate/', lang: l }, l));
   const row = (cls) => h('div', { class: 'cert-row' }, h('dt', {}, 'label'), h('dd', { class: cls }));
   const main = h('main', { class: 'doc cert', 'data-noid': TEXTS.noid, 'data-none': TEXTS.none,
-    'data-error': TEXTS.error, 'data-closed': TEXTS.closed, 'data-framed': TEXTS.framed,
+    'data-error': TEXTS.error, 'data-framed': TEXTS.framed,
     ...(dates ? { 'data-months': MONTHS[lang], 'data-dateform': DATEFORM[lang] } : {}) },
   h('div', { class: 'cert-state', 'data-state': 'loading' }, h('p', { class: 'cert-wait' }, 'Looking up')),
   h('div', { class: 'cert-state', 'data-state': 'none', hidden: '' }, h('h1', {}, 'No certificate'), h('p', { class: 'cert-why' })),
@@ -102,9 +104,7 @@ function makePage(lang, dates = true) {
     h('p', { class: 'cert-valid' }, 'published by its holder'),
     h('dl', { class: 'cert-card' },
       h('div', { class: 'cert-row cert-who' }, h('dt', {}, 'Awarded to'), h('dd', { class: 'c-name' })),
-      row('c-course'), row('c-result'), row('c-date'),
-      h('div', { class: 'cert-row cert-updated', hidden: '' }, h('dt', {}, 'Last updated'), h('dd', { class: 'c-updated' })),
-      row('c-id'),
+      row('c-course'), row('c-result'), row('c-date'), row('c-id'),
       h('div', { class: 'cert-row' }, h('dt', {}, 'Issued by'), h('dd', {}, 'Vatani Tech · ', h('a', { class: 'c-app', href: pre + '/petrogram/' }))))));
   const body = h('body', {},
     h('header', {}, h('details', { class: 'lang' }, h('div', { class: 'lang-menu' }, ...links()))),
@@ -114,18 +114,19 @@ function makePage(lang, dates = true) {
   return { html, main, body };
 }
 
-// A record as the Firestore REST API sends it.
-function record({ issued = '2026-11-28T09:15:42.123456Z', created, updated, fields = {} } = {}) {
-  const made = created || issued;
-  return {
-    name: 'projects/petrogram-9bc6a/databases/(default)/documents/certificates/' + ID,
-    fields: { app: { stringValue: 'petrogram' }, cert: { stringValue: 'fundamentals' },
-      name: { stringValue: 'Aysel Mammadova' }, percent: { integerValue: '92' },
-      issued: { timestampValue: issued }, ...fields },
-    createTime: made, updateTime: updated || made,
-  };
+// A certificate as certificateLookup answers it: the public fields only,
+// the date of issue in ISO form.
+// [change] replaces fields (a field set to undefined is left out of the
+// answer, as JSON would).
+function record(change = {}) {
+  const out = { app: 'petrogram', cert: 'fundamentals', name: 'Aysel Mammadova', percent: 92,
+    issued: '2026-11-28T09:15:42.123Z', ...change };
+  for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
+  return out;
 }
 const answer = (status, body) => () => Promise.resolve({ status, ok: status >= 200 && status < 300, json: () => Promise.resolve(body) });
+// A 200 whose body is not JSON (a proxy's page, say).
+const notJson = () => Promise.resolve({ status: 200, ok: true, json: () => Promise.reject(new SyntaxError('Unexpected token <')) });
 
 // Runs the script on a fresh page; resolves once it has settled.
 async function run({ search = '?id=' + ID, lang = 'en', fetch = answer(200, record()), framed = false,
@@ -136,14 +137,14 @@ async function run({ search = '?id=' + ID, lang = 'en', fetch = answer(200, reco
     querySelector: (s) => body.querySelector(s),
     querySelectorAll: (s) => body.querySelectorAll(s),
   };
-  const asked = [];
+  const asked = [], opts = [];
   const win = {};
   win.self = win;
   if (framed === 'throws') Object.defineProperty(win, 'top', { get() { throw new Error('blocked'); } });
   else win.top = framed ? {} : win;
   const context = vm.createContext({
     document, window: win, location: { search }, URLSearchParams,
-    fetch: (url, opt) => { asked.push(url); return fetch(url, opt); },
+    fetch: (url, opt) => { asked.push(url); opts.push(opt); return fetch(url, opt); },
   });
   // A browser without month names for the language (Chrome has none for
   // Azerbaijani): its own date text is of no use.
@@ -153,45 +154,56 @@ async function run({ search = '?id=' + ID, lang = 'en', fetch = answer(200, reco
   const state = (s) => main.querySelector(`.cert-state[data-state="${s}"]`);
   const shown = main.querySelectorAll('.cert-state').filter((el) => !el.hidden).map((el) => el.getAttribute('data-state'));
   return {
-    main, asked, shown,
+    main, asked, opts, shown,
     why: shown.length === 1 ? (state(shown[0]).querySelector('.cert-why') || { textContent: '' }).textContent : '',
     text: (cls) => main.querySelector('.' + cls).textContent,
-    updatedRow: main.querySelector('.cert-updated'),
     links: body.querySelectorAll('.lang-menu a, .foot-langs a').map((a) => a.getAttribute('href')),
   };
 }
 
 // ------------------------------------------------------------- the checks
-test('403 (the database refuses every lookup) shows "not available", not a passing glitch', async () => {
-  const r = await run({ fetch: answer(403, { error: { code: 403, status: 'PERMISSION_DENIED' } }) });
-  assert.deepEqual(r.shown, ['off']);
-  assert.equal(r.why, TEXTS.closed);
-  assert.doesNotMatch(r.why, /try again in a moment/);
+test('the script asks only PetroGram\'s server function, never the database itself', () => {
+  assert.doesNotMatch(SCRIPT, /firestore\.googleapis\.com/);
+  assert.match(SCRIPT, /https:\/\/europe-west1-petrogram-9bc6a\.cloudfunctions\.net\/certificateLookup/);
 });
 
-test('401 is read like 403', async () => {
-  const r = await run({ fetch: answer(401, { error: { code: 401, status: 'UNAUTHENTICATED' } }) });
-  assert.deepEqual(r.shown, ['off']);
-  assert.equal(r.why, TEXTS.closed);
+test('a well-formed number is looked up with one GET to certificateLookup, without cookies', async () => {
+  const r = await run();
+  assert.deepEqual(r.asked, [URL_OF(ID)]);
+  assert.equal(r.opts.length, 1);
+  const opt = r.opts[0] || {};
+  assert.ok(opt.method === undefined || opt.method === 'GET', opt.method);
+  assert.equal(opt.credentials, 'omit');
+  assert.equal(opt.body, undefined);
+  assert.equal(opt.headers, undefined);   // a plain GET: no CORS preflight
 });
 
-test('a server error or a failed connection shows the error text in the "off" block, not "no certificate found"', async () => {
-  for (const fetch of [answer(500, {}), answer(503, {}), () => Promise.reject(new TypeError('Failed to fetch'))]) {
+test('404 shows "no certificate"', async () => {
+  const r = await run({ fetch: answer(404, { error: 'not found' }) });
+  assert.deepEqual(r.shown, ['none']);
+  assert.equal(r.why, TEXTS.none);
+  assert.deepEqual(r.asked, [URL_OF(ID)]);
+});
+
+test('400 (the server finds the number malformed) shows "no certificate"', async () => {
+  const r = await run({ fetch: answer(400, { error: 'invalid id' }) });
+  assert.deepEqual(r.shown, ['none']);
+  assert.equal(r.why, TEXTS.none);
+});
+
+test('429 (too many lookups), a server error or a failed connection says "try again later", not "no certificate"', async () => {
+  for (const fetch of [answer(429, { error: 'too many requests' }), answer(500, {}), answer(503, {}),
+    answer(401, {}), answer(403, {}), notJson, () => Promise.reject(new TypeError('Failed to fetch'))]) {
     const r = await run({ fetch });
     assert.deepEqual(r.shown, ['off']);
     assert.equal(r.why, TEXTS.error);
   }
 });
 
-test('404 shows "no certificate"', async () => {
-  const r = await run({ fetch: answer(404, { error: { code: 404 } }) });
-  assert.deepEqual(r.shown, ['none']);
-  assert.equal(r.why, TEXTS.none);
-  assert.deepEqual(r.asked, [URL_OF(ID)]);
-});
-
-test('a malformed number, an unknown app or no number never asks the database', async () => {
-  for (const search of ['?id=pg-0123', '?id=xx-0123456789abcdef0123', '?id=%3Cb%3Ex%3C%2Fb%3E']) {
+test('a malformed number, an unknown app or no number never asks the server', async () => {
+  for (const search of ['?id=pg-0123', '?id=xx-0123456789abcdef0123', '?id=%3Cb%3Ex%3C%2Fb%3E',
+    '?id=pg-0123456789abcdef012g', '?id=pg-0123456789abcdef01234', '?id=pg_0123456789abcdef0123',
+    '?id=pg-0123456789abcdef0123%26x%3D1', '?id=pg-01234%2056789abcdef0123']) {
     const r = await run({ search });
     assert.deepEqual(r.shown, ['none']);
     assert.equal(r.why, TEXTS.none);
@@ -203,18 +215,23 @@ test('a malformed number, an unknown app or no number never asks the database', 
   assert.deepEqual(r.asked, []);
 });
 
-test('a record without the needed fields, or of another app, shows "no certificate"', async () => {
-  for (const fields of [{ name: undefined }, { percent: undefined }, { issued: undefined },
-    { issued: { timestampValue: 'not a date' } }, { app: { stringValue: 'oregram' } }]) {
-    const r = await run({ fetch: answer(200, record({ fields })) });
+test('an answer without the needed fields, or of another app, shows "no certificate"', async () => {
+  for (const fields of [{ name: undefined }, { name: '' }, { name: 42 }, { percent: undefined }, { percent: '92' },
+    { percent: NaN }, { percent: 101 }, { percent: -1 }, { issued: undefined }, { issued: 'not a date' },
+    { issued: 1764321342123 }, { issued: 'November 28, 2026' }, { app: 'oregram' }, { app: undefined }]) {
+    const r = await run({ fetch: answer(200, record(fields)) });
     assert.deepEqual(r.shown, ['none'], JSON.stringify(fields));
     assert.equal(r.why, TEXTS.none);
+  }
+  for (const body of [null, [], 'text']) {
+    const r = await run({ fetch: answer(200, body) });
+    assert.deepEqual(r.shown, ['none'], JSON.stringify(body));
   }
 });
 
 test('a certificate shows its name, result, number and app, as text', async () => {
   const name = '<img src=x onerror="alert(1)"> Aysel';
-  const r = await run({ fetch: answer(200, record({ fields: { name: { stringValue: name }, extra: { stringValue: 'ignored' } } })) });
+  const r = await run({ fetch: answer(200, record({ name, extra: 'ignored' })) });
   assert.deepEqual(r.shown, ['ok']);
   assert.equal(r.text('c-name'), name);
   assert.equal(r.main.querySelector('.c-name').children.length, 0);
@@ -223,6 +240,12 @@ test('a certificate shows its name, result, number and app, as text', async () =
   assert.equal(r.text('c-course'), 'PetroGram: Oil and Gas Fundamentals');
   assert.equal(r.text('c-app'), 'PetroGram');
   assert.equal(r.main.querySelector('.c-app').getAttribute('href'), '/petrogram/');
+});
+
+test('a result that is not a whole number is shown as the server sends it', async () => {
+  const r = await run({ fetch: answer(200, record({ percent: 92.5 })) });
+  assert.deepEqual(r.shown, ['ok']);
+  assert.equal(r.text('c-result'), '92.5%');
 });
 
 test('the issue date is the UTC day, said so, in every language', async () => {
@@ -253,26 +276,6 @@ test('the date does not depend on the month names of the browser', async () => {
 test('a page without its month names still shows the date', async () => {
   const r = await run({ dates: false, fetch: answer(200, record({ issued: '2026-11-30T22:30:00Z' })) });
   assert.equal(r.text('c-date'), 'November 30, 2026 (UTC)');
-});
-
-test('a record written again more than a minute after it was put online shows "last updated"', async () => {
-  const r = await run({ fetch: answer(200, record({ issued: '2026-11-28T09:15:42.123456Z', updated: '2026-12-01T00:30:00.5Z' })) });
-  assert.deepEqual(r.shown, ['ok']);
-  assert.equal(r.updatedRow.hidden, false);
-  assert.equal(r.text('c-updated'), 'December 1, 2026 (UTC)');
-});
-
-test('a record never written again (or an old one) shows no "last updated" row', async () => {
-  const same = record();
-  const soon = record({ issued: '2026-11-28T09:15:00Z', updated: '2026-11-28T09:15:59Z' });
-  const old = record();
-  delete old.createTime;
-  delete old.updateTime;
-  for (const doc of [same, soon, old]) {
-    const r = await run({ fetch: answer(200, doc) });
-    assert.deepEqual(r.shown, ['ok']);
-    assert.equal(r.updatedRow.hidden, true);
-  }
 });
 
 test('the language links keep the certificate number, and nothing else of the address', async () => {
