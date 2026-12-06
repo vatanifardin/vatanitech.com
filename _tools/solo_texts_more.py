@@ -1,8 +1,9 @@
 # More texts for the pages that solo_doc() in build.py makes (29 November
 # 2026). build.py runs this file right after solo_texts.py:
 #   - Petro-Rulers' privacy policy and terms of use in the app's other four
-#     languages: Arabic, Spanish, French and Chinese. The English page shows
-#     all seven languages, like PetroGram's. They say what the English text
+#     languages: Arabic, Spanish, French and Chinese. No longer published
+#     since 6 December 2026 (Petro-Rulers left the site), but kept: Geo-Rulers'
+#     texts below are made from them. They say what the English text
 #     says (solo_texts.py): change them together. The terms are the app's own
 #     words (lib/strings_services.dart and lib/zh/zh_services.dart of the
 #     Petro-Rulers repository); the policy uses the words of PetroGram's

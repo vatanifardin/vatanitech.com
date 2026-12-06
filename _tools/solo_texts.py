@@ -1,7 +1,10 @@
 # Privacy policies and terms of use of Petro-Rulers, MarineGram and Quran Guardians
 # (27 November 2026), in the site's three languages: /<app>/privacy/ and
 # /<app>/terms/. Written for these apps as they are (they are not copies of
-# PetroGram's texts):
+# PetroGram's texts). Petro-Rulers left the site on 6 December 2026 (its
+# tools are now in PetroGram Pro, and its old addresses lead to PetroGram's
+# pages: MOVED in build.py): its texts here are no longer published, but they
+# stay, because Geo-Rulers' are made from them (solo_texts_more.py).
 #   - Petro-Rulers, the tool app: no account; ads, the "Remove ads" purchase,
 #     crash reports, statistics (nothing goes to PostHog before a "yes") and
 #     messages as in PetroGram; kept on the phone: the ruler calibration, the

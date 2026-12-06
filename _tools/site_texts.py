@@ -44,7 +44,6 @@ TX = {
 # Captions under the hero picture (the first one is the studio's name).
 'cap_globe': ('Anywhere on Earth, offline', 'Dünyanın hər yerində, oflayn', 'В любой точке Земли, офлайн'),
 'cap_drop': ('PetroGram · oil & gas', 'PetroGram · neft və qaz', 'PetroGram · нефть и газ'),
-'cap_pr': ('Petro-Rulers · oil & gas, measured', 'Petro-Rulers · neft və qaz, ölçü ilə', 'Petro-Rulers · замеры в нефтегазе'),
 'cap_gx': ('Geo-Rulers · geology, measured', 'Geo-Rulers · geologiya, ölçü ilə', 'Geo-Rulers · замеры в геологии'),
 'cap_gr': ('OreGram · geology & mining', 'OreGram · geologiya və dağ-mədən', 'OreGram · геология и горное дело'),
 'cap_dg': ('Domino Global · with the whole world', 'Domino Global · bütün dünya ilə', 'Domino Global · со всем миром'),
@@ -124,29 +123,13 @@ TX = {
 'dm_chain_aria': ('A chain of dominoes being laid', 'Düzülən domino daşları', 'Цепочка костяшек домино'),
 'dm_table_aria': ('Four players around a table, taking turns', 'Masa ətrafında növbə ilə oynayan dörd oyunçu', 'Четыре игрока за столом ходят по очереди'),
 'dm_map_aria': ('World map with players in many cities', 'Bir çox şəhərdə oyunçuları göstərən dünya xəritəsi', 'Карта мира с игроками во многих городах'),
-# The two "-Rulers" apps (owner, 26 and 27 November 2026): measuring and
-# camera tools only. The reference content is in their "-Gram" partner
-# (PetroGram, OreGram), so that the stores do not see copies of one app.
+# The "-Rulers" app (owner, 26 and 27 November 2026): measuring and camera
+# tools only. The reference content is in its "-Gram" partner (OreGram), so
+# that the stores do not see copies of one app. (Petro-Rulers, PetroGram's
+# partner, left the site on 6 December 2026: its tools are in PetroGram Pro.)
 'cap_measure': ('Measure', 'Ölçün', 'Измеряйте'),
 'cap_camera': ('Camera', 'Kamera', 'Камера'),
 'cap_free': ('Free', 'Pulsuz', 'Бесплатно'),
-# Petro-Rulers (no page of its own yet)
-'pr_sub': ('Oil &amp; gas, measured.', 'Neft və qaz, ölçü ilə.', 'Нефть и газ с линейкой в руках.'),
-'pr_lead': ('The measuring and camera tool for oil &amp; gas sites: a ruler, a protractor and a scanner that names valves and equipment from a photo. The reference book is PetroGram. More details soon.',
-            'Neft-qaz sahələri üçün ölçü və kamera aləti: xətkeş, bucaqölçən və şəkildən siyirtmələri və avadanlığı tanıyan skaner. Məlumat kitabı isə PetroGram-dır. Ətraflı məlumat tezliklə.',
-            'Измерительный инструмент с камерой для нефтегазовых объектов: линейка, транспортир и сканер, который по фото называет арматуру и оборудование. А справочник — это PetroGram. Подробности скоро.'),
-'pr_h1': ('Ruler and protractor', 'Xətkeş və bucaqölçən', 'Линейка и транспортир'),
-'pr_p1': ('Lengths and angles measured on the phone itself, always in your pocket.',
-          'Uzunluqlar və bucaqlar birbaşa telefonda ölçülür, həmişə cibinizdə.',
-          'Длины и углы измеряются прямо в телефоне, всегда в кармане.'),
-'pr_h2': ('Equipment scanner', 'Avadanlıq skaneri', 'Сканер оборудования'),
-'pr_p2': ('Take a photo of a valve or a piece of equipment: the app suggests what it is and opens a short guide to it.',
-          'Siyirtmənin və ya avadanlığın şəklini çəkin: tətbiq onun nə olduğunu təklif edir və qısa bələdçisini açır.',
-          'Сфотографируйте задвижку или оборудование: приложение подскажет, что это, и откроет краткую справку.'),
-'pr_h3': ('Pairs with PetroGram', 'PetroGram ilə bir cüt', 'В паре с PetroGram'),
-'pr_p3': ('Petro-Rulers holds the tools; PetroGram is the reference book: glossary, calculators, maps and prices.',
-          'Petro-Rulers alətlərdir, PetroGram isə məlumat kitabı: lüğət, kalkulyatorlar, xəritələr və qiymətlər.',
-          'Petro-Rulers — это инструменты, а PetroGram — справочник: глоссарий, калькуляторы, карты и цены.'),
 # Geo-Rulers (its own page is further down, "Geo-Rulers page")
 'gx_sub': ('Ore what? Geology and mining, measured.',
            'Yerin altı — bilik qatı. Geologiya və dağ-mədən işi, ölçü ilə.',
@@ -546,7 +529,7 @@ TX = {
               'Geo-Rulers hazırda yaradılır və sınaqdan keçirilir. Hələ App Store və Google Play-də yoxdur: bizə yazın, çıxanda sizə xəbər verək.',
               'Geo-Rulers сейчас создаётся и проходит испытания. В App Store и Google Play его пока нет: напишите нам, и мы сообщим, когда он появится.'),
 
-# ------------------- pages of Petro-Rulers, MarineGram and Quran Guardians (27 Nov 2026)
+# ------------------- pages of MarineGram and Quran Guardians (27 Nov 2026)
 # Built by solo() in build.py: hero, moving band, living tiles and the box
 # that says the app is still being made. No privacy or terms pages yet.
 'soon_h': ('Coming soon.', 'Tezliklə.', 'Скоро.'),
@@ -557,40 +540,6 @@ TX = {
 'prv3_p': ('What the app stores and sends.', 'Tətbiqin nə saxladığı və nə göndərdiyi.', 'Что приложение хранит и отправляет.'),
 'sup3_p': ('Write to ' + MAILTO + '.', MAILTO + ' ünvanına yazın.', 'Напишите на ' + MAILTO + '.'),
 'cap_3d': ('3D', '3D', '3D'),
-# Petro-Rulers
-'pr_title': ('Petro-Rulers · Vatani Tech', 'Petro-Rulers · Vatani Tech', 'Petro-Rulers · Vatani Tech'),
-'pr_desc': ('Petro-Rulers: a ruler, a protractor and an equipment scanner for oil & gas sites, in seven languages. In development.',
-            'Petro-Rulers: neft-qaz sahələri üçün xətkeş, bucaqölçən və avadanlıq skaneri, yeddi dildə. Hazırlanır.',
-            'Petro-Rulers: линейка, транспортир и сканер оборудования для нефтегазовых объектов, на семи языках. В разработке.'),
-'pr_pill': ('App {} · Oil &amp; gas tools', 'Tətbiq {} · Neft-qaz alətləri', 'Приложение {} · Инструменты для нефти и газа'),
-'pr_band': (['Measure it.', 'Ruler', 'Protractor', 'Name it.', 'Equipment scanner', 'Valves', 'Offline', 'Seven languages'],
-            ['Ölçün.', 'Xətkeş', 'Bucaqölçən', 'Tanıyın.', 'Avadanlıq skaneri', 'Siyirtmələr', 'Oflayn', 'Yeddi dil'],
-            ['Измерьте.', 'Линейка', 'Транспортир', 'Определите.', 'Сканер оборудования', 'Арматура', 'Офлайн', 'Семь языков']),
-'pr_feat_h2': ('Measure it. Name it.<br><span class="grey">Online or</span> <em class="s">offline.</em>',
-               'Ölçün. Tanıyın.<br><span class="grey">Onlayn və ya</span> <em class="s">oflayn.</em>',
-               'Измерьте. Определите.<br><span class="grey">Онлайн или</span> <em class="s">офлайн.</em>'),
-'pr_feat_p': ('On site or in the workshop: tools for measuring and recognising equipment, always in your pocket.',
-              'Sahədə və ya emalatxanada: avadanlığı ölçmək və tanımaq üçün alətlər həmişə cibinizdə.',
-              'На объекте или в мастерской: инструменты, чтобы измерить и определить оборудование, всегда у вас в кармане.'),
-'pr_ruler_aria': ('A pipe with flanges measured on a ruler', 'Xətkeşlə ölçülən flanslı boru', 'Труба с фланцами, измеряемая линейкой'),
-'pr_ruler_p': ('Lengths measured on the phone itself, always in your pocket.',
-               'Uzunluqlar birbaşa telefonda ölçülür, həmişə cibinizdə.',
-               'Длины измеряются прямо в телефоне, всегда в кармане.'),
-# names as in the app's glossary
-'pr_scan_names': (['Gate valve', 'Ball valve', 'Check valve'], ['Siyirtmə', 'Kürəvi kran', 'Əks klapan'], ['Задвижка', 'Шаровой кран', 'Обратный клапан']),
-'pr_guide_h': ('Equipment guide', 'Avadanlıq bələdçisi', 'Справочник по оборудованию'),
-'pr_guide_p': ('A short entry for each of the 22 valves and pieces of equipment the scanner can name.',
-               'Skanerin tanıdığı 22 armatur və avadanlığın hər biri üçün qısa yazı.',
-               'Краткая статья о каждом из 22 видов арматуры и оборудования, которые распознаёт сканер.'),
-'pr_flash_cards': ([['Gate valve', 'Opens and closes by raising or lowering a flat gate across the flow.'],
-                    ['Ball valve', 'A quarter-turn valve with a ball inside that has a hole through it.'],
-                    ['Check valve', 'Lets fluid flow in one direction only and closes by itself when the flow reverses.']],
-                   [['Siyirtmə', 'Axının qarşısında yastı lövhəni qaldırıb-endirməklə açılıb-bağlanan armatur.'],
-                    ['Kürəvi kran', 'İçində deşikli kürə olan, dörddə bir dövrə ilə işləyən kran.'],
-                    ['Əks klapan', 'Mayeni yalnız bir istiqamətdə buraxan və axın geri döndükdə özü bağlanan armatur.']],
-                   [['Задвижка', 'Открывается и закрывается подъёмом или опусканием плоского затвора поперёк потока.'],
-                    ['Шаровой кран', 'Четвертьоборотная арматура с шаром, имеющим сквозное отверстие.'],
-                    ['Обратный клапан', 'Пропускает среду только в одном направлении и закрывается сама при обратном потоке.']]),
 # MarineGram (numbers as in the app on 28 November 2026)
 'mg_title': ('MarineGram · Vatani Tech', 'MarineGram · Vatani Tech', 'MarineGram · Vatani Tech'),
 'mg_desc': ('MarineGram: the offline pocket reference for life and work at sea: glossary, ship types, ship systems and 3D models, in seven languages. In development.',
@@ -695,6 +644,20 @@ TX = {
 'nf_desc': ('Page not found.', 'Səhifə tapılmadı.', 'Страница не найдена.'),
 'nf_h1': ('This page does <em class="s">not exist.</em>', 'Belə bir səhifə <em class="s">yoxdur.</em>', 'Такой страницы <em class="s">нет.</em>'),
 'nf_go': ('Go to the home page →', 'Əsas səhifəyə keçin →', 'Перейти на главную →'),
+# The old addresses of Petro-Rulers (MOVED in build.py, 6 December 2026): the
+# app was never released, and its tools are now in PetroGram's paid Pro tab.
+'moved_title': ('Petro-Rulers is now part of PetroGram Pro · Vatani Tech', 'Petro-Rulers indi PetroGram Pro-nun bir hissəsidir · Vatani Tech',
+                'Petro-Rulers теперь часть PetroGram Pro · Vatani Tech'),
+'moved_desc': ('Petro-Rulers is now part of PetroGram Pro.', 'Petro-Rulers indi PetroGram Pro-nun bir hissəsidir.',
+               'Petro-Rulers теперь часть PetroGram Pro.'),
+'moved_h1': ('Petro-Rulers is now part of <em class="s">PetroGram Pro.</em>', 'Petro-Rulers indi <em class="s">PetroGram Pro</em>-nun bir hissəsidir.',
+             'Petro-Rulers теперь часть <em class="s">PetroGram Pro.</em>'),
+'moved_p': ('Petro-Rulers was never released: its tools are now in the paid Pro tab of PetroGram. This page takes you on in a few seconds.',
+            'Petro-Rulers heç vaxt buraxılmadı: onun alətləri indi PetroGram-ın ödənişli Pro bölməsindədir. Bu səhifə bir neçə saniyəyə sizi oraya aparacaq.',
+            'Petro-Rulers так и не вышло: его инструменты теперь в платном разделе Pro приложения PetroGram. Через несколько секунд эта страница переведёт вас дальше.'),
+'moved_go': ('Go to PetroGram →', 'PetroGram-a keçin →', 'Перейти к PetroGram →'),
+'moved_go_privacy': ('PetroGram privacy policy →', 'PetroGram məxfilik siyasəti →', 'Политика конфиденциальности PetroGram →'),
+'moved_go_terms': ('PetroGram terms of use →', 'PetroGram istifadə şərtləri →', 'Условия использования PetroGram →'),
 # The page that shows a certificate of completion: /certificate/?id=<number>
 # (the PetroGram app links to it; assets/certificate.js reads the record).
 'cert_title': ('Certificate check · Vatani Tech', 'Sertifikatın yoxlanması · Vatani Tech', 'Проверка сертификата · Vatani Tech'),

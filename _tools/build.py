@@ -116,7 +116,7 @@ I_FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 # The accent colour of an app's pages (a light tone of the app's own colour
 # and a lighter one), in place of the studio's teal: see --acc in site.css.
 ACCENT = {'oregram': ('226,176,64', '255,226,150'), 'geo-rulers': ('236,138,68', '255,200,156'),
-          'petro-rulers': ('255,200,40', '255,232,150'), 'marinegram': ('86,156,255', '176,214,255'), 'quran-guardians': ('52,190,130', '160,236,200'),
+          'marinegram': ('86,156,255', '176,214,255'), 'quran-guardians': ('52,190,130', '160,236,200'),
           'domino-freedom': ('60,200,140', '170,240,205'), 'domino-global': ('178,120,255', '220,196,255')}
 
 
@@ -167,17 +167,22 @@ def csp(inline, connect):
             '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
 
 
-def page(key, body, path='/', scripts=(), found=True, name=None, app=None):
+def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
     name: another app, whose name replaces PetroGram (and Geo-Rulers) in the
-    title and description; app: that app's folder on the site, for the footer."""
+    title and description; app: that app's folder on the site, for the footer;
+    moved: for an old address (MOVED), the page it leads on to."""
     title, desc = html.escape(t(key + '_title')), html.escape(t(key + '_desc'))
     if name:
         title, desc = (x.replace('PetroGram', name).replace('Geo-Rulers', name) for x in (title, desc))
     tags = ''.join(f'<script src="{own(s)}" defer></script>\n' for s in scripts)
     inline = []  # the text of every inline script of the page, for csp()
-    if found:   # tell search engines where the page is and where its other languages are
+    if moved:   # an old address: search engines stay out, and the page moves on by itself
+        seo = (f'<meta name="robots" content="noindex">\n'
+               f'<meta http-equiv="refresh" content="{MOVED_WAIT}; url={u(moved)}">\n')
+        switch = lang_links(path)
+    elif found:   # tell search engines where the page is and where its other languages are
         seo = (f'<link rel="canonical" href="{SITE}{u(path)}">\n'
                # proves to Google Search Console that the site is ours (not a secret)
                + '<meta name="google-site-verification" content="VTXQPLOQSYm-PyBicOfBXb4ScrtuZDwoSpe1uawuOJQ">\n'
@@ -422,13 +427,6 @@ def t_pair(cls, d, slug, other, title, text, link=True):
     return tile(cls, viz, t('cap_family'), head, text, d)
 
 
-# ---- Petro-Rulers: a pipe with flanges on the ruler, a valve in the scanner.
-PIPE = ('<path class="rock" d="M108 40h12v70h-12z M288 40h12v70h-12z M120 56h168v38h-168z"/>'
-        '<path class="facet" d="M120 66h168 M150 56v38 M258 56v38"/>')
-VALVE = ('<path class="rock" d="M112 72h10v36h-10z M286 72h10v36h-10z M122 80h54l10-10h36l10 10h54v20h-54l-10 10h-36l-10-10h-54z M196 46h16v24h-16z"/>'
-         '<path class="facet" d="M204 46v-10 M174 34h60 M174 34a30 5 0 0 0 60 0a30 5 0 0 0-60 0"/>')
-
-
 # ---- MarineGram: a ship on the waves, a propeller, a ship's frame turning.
 def t_ship(cls, d=0):
     boxes = ''.join(f'<rect class="box{" a" if (i + r) % 3 == 0 else ""}" x="{140 + i * 23}" y="{88 - r * 18}" width="21" height="16"/>'
@@ -537,8 +535,6 @@ VSET = {
     'oregram': dict(map_aria='gr_map_aria', map_h='gr_c5_h', map_p='gr_c5_p', conv_pairs='gr_conv_pairs', conv_h='gr_c1_h', conv_p='gr_c1_p',
                     flash_cards='gr_flash_cards', flash_h='gr_c2_h', flash_p='gr_c2_p', quiz_q='gr_quiz_q', quiz_h='gr_quiz_h', quiz_p='gr_quiz_p',
                     off_p='gr_c9_p', market_h='gr_c7_h', market_p='gr_c7_p', talk_q='gr_talk_q', more_items='gr_more_items'),
-    'petro-rulers': dict(gx_ruler_aria='pr_ruler_aria', gx_ruler_p='pr_ruler_p', gx_scan_names='pr_scan_names', gx_h2='pr_h2', gx_p2='pr_p2',
-                         flash_cards='pr_flash_cards', flash_cap='gr_cap_read', flash_h='pr_guide_h', flash_p='pr_guide_p'),
     'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p'),
     'quran-guardians': dict(lang_h='hz_lang_h', lang_p='hz_lang_p', off_p='hz_off_p', more_items='hz_free_items', more_cap='cap_free', more_h='hz_h3', more_p='hz_p3'),
     'domino-freedom': dict(off_p='df_p1'),
@@ -563,10 +559,9 @@ def vset(slug):
 def panel_tiles(slug, k):
     """The living tiles of an app's tab on the home page (three to five)."""
     vset(slug)
-    if slug in ('geo-rulers', 'petro-rulers'):
-        pr = slug == 'petro-rulers'
-        tiles = [t_ruler('w7', 0, PIPE if pr else None), t_scan('w5', .08, VALVE if pr else None), t_angle(''), t_flash('', .08),
-                 t_pair('', .16, slug, 'petrogram' if pr else 'oregram', t(k + '_h3'), t(k + '_p3'))]
+    if slug == 'geo-rulers':
+        tiles = [t_ruler('w7'), t_scan('w5', .08), t_angle(''), t_flash('', .08),
+                 t_pair('', .16, slug, 'oregram', t(k + '_h3'), t(k + '_p3'))]
     elif slug == 'oregram':
         tiles = [t_map('w7', 0, MINES), t_conv('w5', .08), t_flash(''), t_quiz('', .08, ORE_QUIZ), t_lang('', .16)]
     elif slug == 'marinegram':
@@ -601,13 +596,14 @@ def band(words):
 # "<key>_h1" ... "<key>_p3"). The icon is assets/img/<address name>-icon.png.
 # An app in PAGES has its own page at /<address name>/, and its panel links to it.
 # OreGram is the small pocket reference for geology and mining and uses
-# Geo-Rulers' old rows ("gr_..."). The "-Rulers" apps (Geo-Rulers, rows
-# "gx_...", and Petro-Rulers, rows "pr_...") are measuring and camera tools
-# only: the reference content is in their "-Gram" partner (owner, 26 and
-# 27 November 2026). MarineGram (rows "mg_...") and Quran Guardians (rows "hz_...")
+# Geo-Rulers' old rows ("gr_..."). Geo-Rulers (rows "gx_...") is measuring
+# and camera tools only: the reference content is in its "-Gram" partner,
+# OreGram (owner, 26 and 27 November 2026). Petro-Rulers, the oil and gas
+# tool app, was never released: its tools became part of PetroGram's paid
+# Pro tab, so it left the site on 6 December 2026 (its old addresses lead
+# to PetroGram: MOVED below). MarineGram (rows "mg_...") and Quran Guardians (rows "hz_...")
 # joined on 27 November 2026.
 SOON = [
-    ('petro-rulers', 'Petro-Rulers', 'pr', '255,196,0', ('cap_measure', 'cap_camera', 'cap_family')),
     ('geo-rulers', 'Geo-Rulers', 'gx', '194,97,28', ('cap_measure', 'cap_camera', 'cap_family')),
     ('oregram', 'OreGram', 'gr', '184,134,11', ('conv_cap', 'flash_cap', 'map_cap')),
     ('marinegram', 'MarineGram', 'mg', '30,111,217', ('map_cap', 'flash_cap', 'more_cap')),
@@ -617,9 +613,10 @@ SOON = [
 ]
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
-# and Quran Guardians added at the end on 27 November 2026). An app's
+# and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
+# first, left on 6 December 2026, so PetroGram is App 01). An app's
 # number ("App 02") is its place in this list. The first tab is open at the start.
-ORDER = ['petro-rulers', 'petrogram', 'geo-rulers', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians']
+ORDER = ['petrogram', 'geo-rulers', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians']
 
 
 def num(slug):
@@ -641,7 +638,6 @@ PAGES = {
 # solo() and solo_doc(); no page for deleting an account: they have none):
 # the name as the big heading, and the shapes of the hero.
 SOLO = {
-    'petro-rulers': ('Petro-<em class="s">Rulers</em>', 'tools,drop'),
     'marinegram': ('Marine<em class="s">Gram</em>', 'anchor,globe'),
     'quran-guardians': ('Quran <em class="s">Guardians</em>', 'shield'),
 }
@@ -731,7 +727,7 @@ def panel_off(slug):
 # 2026: 5 seconds in total): 2.6 seconds to form (MORPH in assets/hero.js),
 # then still for the rest, 2.4 seconds. A new one every 5 seconds.
 HERO = [('mark', None, None), ('globe', 'cap_globe', None), ('drop', 'cap_drop', None),
-        ('tools', 'cap_pr', 'petro-rulers'), ('compass', 'cap_gx', 'geo-rulers'), ('crystal', 'cap_gr', 'oregram'),
+        ('compass', 'cap_gx', 'geo-rulers'), ('crystal', 'cap_gr', 'oregram'),
         ('belt', 'cap_dg', 'domino-global'), ('chain', 'cap_df', 'domino-freedom'),
         ('anchor', 'cap_mg', 'marinegram'), ('shield', 'cap_hz', 'quran-guardians')]
 HERO_EACH = 5
@@ -758,10 +754,11 @@ def caption(k, key):
 # ("язык|языка|языков"), and plural() picks one by the last digits.
 STATS = [
     (len(ORDER), 'st_apps'),
-    # en az ru ar es fr zh in PetroGram, Petro-Rulers, Geo-Rulers, OreGram and
-    # MarineGram; Quran Guardians adds tr fa ur id (Domino Freedom: az en ru).
+    # en az ru ar es fr zh in PetroGram, Geo-Rulers, OreGram and MarineGram;
+    # Quran Guardians adds tr fa ur id (Domino Freedom: az en ru). Still 11
+    # without Petro-Rulers (6 December 2026): its seven are PetroGram's.
     (11, 'st_langs'),
-    (2230, 'st_terms'),     # the glossaries: PetroGram 500, OreGram 600, MarineGram 1,130
+    (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
     # Android and iPhone: every app's panel shows both chips. Change it if an
     # app leaves one of them or comes to another.
     (2, 'st_platforms'),
@@ -769,7 +766,7 @@ STATS = [
 
 
 def number(n):
-    """A number as the page's language writes it: 2,230 in English; 2230 in
+    """A number as the page's language writes it: 2,247 in English; 2247 in
     Azerbaijani and Russian, which group digits (with a no-break space) only
     from five digits on: 14 623."""
     if L == 'en':
@@ -1045,19 +1042,16 @@ def geo(slug):
 </main>'''
 
 
-# ------------------------------- Petro-Rulers, MarineGram and Quran Guardians pages
+# ------------------------------------ MarineGram and Quran Guardians pages
 # The page of an app that is still being made (SOLO): hero, band, living
 # tiles, the "coming soon" box and the links to its privacy policy and terms. Its
-# texts are the rows "<key>_..." of site_texts.py (key: "pr", "mg" or "hz").
+# texts are the rows "<key>_..." of site_texts.py (key: "mg" or "hz").
 def solo(slug):
     _, name, k, glow = SOON_BY[slug][:4]
     icon, alt = app_icon(slug), e('icon_alt_of').format(name)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
     vset(slug)
-    if slug == 'petro-rulers':
-        tiles = [t_ruler('w7', 0, PIPE), t_angle('w5', .08), t_scan('w7', 0, VALVE), t_flash('w5', .08),
-                 t_lang(''), t_offline('', .08), t_pair('', .16, slug, 'petrogram', t('pr_h3'), t('pr_p3'))]
-    elif slug == 'marinegram':
+    if slug == 'marinegram':
         tiles = [t_map('w8', 0, PORTS), t_flash('', .08), t_ship('w7'), t_prop('w5', .08), t_hull('w5'), t_offline('w7', .08)]
     else:
         tiles = [t_verse('w7'), t_hide('w5', .08), t_sched('w7'), t_lang('w5', .08, *HAFIZ_LANGS),
@@ -1131,8 +1125,9 @@ def solo(slug):
 # The privacy policy or the terms of use of an app in SOLO, or of Geo-Rulers
 # (kind: "privacy" or "terms"), from solo_texts.py and solo_texts_more.py:
 # every language the text has on the English page (the site's three, or all
-# seven of the app, as for Petro-Rulers and Geo-Rulers), one on the others,
-# like PetroGram's.
+# seven of the app, as for Geo-Rulers), one on the others, like PetroGram's.
+# SOLO_DOCS also keeps Petro-Rulers' texts, no longer published (6 December
+# 2026): Geo-Rulers' are made from them (solo_texts_more.py).
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
 
@@ -1395,6 +1390,29 @@ def notfound():
 </main>'''
 
 
+# Petro-Rulers, the oil and gas tool app, was never released: its tools
+# became part of PetroGram's paid Pro tab, and it left the site on
+# 6 December 2026. Its old addresses keep working: each is a small page,
+# closed to search engines, that says so and moves on by itself after
+# MOVED_WAIT seconds (with a link for at once) to PetroGram's page, privacy
+# policy or terms of use, in the same language. Not in the sitemap.
+MOVED = {
+    '/petro-rulers/': ('/petrogram/', 'moved_go'),
+    '/petro-rulers/privacy/': ('/petrogram/privacy/', 'moved_go_privacy'),
+    '/petro-rulers/terms/': ('/petrogram/terms/', 'moved_go_terms'),
+}
+MOVED_WAIT = 5
+
+
+def moved_page(target, go):
+    return f'''<main class="doc" style="text-align:center;padding:160px 24px">
+<p class="label" lang="en">Petro-Rulers</p>
+<h1>{t('moved_h1')}</h1>
+<p>{t('moved_p')}</p>
+<p><a href="{u(target)}">{t(go)}</a></p>
+</main>'''
+
+
 def certificate():
     """The page that shows one certificate of completion. The record is read
     in the visitor's browser (assets/certificate.js) from the app's public
@@ -1471,12 +1489,15 @@ for L in LANGS:
            page('delete', doc('delete-account', geo_delete_secs(slug), slug, name), f'/{slug}/delete-account/', JS, name=name, app=slug))
         wr(out / slug / 'terms/index.html',
            page('terms', solo_doc(slug, 'terms') if texts_of_its_own else doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
-    # Petro-Rulers, MarineGram and Quran Guardians: each one's page, privacy policy and terms of use.
+    # MarineGram and Quran Guardians: each one's page, privacy policy and terms of use.
     for slug in SOLO:
         wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], solo(slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
+    # Petro-Rulers' old addresses (MOVED).
+    for old_path, (target, go) in MOVED.items():
+        wr(out / old_path.strip('/') / 'index.html', page('moved', moved_page(target, go), old_path, JS, moved=target))
     wr(out / '404.html', page('nf', notfound(), '/404.html', JS, found=False))
     # A certificate shows a person's name: search engines stay out, and the
     # page is not in the sitemap.
