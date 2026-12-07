@@ -296,10 +296,18 @@ TX = {
            'Mövzu üzrə məşq edin, gündəlik seriyanı qoruyun, nişanlar qazanın və istəsəniz reytinq cədvəlinə qoşulun.',
            'Тренируйтесь по темам, не прерывайте ежедневную серию, получайте значки и, если хотите, участвуйте в таблице лидеров.'),
 'lang_cap': ('Understand', 'Anlayın', 'Понимайте'),
+# lang_h and lang_p: the seven languages of OreGram and Geo-Rulers (and of
+# PetroGram until 7 December 2026); PetroGram's are pg_lang_h and pg_lang_p.
 'lang_h': ('Seven languages', 'Yeddi dil', 'Семь языков'),
 'lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French and Simplified Chinese, fully translated.',
            'İngilis, Azərbaycan, rus, ərəb, ispan, fransız və sadələşdirilmiş Çin dilləri: tam tərcümə olunub.',
            'Английский, азербайджанский, русский, арабский, испанский, французский и упрощённый китайский: всё переведено полностью.'),
+# PetroGram's languages tile: thirteen since 7 December 2026 (the app's
+# lib/pt, tr, id, ms, de and fa), in the app's own order (PG_LANGS in build.py).
+'pg_lang_h': ('Thirteen languages', 'On üç dil', 'Тринадцать языков'),
+'pg_lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French, Simplified Chinese, Portuguese, Turkish, Indonesian, Malay, German and Persian, fully translated.',
+              'İngilis, Azərbaycan, rus, ərəb, ispan, fransız, sadələşdirilmiş Çin, portuqal, türk, İndoneziya, malay, alman və fars dilləri: tam tərcümə olunub.',
+              'Английский, азербайджанский, русский, арабский, испанский, французский, упрощённый китайский, португальский, турецкий, индонезийский, малайский, немецкий и персидский: всё переведено полностью.'),
 'market_aria': ('Price chart drawing', 'Qiymət qrafiki', 'График цен'),
 'market_rigs': ('Rig counts', 'Qurğu sayı', 'Число буровых'),
 'market_cap': ('Follow', 'İzləyin', 'Следите'),
@@ -336,14 +344,15 @@ TX = {
 
 # ------------------------------------------------------- PetroGram page
 'pg_title': ('PetroGram · Vatani Tech', 'PetroGram · Vatani Tech', 'PetroGram · Vatani Tech'),
-'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in seven languages.',
-            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, yeddi dildə.',
-            'PetroGram: карманный офлайн-справочник по нефти и газу на семи языках.'),
+# PetroGram is in thirteen languages since 7 December 2026 (seven before).
+'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in thirteen languages.',
+            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, on üç dildə.',
+            'PetroGram: карманный офлайн-справочник по нефти и газу на тринадцати языках.'),
 # {} is the app's number (its place on the home page).
 'pg_pill': ('App {} · Oil &amp; gas', 'Tətbiq {} · Neft və qaz', 'Приложение {} · Нефть и газ'),
-'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in seven languages.',
-            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: yeddi dildə.',
-            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на семи языках.'),
+'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in thirteen languages.',
+            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on üç dildə.',
+            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на тринадцати языках.'),
 'store_ios': ('App Store · coming soon', 'App Store · tezliklə', 'App Store · скоро'),
 'store_play': ('Google Play · coming soon', 'Google Play · tezliklə', 'Google Play · скоро'),
 'store_note': ('Free with ads · one purchase removes them · no account needed',
@@ -365,9 +374,10 @@ TX = {
 'scr_h2': ('Clean, calm,<br><span class="grey">made for</span> <em class="s">work.</em>',
            'Təmiz, sakit,<br><span class="grey">iş üçün</span> <em class="s">yaradılıb.</em>',
            'Чисто, спокойно,<br><span class="grey">создано для</span> <em class="s">работы.</em>'),
-'scr_p': ('Light and dark mode, large text, right-to-left Arabic: the app adapts to you, not the other way round.',
-          'Açıq və tünd rejim, iri şrift, sağdan sola yazılan ərəb dili: tətbiq sizə uyğunlaşır, siz ona yox.',
-          'Светлая и тёмная тема, крупный шрифт, арабский с письмом справа налево: приложение подстраивается под вас, а не наоборот.'),
+# Persian reads right to left in the app too, since 7 December 2026.
+'scr_p': ('Light and dark mode, large text, right-to-left Arabic and Persian: the app adapts to you, not the other way round.',
+          'Açıq və tünd rejim, iri şrift, sağdan sola yazılan ərəb və fars dilləri: tətbiq sizə uyğunlaşır, siz ona yox.',
+          'Светлая и тёмная тема, крупный шрифт, арабский и персидский с письмом справа налево: приложение подстраивается под вас, а не наоборот.'),
 'scr_aria': ('Screens of the app', 'Tətbiqin ekranları', 'Экраны приложения'),
 # What each of the five phone pictures shows (in the order they are drawn).
 'shots': (['Learning paths', 'Upstream tools', 'Home', 'Offline maps', 'Quiz'],

@@ -91,7 +91,7 @@ class HomePage(unittest.TestCase):
             html = read(pre + 'index.html')
             self.assertIn(f'<span data-count="2247">{shown[l]}</span>', html, l)
             self.assertNotIn('data-count="2230"', html, l)
-            self.assertIn('<span data-count="11">11</span>', html, l)
+            self.assertIn('<span data-count="14">14</span>', html, l)   # languages, 7 December 2026
 
 
 class OldAddresses(unittest.TestCase):

@@ -30,14 +30,17 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   every language (Azerbaijani capitals would write "DOMİNO").
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
-  languages across them (11), the glossary terms (2,247: PetroGram 517
+  languages across them (14 since 7 December 2026, when PetroGram
+  went from seven languages to thirteen; 11 before), the glossary terms (2,247: PetroGram 517
   since 6 December 2026, OreGram 600, MarineGram 1,130) and the platforms every app is made for
   (2: Android and iPhone; until 29 November 2026 this was OreGram's map
   points, changed by the owner for a fact true of all the apps).
   The number of apps follows `ORDER` by itself; the languages and terms
   were each counted twice in the apps' own repositories on 28 November
   2026 (PetroGram's glossary again on 6 December 2026; without Petro-Rulers
-  the languages are still 11, as its seven are PetroGram's): change them
+  the languages are still 11, as its seven are PetroGram's; 14 since
+  7 December 2026, as PetroGram's new six add Portuguese, Malay and German,
+  the other three being Quran Guardians'): change them
   when the apps change. The Russian labels have three forms, as for
   1, 3 and 5 (`язык|языка|языков` in `_tools/site_texts.py`); `plural()`
   picks one by the last digits (21 язык, 23 языка, but 11 to 14 языков).

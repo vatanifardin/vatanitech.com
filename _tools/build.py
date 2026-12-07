@@ -595,6 +595,7 @@ VSET = {
                     flash_cards='gr_flash_cards', flash_h='gr_c2_h', flash_p='gr_c2_p', quiz_q='gr_quiz_q', quiz_h='gr_quiz_h', quiz_p='gr_quiz_p',
                     off_p='gr_c9_p', market_h='gr_c7_h', market_p='gr_c7_p', talk_q='gr_talk_q', more_items='gr_more_items'),
     'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p'),
+    'petrogram': dict(lang_h='pg_lang_h', lang_p='pg_lang_p'),   # thirteen languages (7 December 2026)
     'quran-guardians': dict(lang_h='hz_lang_h', lang_p='hz_lang_p', off_p='hz_off_p', more_items='hz_free_items', more_cap='cap_free', more_h='hz_h3', more_p='hz_p3'),
     'domino-freedom': dict(off_p='df_p1'),
     'domino-global': dict(map_aria='dm_map_aria', map_cap='cap_together', map_h='dg_h2', map_p='dg_p2'),
@@ -608,11 +609,26 @@ CITIES = [(-74, 40.7), (-99.1, 19.4), (-46.6, -23.5), (-0.1, 51.5), (29, 41), (4
           (55.3, 25.2), (77.2, 28.6), (116.4, 39.9), (139.7, 35.7), (106.8, -6.2), (151.2, -33.9), (37.6, 55.8)]
 ORE_QUIZ = ('Nominal stripping ratio', 'Net smelter return', 'New surface reserve')
 HAFIZ_LANGS = ('Read|Читать|Oku|بخوان|اقرأ|پڑھیں|Baca|Oxu', ('EN', 'RU', 'TR', 'FA', 'AR', 'UR', 'ID', 'AZ'))
+# PetroGram's thirteen languages (7 December 2026: pt tr id ms de fa added to
+# the seven of t_lang()), in the app's order; a word for every chip, as
+# site.js lights chip i with word i.
+PG_LANGS = ('Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识|Conhecimento|Bilgi|Pengetahuan|Ilmu|Wissen|دانش',
+            ('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文', 'PT', 'TR', 'ID', 'MS', 'DE', 'FA'))
 
 
 def vset(slug):
     V.clear()
     V.update(VSET.get(slug, {}))
+
+
+def pg_lang(cls, d=0):
+    """PetroGram's languages tile (its tab on the home page and its own page):
+    thirteen since 7 December 2026, where OreGram and Geo-Rulers keep the
+    seven of t_lang()."""
+    vset('petrogram')
+    tile_ = t_lang(cls, d, *PG_LANGS)
+    V.clear()
+    return tile_
 
 
 def panel_tiles(slug, k):
@@ -759,7 +775,7 @@ def pg_panel():
         {t_conv('w5', .08)}
         {t_flash('', 0)}
         {t_quiz('', .08)}
-        {t_lang('', .16)}
+        {pg_lang('', .16)}
       </div>
       <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a></div>
     </div>
@@ -816,7 +832,9 @@ STATS = [
     # en az ru ar es fr zh in PetroGram, Geo-Rulers, OreGram and MarineGram;
     # Quran Guardians adds tr fa ur id (Domino Freedom: az en ru). Still 11
     # without Petro-Rulers (6 December 2026): its seven are PetroGram's.
-    (11, 'st_langs'),
+    # 14 since 7 December 2026: PetroGram's six new ones add pt ms de (its
+    # tr id fa were counted already, through Quran Guardians).
+    (14, 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
     # Android and iPhone: every app's panel shows both chips. Change it if an
     # app leaves one of them or comes to another.
@@ -980,7 +998,7 @@ def petro():
       {t_offline('', .16)}
       {t_market('w7')}
       {t_talk('w5', .08)}
-      {t_lang('w5')}
+      {pg_lang('w5')}
       {t_more('w7', .08)}
     </div>
   </div>
