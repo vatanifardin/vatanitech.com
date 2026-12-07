@@ -1,21 +1,26 @@
-// The certificate page (/certificate/?id=<number>): reads one certificate
-// of completion from the app's public database and shows it. The number
-// starts with the app's letters; each app keeps its records in its own
-// Firebase project. Anyone who has a number can read that one record; the
-// rules refuse listing (the app's firestore.rules).
-// The record is put online by its holder: this page shows what it holds,
-// it does not check the exam (see the texts cert_valid and cert_about_1).
+// The certificate page (/certificate/?id=<number>): looks one certificate
+// of completion up through the app's own server and shows it. The number
+// starts with the app's letters; each app has its own server function
+// (PetroGram's: certificateLookup, a Firebase Cloud Function in
+// europe-west1, since December 2026; before, the page read the app's
+// database directly). It answers the public fields of that one
+// certificate and nothing else: 200 {app, cert, name, percent, issued},
+// 404 for no such number, 400 for a malformed one, 429 when one address
+// asks too often.
+// The exam is marked by PetroGram's server, which issues the number and its
+// date: this page shows what the server holds for that number (see the
+// texts cert_valid and cert_about_1).
 (function () {
   'use strict';
   var APPS = {
-    pg: { project: 'petrogram-9bc6a', app: 'petrogram', name: 'PetroGram',
-          course: 'Oil and Gas Fundamentals', page: '/petrogram/' }
+    pg: { lookup: 'https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup',
+          app: 'petrogram', name: 'PetroGram', course: 'Oil and Gas Fundamentals', page: '/petrogram/' }
   };
   var main = document.querySelector('main.cert');
   if (!main) return;
 
   // One block is shown at a time: loading, none (no such certificate), off
-  // (the check cannot be made here or now) or ok.
+  // (the check cannot be made here or now: try again later) or ok.
   function show(state, why) {
     main.querySelectorAll('.cert-state').forEach(function (el) {
       el.hidden = el.getAttribute('data-state') !== state;
@@ -39,6 +44,7 @@
   try { framed = window.top !== window.self; } catch (err) { framed = true; }
   if (framed) return show('off', main.dataset.framed);
 
+  // Only a well-formed number of a known app is ever sent.
   var m = /^([a-z]{2})-[0-9a-f]{20}$/.exec(id);
   if (!id) return show('none', main.dataset.noid);
   var app = m && APPS[m[1]];
@@ -56,44 +62,37 @@
     return text + ' (UTC)';
   }
 
-  fetch('https://firestore.googleapis.com/v1/projects/' + app.project +
-        '/databases/(default)/documents/certificates/' + id)
+  // A plain GET without cookies (no preflight, nothing of this site sent).
+  fetch(app.lookup + '?id=' + id, { credentials: 'omit' })
     .then(function (r) {
-      if (r.status === 404) return null;
-      if (!r.ok) { var err = new Error('status ' + r.status); err.status = r.status; throw err; }
+      // 404: no such certificate; 400: the server finds the number malformed.
+      if (r.status === 404 || r.status === 400) return null;
+      // 429 (too many lookups) and anything else: try again later (catch).
+      if (!r.ok) throw new Error('status ' + r.status);
       return r.json();
     })
-    .then(function (doc) {
-      var f = doc && doc.fields;
-      var name = f && f.name && f.name.stringValue;
-      var percent = f && f.percent && f.percent.integerValue;
-      var issued = Date.parse(f && f.issued && f.issued.timestampValue);
-      if (!name || !percent || isNaN(issued) || (f.app && f.app.stringValue) !== app.app) {
-        return show('none', main.dataset.none);
-      }
+    .then(function (c) {
+      var ok = c && typeof c === 'object' && c.app === app.app &&
+        typeof c.name === 'string' && c.name &&
+        typeof c.percent === 'number' && c.percent >= 0 && c.percent <= 100 &&
+        typeof c.issued === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(c.issued);
+      var issued = ok ? Date.parse(c.issued) : NaN;
+      if (isNaN(issued)) return show('none', main.dataset.none);
+      var name = c.name, percent = c.percent;
       // Always as text, never as HTML: the name was typed by a person.
       put('c-name', name);
       put('c-course', app.name + ': ' + app.course);
       put('c-result', percent + '%');
       put('c-date', day(issued));
       put('c-id', id);
-      // Written again after it was first put online (a new name or result):
-      // the database's own time of the last change. Older records and ones
-      // never changed show no such row (it is hidden on the page).
-      var changed = Date.parse(doc.updateTime), row = main.querySelector('.cert-updated');
-      if (row && changed - Date.parse(doc.createTime) > 60 * 1000) {
-        put('c-updated', day(changed));
-        row.hidden = false;
-      }
       var link = main.querySelector('.c-app');
       link.textContent = app.name;
       link.setAttribute('href', link.getAttribute('href').replace(/\/petrogram\/$/, app.page));
       show('ok');
     })
-    .catch(function (err) {
-      // 401 or 403: the database refuses the lookup, which will not pass by
-      // itself. Anything else may: a network or server error.
-      var shut = err && (err.status === 401 || err.status === 403);
-      show('off', shut ? main.dataset.closed : main.dataset.error);
+    .catch(function () {
+      // Too many lookups (429), a server or network error, or an answer
+      // that is not JSON: this may pass, so the page says to try again later.
+      show('off', main.dataset.error);
     });
 })();

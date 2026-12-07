@@ -124,7 +124,7 @@ class CertificatePage(unittest.TestCase):
 
     def test_every_text_the_script_shows_is_on_the_page(self):
         keys = set(re.findall(r'main\.dataset\.(\w+)', self.script))
-        self.assertTrue({'noid', 'none', 'error', 'closed', 'framed', 'months', 'dateform'} <= keys, keys)
+        self.assertEqual(keys, {'noid', 'none', 'error', 'framed', 'months', 'dateform'})
         for i, _, _, main in self.each():
             for key in keys:
                 self.assertEqual(main.attrs.get('data-' + key), self.tx['cert_' + key][i], key)
@@ -136,7 +136,7 @@ class CertificatePage(unittest.TestCase):
         states = set(re.findall(r"show\('(\w+)'", self.script))
         self.assertEqual(states, {'none', 'off', 'ok'})
         cells = set(re.findall(r"put\('([\w-]+)'", self.script))
-        self.assertTrue({'c-name', 'c-course', 'c-result', 'c-date', 'c-id', 'c-updated'} <= cells, cells)
+        self.assertEqual(cells, {'c-name', 'c-course', 'c-result', 'c-date', 'c-id'})
         classes = set(re.findall(r"querySelector(?:All)?\('\.([\w-]+)'\)", self.script))
         self.assertIn("'.lang-menu a, .foot-langs a'", self.script)
         for i, _, root, main in self.each():
@@ -163,43 +163,56 @@ class CertificatePage(unittest.TestCase):
             off, none = self.state(main, 'off'), self.state(main, 'none')
             self.assertEqual(off.one(tag='h1').text(), plain(self.tx['cert_h_off'][i]))
             self.assertNotEqual(off.one(tag='h1').text(), none.one(tag='h1').text())
-            # A refused lookup has its own text, not the one of a passing error.
-            self.assertNotEqual(main.attrs['data-closed'], main.attrs['data-error'])
-        self.assertNotIn('in a moment', self.tx['cert_closed'][0])
+            # Too many lookups, a server error or no connection: the text says
+            # to try again later, in every language.
+            self.assertEqual(main.attrs['data-error'], self.tx['cert_error'][i])
+        self.assertIn('try again', self.tx['cert_error'][0])
 
-    def test_the_last_updated_row_waits_hidden_under_the_date(self):
-        for i, _, _, main in self.each():
-            card = self.state(main, 'ok').one('cert-card', tag='dl')
-            rows = [n for n in card.kids if isinstance(n, Node)]
-            row = card.one('cert-updated')
-            self.assertIn('hidden', row.attrs)
-            self.assertEqual(row.one(tag='dt').text(), self.tx['cert_updated'][i])
-            row.one('c-updated', tag='dd')
-            date_row = next(r for r in rows if r.find('c-date'))
-            self.assertEqual(rows.index(row), rows.index(date_row) + 1)
+    def test_the_lookup_goes_through_petrograms_server(self):
+        # Since December 2026 the page asks PetroGram's server function
+        # certificateLookup, not the database; its answer has no time of the
+        # last change, so the "last updated" row and the "refused" text
+        # (a database answer) are gone.
+        self.assertIn('https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup', self.script)
+        self.assertNotIn('firestore', self.script.lower())
+        for key in ('cert_updated', 'cert_closed'):
+            self.assertNotIn(key, self.tx)
+        for _, html, _, main in self.each():
+            self.assertFalse(main.find('cert-updated'))
+            self.assertFalse(main.find('c-updated'))
+            self.assertNotIn('data-closed', main.attrs)
+            self.assertNotIn('firestore', html.lower())
 
-    def test_the_page_does_not_say_that_the_exam_was_checked(self):
-        old = {'en': ('in our records', 'The holder passed'),
-               'az': ('qeydlərimizdə', 'nəticə ilə verib'),
-               'ru': ('в наших записях', 'Владелец сдал')}
+    def test_the_page_says_the_server_marks_the_exam_and_issues_the_certificate(self):
+        # Since December 2026 the certificate exam is taken online in the app
+        # and marked by PetroGram's server, which gives the number and date;
+        # the page shows what the server holds. The old wording (the result
+        # recorded on the phone, not checked, put online by its holder, and
+        # before 29 November 2026 "in our records") is gone in every language.
+        old = {'en': ('in our records', 'The holder passed', "on the holder's phone",
+                      'does not check the result', 'put online by its holder'),
+               'az': ('qeydlərimizdə', 'nəticə ilə verib', 'telefonunda qeyd edir',
+                      'nəticəni yoxlamır', 'onlayn yerləşdirib'),
+               'ru': ('в наших записях', 'Владелец сдал', 'на его телефоне',
+                      'не проверяет результат', 'размещён онлайн его владельцем')}
+        new = {'en': ('server', 'marked by', 'not on the phone', 'online'),
+               'az': ('server', 'qiymətləndirilir', 'telefonda deyil', 'onlayn'),
+               'ru': ('сервер', 'проверяется', 'а не на телефоне', 'онлайн')}
         for i, html, _, main in self.each():
+            lang = LANGS[i]
             ok = self.state(main, 'ok')
-            self.assertEqual(ok.one('cert-valid').text().replace('✓', '').strip(), self.tx['cert_valid'][i])
-            self.assertEqual(ok.find(tag='li')[0].text(), plain(self.tx['cert_about_1'][i]))
-            for phrase in old[LANGS[i]]:
-                self.assertFalse(phrase in html, phrase)
-
-    def test_the_line_under_the_title_says_only_who_put_it_online(self):
-        # The page shows what the record holds and no more: since 29 November
-        # 2026 this line no longer says "from the app" (row cert_valid).
-        said = {'en': ('by its holder', 'from the app'),
-                'az': ('sahibi', 'tətbiqdən'),
-                'ru': ('его владельцем', 'через приложение')}
-        for i, _, _, main in self.each():
-            line = self.state(main, 'ok').one('cert-valid').text()
-            holder, old = said[LANGS[i]]
-            self.assertIn(holder, line)
-            self.assertNotIn(old, line)
+            valid = ok.one('cert-valid').text().replace('✓', '').strip()
+            about = ok.find(tag='li')[0].text()
+            self.assertEqual(valid, self.tx['cert_valid'][i])
+            self.assertEqual(about, plain(self.tx['cert_about_1'][i]))
+            self.assertIn(new[lang][0], valid.lower(), lang)
+            for phrase in new[lang]:
+                self.assertIn(phrase, about, (lang, phrase))
+            # The exam itself is unchanged: timed, 40 questions, pass mark 80%.
+            for fact in ('40', '80%'):
+                self.assertIn(fact, about, (lang, fact))
+            for phrase in old[lang]:
+                self.assertNotIn(phrase, html, (lang, phrase))
 
     def test_the_page_stays_out_of_search_engines(self):
         for _, html, _, _ in self.each():

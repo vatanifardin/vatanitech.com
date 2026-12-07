@@ -102,30 +102,44 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   November 2026). The PetroGram app links to it as
   `/certificate/?id=pg-...` (two letters, a dash and 20 small hex
   characters; also from a person's LinkedIn profile).
-  `assets/certificate.js` reads that one record in the visitor's browser
-  from the app's public database (Firebase project `petrogram-9bc6a`,
-  collection `certificates`; the rules are `firestore.rules` in the
-  PetroGram repository): `GET .../documents/certificates/<number>` of the
-  Firestore REST API, fields `app`, `name`, `percent` and `issued`, and
-  the record's own `createTime` and `updateTime`. It shows the name,
-  result, date and number. The holder puts the record online, so the page
-  says that it was put online by its holder and that Vatani Tech does
-  not check the result (rows `cert_valid` and `cert_about_1`;
-  since 29 November 2026 it no longer says "in our records"). A "Last
-  updated" row shows when the record was written again more than a minute
-  after it was first put online (a new name or result). Dates are the UTC
+  `assets/certificate.js` looks that one certificate up in the visitor's
+  browser through PetroGram's own server (since December 2026; prepared
+  on the branch `certificate-lookup`, published when PetroGram's server
+  functions are live): `GET https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup?id=<number>`,
+  a Firebase Cloud Function of project `petrogram-9bc6a` (its code is
+  `functions/` in the PetroGram repository). Only a number of the form
+  `pg-` and 20 small hex characters is ever sent; the request carries no
+  cookies. The function answers 200 with the public fields only (`app`,
+  `cert`, `name`, `percent` and `issued`, an ISO date), 404 for no such
+  certificate, 400 for a malformed number and 429 when one IP address
+  asks too often (it counts lookups per address, kept only as a hash).
+  Before, the page read the record straight from the app's database (the
+  Firestore REST API); that stopped because App Check, which PetroGram's
+  database will require, blocks browsers. The page shows the name,
+  result, date and number. Since PetroGram's security release the
+  certificate exam is taken online in the app and marked by PetroGram's
+  server (not on the phone), and the server issues the number and its
+  date; the page says so and that it shows what the server holds for that
+  number (rows `cert_valid` and `cert_about_1`, December 2026; until
+  then they said the holder put the record online and Vatani Tech did not
+  check the result, and before 29 November 2026 "in our records"). The
+  function's answer has no time of the last change, so the card has no
+  "Last updated" row since December 2026 (rows `cert_updated` and
+  `cert_closed` went with the database read). Dates are the UTC
   day, followed by "(UTC)", the same for every visitor, written with the
   page's own month names (`cert_months`, `cert_dateform`: Chrome has none
   for Azerbaijani). Besides the card, the page has three states: "No
-  certificate found" (no such record, a broken number or a record without
-  those fields); "The check is not available" when the database refuses
-  the lookup (answer 401 or 403), after a network or server error, and
-  inside another site's frame (then nothing is looked up); and, without
+  certificate found" (answer 404 or 400, a broken number, or an answer
+  without those fields or of another app); "The check is not available"
+  with "try again" (`cert_error`) after 429, any other answer, an answer
+  that is not JSON or a network error, and, with its own text, inside
+  another site's frame (then nothing is looked up); and, without
   JavaScript, a line that says the page needs it. The language links keep
-  the number (and nothing else of the address). Anyone who has a number
-  can read that one record; the rules refuse lists. The page is closed to
+  the number (and nothing else of the address). The function gives one
+  certificate by its number and never a list. The page is closed to
   search engines and is not in the sitemap. A new app with certificates
-  gets a row in `APPS` at the top of that script. Never move this page:
+  gets a row in `APPS` at the top of that script (with its own `lookup`
+  address, and that origin in `connect-src`). Never move this page:
   its address is built into the app and saved on LinkedIn profiles.
   Checks: `node --test _tools/test/certificate_page.test.mjs` (the script)
   and `_tools/test/test_certificate_page_markup.py` (the built page; it
@@ -268,7 +282,7 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   Never edit `prices.json` by hand, and do not move it: each app has its
   address built in.
 
-The build reads a few privacy texts (sections 6b to 6i of each policy; 6h, the certificate, only where the app has it; 6i, camera, photos and Pro data on the phone, only in PetroGram: the build takes it since 6 December 2026, and the pages get it when they are built with PetroGram's docs that have it, after its branch with the Pro tools is merged; owner, 6 December 2026) from
+The build reads a few privacy texts (sections 6b to 6j of each policy; 6h, the certificate, only where the app has it; 6i, camera, photos and Pro data on the phone, only in PetroGram: the build takes it since 6 December 2026, and the pages get it when they are built with PetroGram's docs that have it, after its branch with the Pro tools is merged; owner, 6 December 2026; 6j, PetroGram's server functions, planned by its security work: the build takes it as an eighth section from 6c on, since December 2026, and the pages get it once PetroGram's docs have it) from
 two app folders: PetroGram (`~/Developer/petrogram` on the Mac,
 `~/petrogram` on the PC) and OreGram (`~/Developer/oregram`,
 `~/oregram`), from `docs/ACCOUNT_SETUP.md` part 3 and
@@ -357,9 +371,10 @@ Tests (Python 3 only, no network, from this folder):
   the name in the home page's heading, the links to PetroGram's page and the
   sitemap's days.
 - `python3 -I -B _tools/test/test_petrogram_section_6i.py` builds it the
-  same way, with a copy of PetroGram's docs that has a section 6i in every
-  language: 6i comes right after 6h in PetroGram's policy (6ط in Arabic),
-  and an eighth section stops the build.
+  same way, with a copy of PetroGram's docs that has a section 6i (and a
+  6j) in every language: 6i comes right after 6h in PetroGram's policy
+  (6ط in Arabic), 6j right after 6i (6ي in Arabic), and a ninth section
+  from 6c on stops the build.
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`
   (about two minutes; `certificate_page.test.mjs` runs with Node.js, see
@@ -372,8 +387,10 @@ for the browser in a `<meta http-equiv="Content-Security-Policy">` right
 after `<meta charset>`, plus a Referrer-Policy (`csp()` and `page()` in
 `_tools/build.py`). Scripts run only from this site and from the page's
 own inline scripts, which the build names by their SHA-256; only
-`/certificate/` may send requests (connect-src) to another site
-(firestore.googleapis.com); fonts come only from this site (font-src
+`/certificate/` may send requests (connect-src) to another site, and only
+to PetroGram's server functions (`CERT_LOOKUP_ORIGIN`,
+`https://europe-west1-petrogram-9bc6a.cloudfunctions.net`, since December
+2026; before, firestore.googleapis.com); fonts come only from this site (font-src
 'self', since 30 November 2026). **Any new inline script, or any new outside
 host (a font, a script, an image, a request), must be added in
 `page()`/`csp()`**, or the browser blocks it;

@@ -45,7 +45,7 @@
 <p class="label"><span class="n">Vatani Tech /</span> Website privacy</p>
 <section id="en" lang="en">
 <h1>Website privacy</h1>
-<p class="meta">Effective date: 30 November 2026</p>
+<p class="meta">Effective date: 6 December 2026</p>
 <p class="meta">Vatani Tech (Fardin Vatani), Baku, Azerbaijan</p>
 <p>This notice is about this website, vatanitech.com. Each of our apps has its own privacy policy (see "The apps" below).</p>
 <h2>What the website does not do</h2>
@@ -53,7 +53,7 @@
 <h2>Hosting (GitHub Pages)</h2>
 <p>The website is hosted by GitHub Pages (GitHub, Inc.). When you open a page, your browser connects to GitHub's servers, which receive your IP address and the usual details of a request, such as the address of the page, the time and the type of your browser. GitHub logs the IP addresses of visitors for security; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive these logs.</p>
 <h2>Certificate check</h2>
-<p>The page /certificate/ shows a certificate of completion from the PetroGram app. Your browser reads that one certificate, by the number in the page's address, from the app's database at Google Firebase (Cloud Firestore, firestore.googleapis.com), so Google receives your IP address and that number. The page writes nothing. What a certificate holds and who can see it is explained in <a href="/petrogram/privacy/">PetroGram's privacy policy</a> (section 6h).</p>
+<p>The page /certificate/ shows a certificate of completion from the PetroGram app. Your browser asks PetroGram's server for that one certificate, by the number in the page's address: the server function certificateLookup at Google Firebase (Cloud Functions, in Google's europe-west1 region in Belgium; europe-west1-petrogram-9bc6a.cloudfunctions.net), so Google receives your IP address and that number. The server reads the certificate from the app's database (Cloud Firestore) and answers only what the page shows: the name, the result, the date and the number. To stop misuse, it counts the lookups from each IP address, and keeps the address only as a hash (a code that cannot be turned back into it). The page writes nothing. What a certificate holds and who can see it is explained in <a href="/petrogram/privacy/">PetroGram's privacy policy</a> (section 6h).</p>
 <h2>Email</h2>
 <p>The email addresses on the website are links that open your own email app; a click also copies the address, so that you can paste it if no email app opens. If you write to us, we receive your message and your email address and use them only to answer you.</p>
 <h2>The apps</h2>
