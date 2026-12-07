@@ -231,6 +231,11 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   - `_tools/site_texts.py`: every text of the site, one row per text:
     English, Azerbaijani, Russian. To change or add a text, edit it there
     and rebuild. The build stops if a language is missing.
+  - `_tools/server_texts.py`: PetroGram's server (section 6j of the app's
+    docs, version 1.3.0) in the summary and sections 3, 8 and 10 of
+    PetroGram's policy only, and that policy's own date (`PG_PRIV_DATE`,
+    7 December 2026); applied only when the app's docs have a 6j in every
+    language. OreGram's policy never gets them.
   - `_tools/georulers_texts.py`: what the privacy policy, delete page and
     terms of use of OreGram say differently from PetroGram's (name, date,
     what the app is about, prices, and no App Check: PetroGram's policy

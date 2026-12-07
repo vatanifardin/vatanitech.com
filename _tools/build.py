@@ -1418,7 +1418,32 @@ def policy(app):
     return secs
 
 
-privacy_secs = policy(APP)
+exec(rd(T / 'server_texts.py'))  # defines PG_SERVER (PetroGram's server, 6j) and PG_PRIV_DATE
+
+
+def petrogram_server(secs):
+    """PetroGram's policy with the summary and sections 3, 8 and 10 naming its
+    server and with its own date (server_texts.py), when the app's docs have
+    a section 6j in every language; unchanged when they have none (older
+    docs). OreGram's policy is built from policy() without this."""
+    has = {l: ('<h2>6ي. ' if l == 'ar' else '<h2>6j. ') in sec for l, sec in secs.items()}
+    if not any(has.values()):
+        return secs
+    if not all(has.values()):
+        raise SystemExit('build stopped: PetroGram\'s docs have a section 6j in some languages only: '
+                         + ', '.join(l for l, h in has.items() if not h) + ' lack it')
+    out = {}
+    for l, sec in secs.items():
+        for x, y in PG_SERVER[l]:
+            if sec.count(x) != 1:
+                raise SystemExit(f'build stopped: server_texts.py ({l}) expects this text once in PetroGram\'s '
+                                 f'policy, found {sec.count(x)} times: {x[:80]!r}')
+            sec = sec.replace(x, y)
+        out[l] = sec
+    return out
+
+
+privacy_secs = petrogram_server(policy(APP))
 
 exec(rd(T / 'delete_texts.py'))   # defines delete_secs(), no_account_secs() and their rows of TX
 

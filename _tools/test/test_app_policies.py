@@ -269,6 +269,50 @@ class RightsNameEveryPartThatSendsData(Case):
                 self.lacks(rights, [self.OLD[l]], (app, l))
 
 
+class ServerInPetroGramOnly(Case):
+    """PetroGram 1.3.0 works partly through its server (section 6j of the
+    app's docs). Since 7 December 2026 the summary and sections 3, 8 and 10
+    of its policy say so too, so that they do not contradict 6j (section 3
+    said the app asks the EIA itself), and the policy has a date of its own.
+    OreGram has no server: its policy and its date stay as they were."""
+
+    DATE = {'en': '7 December 2026', 'az': '7 dekabr 2026', 'ru': '7 декабря 2026 г.',
+            'ar': '7 ديسمبر 2026', 'es': '7 de diciembre de 2026', 'fr': '7 décembre 2026',
+            'zh': '2026 年 12 月 7 日'}
+    OLD_DATE = {'en': '29 November 2026', 'az': '29 noyabr 2026', 'ru': '29 ноября 2026 г.',
+                'ar': '29 نوفمبر 2026', 'es': '29 de noviembre de 2026', 'fr': '29 novembre 2026',
+                'zh': '2026 年 11 月 29 日'}
+
+    @staticmethod
+    def part(text, a, b):
+        return text[text.index(a):text.index(b)]
+
+    def test_petrogram_has_its_own_date(self):
+        secs = sections(main(page('petrogram/privacy')))
+        self.assertEqual(list(secs), DOC_LANGS)
+        for l, (_, text) in secs.items():
+            meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
+            self.has(meta, [self.DATE[l]], l)
+            self.lacks(meta, [self.OLD_DATE[l]], l)
+
+    def test_petrogram_summary_and_sections_3_8_10_point_to_6j(self):
+        for l, (_, text) in sections(main(page('petrogram/privacy'))).items():
+            j = '6ي' if l == 'ar' else '6j'
+            for a, b in (('<h2>1.', '<h2>2.'), ('<h2>3.', '<h2>4.'), ('<h2>8.', '<h2>9.'), ('<h2>10.', '<h2>11.')):
+                self.has(self.part(text, a, b), [j], (l, a))
+            # The new service in section 8, and the market item of section 3
+            # says that 1.3.0 no longer asks the EIA itself.
+            self.has(self.part(text, '<h2>8.', '<h2>9.'), ['Cloud Functions'], l)
+            sec3 = self.part(text, '<h2>3.', '<h2>4.')
+            market = sec3[sec3.index('api.eia.gov'):]
+            self.has(market[:market.index('</li>')], ['1.3.0', j], l)
+
+    def test_oregram_names_no_server_and_keeps_its_date(self):
+        for l, (_, text) in sections(main(page('oregram/privacy'))).items():
+            self.lacks(text, ['Cloud Functions', '6j', '6ي', '1.3.0'], l)
+            self.has(text, [self.OLD_DATE[l]], l)
+
+
 class DeleteOnEveryPhone(Case):
     """Way 1 of the PetroGram and OreGram delete pages: another phone or
     tablet still signed in to the same account can upload its copy again
