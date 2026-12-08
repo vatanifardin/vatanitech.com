@@ -14,7 +14,11 @@
   'use strict';
   var APPS = {
     pg: { lookup: 'https://europe-west1-petrogram-9bc6a.cloudfunctions.net/certificateLookup',
-          app: 'petrogram', name: 'PetroGram', course: 'Oil and Gas Fundamentals', page: '/petrogram/' }
+          app: 'petrogram', name: 'PetroGram', page: '/petrogram/',
+          // The course of each kind of certificate (the record's cert): the free
+          // one and the four paid specialist ones. Any other kind: "no certificate".
+          courses: { fundamentals: 'Oil and Gas Fundamentals', drilling: 'Drilling', production: 'Production',
+                     well_control: 'Well Control Practice', wireline: 'Well Logging and Wireline' } }
   };
   var main = document.querySelector('main.cert');
   if (!main) return;
@@ -73,6 +77,7 @@
     })
     .then(function (c) {
       var ok = c && typeof c === 'object' && c.app === app.app &&
+        typeof c.cert === 'string' && Object.prototype.hasOwnProperty.call(app.courses, c.cert) &&
         typeof c.name === 'string' && c.name &&
         typeof c.percent === 'number' && c.percent >= 0 && c.percent <= 100 &&
         typeof c.issued === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(c.issued);
@@ -81,7 +86,7 @@
       var name = c.name, percent = c.percent;
       // Always as text, never as HTML: the name was typed by a person.
       put('c-name', name);
-      put('c-course', app.name + ': ' + app.course);
+      put('c-course', app.name + ': ' + app.courses[c.cert]);
       put('c-result', percent + '%');
       put('c-date', day(issued));
       put('c-id', id);
