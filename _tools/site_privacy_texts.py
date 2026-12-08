@@ -30,7 +30,7 @@ GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github
 
 SITE_PRIVACY = {
 'en': f'''# Website privacy
-@ Effective date: 7 December 2026
+@ Effective date: 8 December 2026
 @ Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 This notice is about this website, vatanitech.com. Each of our apps has its own privacy policy (see "The apps" below).
 ## What the website does not do
@@ -51,7 +51,7 @@ We update this notice when the website changes what it loads. The date at the to
 ## Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {{MAIL}}''',
 'az': f'''# Saytın məxfiliyi
-@ Qüvvəyə minmə tarixi: 7 dekabr 2026
+@ Qüvvəyə minmə tarixi: 8 dekabr 2026
 @ Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 Bu bildiriş vatanitech.com saytının özü haqqındadır. Tətbiqlərimizin hər birinin öz məxfilik siyasəti var (aşağıda, “Tətbiqlər” bölməsinə baxın).
 ## Saytın etmədikləri
@@ -72,7 +72,7 @@ Sayt yüklədiklərini dəyişəndə bu bildirişi yeniləyirik. Yuxarıdakı ta
 ## Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {{MAIL}}''',
 'ru': f'''# Конфиденциальность сайта
-@ Дата вступления в силу: 7 декабря 2026 г.
+@ Дата вступления в силу: 8 декабря 2026 г.
 @ Vatani Tech (Fardin Vatani), Баку, Азербайджан
 Это уведомление касается самого сайта vatanitech.com. У каждого нашего приложения своя политика конфиденциальности (см. ниже раздел «Приложения»).
 ## Чего сайт не делает
