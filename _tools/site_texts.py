@@ -296,10 +296,40 @@ TX = {
            'Mövzu üzrə məşq edin, gündəlik seriyanı qoruyun, nişanlar qazanın və istəsəniz reytinq cədvəlinə qoşulun.',
            'Тренируйтесь по темам, не прерывайте ежедневную серию, получайте значки и, если хотите, участвуйте в таблице лидеров.'),
 'lang_cap': ('Understand', 'Anlayın', 'Понимайте'),
+# lang_h and lang_p: the seven languages of OreGram and Geo-Rulers (and of
+# PetroGram until 7 December 2026); PetroGram's are pg_lang_h and pg_lang_p.
 'lang_h': ('Seven languages', 'Yeddi dil', 'Семь языков'),
 'lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French and Simplified Chinese, fully translated.',
            'İngilis, Azərbaycan, rus, ərəb, ispan, fransız və sadələşdirilmiş Çin dilləri: tam tərcümə olunub.',
            'Английский, азербайджанский, русский, арабский, испанский, французский и упрощённый китайский: всё переведено полностью.'),
+# PetroGram's languages tile: all the languages of PG_LANGS in build.py
+# (sixteen since 8 December 2026; thirteen from 7 December, seven before).
+# The number word here, in pg_desc and in pg_lead goes with the length of
+# that list (_tools/test/test_petrogram_languages.py checks it).
+'pg_lang_h': ('Sixteen languages', 'On altı dil', 'Шестнадцать языков'),
+# The sentence of names: {} is every name but the last, joined with commas,
+# then the last one (rows lname_<code>, in the order of PG_LANGS).
+'pg_lang_p': ('{} and {}, fully translated.',
+              '{} və {} dilləri: tam tərcümə olunub.',
+              '{} и {}: всё переведено полностью.'),
+# Each language's name as it stands in that sentence (Azerbaijani: before
+# "dilləri"; Russian: an adjective in lower case, the first is capitalised).
+'lname_en': ('English', 'İngilis', 'английский'),
+'lname_az': ('Azerbaijani', 'Azərbaycan', 'азербайджанский'),
+'lname_ru': ('Russian', 'rus', 'русский'),
+'lname_ar': ('Arabic', 'ərəb', 'арабский'),
+'lname_es': ('Spanish', 'ispan', 'испанский'),
+'lname_fr': ('French', 'fransız', 'французский'),
+'lname_zh': ('Simplified Chinese', 'sadələşdirilmiş Çin', 'упрощённый китайский'),
+'lname_pt': ('Portuguese', 'portuqal', 'португальский'),
+'lname_tr': ('Turkish', 'türk', 'турецкий'),
+'lname_id': ('Indonesian', 'İndoneziya', 'индонезийский'),
+'lname_ms': ('Malay', 'malay', 'малайский'),
+'lname_de': ('German', 'alman', 'немецкий'),
+'lname_fa': ('Persian', 'fars', 'персидский'),
+'lname_nl': ('Dutch', 'niderland', 'нидерландский'),
+'lname_nb': ('Norwegian Bokmål', 'norveç (bokmål)', 'норвежский (букмол)'),
+'lname_ja': ('Japanese', 'yapon', 'японский'),
 'market_aria': ('Price chart drawing', 'Qiymət qrafiki', 'График цен'),
 'market_rigs': ('Rig counts', 'Qurğu sayı', 'Число буровых'),
 'market_cap': ('Follow', 'İzləyin', 'Следите'),
@@ -336,14 +366,16 @@ TX = {
 
 # ------------------------------------------------------- PetroGram page
 'pg_title': ('PetroGram · Vatani Tech', 'PetroGram · Vatani Tech', 'PetroGram · Vatani Tech'),
-'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in seven languages.',
-            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, yeddi dildə.',
-            'PetroGram: карманный офлайн-справочник по нефти и газу на семи языках.'),
+# PetroGram is in sixteen languages since 8 December 2026 (thirteen from
+# 7 December, seven before): the number word goes with PG_LANGS in build.py.
+'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in sixteen languages.',
+            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, on altı dildə.',
+            'PetroGram: карманный офлайн-справочник по нефти и газу на шестнадцати языках.'),
 # {} is the app's number (its place on the home page).
 'pg_pill': ('App {} · Oil &amp; gas', 'Tətbiq {} · Neft və qaz', 'Приложение {} · Нефть и газ'),
-'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in seven languages.',
-            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: yeddi dildə.',
-            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на семи языках.'),
+'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in sixteen languages.',
+            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on altı dildə.',
+            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на шестнадцати языках.'),
 'store_ios': ('App Store · coming soon', 'App Store · tezliklə', 'App Store · скоро'),
 'store_play': ('Google Play · coming soon', 'Google Play · tezliklə', 'Google Play · скоро'),
 'store_note': ('Free with ads · one purchase removes them · no account needed',
@@ -365,9 +397,10 @@ TX = {
 'scr_h2': ('Clean, calm,<br><span class="grey">made for</span> <em class="s">work.</em>',
            'Təmiz, sakit,<br><span class="grey">iş üçün</span> <em class="s">yaradılıb.</em>',
            'Чисто, спокойно,<br><span class="grey">создано для</span> <em class="s">работы.</em>'),
-'scr_p': ('Light and dark mode, large text, right-to-left Arabic: the app adapts to you, not the other way round.',
-          'Açıq və tünd rejim, iri şrift, sağdan sola yazılan ərəb dili: tətbiq sizə uyğunlaşır, siz ona yox.',
-          'Светлая и тёмная тема, крупный шрифт, арабский с письмом справа налево: приложение подстраивается под вас, а не наоборот.'),
+# Persian reads right to left in the app too, since 7 December 2026.
+'scr_p': ('Light and dark mode, large text, right-to-left Arabic and Persian: the app adapts to you, not the other way round.',
+          'Açıq və tünd rejim, iri şrift, sağdan sola yazılan ərəb və fars dilləri: tətbiq sizə uyğunlaşır, siz ona yox.',
+          'Светлая и тёмная тема, крупный шрифт, арабский и персидский с письмом справа налево: приложение подстраивается под вас, а не наоборот.'),
 'scr_aria': ('Screens of the app', 'Tətbiqin ekranları', 'Экраны приложения'),
 # What each of the five phone pictures shows (in the order they are drawn).
 'shots': (['Learning paths', 'Upstream tools', 'Home', 'Offline maps', 'Quiz'],
@@ -660,13 +693,14 @@ TX = {
 'moved_go_privacy': ('PetroGram privacy policy →', 'PetroGram məxfilik siyasəti →', 'Политика конфиденциальности PetroGram →'),
 'moved_go_terms': ('PetroGram terms of use →', 'PetroGram istifadə şərtləri →', 'Условия использования PetroGram →'),
 # The page that shows a certificate of completion: /certificate/?id=<number>
-# (the PetroGram app links to it; assets/certificate.js reads the record).
+# (the PetroGram app links to it; assets/certificate.js looks the number up
+# through PetroGram's server function certificateLookup).
 'cert_title': ('Certificate check · Vatani Tech', 'Sertifikatın yoxlanması · Vatani Tech', 'Проверка сертификата · Vatani Tech'),
 'cert_desc': ('Check a certificate of completion from a Vatani Tech app.', 'Vatani Tech tətbiqinin bitirmə sertifikatını yoxlayın.', 'Проверьте сертификат о прохождении из приложения Vatani Tech.'),
 'cert_label': ('Certificate check', 'Sertifikatın yoxlanması', 'Проверка сертификата'),
 'cert_loading': ('Looking up the certificate…', 'Sertifikat axtarılır…', 'Ищем сертификат…'),
 'cert_h_ok': ('Certificate of <em class="s">completion.</em>', 'Bitirmə <em class="s">sertifikatı.</em>', 'Сертификат о <em class="s">прохождении.</em>'),
-'cert_valid': ('This certificate was put online by its holder.', 'Bu sertifikatı sahibi onlayn yerləşdirib.', 'Этот сертификат размещён онлайн его владельцем.'),
+'cert_valid': ("This certificate was issued by PetroGram's server.", 'Bu sertifikatı PetroGram-ın serveri verib.', 'Этот сертификат выдан сервером PetroGram.'),
 'cert_h_none': ('No certificate <em class="s">found.</em>', 'Sertifikat <em class="s">tapılmadı.</em>', 'Сертификат <em class="s">не найден.</em>'),
 'cert_none': ('There is no certificate with this number. It may have been removed by its holder, or the link is not complete.', 'Bu nömrə ilə sertifikat yoxdur. Sahibi onu silmiş ola bilər və ya keçid natamamdır.', 'Сертификата с таким номером нет. Возможно, владелец удалил его или ссылка неполная.'),
 'cert_noid': ('Open this page from the link on a certificate: the link carries the certificate number.', 'Bu səhifəni sertifikatdakı keçiddən açın: keçiddə sertifikatın nömrəsi olur.', 'Откройте эту страницу по ссылке из сертификата: в ссылке есть его номер.'),
@@ -678,15 +712,17 @@ TX = {
 'cert_number': ('Certificate number', 'Sertifikatın nömrəsi', 'Номер сертификата'),
 'cert_issuer': ('Issued by', 'Verən', 'Кем выдан'),
 'cert_about_h': ('What this certificate means', 'Bu sertifikat nə deməkdir', 'Что означает этот сертификат'),
-'cert_about_1': ("The app records the result on the holder's phone when the timed 40-question exam on all subjects is passed (pass mark 80%). Vatani Tech does not check the result.", 'Bütün mövzular üzrə vaxtlı 40 suallıq imtahandan keçəndə (keçid balı 80%) tətbiq nəticəni sahibinin telefonunda qeyd edir. Vatani Tech nəticəni yoxlamır.', 'Когда владелец сдаёт в приложении экзамен на время из 40 вопросов по всем темам (проходной балл 80%), приложение записывает результат на его телефоне. Vatani Tech не проверяет результат.'),
+'cert_about_1': ("The timed 40-question exam on all subjects is taken online in the PetroGram app and marked by PetroGram's server, not on the phone (pass mark 80%). The server gives the certificate its number and date; this page shows what the server holds for that number.", 'Bütün mövzular üzrə vaxtlı 40 suallıq imtahan PetroGram tətbiqində onlayn verilir və telefonda deyil, PetroGram-ın serverində qiymətləndirilir (keçid balı 80%). Sertifikatın nömrəsini və tarixini server verir; bu səhifə həmin nömrə üzrə serverdə saxlananı göstərir.', 'Экзамен на время из 40 вопросов по всем темам сдаётся онлайн в приложении PetroGram и проверяется сервером PetroGram, а не на телефоне (проходной балл 80%). Номер и дату сертификата выдаёт сервер; эта страница показывает то, что хранится на сервере под этим номером.'),
 'cert_about_2': ('The name was typed by the holder. Vatani Tech does not check identity, and the exam is taken without supervision.', 'Adı sahibi özü yazıb. Vatani Tech şəxsiyyəti yoxlamır və imtahan nəzarətsiz verilir.', 'Имя ввёл сам владелец. Vatani Tech не проверяет личность, а экзамен сдаётся без наблюдения.'),
 'cert_about_3': ('It is a certificate of completion of an in-app exam. It is not a professional qualification, licence or accreditation.', 'Bu, tətbiqdaxili imtahanın bitirilməsi haqqında sertifikatdır. Peşə ixtisası, lisenziya və ya akkreditasiya deyil.', 'Это сертификат о прохождении экзамена в приложении. Он не является профессиональной квалификацией, лицензией или аккредитацией.'),
 'cert_about_4': ('The holder can remove this page at any time in the app.', 'Sahibi bu səhifəni istənilən vaxt tətbiqdə silə bilər.', 'Владелец может удалить эту страницу в приложении в любой момент.'),
-# A record the page cannot check (assets/certificate.js): the "off" block, its
-# texts, and the "last updated" row of the card.
-'cert_updated': ('Last updated', 'Son yenilənmə', 'Последнее обновление'),
+# A certificate the page cannot check now (assets/certificate.js): the "off"
+# block and its texts. Too many lookups (429), a server or network error all
+# show cert_error ("try again"). Since December 2026 the page asks PetroGram's
+# server function, whose answer has no time of the last change: the rows
+# cert_updated ("Last updated") and cert_closed (the database refused the
+# lookup) went with the direct database read.
 'cert_h_off': ('The check is <em class="s">not available.</em>', 'Yoxlama <em class="s">mümkün deyil.</em>', 'Проверка <em class="s">недоступна.</em>'),
-'cert_closed': ('Certificates cannot be checked on this page at the moment, so this page can neither confirm nor rule out this certificate. Please try again later.', 'Hazırda bu səhifədə sertifikatları yoxlamaq mümkün deyil, ona görə də bu səhifə sertifikatı nə təsdiqləyə, nə də təkzib edə bilər. Daha sonra yenidən cəhd edin.', 'Сейчас на этой странице нельзя проверить сертификаты, поэтому страница не может ни подтвердить, ни опровергнуть этот сертификат. Попробуйте позже.'),
 'cert_framed': ('For safety, certificates are shown only on vatanitech.com itself. Open the link in a new tab.', 'Təhlükəsizlik üçün sertifikatlar yalnız vatanitech.com saytının özündə göstərilir. Keçidi yeni tabda açın.', 'В целях безопасности сертификаты показываются только на самом сайте vatanitech.com. Откройте ссылку в новой вкладке.'),
 'cert_noscript': ('This page needs JavaScript to look up the certificate. Turn JavaScript on and open the link again.', 'Sertifikatı axtarmaq üçün bu səhifəyə JavaScript lazımdır. JavaScript-i aktiv edin və keçidi yenidən açın.', 'Чтобы найти сертификат, этой странице нужен JavaScript. Включите JavaScript и откройте ссылку снова.'),
 # The dates of the card, always in UTC: the month names (as they stand in a

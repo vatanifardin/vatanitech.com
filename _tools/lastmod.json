@@ -1,11 +1,11 @@
 {
  "/": [
-  "03d45a4caab54f8539759986c2b9aeb14cb16ae5",
-  "2026-12-06"
+  "c6d25764805dc2111458ebb43337d8ebed54c18d",
+  "2026-12-08"
  ],
  "/az/": [
-  "f5c8f91c43aca2d2f1ed23c36b1301d13bd67e61",
-  "2026-12-06"
+  "303010dfd00823e6007304f43ced428e65480f98",
+  "2026-12-08"
  ],
  "/az/geo-rulers/": [
   "56a8ead13b0fc7ee7555cd8cf94cc77625abbc86",
@@ -52,24 +52,24 @@
   "2026-12-06"
  ],
  "/az/petrogram/": [
-  "53abb59d23b3d47e55a373f4274dfc020bfbe7b8",
-  "2026-12-06"
+  "089706235cb74668f8e33d178b6fc4565b7ac4df",
+  "2026-12-08"
  ],
  "/az/petrogram/delete-account/": [
   "a00cb9479a7e0766d0206f709d87c44078038230",
   "2026-12-06"
  ],
  "/az/petrogram/privacy/": [
-  "00fa8ff43631d22f4f8cfb1c03a8f4caf5fa158d",
-  "2026-12-06"
+  "34ec7a68fb361e682f8b87209ecac824acf114a3",
+  "2026-12-07"
  ],
  "/az/petrogram/terms/": [
   "0776047136260599169912c6e53451bb2945fb40",
   "2026-12-06"
  ],
  "/az/privacy/": [
-  "d0f7debbb5112fd397fa4317b4f78aca5e88174e",
-  "2026-12-06"
+  "d04e70759a420125d0a3bd7c6fc98e8d013bc7f4",
+  "2026-12-07"
  ],
  "/az/quran-guardians/": [
   "b81c0788ecd1e8dceab4011eb1193765c9bf7611",
@@ -128,24 +128,24 @@
   "2026-12-06"
  ],
  "/petrogram/": [
-  "0135c5da4b3d48f102dd89304fcbb9d43406fd71",
-  "2026-12-06"
+  "d8b3e5b0789846a0890e3a0be189390f13e60886",
+  "2026-12-08"
  ],
  "/petrogram/delete-account/": [
   "072b3461994dcf2409c28e724941e79899b7088a",
   "2026-12-06"
  ],
  "/petrogram/privacy/": [
-  "b3b28d01d1a4879c33c06f655c92661c8d5dcc3a",
-  "2026-12-06"
+  "6f24cc8733f9c0774063ab04822b1b31b51a4412",
+  "2026-12-07"
  ],
  "/petrogram/terms/": [
   "bfd062b9fc06d31c8387afdd9177030cb180736f",
   "2026-12-06"
  ],
  "/privacy/": [
-  "8a831b9c39257a7d591a4ddb6720195dfb18efb9",
-  "2026-12-06"
+  "2c7b2ac96d3133971fec145b306125a95ce8aa5a",
+  "2026-12-07"
  ],
  "/quran-guardians/": [
   "3bd342cccea315420f2f034d183af0ff18da3094",
@@ -160,8 +160,8 @@
   "2026-12-06"
  ],
  "/ru/": [
-  "555cdc39d33114d6f86f9957150637a6d6664c7c",
-  "2026-12-06"
+  "9109781b1e7f574eed09062e54acd34b7a39e35d",
+  "2026-12-08"
  ],
  "/ru/geo-rulers/": [
   "a815da73229e296932f69963a1a71fc6a665ec84",
@@ -208,24 +208,24 @@
   "2026-12-06"
  ],
  "/ru/petrogram/": [
-  "97659b9f255b9841ccc10661ba84d30556dd13b8",
-  "2026-12-06"
+  "0ca7637b688fe694c1f076c9781eb93afff876e4",
+  "2026-12-08"
  ],
  "/ru/petrogram/delete-account/": [
   "6412fbc7bdf04e265a75112f552ca3b4c223bc8a",
   "2026-12-06"
  ],
  "/ru/petrogram/privacy/": [
-  "e4265d7008d663861870cb713ddb6cbb29fb06f6",
-  "2026-12-06"
+  "8976c9fa08bd2ddec77da5e6d424676ecb21feb7",
+  "2026-12-07"
  ],
  "/ru/petrogram/terms/": [
   "a90c978f9f8bb3a8b25e45d06f5e11331c9b1ac5",
   "2026-12-06"
  ],
  "/ru/privacy/": [
-  "8542817b0b9ffc642a17b384901e5217d251aa5d",
-  "2026-12-06"
+  "e8134d6c6a9b09df34d6efdf74d2e332ad2cbcf8",
+  "2026-12-07"
  ],
  "/ru/quran-guardians/": [
   "3c3c924b331c2e3005fcef2b6405b28777bdcb68",

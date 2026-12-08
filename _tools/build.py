@@ -145,6 +145,12 @@ def app_icon(slug):
     return own(f'/assets/img/{slug}-icon.png')
 
 
+# PetroGram's server functions (Firebase Cloud Functions, region
+# europe-west1). The certificate page asks certificateLookup there and
+# nowhere else (connect-src; assets/certificate.js has the full address).
+CERT_LOOKUP_ORIGIN = 'https://europe-west1-petrogram-9bc6a.cloudfunctions.net'
+
+
 def csp(inline, connect):
     """The page's rules for the browser (Content-Security-Policy, as a <meta>:
     GitHub Pages cannot send it as a header), and how much of the address it
@@ -269,9 +275,10 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
                   "})(document.documentElement)")
     first = f'<script>{inline[-1]}</script>'
     # Only the certificate page sends requests (connect-src) to another site:
-    # the record, from the app's database (assets/certificate.js). Fonts come
-    # from this site (fonts(), csp()).
-    connect = 'https://firestore.googleapis.com' if path == '/certificate/' else "'none'"
+    # the certificate, from PetroGram's server function certificateLookup
+    # (assets/certificate.js; since December 2026, before it read the app's
+    # database directly). Fonts come from this site (fonts(), csp()).
+    connect = CERT_LOOKUP_ORIGIN if path == '/certificate/' else "'none'"
     return f'''<!doctype html>
 <html lang="{L}">
 <head>
@@ -385,11 +392,11 @@ def t_quiz(cls, d=0, opts=('Bottom oil pressure', 'Blowout preventer', 'Barrel o
     return tile(cls, viz, t('quiz_cap'), tt('quiz_h'), tt('quiz_p'), d)
 
 
-def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识', codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文')):
+def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识', codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文'), p=None):
     chips = ''.join(f'<span class="chip{" on" if i == 0 else ""}">{c}</span>' for i, c in enumerate(codes))
     viz = (f'<div class="langs7"><div class="langword" data-words="{words}">{words.split("|")[0]}</div>'
            f'<div class="chips">{chips}</div></div>')
-    return tile(cls, viz, t('lang_cap'), tt('lang_h'), tt('lang_p'), d)
+    return tile(cls, viz, t('lang_cap'), tt('lang_h'), p or tt('lang_p'), d)
 
 
 def t_market(cls, d=0, chips=None):
@@ -588,6 +595,7 @@ VSET = {
                     flash_cards='gr_flash_cards', flash_h='gr_c2_h', flash_p='gr_c2_p', quiz_q='gr_quiz_q', quiz_h='gr_quiz_h', quiz_p='gr_quiz_p',
                     off_p='gr_c9_p', market_h='gr_c7_h', market_p='gr_c7_p', talk_q='gr_talk_q', more_items='gr_more_items'),
     'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p'),
+    'petrogram': dict(lang_h='pg_lang_h'),   # all of PG_LANGS (its sentence of names: pg_lang())
     'quran-guardians': dict(lang_h='hz_lang_h', lang_p='hz_lang_p', off_p='hz_off_p', more_items='hz_free_items', more_cap='cap_free', more_h='hz_h3', more_p='hz_p3'),
     'domino-freedom': dict(off_p='df_p1'),
     'domino-global': dict(map_aria='dm_map_aria', map_cap='cap_together', map_h='dg_h2', map_p='dg_p2'),
@@ -601,11 +609,63 @@ CITIES = [(-74, 40.7), (-99.1, 19.4), (-46.6, -23.5), (-0.1, 51.5), (29, 41), (4
           (55.3, 25.2), (77.2, 28.6), (116.4, 39.9), (139.7, 35.7), (106.8, -6.2), (151.2, -33.9), (37.6, 55.8)]
 ORE_QUIZ = ('Nominal stripping ratio', 'Net smelter return', 'New surface reserve')
 HAFIZ_LANGS = ('Read|Читать|Oku|بخوان|اقرأ|پڑھیں|Baca|Oxu', ('EN', 'RU', 'TR', 'FA', 'AR', 'UR', 'ID', 'AZ'))
+# PetroGram's languages: the one list the site has of them, in the app's own
+# order (languageMenuOrder in the app's lib/strings.dart). Each is the app's
+# code, its chip and the word "knowledge" in it (site.js lights chip i with
+# word i); its name is the row lname_<code> of site_texts.py. The tile, its
+# sentence of names and the band's count of languages all come from here.
+# Seven until 7 December 2026, then thirteen (pt tr id ms de fa), sixteen
+# since 8 December 2026 (nl nb ja). When the app gets a language, add it here
+# and its name row, and change the number word in pg_lang_h, pg_desc and
+# pg_lead: _tools/test/test_petrogram_languages.py checks all of it against
+# the app.
+PG_LANGS = [
+    ('en', 'EN', 'Knowledge'), ('az', 'AZ', 'Bilik'), ('ru', 'RU', 'Знание'), ('ar', 'AR', 'معرفة'),
+    ('es', 'ES', 'Conocimiento'), ('fr', 'FR', 'Savoir'), ('zh', '中文', '知识'), ('pt', 'PT', 'Conhecimento'),
+    ('tr', 'TR', 'Bilgi'), ('id', 'ID', 'Pengetahuan'), ('ms', 'MS', 'Ilmu'), ('de', 'DE', 'Wissen'),
+    ('fa', 'FA', 'دانش'), ('nl', 'NL', 'Kennis'), ('nb', 'NB', 'Kunnskap'), ('ja', '日本語', '知識'),
+]
+PG_CODES = [code for code, _, _ in PG_LANGS]
+
+# Every app's languages, as its own code lists them (8 December 2026):
+# PetroGram's are PG_LANGS; Geo-Rulers, OreGram and MarineGram: AppLang in
+# lib/strings.dart (MarineGram: lib/i18n.dart); Quran Guardians:
+# appLanguages in lib/strings.dart; Domino Freedom: languages in
+# lib/strings.dart. Domino Global has no app yet. The band of numbers on the
+# home page counts the languages of them all together (STATS).
+SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
+APP_LANGS = {
+    'petrogram': PG_CODES,
+    'geo-rulers': SEVEN,
+    'oregram': SEVEN,
+    'marinegram': SEVEN,
+    'quran-guardians': ['en', 'ru', 'tr', 'fa', 'ar', 'ur', 'id', 'az'],
+    'domino-freedom': ['az', 'en', 'ru'],
+}
+ALL_LANGS = sorted(set().union(*APP_LANGS.values()))
 
 
 def vset(slug):
     V.clear()
     V.update(VSET.get(slug, {}))
+
+
+def lang_names(codes):
+    """The languages' names as a sentence of the page's language (the row
+    pg_lang_p, "A, B and C, fully translated."), from the rows lname_<code>."""
+    names = [t('lname_' + c) for c in codes]
+    text = t('pg_lang_p').format(', '.join(names[:-1]), names[-1])
+    return text[:1].upper() + text[1:]
+
+
+def pg_lang(cls, d=0):
+    """PetroGram's languages tile (its tab on the home page and its own page),
+    all of PG_LANGS, where OreGram and Geo-Rulers keep the seven of t_lang()."""
+    vset('petrogram')
+    tile_ = t_lang(cls, d, '|'.join(w for _, _, w in PG_LANGS), [c for _, c, _ in PG_LANGS],
+                   p=lang_names(PG_CODES))
+    V.clear()
+    return tile_
 
 
 def panel_tiles(slug, k):
@@ -752,7 +812,7 @@ def pg_panel():
         {t_conv('w5', .08)}
         {t_flash('', 0)}
         {t_quiz('', .08)}
-        {t_lang('', .16)}
+        {pg_lang('', .16)}
       </div>
       <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a></div>
     </div>
@@ -806,10 +866,9 @@ def caption(k, key):
 # ("язык|языка|языков"), and plural() picks one by the last digits.
 STATS = [
     (len(ORDER), 'st_apps'),
-    # en az ru ar es fr zh in PetroGram, Geo-Rulers, OreGram and MarineGram;
-    # Quran Guardians adds tr fa ur id (Domino Freedom: az en ru). Still 11
-    # without Petro-Rulers (6 December 2026): its seven are PetroGram's.
-    (11, 'st_langs'),
+    # Every language of APP_LANGS once: 11 from 28 November 2026, 14 from
+    # 7 December (PetroGram's pt ms de), 17 from 8 December (its nl nb ja).
+    (len(ALL_LANGS), 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
     # Android and iPhone: every app's panel shows both chips. Change it if an
     # app leaves one of them or comes to another.
@@ -973,7 +1032,7 @@ def petro():
       {t_offline('', .16)}
       {t_market('w7')}
       {t_talk('w5', .08)}
-      {t_lang('w5')}
+      {pg_lang('w5')}
       {t_more('w7', .08)}
     </div>
   </div>
@@ -1318,12 +1377,13 @@ def blocks_6c(app, heading):
     chunk = md[i:j if j > 0 else None]
     out = [f'<h2>{section_number(m.group(1), app)}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
            for m in re.finditer(r'\*\*(6\S+?)\s(.+?)[.。]\*\*\s(.+)', chunk)]
-    # 6c to 6g, 6h (the certificate) in the apps that have it, and 6i
-    # (camera, photos and Pro data on the phone) in PetroGram since
-    # 6 December 2026.
-    if not 5 <= len(out) <= 7:
+    # 6c to 6g, 6h (the certificate) in the apps that have it, 6i (camera,
+    # photos and Pro data on the phone) in PetroGram since 6 December 2026,
+    # and 6j (PetroGram's server functions, planned by its security work of
+    # 6 December 2026).
+    if not 5 <= len(out) <= 8:
         raise SystemExit(f'build stopped: {len(out)} sections from 6c on under "{heading}" in the docs of {app} '
-                         '(5 to 7 expected, 6c to 6i); correct the docs, or teach blocks_6c the new section')
+                         '(5 to 8 expected, 6c to 6j); correct the docs, or teach blocks_6c the new section')
     return '\n\n  '.join(out)
 
 
@@ -1410,7 +1470,32 @@ def policy(app):
     return secs
 
 
-privacy_secs = policy(APP)
+exec(rd(T / 'server_texts.py'))  # defines PG_SERVER (PetroGram's server, 6j) and PG_PRIV_DATE
+
+
+def petrogram_server(secs):
+    """PetroGram's policy with the summary and sections 3, 8 and 10 naming its
+    server and with its own date (server_texts.py), when the app's docs have
+    a section 6j in every language; unchanged when they have none (older
+    docs). OreGram's policy is built from policy() without this."""
+    has = {l: ('<h2>6ي. ' if l == 'ar' else '<h2>6j. ') in sec for l, sec in secs.items()}
+    if not any(has.values()):
+        return secs
+    if not all(has.values()):
+        raise SystemExit('build stopped: PetroGram\'s docs have a section 6j in some languages only: '
+                         + ', '.join(l for l, h in has.items() if not h) + ' lack it')
+    out = {}
+    for l, sec in secs.items():
+        for x, y in PG_SERVER[l]:
+            if sec.count(x) != 1:
+                raise SystemExit(f'build stopped: server_texts.py ({l}) expects this text once in PetroGram\'s '
+                                 f'policy, found {sec.count(x)} times: {x[:80]!r}')
+            sec = sec.replace(x, y)
+        out[l] = sec
+    return out
+
+
+privacy_secs = petrogram_server(policy(APP))
 
 exec(rd(T / 'delete_texts.py'))   # defines delete_secs(), no_account_secs() and their rows of TX
 
@@ -1470,15 +1555,17 @@ def moved_page(target, go):
 
 
 def certificate():
-    """The page that shows one certificate of completion. The record is read
-    in the visitor's browser (assets/certificate.js) from the app's public
-    database, by the number in the address: /certificate/?id=pg-...
-    One block shows at a time: loading, none (no such certificate), off (the
-    check cannot be made: the database refuses it, a network error, or the
-    page is inside another site's frame) and ok. The "last updated" row shows
-    only when the record was written again after it was first put online."""
+    """The page that shows one certificate of completion. The visitor's
+    browser looks it up (assets/certificate.js) by the number in the
+    address, /certificate/?id=pg-..., through PetroGram's server function
+    certificateLookup (CERT_LOOKUP_ORIGIN; since December 2026).
+    One block shows at a time: loading, none (no such certificate, or a
+    malformed number), off (the check cannot be made now: too many lookups,
+    a server or network error, or the page is inside another site's frame)
+    and ok. The server's answer has no time of the last change, so the card
+    has no "last updated" row since December 2026."""
     row = lambda key, cls: f'<div class="cert-row"><dt>{t(key)}</dt><dd class="{cls}"></dd></div>'
-    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-closed="{e('cert_closed')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
+    return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
 <p class="label"><span class="n">Vatani Tech /</span> {t('cert_label')}</p>
 <div class="cert-state" data-state="loading">
   <p class="cert-wait">{t('cert_loading')}</p>
@@ -1500,7 +1587,6 @@ def certificate():
     {row('cert_for', 'c-course')}
     {row('cert_result', 'c-result')}
     {row('cert_date', 'c-date')}
-    <div class="cert-row cert-updated" hidden><dt>{t('cert_updated')}</dt><dd class="c-updated"></dd></div>
     {row('cert_number', 'c-id')}
     <div class="cert-row"><dt>{t('cert_issuer')}</dt><dd>Vatani Tech · <a class="c-app" href="{u('/petrogram/')}"></a></dd></div>
   </dl>

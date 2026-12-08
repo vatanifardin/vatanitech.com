@@ -33,6 +33,13 @@
 # branch is merged and the site is built again (owner). Nothing
 # here changed: 6i sends nothing, so the summary and sections 3, 8 and 10
 # stay as they are.
+# December 2026: PetroGram's security work plans a section 6j (its server
+# functions); build.py takes up to eight sections from 6c on (6c to 6j).
+# When 6j arrives, check whether the summary and sections 3, 8 and 10 here
+# must name the server functions too.
+# 7 December 2026: they must (section 3 said the app asks the EIA itself).
+# The changes are PetroGram's only, in server_texts.py, with the policy's own
+# date; the texts here stay as they are, so OreGram's policy does not change.
 
 CONTACT =('<p>Fardin Vatani<br>', '<p>Vatani Tech (Fardin Vatani)<br>')
 
