@@ -652,7 +652,7 @@ def vset(slug):
 
 def lang_names(codes):
     """The languages' names as a sentence of the page's language (the row
-    pg_lang_p, "A, B and C, fully translated."), from the rows lname_<code>."""
+    pg_lang_p, "A, B and C. The specialist ..."), from the rows lname_<code>."""
     names = [t('lname_' + c) for c in codes]
     text = t('pg_lang_p').format(', '.join(names[:-1]), names[-1])
     return text[:1].upper() + text[1:]
