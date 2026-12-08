@@ -513,6 +513,9 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 .site-footer .made { color: var(--muted); }
 .site-footer .foot-langs a[aria-current] { color: var(--text); }
 .wordmark { font-size: clamp(70px, 17.5vw, 270px); font-weight: 700; letter-spacing: -.06em; line-height: .8; text-align: center; white-space: nowrap; user-select: none; margin-bottom: -.12em;
+  /* Only a picture: its tall letters reach up over the language links (line-height .8),
+     so clicks must go through it to the links (visitor's report, 9 Dec 2026). */
+  pointer-events: none;
   background: linear-gradient(180deg, rgba(120,140,210,.3), rgba(120,140,210,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* App page */
