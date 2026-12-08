@@ -392,11 +392,11 @@ def t_quiz(cls, d=0, opts=('Bottom oil pressure', 'Blowout preventer', 'Barrel o
     return tile(cls, viz, t('quiz_cap'), tt('quiz_h'), tt('quiz_p'), d)
 
 
-def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识', codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文')):
+def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识', codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文'), p=None):
     chips = ''.join(f'<span class="chip{" on" if i == 0 else ""}">{c}</span>' for i, c in enumerate(codes))
     viz = (f'<div class="langs7"><div class="langword" data-words="{words}">{words.split("|")[0]}</div>'
            f'<div class="chips">{chips}</div></div>')
-    return tile(cls, viz, t('lang_cap'), tt('lang_h'), tt('lang_p'), d)
+    return tile(cls, viz, t('lang_cap'), tt('lang_h'), p or tt('lang_p'), d)
 
 
 def t_market(cls, d=0, chips=None):
@@ -595,7 +595,7 @@ VSET = {
                     flash_cards='gr_flash_cards', flash_h='gr_c2_h', flash_p='gr_c2_p', quiz_q='gr_quiz_q', quiz_h='gr_quiz_h', quiz_p='gr_quiz_p',
                     off_p='gr_c9_p', market_h='gr_c7_h', market_p='gr_c7_p', talk_q='gr_talk_q', more_items='gr_more_items'),
     'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p'),
-    'petrogram': dict(lang_h='pg_lang_h', lang_p='pg_lang_p'),   # thirteen languages (7 December 2026)
+    'petrogram': dict(lang_h='pg_lang_h'),   # all of PG_LANGS (its sentence of names: pg_lang())
     'quran-guardians': dict(lang_h='hz_lang_h', lang_p='hz_lang_p', off_p='hz_off_p', more_items='hz_free_items', more_cap='cap_free', more_h='hz_h3', more_p='hz_p3'),
     'domino-freedom': dict(off_p='df_p1'),
     'domino-global': dict(map_aria='dm_map_aria', map_cap='cap_together', map_h='dg_h2', map_p='dg_p2'),
@@ -609,11 +609,40 @@ CITIES = [(-74, 40.7), (-99.1, 19.4), (-46.6, -23.5), (-0.1, 51.5), (29, 41), (4
           (55.3, 25.2), (77.2, 28.6), (116.4, 39.9), (139.7, 35.7), (106.8, -6.2), (151.2, -33.9), (37.6, 55.8)]
 ORE_QUIZ = ('Nominal stripping ratio', 'Net smelter return', 'New surface reserve')
 HAFIZ_LANGS = ('Read|Читать|Oku|بخوان|اقرأ|پڑھیں|Baca|Oxu', ('EN', 'RU', 'TR', 'FA', 'AR', 'UR', 'ID', 'AZ'))
-# PetroGram's thirteen languages (7 December 2026: pt tr id ms de fa added to
-# the seven of t_lang()), in the app's order; a word for every chip, as
-# site.js lights chip i with word i.
-PG_LANGS = ('Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识|Conhecimento|Bilgi|Pengetahuan|Ilmu|Wissen|دانش',
-            ('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文', 'PT', 'TR', 'ID', 'MS', 'DE', 'FA'))
+# PetroGram's languages: the one list the site has of them, in the app's own
+# order (languageMenuOrder in the app's lib/strings.dart). Each is the app's
+# code, its chip and the word "knowledge" in it (site.js lights chip i with
+# word i); its name is the row lname_<code> of site_texts.py. The tile, its
+# sentence of names and the band's count of languages all come from here.
+# Seven until 7 December 2026, then thirteen (pt tr id ms de fa), sixteen
+# since 8 December 2026 (nl nb ja). When the app gets a language, add it here
+# and its name row, and change the number word in pg_lang_h, pg_desc and
+# pg_lead: _tools/test/test_petrogram_languages.py checks all of it against
+# the app.
+PG_LANGS = [
+    ('en', 'EN', 'Knowledge'), ('az', 'AZ', 'Bilik'), ('ru', 'RU', 'Знание'), ('ar', 'AR', 'معرفة'),
+    ('es', 'ES', 'Conocimiento'), ('fr', 'FR', 'Savoir'), ('zh', '中文', '知识'), ('pt', 'PT', 'Conhecimento'),
+    ('tr', 'TR', 'Bilgi'), ('id', 'ID', 'Pengetahuan'), ('ms', 'MS', 'Ilmu'), ('de', 'DE', 'Wissen'),
+    ('fa', 'FA', 'دانش'), ('nl', 'NL', 'Kennis'), ('nb', 'NB', 'Kunnskap'), ('ja', '日本語', '知識'),
+]
+PG_CODES = [code for code, _, _ in PG_LANGS]
+
+# Every app's languages, as its own code lists them (8 December 2026):
+# PetroGram's are PG_LANGS; Geo-Rulers, OreGram and MarineGram: AppLang in
+# lib/strings.dart (MarineGram: lib/i18n.dart); Quran Guardians:
+# appLanguages in lib/strings.dart; Domino Freedom: languages in
+# lib/strings.dart. Domino Global has no app yet. The band of numbers on the
+# home page counts the languages of them all together (STATS).
+SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
+APP_LANGS = {
+    'petrogram': PG_CODES,
+    'geo-rulers': SEVEN,
+    'oregram': SEVEN,
+    'marinegram': SEVEN,
+    'quran-guardians': ['en', 'ru', 'tr', 'fa', 'ar', 'ur', 'id', 'az'],
+    'domino-freedom': ['az', 'en', 'ru'],
+}
+ALL_LANGS = sorted(set().union(*APP_LANGS.values()))
 
 
 def vset(slug):
@@ -621,12 +650,20 @@ def vset(slug):
     V.update(VSET.get(slug, {}))
 
 
+def lang_names(codes):
+    """The languages' names as a sentence of the page's language (the row
+    pg_lang_p, "A, B and C, fully translated."), from the rows lname_<code>."""
+    names = [t('lname_' + c) for c in codes]
+    text = t('pg_lang_p').format(', '.join(names[:-1]), names[-1])
+    return text[:1].upper() + text[1:]
+
+
 def pg_lang(cls, d=0):
-    """PetroGram's languages tile (its tab on the home page and its own page):
-    thirteen since 7 December 2026, where OreGram and Geo-Rulers keep the
-    seven of t_lang()."""
+    """PetroGram's languages tile (its tab on the home page and its own page),
+    all of PG_LANGS, where OreGram and Geo-Rulers keep the seven of t_lang()."""
     vset('petrogram')
-    tile_ = t_lang(cls, d, *PG_LANGS)
+    tile_ = t_lang(cls, d, '|'.join(w for _, _, w in PG_LANGS), [c for _, c, _ in PG_LANGS],
+                   p=lang_names(PG_CODES))
     V.clear()
     return tile_
 
@@ -829,12 +866,9 @@ def caption(k, key):
 # ("язык|языка|языков"), and plural() picks one by the last digits.
 STATS = [
     (len(ORDER), 'st_apps'),
-    # en az ru ar es fr zh in PetroGram, Geo-Rulers, OreGram and MarineGram;
-    # Quran Guardians adds tr fa ur id (Domino Freedom: az en ru). Still 11
-    # without Petro-Rulers (6 December 2026): its seven are PetroGram's.
-    # 14 since 7 December 2026: PetroGram's six new ones add pt ms de (its
-    # tr id fa were counted already, through Quran Guardians).
-    (14, 'st_langs'),
+    # Every language of APP_LANGS once: 11 from 28 November 2026, 14 from
+    # 7 December (PetroGram's pt ms de), 17 from 8 December (its nl nb ja).
+    (len(ALL_LANGS), 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
     # Android and iPhone: every app's panel shows both chips. Change it if an
     # app leaves one of them or comes to another.

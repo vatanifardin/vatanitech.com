@@ -30,18 +30,29 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   every language (Azerbaijani capitals would write "DOMİNO").
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
-  languages across them (14 since 7 December 2026, when PetroGram
-  went from seven languages to thirteen; 11 before), the glossary terms (2,247: PetroGram 517
+  languages across them (17 since 8 December 2026, when PetroGram went
+  to sixteen languages; 14 from 7 December, when it went from seven to
+  thirteen; 11 before), the glossary terms (2,247: PetroGram 517
   since 6 December 2026, OreGram 600, MarineGram 1,130) and the platforms every app is made for
   (2: Android and iPhone; until 29 November 2026 this was OreGram's map
   points, changed by the owner for a fact true of all the apps).
-  The number of apps follows `ORDER` by itself; the languages and terms
-  were each counted twice in the apps' own repositories on 28 November
-  2026 (PetroGram's glossary again on 6 December 2026; without Petro-Rulers
-  the languages are still 11, as its seven are PetroGram's; 14 since
-  7 December 2026, as PetroGram's new six add Portuguese, Malay and German,
-  the other three being Quran Guardians'): change them
-  when the apps change. The Russian labels have three forms, as for
+  The number of apps follows `ORDER` by itself, and so does the number of
+  languages since 8 December 2026: every app's languages are listed in
+  `APP_LANGS` in `_tools/build.py` (as each app's own code lists them), and
+  the band counts each language once (17: PetroGram's sixteen and Quran
+  Guardians' Urdu). PetroGram's own are `PG_LANGS`, the site's one list of
+  them (code, chip, the word "knowledge", and a name row `lname_<code>` in
+  `_tools/site_texts.py`): its languages tile, on the home page and on its
+  page, is made from it. The glossary terms were counted twice in the apps'
+  own repositories on 28 November 2026 (PetroGram's again on 6 December
+  2026): change them when the apps change.
+  `_tools/test/test_petrogram_languages.py` reads PetroGram's languages
+  from the app itself (`languageMenuOrder` in its `lib/strings.dart`) and
+  fails when the site no longer matches: when the app gets a language, add
+  it to `PG_LANGS` with its name row, and change the number word in
+  `pg_lang_h`, `pg_desc` and `pg_lead` and in the test's `NUMBER_WORDS`.
+  The same test checks the other apps' lists against each app folder that
+  is on the computer. The Russian labels have three forms, as for
   1, 3 and 5 (`язык|языка|языков` in `_tools/site_texts.py`); `plural()`
   picks one by the last digits (21 язык, 23 языка, but 11 to 14 языков).
   Then the app showcase, principles, contact.
@@ -378,6 +389,9 @@ Tests (Python 3 only, no network, from this folder):
   the same way: the JSON-LD of the home pages, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the
   sitemap's days.
+- `python3 -I -B _tools/test/test_petrogram_languages.py` builds it the
+  same way and checks PetroGram's languages against the app (see the band
+  of numbers above).
 - `python3 -I -B _tools/test/test_petrogram_section_6i.py` builds it the
   same way, with a copy of PetroGram's docs that has a section 6i (and a
   6j) in every language: 6i comes right after 6h in PetroGram's policy

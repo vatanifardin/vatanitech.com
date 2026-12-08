@@ -302,12 +302,34 @@ TX = {
 'lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French and Simplified Chinese, fully translated.',
            'İngilis, Azərbaycan, rus, ərəb, ispan, fransız və sadələşdirilmiş Çin dilləri: tam tərcümə olunub.',
            'Английский, азербайджанский, русский, арабский, испанский, французский и упрощённый китайский: всё переведено полностью.'),
-# PetroGram's languages tile: thirteen since 7 December 2026 (the app's
-# lib/pt, tr, id, ms, de and fa), in the app's own order (PG_LANGS in build.py).
-'pg_lang_h': ('Thirteen languages', 'On üç dil', 'Тринадцать языков'),
-'pg_lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French, Simplified Chinese, Portuguese, Turkish, Indonesian, Malay, German and Persian, fully translated.',
-              'İngilis, Azərbaycan, rus, ərəb, ispan, fransız, sadələşdirilmiş Çin, portuqal, türk, İndoneziya, malay, alman və fars dilləri: tam tərcümə olunub.',
-              'Английский, азербайджанский, русский, арабский, испанский, французский, упрощённый китайский, португальский, турецкий, индонезийский, малайский, немецкий и персидский: всё переведено полностью.'),
+# PetroGram's languages tile: all the languages of PG_LANGS in build.py
+# (sixteen since 8 December 2026; thirteen from 7 December, seven before).
+# The number word here, in pg_desc and in pg_lead goes with the length of
+# that list (_tools/test/test_petrogram_languages.py checks it).
+'pg_lang_h': ('Sixteen languages', 'On altı dil', 'Шестнадцать языков'),
+# The sentence of names: {} is every name but the last, joined with commas,
+# then the last one (rows lname_<code>, in the order of PG_LANGS).
+'pg_lang_p': ('{} and {}, fully translated.',
+              '{} və {} dilləri: tam tərcümə olunub.',
+              '{} и {}: всё переведено полностью.'),
+# Each language's name as it stands in that sentence (Azerbaijani: before
+# "dilləri"; Russian: an adjective in lower case, the first is capitalised).
+'lname_en': ('English', 'İngilis', 'английский'),
+'lname_az': ('Azerbaijani', 'Azərbaycan', 'азербайджанский'),
+'lname_ru': ('Russian', 'rus', 'русский'),
+'lname_ar': ('Arabic', 'ərəb', 'арабский'),
+'lname_es': ('Spanish', 'ispan', 'испанский'),
+'lname_fr': ('French', 'fransız', 'французский'),
+'lname_zh': ('Simplified Chinese', 'sadələşdirilmiş Çin', 'упрощённый китайский'),
+'lname_pt': ('Portuguese', 'portuqal', 'португальский'),
+'lname_tr': ('Turkish', 'türk', 'турецкий'),
+'lname_id': ('Indonesian', 'İndoneziya', 'индонезийский'),
+'lname_ms': ('Malay', 'malay', 'малайский'),
+'lname_de': ('German', 'alman', 'немецкий'),
+'lname_fa': ('Persian', 'fars', 'персидский'),
+'lname_nl': ('Dutch', 'niderland', 'нидерландский'),
+'lname_nb': ('Norwegian Bokmål', 'norveç (bokmål)', 'норвежский (букмол)'),
+'lname_ja': ('Japanese', 'yapon', 'японский'),
 'market_aria': ('Price chart drawing', 'Qiymət qrafiki', 'График цен'),
 'market_rigs': ('Rig counts', 'Qurğu sayı', 'Число буровых'),
 'market_cap': ('Follow', 'İzləyin', 'Следите'),
@@ -344,15 +366,16 @@ TX = {
 
 # ------------------------------------------------------- PetroGram page
 'pg_title': ('PetroGram · Vatani Tech', 'PetroGram · Vatani Tech', 'PetroGram · Vatani Tech'),
-# PetroGram is in thirteen languages since 7 December 2026 (seven before).
-'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in thirteen languages.',
-            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, on üç dildə.',
-            'PetroGram: карманный офлайн-справочник по нефти и газу на тринадцати языках.'),
+# PetroGram is in sixteen languages since 8 December 2026 (thirteen from
+# 7 December, seven before): the number word goes with PG_LANGS in build.py.
+'pg_desc': ('PetroGram: the offline pocket reference for oil & gas, in sixteen languages.',
+            'PetroGram: neft-qaz üzrə oflayn cib bələdçisi, on altı dildə.',
+            'PetroGram: карманный офлайн-справочник по нефти и газу на шестнадцати языках.'),
 # {} is the app's number (its place on the home page).
 'pg_pill': ('App {} · Oil &amp; gas', 'Tətbiq {} · Neft və qaz', 'Приложение {} · Нефть и газ'),
-'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in thirteen languages.',
-            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on üç dildə.',
-            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на тринадцати языках.'),
+'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in sixteen languages.',
+            'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on altı dildə.',
+            'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на шестнадцати языках.'),
 'store_ios': ('App Store · coming soon', 'App Store · tezliklə', 'App Store · скоро'),
 'store_play': ('Google Play · coming soon', 'Google Play · tezliklə', 'Google Play · скоро'),
 'store_note': ('Free with ads · one purchase removes them · no account needed',
