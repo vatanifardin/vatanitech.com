@@ -304,3 +304,29 @@ test('inside another site\'s frame the certificate is never looked up or shown',
     assert.equal(r.text('c-name'), '');
   }
 });
+
+// ------------------------------------------- the paid specialist certificates
+// PetroGram issues five kinds (functions/src/certificate/kinds.ts in the app
+// repository); the record's `cert` says which, and the page names its course.
+const COURSES = {
+  fundamentals: 'Oil and Gas Fundamentals',
+  drilling: 'Drilling',
+  production: 'Production',
+  well_control: 'Well Control Practice',
+  wireline: 'Well Logging and Wireline',
+};
+
+test('each kind of certificate shows its own course', async () => {
+  for (const [cert, course] of Object.entries(COURSES)) {
+    const r = await run({ fetch: answer(200, record({ cert })) });
+    assert.deepEqual(r.shown, ['ok'], cert);
+    assert.equal(r.text('c-course'), 'PetroGram: ' + course);
+  }
+});
+
+test('an unknown or missing kind shows "no certificate", never a blank course', async () => {
+  for (const cert of ['nope', '', undefined, 42, 'constructor', '__proto__', 'toString']) {
+    const r = await run({ fetch: answer(200, record({ cert })) });
+    assert.deepEqual(r.shown, ['none'], String(cert));
+  }
+});
