@@ -254,10 +254,13 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
             seo += f'<script>{inline[-1]}</script>\n'
     # The footer leads to PetroGram's pages; on the pages of another app, to
     # that app's own page, privacy policy and terms of use. Every page also
-    # links the website's own privacy notice (/privacy/).
+    # links the website's own privacy notice (/privacy/). The link to
+    # PetroGram's own page is left out (owner, 9 December 2026); another
+    # app's pages still lead to that app's page first.
     fname, fapp = (name or NAME[app], app) if app else ('PetroGram', 'petrogram')
-    foot = f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
-      <a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
+    foot = '' if fapp == 'petrogram' else f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
+      '''
+    foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
       <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
       <a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
     # An app's pages wear the app's own accent colour.
