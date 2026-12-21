@@ -6,9 +6,9 @@ private details out of this file.
 
 ## Advertise on MarineGram (/marinegram/advertise/)
 
-- [ ] Bank details: the owner pastes the USD account's values from the
-      bank's "Account requisites" PDF into `_tools/bank_details.txt`; then
-      build, check and publish (with the owner's yes).
+- [x] Bank details: the USD account's values are in
+      `_tools/bank_details.txt` (checked against the bank's PDF) and live
+      on the page since 21 December 2026.
 - [ ] Card payment on the website: open a Stripe or PayPal account in
       Vatani Tech's name, make a $30 "job post" payment link, then add a
       "Pay by card" button to the page (a link only, no payment code).
@@ -21,6 +21,13 @@ private details out of this file.
       a private person" (row `ad_check`) and "bank transfer only for now"
       (row `ad_pay_p`); the page can then say the post can be paid in the
       app.
+
+## Offers in the MarineGram app
+
+- [x] `marinegram/offers.json` is live (empty), and MarineGram's privacy
+      policy describes its download (21 December 2026).
+- [ ] Add an offer to `marinegram/offers.json` (rules in `README.md`) only
+      after its company has passed the checks and paid.
 
 ## When the apps are published
 
