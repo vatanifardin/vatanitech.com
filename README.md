@@ -204,8 +204,11 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
 - `marinegram/advertise/` (and the same under `/az/` and `/ru/`, in the
   sitemap): "Advertise on MarineGram", the page for businesses (owner,
   21 December 2026), built by `advertise()` in `_tools/build.py` from the
-  rows `ad_...` of `_tools/site_texts.py`, and linked from a wide card
-  under MarineGram's three cards (`ad_card()`). Who it is for, the price
+  rows `ad_...` of `_tools/site_texts.py`. Linked from MarineGram's page
+  three times: a link in the hero, under the note (`ad_hero()`, so that
+  businesses see it without scrolling), a wide card under the three cards
+  at the end (`ad_card()`), and "Advertise" in the footer of every
+  MarineGram page (`page()`). Who it is for, the price
   ($30 for a job post, shown 30 days from the day it is approved: a launch
   price), the checks (company email domain, recruitment licence on the
   official list, a call back on the company's own number, paid by the

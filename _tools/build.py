@@ -263,6 +263,9 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
       <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
       <a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
+    if fapp == 'marinegram':   # the page for businesses (AD_PATH), on every MarineGram page
+        foot += f'''
+      <a href="{u(AD_PATH)}">{t('ad_foot')}</a>'''
     # An app's pages wear the app's own accent colour.
     tint = ' style="--acc:{};--acc2:{}"'.format(*ACCENT[app]) if app in ACCENT else ''
     # The page's first script. "js": things wait to appear as you scroll, as
@@ -1191,7 +1194,7 @@ def solo(slug):
         <span class="btn" aria-disabled="true">{t('dev')}</span>
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
       </div>
-      <p class="store-note rv" style="--d:.3s">{t('gr_note')}</p>
+      <p class="store-note rv" style="--d:.3s">{t('gr_note')}</p>{ad_hero(slug)}
     </div>
   </div>
 </section>
@@ -1234,6 +1237,16 @@ def solo(slug):
   </div>
 </section>
 </main>'''
+
+
+def ad_hero(slug):
+    """In the hero of MarineGram's page, under the note: a link for
+    businesses to AD_PATH, so that they find it without scrolling to the
+    end (owner, 21 December 2026)."""
+    if slug != 'marinegram':
+        return ''
+    return (f'\n      <p class="ad-hero rv" style="--d:.34s"><a href="{u(AD_PATH)}">{t("ad_label")}: '
+            f'{t("ad_hero")} <span class="arr">→</span></a></p>')
 
 
 def ad_card(slug):

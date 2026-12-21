@@ -832,4 +832,8 @@ TX = {
               'Dənizçilər üçün iş elanları və tərəfdaş təklifləri: 30 gün üçün 30 dollar.',
               'Вакансии и предложения партнёров для моряков: 30 долларов за 30 дней.'),
 'ad_see': ('See how →', 'Ətraflı →', 'Подробнее →'),
+# The link in the hero of MarineGram's page ("For businesses: ..."), and the
+# one in the footer of every MarineGram page
+'ad_hero': ('advertise on MarineGram', 'MarineGram tətbiqində reklam', 'реклама в MarineGram'),
+'ad_foot': ('Advertise', 'Reklam', 'Реклама'),
 }
