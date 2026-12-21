@@ -819,9 +819,8 @@ TX = {
 'ad_pay_p': ("For now we take bank transfer only: from your company's bank account to Vatani Tech's account, against the invoice we send you after the check.",
              'Hələlik yalnız bank köçürməsi qəbul edirik: şirkətinizin bank hesabından Vatani Tech şirkətinin hesabına, yoxlamadan sonra göndərdiyimiz hesab-faktura əsasında.',
              'Пока мы принимаем только банковский перевод: со счёта вашей компании на расчётный счёт Vatani Tech, по счёту на оплату, который мы пришлём после проверки.'),
-# OWNER: the bank details go here (bank, account holder, IBAN, SWIFT), in
-# place of the text in square brackets, in all three languages. Until then
-# the page shows this placeholder, and build.py says so at every build.
+# The bank details themselves are in _tools/bank_details.txt (the owner
+# fills it in). While it is empty the page shows this placeholder.
 'ad_bank': ('[Bank details: to be filled in by the owner]',
             '[Bank rekvizitləri: sahibi tərəfindən doldurulacaq]',
             '[Банковские реквизиты: заполнит владелец]'),
@@ -834,6 +833,17 @@ TX = {
 'ad_see': ('See how →', 'Ətraflı →', 'Подробнее →'),
 # The link in the hero of MarineGram's page ("For businesses: ..."), and the
 # one in the footer of every MarineGram page
-'ad_hero': ('advertise on MarineGram', 'MarineGram tətbiqində reklam', 'реклама в MarineGram'),
+# The names of the bank details' rows (BANK_FIELDS in build.py)
+'bk_holder': ('Beneficiary', 'Alıcı', 'Получатель'),
+'bk_iban': ('Account number (IBAN)', 'Hesab nömrəsi (IBAN)', 'Номер счёта (IBAN)'),
+'bk_currency': ('Currency', 'Valyuta', 'Валюта'),
+'bk_bank': ('Bank', 'Bank', 'Банк'),
+'bk_address': ('Bank address', 'Bankın ünvanı', 'Адрес банка'),
+'bk_swift': ('SWIFT', 'SWIFT', 'SWIFT'),
+'bk_tin': ('TIN', 'VÖEN', 'ИНН (VÖEN)'),
+'bk_corr': ('Correspondent bank', 'Müxbir bank', 'Банк-корреспондент'),
+'bk_corr_address': ('Correspondent bank address', 'Müxbir bankın ünvanı', 'Адрес банка-корреспондента'),
+'bk_corr_swift': ('Correspondent bank SWIFT', 'Müxbir bankın SWIFT kodu', 'SWIFT банка-корреспондента'),
+'bk_corr_account': ('Correspondent account', 'Müxbir hesab', 'Корреспондентский счёт'),
 'ad_foot': ('Advertise', 'Reklam', 'Реклама'),
 }

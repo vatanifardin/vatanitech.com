@@ -1,0 +1,21 @@
+# Vatani Tech's bank account for job posts, shown on the page
+# "Advertise on MarineGram" (/marinegram/advertise/, in all three languages).
+#
+# OWNER: copy each value from the bank's "Account requisites" PDF and paste
+# it after the colon of its line, then ask Claude to build and publish.
+# Leave a line empty to leave it off the page. While every line is empty,
+# the page shows "[Bank details: to be filled in by the owner]".
+# Do not change the words before the colons: the build reads them.
+# Everything here is public: it goes on the website and on GitHub.
+
+Beneficiary name:
+Account number (IBAN):
+Currency:
+Bank:
+Bank address:
+Bank SWIFT:
+TIN:
+Correspondent bank:
+Correspondent bank address:
+Correspondent bank SWIFT:
+Correspondent account:

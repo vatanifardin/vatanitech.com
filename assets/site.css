@@ -565,11 +565,10 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 .ad-steps li::marker { color: var(--teal); font: 500 15px var(--mono); }
 .ad-bank { margin: 18px 0 12px; padding: 18px 20px; border: 1.5px dashed var(--line-2); border-radius: 14px; font: 500 14px/1.6 var(--mono); color: var(--teal-2); background: rgba(10,14,28,.5); overflow-wrap: anywhere; }
 .ad-card { margin-top: 16px; }
-.ad-hero { margin: 22px 0 0; font-size: 15px; }
-.ad-hero a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid rgba(var(--acc),.45); border-radius: 999px; background: rgba(var(--acc),.08); color: var(--teal-2); }
-.ad-hero a:hover { border-color: var(--teal); text-decoration: none; }
-.ad-hero .arr { transition: transform .25s; }
-.ad-hero a:hover .arr { transform: translateX(4px); }
+.btn.ad-btn { border-color: rgba(var(--acc),.6); background: rgba(var(--acc),.1); color: var(--teal-2); }
+.btn.ad-btn:hover { border-color: var(--teal); }
+.ad-bank-card { margin: 18px 0 12px; }
+.ad-bank-card .ad-val { font: 500 15px/1.6 var(--mono); }
 
 /* Up to 1099px the list of apps is a grid above the panel: beside it, the
    panel would be too narrow for its tiles. (The apps' numbers show only in

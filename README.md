@@ -205,8 +205,9 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   sitemap): "Advertise on MarineGram", the page for businesses (owner,
   21 December 2026), built by `advertise()` in `_tools/build.py` from the
   rows `ad_...` of `_tools/site_texts.py`. Linked from MarineGram's page
-  three times: a link in the hero, under the note (`ad_hero()`, so that
-  businesses see it without scrolling), a wide card under the three cards
+  three times: a big button in the hero, beside "Keep me posted"
+  (`ad_hero()`, so that a company sees it at once; owner, 21 December
+  2026), a wide card under the three cards
   at the end (`ad_card()`), and "Advertise" in the footer of every
   MarineGram page (`page()`). Who it is for, the price
   ($30 for a job post, shown 30 days from the day it is approved: a launch
@@ -217,8 +218,11 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   partners not taken, the four steps and payment. Payment is bank transfer
   only for now: no card button and no payment code until a card provider
   account is opened in Vatani Tech's name. The bank details are the row
-  `ad_bank`, a placeholder in square brackets until the owner fills it in;
-  the build prints a note while it is one. Do not add legal claims beyond
+  in `_tools/bank_details.txt` (one line per value, "Label: value"; the
+  owner fills it in from the bank's PDF): while it is empty, the page shows
+  the placeholder of row `ad_bank`, and the build prints a note. A line
+  with an unknown label stops the build. Everything in that file is
+  public (the site and this public repository). Do not add legal claims beyond
   these texts.
 - `petro-rulers/`, `petro-rulers/privacy/`, `petro-rulers/terms/` (and
   the same under `/az/` and `/ru/`): Petro-Rulers' old addresses (since

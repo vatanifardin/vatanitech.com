@@ -1192,9 +1192,9 @@ def solo(slug):
       <p class="lead rv" style="--d:.16s">{t(k + '_lead')}</p>
       <div class="actions rv" style="--d:.24s">
         <span class="btn" aria-disabled="true">{t('dev')}</span>
-        <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
+        <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>{ad_hero(slug)}
       </div>
-      <p class="store-note rv" style="--d:.3s">{t('gr_note')}</p>{ad_hero(slug)}
+      <p class="store-note rv" style="--d:.3s">{t('gr_note')}</p>
     </div>
   </div>
 </section>
@@ -1240,13 +1240,13 @@ def solo(slug):
 
 
 def ad_hero(slug):
-    """In the hero of MarineGram's page, under the note: a link for
-    businesses to AD_PATH, so that they find it without scrolling to the
-    end (owner, 21 December 2026)."""
+    """In the hero of MarineGram's page, beside "Keep me posted": a big
+    button for businesses to AD_PATH, so that a company finds it at once
+    (owner, 21 December 2026: first a small link under the note, then a
+    big button at the top)."""
     if slug != 'marinegram':
         return ''
-    return (f'\n      <p class="ad-hero rv" style="--d:.34s"><a href="{u(AD_PATH)}">{t("ad_label")}: '
-            f'{t("ad_hero")} <span class="arr">→</span></a></p>')
+    return f'\n        <a class="btn ad-btn" href="{u(AD_PATH)}">{t("ad_card_h")} <span class="arr">→</span></a>'
 
 
 def ad_card(slug):
@@ -1264,9 +1264,45 @@ def ad_card(slug):
 # texts are the rows "ad_..." of site_texts.py. A plain text page, like the
 # privacy policies: nothing on it moves. Payment is by bank transfer only for
 # now (no card button and no payment code: card payment comes later), and
-# the bank details are the row "ad_bank", a placeholder until the owner
-# fills it in (the build says so while it is one).
+# the bank details are in _tools/bank_details.txt, which the owner fills in
+# (bank_block(); the build says so while it is empty).
 AD_PATH = '/marinegram/advertise/'
+# The lines of bank_details.txt ("Label: value") and the row of each label
+# on the page, in the order of the page.
+BANK_FIELDS = {
+    'Beneficiary name': 'bk_holder', 'Account number (IBAN)': 'bk_iban', 'Currency': 'bk_currency',
+    'Bank': 'bk_bank', 'Bank address': 'bk_address', 'Bank SWIFT': 'bk_swift', 'TIN': 'bk_tin',
+    'Correspondent bank': 'bk_corr', 'Correspondent bank address': 'bk_corr_address',
+    'Correspondent bank SWIFT': 'bk_corr_swift', 'Correspondent account': 'bk_corr_account',
+}
+
+
+def bank_details():
+    """{label: value} of the lines of bank_details.txt that have a value.
+    The build stops on a line it does not know, so that a mistyped label
+    never leaves a value off the page unnoticed."""
+    found = {}
+    for n, line in enumerate(rd(T / 'bank_details.txt').split('\n'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        label, sep, value = line.partition(':')
+        if not sep or label.strip() not in BANK_FIELDS:
+            raise SystemExit(f'build stopped: line {n} of _tools/bank_details.txt is not one of its labels: {line!r}')
+        if value.strip():
+            found[label.strip()] = ' '.join(value.split())
+    return found
+
+
+def bank_block():
+    """The bank details on the page: one row per value, or, while the file
+    has none, the placeholder (row ad_bank)."""
+    found = bank_details()
+    if not found:
+        return f'<div class="ad-bank">{t("ad_bank")}</div>'
+    rows = ''.join(f'\n  <div class="cert-row"><dt>{t(BANK_FIELDS[k])}</dt><dd class="ad-val">{html.escape(v)}</dd></div>'
+                   for k, v in sorted(found.items(), key=lambda kv: list(BANK_FIELDS).index(kv[0])))
+    return f'<dl class="cert-card ad-bank-card">{rows}\n</dl>'
 
 
 def advertise():
@@ -1303,7 +1339,7 @@ def advertise():
 </ol>
 <h2>{t('ad_pay_h')}</h2>
 <p>{t('ad_pay_p')}</p>
-<div class="ad-bank">{t('ad_bank')}</div>
+{bank_block()}
 <p class="meta">{t('ad_card')}</p>
 <p><a class="btn solid" href="{mail}">{t('ad_cta')} <span class="arr">→</span></a></p>
 </main>'''
@@ -1788,5 +1824,5 @@ wr(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
    + rows + '</urlset>\n')
 print('built', ', '.join(LANGS))
-if any(x.startswith('[') for x in TX['ad_bank']):
-    print(f'note: {AD_PATH} still shows the placeholder for the bank details (row "ad_bank" in _tools/site_texts.py)')
+if not bank_details():
+    print(f'note: {AD_PATH} still shows the placeholder for the bank details (fill in _tools/bank_details.txt)')

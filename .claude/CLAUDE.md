@@ -5,6 +5,9 @@ folders whose names start with a dot, so it never appears on the website
 (a `CLAUDE.md` at the top would be public at vatanitech.com/CLAUDE.md, as
 `README.md` is). The site's own documentation is `README.md`.
 
+The owner's to-do list for the site is `.claude/TODO.md`: read it at the start,
+and tick or add items there when the owner decides something.
+
 ## Motion and interaction rules (owner, 30 November 2026)
 
 Apply these when the owner asks for changes to the pages. Do not redesign
