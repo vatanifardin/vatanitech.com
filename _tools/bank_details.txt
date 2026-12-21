@@ -8,14 +8,14 @@
 # Do not change the words before the colons: the build reads them.
 # Everything here is public: it goes on the website and on GitHub.
 
-Beneficiary name:
-Account number (IBAN):
-Currency:
-Bank:
-Bank address:
-Bank SWIFT:
-TIN:
-Correspondent bank:
-Correspondent bank address:
-Correspondent bank SWIFT:
-Correspondent account:
+Beneficiary name: VATANI TECH LLC
+Account number (IBAN): AZ53PAHA40160USDHC0100840493
+Currency: USD
+Bank: "PASHA Bank" OJSC
+Bank address: 99 Central Boulevard Str., Baku, Azerbaijan
+Bank SWIFT: PAHAAZ22
+TIN: 2306903441
+Correspondent bank: THE BANK OF NEW YORK MELLON
+Correspondent bank address: 240 GREENWICH STREET
+Correspondent bank SWIFT: IRVTUS3N
+Correspondent account: 8901673714
