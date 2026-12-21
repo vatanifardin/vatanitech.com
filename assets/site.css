@@ -552,6 +552,20 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 .doc ul { padding-inline-start: 22px; }
 .doc strong { color: var(--text); }
 
+/* Advertise on MarineGram (/marinegram/advertise/): a text page with the
+   price in a box, numbered steps and the bank details' box. Nothing moves. */
+.doc .ad-lead { font-size: 18px; color: var(--muted); }
+.ad-price { margin: 34px 0 10px; padding: 26px 28px 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: linear-gradient(160deg, rgba(var(--acc),.12), rgba(10,14,28,.6) 55%); }
+.ad-price p { margin: 0 0 8px; }
+.doc .ad-sum { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); margin-bottom: 10px; }
+.ad-sum b { font-size: clamp(48px, 8vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--text); }
+.ad-price .btn { margin-top: 14px; }
+.doc .ad-steps { padding-inline-start: 26px; }
+.ad-steps li { margin-bottom: 8px; padding-inline-start: 6px; }
+.ad-steps li::marker { color: var(--teal); font: 500 15px var(--mono); }
+.ad-bank { margin: 18px 0 12px; padding: 18px 20px; border: 1.5px dashed var(--line-2); border-radius: 14px; font: 500 14px/1.6 var(--mono); color: var(--teal-2); background: rgba(10,14,28,.5); overflow-wrap: anywhere; }
+.ad-card { margin-top: 16px; }
+
 /* Up to 1099px the list of apps is a grid above the panel: beside it, the
    panel would be too narrow for its tiles. (The apps' numbers show only in
    the column.) */

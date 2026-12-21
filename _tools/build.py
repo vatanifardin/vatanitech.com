@@ -1230,9 +1230,69 @@ def solo(slug):
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup3_p')}</p></div>
       <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>
       <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
-    </div>
+    </div>{ad_card(slug)}
   </div>
 </section>
+</main>'''
+
+
+def ad_card(slug):
+    """On MarineGram's page, under its three cards: one wide card that leads
+    to the page for businesses (AD_PATH)."""
+    if slug != 'marinegram':
+        return ''
+    return (f'\n    <div class="card glow rv ad-card"><span class="label">{t("ad_label")}</span>'
+            f'<h3>{t("ad_card_h")}</h3><p>{t("ad_card_p")} <a href="{u(AD_PATH)}">{t("ad_see")}</a></p></div>')
+
+
+# The page for businesses that want to reach seafarers in MarineGram
+# (/marinegram/advertise/, 21 December 2026): who it is for, the price, the
+# checks every post goes through, the rules, the steps and how to pay. Its
+# texts are the rows "ad_..." of site_texts.py. A plain text page, like the
+# privacy policies: nothing on it moves. Payment is by bank transfer only for
+# now (no card button and no payment code: card payment comes later), and
+# the bank details are the row "ad_bank", a placeholder until the owner
+# fills it in (the build says so while it is one).
+AD_PATH = '/marinegram/advertise/'
+
+
+def advertise():
+    mail = f'mailto:support@vatanitech.com?subject={quote(t("ad_subject"))}'
+    li = lambda key: '\n'.join(f'  <li>{x}</li>' for x in t(key))
+    return f'''<main class="doc ad">
+<p class="label"><span class="n" lang="en">MarineGram /</span> {t('ad_label')}</p>
+<h1>{t('ad_h1')}</h1>
+<p class="ad-lead">{t('ad_lead')}</p>
+<div class="ad-price">
+  <p class="ad-sum"><b>$30</b> <span>{t('ad_per')}</span></p>
+  <p>{t('ad_days')}</p>
+  <p class="meta">{t('ad_launch')} {t('ad_other')}</p>
+  <a class="btn solid" href="{mail}">{t('ad_cta')} <span class="arr">→</span></a>
+</div>
+<h2>{t('ad_who_h')}</h2>
+<ul>
+{li('ad_who')}
+</ul>
+<h2>{t('ad_check_h')}</h2>
+<p>{t('ad_check_p')}</p>
+<ul>
+{li('ad_check')}
+</ul>
+<h2>{t('ad_rules_h')}</h2>
+<ul>
+{li('ad_rules')}
+</ul>
+<h2>{t('ad_partners_h')}</h2>
+<p>{t('ad_partners_p')}</p>
+<h2>{t('ad_steps_h')}</h2>
+<ol class="ad-steps">
+{li('ad_steps')}
+</ol>
+<h2>{t('ad_pay_h')}</h2>
+<p>{t('ad_pay_p')}</p>
+<div class="ad-bank">{t('ad_bank')}</div>
+<p class="meta">{t('ad_card')}</p>
+<p><a class="btn solid" href="{mail}">{t('ad_cta')} <span class="arr">→</span></a></p>
 </main>'''
 
 
@@ -1640,6 +1700,8 @@ for L in LANGS:
         wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], solo(slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
+    # MarineGram's page for businesses (advertise()).
+    wr(out / AD_PATH.strip('/') / 'index.html', page('ad', advertise(), AD_PATH, JS, app='marinegram'))
     # Petro-Rulers' old addresses (MOVED).
     for old_path, (target, go) in MOVED.items():
         wr(out / old_path.strip('/') / 'index.html', page('moved', moved_page(target, go), old_path, JS, moved=target))
@@ -1654,6 +1716,7 @@ for L in LANGS:
 PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
+PATHS += [AD_PATH]
 
 
 # When each page of the sitemap last changed (<lastmod>, 6 December 2026).
@@ -1712,3 +1775,5 @@ wr(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
    + rows + '</urlset>\n')
 print('built', ', '.join(LANGS))
+if any(x.startswith('[') for x in TX['ad_bank']):
+    print(f'note: {AD_PATH} still shows the placeholder for the bank details (row "ad_bank" in _tools/site_texts.py)')

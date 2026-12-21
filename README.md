@@ -201,6 +201,22 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   (1,130 terms, 36 ship types, 36 ship systems, a 3D model of every ship type): change them when the app changes. Quran Guardians' page shows the first
   verse of the Quran exactly as in the Tanzil text the app uses (`BASMALA`
   in `_tools/build.py`: never change it) with a link to tanzil.net.
+- `marinegram/advertise/` (and the same under `/az/` and `/ru/`, in the
+  sitemap): "Advertise on MarineGram", the page for businesses (owner,
+  21 December 2026), built by `advertise()` in `_tools/build.py` from the
+  rows `ad_...` of `_tools/site_texts.py`, and linked from a wide card
+  under MarineGram's three cards (`ad_card()`). Who it is for, the price
+  ($30 for a job post, shown 30 days from the day it is approved: a launch
+  price), the checks (company email domain, recruitment licence on the
+  official list, a call back on the company's own number, paid by the
+  company), the rules (seafarers never pay, MLC 2006 Regulation 1.4;
+  "Never pay for a job" and Report on every post; no CVs collected), the
+  partners not taken, the four steps and payment. Payment is bank transfer
+  only for now: no card button and no payment code until a card provider
+  account is opened in Vatani Tech's name. The bank details are the row
+  `ad_bank`, a placeholder in square brackets until the owner fills it in;
+  the build prints a note while it is one. Do not add legal claims beyond
+  these texts.
 - `petro-rulers/`, `petro-rulers/privacy/`, `petro-rulers/terms/` (and
   the same under `/az/` and `/ru/`): Petro-Rulers' old addresses (since
   6 December 2026; it had a page, policy and terms from 27 November). The
