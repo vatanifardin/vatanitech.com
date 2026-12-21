@@ -24,8 +24,14 @@
 #     together. Its policy and terms in Arabic, Spanish, French and Chinese,
 #     and Geo-Rulers' (the same app, for rocks and minerals), are in
 #     solo_texts_more.py.
-#   - MarineGram: no internet use and no data at all (so far); the AR button
-#     of the 3D view (Android only) opens Google's AR viewer, which uses the camera.
+#   - MarineGram: no account and no personal data. Its only internet use
+#     (since 21 December 2026, the Offers part of Jobs, on the app's branch
+#     feature/offers) is downloading the public list marinegram/offers.json
+#     from this site (GitHub Pages), when Jobs -> Offers is opened or pulled
+#     down, at most every 6 hours; nothing about the user is sent. Offers,
+#     "Email the company" and "Report" open the phone's browser or email
+#     app. The AR button of the 3D view (Android only) opens Google's AR
+#     viewer, which uses the camera.
 #   - Quran Guardians (first called Hafiz; key and folder "quran-guardians"
 #     since 28 November 2026): no ads, no account, no data. Recitations are downloaded (AlQuran
 #     Cloud); the city name for prayer times comes from the phone's own map
@@ -235,54 +241,57 @@ Petro-Rulers измеряет с помощью экрана и датчиков
 'marinegram': {
   'privacy': {
     'en': r'''# MarineGram Privacy Policy
-@ Effective date: 29 November 2026
+@ Effective date: 21 December 2026
 @ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
 ## 1. Summary
-MarineGram is an offline pocket reference for marine work, for Android and iPhone. It is still being made. The app collects no personal data: it has no account, no ads, no usage statistics and no crash reports, and it does not use the internet.
+MarineGram is an offline pocket reference for marine work, for Android and iPhone. It is still being made. The app collects no personal data: it has no account, no ads, no usage statistics and no crash reports. It uses the internet for one thing only: to download the public list of offers (section 3).
 ## 2. Information stored on your device
-The app saves only its own settings in your phone's local storage. They stay on your device and are removed when you clear the app's data or uninstall the app. If backup is turned on for your phone, Android or iOS may include the app's settings in your own Google or iCloud backup; we cannot see or access that backup.
+The app saves its settings, what you enter in it (such as your CV, certificates and rest hours) and the last downloaded list of offers in your phone's local storage. What you enter is never sent anywhere. All of it stays on your device and are removed when you clear the app's data or uninstall the app. If backup is turned on for your phone, Android or iOS may include the app's settings in your own Google or iCloud backup; we cannot see or access that backup.
 ## 3. Internet use
-The app works fully offline and sends nothing. Its map, texts, drawings and 3D models are stored inside the app. The AR button of the 3D view, on Android phones that support it, opens the phone's own AR viewer (Google's), which uses the camera to show the ship in your room and has its own privacy practices; the app itself does not save or send any picture. If you open a link from the app, such as this policy, your phone's browser or email app opens; those apps have their own privacy practices.
+The app works offline. Its map, texts, drawings and 3D models are stored inside the app.
+Offers: only when you open Jobs → Offers, or pull that list down to refresh it, and at most once every 6 hours, the app downloads one public file, the list of offers, from our website vatanitech.com. The request carries no account, no identifier and no personal data. Our website is hosted by GitHub Pages (GitHub, Inc.): as with any visit to a website, GitHub's servers receive your phone's IP address and handle it under GitHub's own privacy statement. The list is then kept on your phone. When you open an offer, or tap "Email the company" or "Report", your phone's browser or email app opens; MarineGram does not see what happens there. The AR button of the 3D view, on Android phones that support it, opens the phone's own AR viewer (Google's), which uses the camera to show the ship in your room and has its own privacy practices; the app itself does not save or send any picture. If you open a link from the app, such as this policy, your phone's browser or email app opens; those apps have their own privacy practices.
 ## 4. Third-party services
-No third party receives data from the app.
+The app sends no data to any third party. When the list of offers is downloaded, GitHub, which hosts our website, receives your phone's IP address (section 3).
 ## 5. Children
 The app does not collect personal data from anyone, including children.
 ## 6. Changes
-The app is in development. If a later version adds features that use the internet, such as ads, purchases, crash reports or statistics, this policy will be updated before that version is published. The date at the top shows the latest version.
+The app is in development. If a later version adds other features that use the internet, such as ads, purchases, crash reports or statistics, this policy will be updated before that version is published. The date at the top shows the latest version.
 ## 7. Contact
 Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
     'az': r'''# MarineGram Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 29 noyabr 2026
+@ Qüvvəyə minmə tarixi: 21 dekabr 2026
 @ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
 ## 1. Xülasə
-MarineGram dənizçilik işi üçün Android və iPhone-da işləyən oflayn cib bələdçisidir. Tətbiq hələ hazırlanır. Tətbiq heç bir şəxsi məlumat toplamır: onda hesab, reklam, istifadə statistikası və xəta hesabatları yoxdur və o, internetdən istifadə etmir.
+MarineGram dənizçilik işi üçün Android və iPhone-da işləyən oflayn cib bələdçisidir. Tətbiq hələ hazırlanır. Tətbiq heç bir şəxsi məlumat toplamır: onda hesab, reklam, istifadə statistikası və xəta hesabatları yoxdur. İnternetdən yalnız bir iş üçün istifadə edir: təkliflərin ictimai siyahısını yükləmək üçün (bölmə 3).
 ## 2. Cihazınızda saxlanılan məlumat
-Tətbiq telefonunuzun yerli yaddaşında yalnız öz ayarlarını saxlayır. Onlar cihazınızda qalır və tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin ayarlarını sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
+Tətbiq telefonunuzun yerli yaddaşında öz ayarlarını, ona daxil etdiklərinizi (məsələn, CV-nizi, sertifikatlarınızı və istirahət saatlarınızı) və son yüklənmiş təkliflər siyahısını saxlayır. Daxil etdikləriniz heç yerə göndərilmir. Bunların hamısı cihazınızda qalır və tətbiqin məlumatlarını təmizlədikdə və ya tətbiqi sildikdə silinir. Telefonunuzda ehtiyat nüsxə yandırılıbsa, Android və ya iOS tətbiqin ayarlarını sizin öz Google və ya iCloud ehtiyat nüsxənizə daxil edə bilər; biz o nüsxəni görə və ona daxil ola bilmirik.
 ## 3. İnternetdən istifadə
-Tətbiq tam oflayn işləyir və heç nə göndərmir. Xəritəsi, mətnləri, rəsmləri və 3D modelləri tətbiqin içində saxlanılır. 3D görünüşün AR düyməsi (onu dəstəkləyən Android telefonlarında) telefonun öz AR baxış proqramını (Google) açır; o, gəmini otağınızda göstərmək üçün kameradan istifadə edir və onun öz məxfilik qaydaları var. Tətbiqin özü heç bir şəkli saxlamır və göndərmir. Tətbiqdən bir keçid açsanız (məsələn, bu siyasəti), telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; onların öz məxfilik qaydaları var.
+Tətbiq oflayn işləyir. Xəritəsi, mətnləri, rəsmləri və 3D modelləri tətbiqin içində saxlanılır.
+Təkliflər: yalnız İşlər → Təkliflər bölməsini açdıqda və ya siyahını yeniləmək üçün aşağı çəkdikdə, ən çoxu 6 saatda bir dəfə, tətbiq saytımızdan (vatanitech.com) bir ictimai faylı, təkliflər siyahısını yükləyir. Sorğuda hesab, identifikator və şəxsi məlumat olmur. Saytımız GitHub Pages-də (GitHub, Inc.) yerləşir: hər sayt ziyarətində olduğu kimi, GitHub-ın serverləri telefonunuzun IP ünvanını alır və onu GitHub-ın öz məxfilik bəyanatına uyğun emal edir. Siyahı sonra telefonunuzda saxlanılır. Təklifi açdıqda və ya "Şirkətə yaz" ya da "Şikayət et" düyməsinə toxunduqda telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; MarineGram orada baş verənləri görmür. 3D görünüşün AR düyməsi (onu dəstəkləyən Android telefonlarında) telefonun öz AR baxış proqramını (Google) açır; o, gəmini otağınızda göstərmək üçün kameradan istifadə edir və onun öz məxfilik qaydaları var. Tətbiqin özü heç bir şəkli saxlamır və göndərmir. Tətbiqdən bir keçid açsanız (məsələn, bu siyasəti), telefonunuzun brauzeri və ya e-poçt tətbiqi açılır; onların öz məxfilik qaydaları var.
 ## 4. Üçüncü tərəf xidmətləri
-Heç bir üçüncü tərəf tətbiqdən məlumat almır.
+Tətbiq heç bir üçüncü tərəfə məlumat göndərmir. Təkliflər siyahısı yükləndikdə saytımızı yerləşdirən GitHub telefonunuzun IP ünvanını alır (bölmə 3).
 ## 5. Uşaqlar
 Tətbiq heç kimdən, o cümlədən uşaqlardan şəxsi məlumat toplamır.
 ## 6. Dəyişikliklər
-Tətbiq hazırlanma mərhələsindədir. Sonrakı versiyaya internetdən istifadə edən funksiyalar (məsələn, reklam, alışlar, xəta hesabatları və ya statistika) əlavə olunarsa, bu siyasət həmin versiya dərc edilməzdən əvvəl yenilənəcək. Yuxarıdakı tarix son versiyanı göstərir.
+Tətbiq hazırlanma mərhələsindədir. Sonrakı versiyaya internetdən istifadə edən başqa funksiyalar (məsələn, reklam, alışlar, xəta hesabatları və ya statistika) əlavə olunarsa, bu siyasət həmin versiya dərc edilməzdən əvvəl yenilənəcək. Yuxarıdakı tarix son versiyanı göstərir.
 ## 7. Əlaqə
 Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
     'ru': r'''# Политика конфиденциальности MarineGram
-@ Дата вступления в силу: 29 ноября 2026 г.
+@ Дата вступления в силу: 21 декабря 2026 г.
 @ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
 ## 1. Кратко
-MarineGram — карманный офлайн-справочник по морскому делу для Android и iPhone. Приложение ещё создаётся. Оно не собирает персональные данные: в нём нет аккаунта, рекламы, статистики использования и отчётов о сбоях, и оно не использует интернет.
+MarineGram — карманный офлайн-справочник по морскому делу для Android и iPhone. Приложение ещё создаётся. Оно не собирает персональные данные: в нём нет аккаунта, рекламы, статистики использования и отчётов о сбоях. Интернет используется только для одного: чтобы скачать открытый список предложений (раздел 3).
 ## 2. Данные, которые хранятся на вашем устройстве
-Приложение сохраняет в локальной памяти телефона только собственные настройки. Они остаются на вашем устройстве и удаляются, когда вы очищаете данные приложения или удаляете приложение. Если на телефоне включено резервное копирование, Android или iOS могут включить настройки приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
+Приложение сохраняет в локальной памяти телефона свои настройки, то, что вы в него вносите (например, резюме, сертификаты и часы отдыха), и последний скачанный список предложений. То, что вы вносите, никуда не отправляется. Всё это остаётся на вашем устройстве и удаляются, когда вы очищаете данные приложения или удаляете приложение. Если на телефоне включено резервное копирование, Android или iOS могут включить настройки приложения в вашу собственную резервную копию Google или iCloud; у нас нет доступа к этой копии.
 ## 3. Использование интернета
-Приложение полностью работает офлайн и ничего не отправляет. Карта, тексты, рисунки и 3D-модели хранятся внутри приложения. Кнопка AR в 3D-просмотре (на телефонах Android, которые это поддерживают) открывает собственное средство просмотра AR телефона (Google), которое использует камеру, чтобы показать судно в вашей комнате, и у которого свои правила конфиденциальности; само приложение не сохраняет и не отправляет никаких изображений. Если вы открываете из приложения ссылку, например эту политику, открывается браузер или почтовое приложение телефона; у них свои правила конфиденциальности.
+Приложение работает офлайн. Карта, тексты, рисунки и 3D-модели хранятся внутри приложения.
+Предложения: только когда вы открываете Работа → Предложения или тянете этот список вниз, чтобы обновить его, и не чаще одного раза в 6 часов, приложение скачивает с нашего сайта vatanitech.com один открытый файл — список предложений. В запросе нет аккаунта, идентификатора и персональных данных. Наш сайт размещён на GitHub Pages (GitHub, Inc.): как и при любом посещении сайта, серверы GitHub получают IP-адрес вашего телефона и обрабатывают его по собственному заявлению GitHub о конфиденциальности. Затем список хранится на телефоне. Когда вы открываете предложение или нажимаете «Написать компании» или «Пожаловаться», открывается браузер или почтовое приложение телефона; MarineGram не видит, что происходит там. Кнопка AR в 3D-просмотре (на телефонах Android, которые это поддерживают) открывает собственное средство просмотра AR телефона (Google), которое использует камеру, чтобы показать судно в вашей комнате, и у которого свои правила конфиденциальности; само приложение не сохраняет и не отправляет никаких изображений. Если вы открываете из приложения ссылку, например эту политику, открывается браузер или почтовое приложение телефона; у них свои правила конфиденциальности.
 ## 4. Сторонние сервисы
-Ни одна третья сторона не получает данные из приложения.
+Приложение не отправляет данные третьим лицам. Когда скачивается список предложений, GitHub, на котором размещён наш сайт, получает IP-адрес вашего телефона (раздел 3).
 ## 5. Дети
 Приложение не собирает персональные данные ни у кого, включая детей.
 ## 6. Изменения
-Приложение находится в разработке. Если в следующей версии появятся функции, использующие интернет (например, реклама, покупки, отчёты о сбоях или статистика), эта политика будет обновлена до публикации такой версии. Дата вверху показывает последнюю версию.
+Приложение находится в разработке. Если в следующей версии появятся другие функции, использующие интернет (например, реклама, покупки, отчёты о сбоях или статистика), эта политика будет обновлена до публикации такой версии. Дата вверху показывает последнюю версию.
 ## 7. Контакты
 Vatani Tech (Fardin Vatani), Баку, Азербайджан. Электронная почта: {MAIL}''',
   },

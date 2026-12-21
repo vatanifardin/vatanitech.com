@@ -303,6 +303,27 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   `CNAME`, switch Pages off, or delete, rename or make private this
   repository while the domain's DNS records still point at GitHub:
   change or remove the DNS records first.**
+- `marinegram/offers.json` (https://vatanitech.com/marinegram/offers.json):
+  the list of offers (job posts and partners) that the MarineGram app
+  downloads in Jobs → Offers, at most every 6 hours (21 December 2026).
+  Written by hand, not by the build (which never touches it). With no
+  offers it is exactly
+  `{"app":"MarineGram","kind":"offers","v":1,"offers":[]}`.
+  One offer looks like this:
+  `{"id":"acme-2026-12","type":"job","title":"Chief Officer, bulk carrier","company":"Acme Crewing","text":"…","url":"https://acme.example/jobs","email":"jobs＠acme.example","licence":"DMW-123","from":"2026-12-21","until":"2027-01-19"}`
+  (`＠` stands for `@` here). Rules the app enforces:
+  - `id`: lowercase letters, digits and dashes, at most 40;
+  - `type`: `job`, `partner`, `training` or `port`;
+  - `title` at most 120 characters, `company` 80, `text` 1000, `licence` 60;
+  - `url` must be https; an offer needs a `url` or an `email`;
+  - dates are YYYY-MM-DD; a job runs at most 31 days from `from` to `until`;
+  - at most 200 offers, and the file at most 512 KB.
+  An offer with any bad field is skipped; a file with a wrong `app`,
+  `kind` or `v` is ignored entirely (phones keep their last list). Add an
+  offer only once its company has passed the checks of
+  `/marinegram/advertise/`. MarineGram's privacy policy describes this
+  download (`_tools/solo_texts.py`): change both if the app's use of the
+  file changes.
 - `geo-rulers/data/prices.json` and `oregram/data/prices.json`: the
   monthly metal and mineral prices that the Geo-Rulers and OreGram apps
   read (World Bank "Pink Sheet" data, CC BY 4.0, adapted; monthly
