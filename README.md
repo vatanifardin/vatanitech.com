@@ -127,8 +127,9 @@ the footer (`.nav-contact` in `assets/site.css`; checked by
   they stay, so that no file is deleted.) The icons of 23 December 2026:
   Bible Guardians from `docs/store/icon/app-store-1024.png` of its
   repository, Torah Guardians from `docs/brand/icon/store_1024.png`, Oghuz
-  Legends from `game/Assets/Game/App/Icon/app-icon.png`. Azphalt has no
-  icon of its own yet: `azphalt-icon.png` is a stand-in made for the site.
+  Legends from `game/Assets/Game/App/Icon/app-icon.png`. Azphalt's is
+  the owner's picture of 23 December 2026 (its see-through corners filled,
+  as the site rounds every icon itself).
 - `certificate/`: the page that shows one certificate of completion (28
   November 2026). The PetroGram app links to it as
   `/certificate/?id=pg-...` (two letters, a dash and 20 small hex

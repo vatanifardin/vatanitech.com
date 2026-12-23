@@ -780,7 +780,7 @@ SOON = [
     ('bible-guardians', 'Bible Guardians', 'bb', '104,58,190'),
     ('torah-guardians', 'Torah Guardians', 'tg', '40,92,200'),
     ('oghuz-legends', 'Oghuz Legends', 'og', '176,40,34'),
-    ('azphalt', 'Azphalt', 'ap', '220,110,40'),
+    ('azphalt', 'Azphalt', 'ap', '92,84,200'),
 ]
 # The platforms on an app's panel, where they are not Android and iPhone.
 RUNS_ON = {'azphalt': ('Windows PC',)}

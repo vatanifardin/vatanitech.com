@@ -35,8 +35,8 @@ private details out of this file.
 - [x] Bible Guardians, Torah Guardians, Oghuz Legends and Azphalt added;
       Geo-Rulers removed (Petro-Rulers left on 6 December 2026); the other
       apps' texts brought up to date.
-- [ ] Azphalt: settle the game's final name before its panel is published,
-      and send its real icon (the site has a stand-in).
+- [ ] Azphalt: settle the game's final name before its panel is published.
+      (Its real icon is on the site since 23 December 2026.)
 - [ ] Domino Global: keep it on the site or not.
 
 ## When the apps are published
