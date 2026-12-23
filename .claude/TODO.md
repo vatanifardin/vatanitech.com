@@ -32,6 +32,8 @@ private details out of this file.
 ## The list of apps (owner, 23 December 2026)
 
 - [x] An Advertise button in the menu of every page.
+- [x] The Advertise button in more places: the footer of every page, and on
+      the home page a card under the apps, MarineGram's panel and Contact.
 - [x] Bible Guardians, Torah Guardians, Oghuz Legends and Azphalt added;
       Geo-Rulers removed (Petro-Rulers left on 6 December 2026); the other
       apps' texts brought up to date.

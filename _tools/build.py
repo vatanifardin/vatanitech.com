@@ -265,8 +265,10 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
       <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
       <a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
-    if fapp == 'marinegram':   # the page for businesses (AD_PATH), on every MarineGram page
-        foot += f'''
+    # The page for businesses (AD_PATH), in the footer of every page (owner,
+    # 23 December 2026: the Advertise button in several places; until then
+    # only MarineGram's pages had this link).
+    foot += f'''
       <a href="{u(AD_PATH)}">{t('ad_foot')}</a>'''
     # The header's last button leads to the page for businesses (AD_PATH) on
     # every page of the site (owner, 23 December 2026); on a phone, where
@@ -854,7 +856,7 @@ def soon_panel(app):
       <div class="bento">
         {cards}
       </div>
-      <div class="actions" style="margin-top:26px">{own}<a class="btn" href="mailto:support@vatanitech.com?subject={subject}">{t('next_cta')} <span class="arr">→</span></a></div>
+      <div class="actions" style="margin-top:26px">{own}<a class="btn" href="mailto:support@vatanitech.com?subject={subject}">{t('next_cta')} <span class="arr">→</span></a>{ad_hero(slug)}</div>
     </div>
 
 '''
@@ -1022,6 +1024,7 @@ def home():
     </div>
     </div>
     </div>
+{ad_home()}
   </div>
 </section>
 
@@ -1050,6 +1053,7 @@ def home():
       <h2>{t('contact_h2')}</h2>
       <p>{t('contact_p')}</p>
       <a class="mail" href="mailto:support@vatanitech.com">support@vatanitech.com <span class="arr">→</span></a>
+      <div class="actions contact-ad"><a class="btn ad-btn" href="{u(AD_PATH)}">{t('ad_foot')} <span class="arr">→</span></a></div>
     </div>
   </div>
 </section>
@@ -1296,10 +1300,21 @@ def ad_hero(slug):
     """In the hero of MarineGram's page, beside "Keep me posted": a big
     button for businesses to AD_PATH, so that a company finds it at once
     (owner, 21 December 2026: first a small link under the note, then a
-    big button at the top)."""
+    big button at the top). The same button stands in MarineGram's panel on
+    the home page (soon_panel(), 23 December 2026)."""
     if slug != 'marinegram':
         return ''
     return f'\n        <a class="btn ad-btn" href="{u(AD_PATH)}">{t("ad_card_h")} <span class="arr">→</span></a>'
+
+
+def ad_home():
+    """On the home page, under the list of apps: one wide card for businesses
+    with a button to AD_PATH (owner, 23 December 2026: the Advertise button
+    in several places). It stands outside the panels, so it shows whichever
+    app is open."""
+    return (f'    <div class="card glow rv ad-card ad-home"><div><span class="label">{t("ad_label")}</span>'
+            f'<h3>{t("ad_card_h")}</h3><p>{t("ad_card_p")}</p></div>'
+            f'<a class="btn ad-btn" href="{u(AD_PATH)}">{t("ad_foot")} <span class="arr">→</span></a></div>')
 
 
 def ad_card(slug):

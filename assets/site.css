@@ -516,6 +516,11 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 .ad-card { margin-top: 16px; }
 .btn.ad-btn { border-color: rgba(var(--acc),.6); background: rgba(var(--acc),.1); color: var(--teal-2); }
 .btn.ad-btn:hover { border-color: var(--teal); }
+/* The home page: the wide card under the list of apps (its button at the
+   end, or under the text where there is no room) and the button under the
+   email address. */
+.ad-home { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; margin-top: 40px; }
+.contact-ad { justify-content: center; margin-top: 36px; }
 .ad-bank-card { margin: 18px 0 12px; }
 .ad-bank-card .ad-val { font: 500 15px/1.6 var(--mono); }
 

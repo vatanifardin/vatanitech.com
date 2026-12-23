@@ -13,7 +13,11 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
 language. Where there is room for one button only (up to 760px wide),
 Contact makes way for it: Contact is also the hero's second button and in
 the footer (`.nav-contact` in `assets/site.css`; checked by
-`_tools/test/test_advertise_button.py`).
+`_tools/test/test_advertise_button.py`). The footer of every page has an
+"Advertise" link too, and the home page three more buttons (owner,
+23 December 2026: in several places): on a wide card under the list of apps
+(`ad_home()` in `_tools/build.py`), in MarineGram's panel (`ad_hero()`) and
+under the email address in Contact.
 
 - `index.html`: home. The hero is a cloud of light points that forms the
   logo, a turning Earth (real coastlines from PetroGram's own map), an
@@ -214,8 +218,8 @@ the footer (`.nav-contact` in `assets/site.css`; checked by
   three times: a big button in the hero, beside "Keep me posted"
   (`ad_hero()`, so that a company sees it at once; owner, 21 December
   2026), a wide card under the three cards
-  at the end (`ad_card()`), and "Advertise" in the footer of every
-  MarineGram page (`page()`). Who it is for, the price
+  at the end (`ad_card()`), and "Advertise" in the footer, as on every
+  page (`page()`); the home page's buttons are named at the top of this file. Who it is for, the price
   ($30 for a job post, shown 30 days from the day it is approved: a launch
   price), the checks (company email domain, recruitment licence on the
   official list, a call back on the company's own number, paid by the
@@ -430,7 +434,8 @@ Tests (Python 3 only, no network, from this folder):
   PetroGram App 01, the numbers band, and the old addresses of the two apps
   that left (see `petro-rulers/` and `geo-rulers/` above).
 - `python3 -I -B _tools/test/test_advertise_button.py`: the Advertise
-  button in the header of every built page.
+  button in the header and the footer of every built page, and the three more
+  on the home page.
 - `python3 -I -B _tools/test/test_brand_for_search_engines.py` builds it
   the same way: the JSON-LD of the home pages, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the
