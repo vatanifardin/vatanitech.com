@@ -1,9 +1,10 @@
 // The hero "sculpture": a few thousand points of light that gather into
 // the Vatani Tech mark, a slowly turning Earth (real coastlines, from
 // PetroGram's own map), an oil drop and a shape for each of the other apps:
-// a protractor on a ruler, a geologist's compass, crystals, a ring of
-// dominoes round the world, a line of falling dominoes, an anchor, a
-// shield with a crescent and a star. Plain canvas, no libraries.
+// crystals, a ring of dominoes round the world, a line of falling dominoes,
+// an anchor, a shield with a crescent and a star, an open book under a
+// cross and one under a star, crossed sabres on a shield, the Flame Towers
+// of Baku. Plain canvas, no libraries.
 // It pauses off screen and stays still for people who prefer less motion.
 (function () {
   const cv = document.getElementById('sculpture');
@@ -138,38 +139,6 @@
     return sh;
   }
 
-  // A protractor on a ruler, with a needle (Geo-Rulers).
-  function makeTools() {
-    const sh = blank();
-    const deg = Math.PI / 180, NA = 52 * deg, oy = -0.5;
-    for (let i = 0; i < L; i++) {
-      const u = rnd(), zz = (rnd() - 0.5) * 0.08;
-      let x, y, c = 0.25, a = 0.85, s = 1;
-      if (u < 0.24) {                       // the outer arc
-        const th = rnd() * Math.PI, r = 1.18 + (rnd() - 0.5) * 0.035; x = r * Math.cos(th); y = r * Math.sin(th);
-      } else if (u < 0.34) {                // the inner arc
-        const th = rnd() * Math.PI, r = 0.42 + (rnd() - 0.5) * 0.02; x = r * Math.cos(th); y = r * Math.sin(th); a = 0.6;
-      } else if (u < 0.56) {                // degree marks, longer every 30 degrees
-        const k = Math.floor(rnd() * 19), th = k * 10 * deg, r = 1.16 - rnd() * (k % 3 === 0 ? 0.26 : 0.12);
-        x = r * Math.cos(th); y = r * Math.sin(th); c = 0.6;
-      } else if (u < 0.86) {                // the ruler under it: outline and marks
-        const v = rnd();
-        if (v < 0.45) { x = (rnd() * 2 - 1) * 1.32; y = rnd() < 0.5 ? -0.03 : -0.34; }
-        else if (v < 0.52) { x = rnd() < 0.5 ? -1.32 : 1.32; y = -0.03 - rnd() * 0.31; }
-        else { const k = Math.floor(rnd() * 25); x = -1.2 + k * 0.1; y = -0.03 - rnd() * (k % 5 === 0 ? 0.2 : 0.1); c = 0.6; }
-      } else {                              // the needle, in the accent colour
-        const r = rnd() * 1.1; x = r * Math.cos(NA) + (rnd() - 0.5) * 0.02; y = r * Math.sin(NA) + (rnd() - 0.5) * 0.02;
-        c = 1; a = 1; s = r > 1.04 ? 2.1 : 1.1;
-      }
-      set(sh, i, x, y + oy, zz, c, a, s);
-    }
-    for (let i = L; i < N; i++) {          // dust drifting around
-      const r = 1.6 + rnd() * 0.9, u = rnd() * 2 - 1, th = rnd() * 6.283, q = Math.sqrt(1 - u * u);
-      set(sh, i, r * q * Math.cos(th), r * u * 0.8, r * q * Math.sin(th), rnd() < 0.3 ? 1 : 0, 0.26, 0.8);
-    }
-    return sh;
-  }
-
   // An anchor over rings of water (MarineGram).
   function makeAnchor() {
     const sh = blank();
@@ -288,48 +257,119 @@
     return sh;
   }
 
-  // A geologist's compass (Geo-Rulers): a dial lying flat with its needle,
-  // the lid with its mirror standing up behind it, the sighting arm in front.
-  function makeCompass() {
+  // Helpers of the four shapes below: a point on a line between two points
+  // (w: how thick), stars all round, and rings on the ground.
+  const onLine = (p, q, w) => {
+    const f = rnd(), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, off = (rnd() - 0.5) * w;
+    return [p[0] + dx * f - dy / l * off, p[1] + dy * f + dx / l * off];
+  };
+  function dust(sh) {
+    for (let i = L; i < N; i++) {
+      const r = 1.6 + rnd() * 0.9, u = rnd() * 2 - 1, th = rnd() * 6.283, q = Math.sqrt(1 - u * u);
+      set(sh, i, r * q * Math.cos(th), r * u * 0.8, r * q * Math.sin(th), rnd() < 0.3 ? 1 : 0, 0.26, 0.8);
+    }
+    return sh;
+  }
+
+  // An open book with a sign standing over it: a cross (Bible Guardians) or
+  // a six-pointed star (Torah Guardians), as on the apps' icons.
+  function makeBook(sign) {
     const sh = blank();
-    const Y = -0.12, RD = 0.92, deg = Math.PI / 180, NA = 35 * deg, lean = 14 * deg;
+    const page = (q) => 0.2 * Math.sin(Math.PI * Math.pow(q, 0.72));     // the curve of a page, from the spine out
+    const star = [0, 1].map((k) => [0, 1, 2].map((j) => {
+      const th = (90 + 180 * k + 120 * j) * Math.PI / 180; return [0.47 * Math.cos(th), 0.62 + 0.47 * Math.sin(th)];
+    }));
     for (let i = 0; i < L; i++) {
-      const u = rnd(), j = (rnd() - 0.5) * 0.025;
-      let x, y = Y, z, c = 0.25, a = 0.85, s = 1;
-      if (u < 0.2) {                         // the rim, and the bottom of the case under it
-        const th = rnd() * 6.283, r = RD + j, low = rnd() < 0.3;
-        x = r * Math.cos(th); z = r * Math.sin(th); if (low) { y = Y - 0.13; a = 0.45; }
-      } else if (u < 0.34) {                 // degree marks, longer at N, E, S and W
-        const k = Math.floor(rnd() * 36), th = k * 10 * deg, r = RD - 0.04 - rnd() * (k % 9 === 0 ? 0.2 : 0.09);
-        x = r * Math.cos(th); z = r * Math.sin(th); c = 0.6;
-      } else if (u < 0.4) {                  // the inner ring
-        const th = rnd() * 6.283, r = 0.52 + j * 0.5; x = r * Math.cos(th); z = r * Math.sin(th); a = 0.55;
-      } else if (u < 0.56) {                 // the needle: its north half in the accent colour
-        const q = (rnd() * 2 - 1) * 0.78, wd = 0.075 * (1 - Math.abs(q) / 0.78) * (rnd() * 2 - 1);
-        x = q * Math.cos(NA) - wd * Math.sin(NA); z = q * Math.sin(NA) + wd * Math.cos(NA); y = Y + 0.04;
-        c = q > 0 ? 1 : 0.15; a = q > 0 ? 1 : 0.8; s = q > 0.72 ? 2 : 1;
-      } else if (u < 0.6) {                  // the bubble of the level
-        const th = rnd() * 6.283, r = rnd() < 0.6 ? 0.13 : Math.sqrt(rnd()) * 0.045;
-        x = -0.36 + r * Math.cos(th); z = 0.3 + r * Math.sin(th); c = r < 0.05 ? 1 : 0.4;
-      } else if (u < 0.86) {                 // the lid, leaning back: outline, mirror and sight line
-        const v = rnd(); let lx, ly;
-        if (v < 0.45) {
-          const e = rnd() * 4.8;             // outline of a 1.3 x 1.1 frame
-          if (e < 1.3) { lx = e - 0.65; ly = 0; } else if (e < 2.4) { lx = 0.65; ly = e - 1.3; }
-          else if (e < 3.7) { lx = 3.05 - e; ly = 1.1; } else { lx = -0.65; ly = 4.8 - e; }
-        } else if (v < 0.8) { const th = rnd() * 6.283; lx = 0.42 * Math.cos(th); ly = 0.56 + 0.36 * Math.sin(th); c = 0.75; a = 0.75; }
-        else { lx = j * 0.5; ly = 0.12 + rnd() * 0.86; c = 1; a = 0.9; }
-        x = lx + j * 0.4; y = Y + ly * Math.cos(lean); z = -RD - 0.04 - ly * Math.sin(lean);
-      } else {                               // the sighting arm and its sight
-        const v = rnd();
-        if (v < 0.72) { const e = rnd(); x = rnd() < 0.5 ? -0.1 : 0.1; z = RD + 0.04 + e * 0.46; if (rnd() < 0.25) { x = (rnd() * 2 - 1) * 0.1; z = RD + 0.5; } }
-        else { x = (rnd() < 0.5 ? -0.1 : 0.1) * (rnd() < 0.7 ? 1 : rnd()); y = Y + rnd() * 0.24; z = RD + 0.5; c = 0.6; }
+      const u = rnd();
+      let x, y, z, c = 0.3, a = 0.9, s = 1;
+      if (u < 0.62) {                        // the book: two pages lying open
+        const v = rnd(), side = rnd() < 0.5 ? -1 : 1;
+        let q = rnd(), d = rnd() * 2 - 1;
+        if (v < 0.3) d = rnd() < 0.5 ? -1 : 1;                       // the top and the bottom edges
+        else if (v < 0.42) q = 1;                                    // the outer edges
+        else if (v < 0.48) q = 0;                                    // the spine
+        else if (v < 0.86) { q = 0.14 + q * 0.72; d = -0.72 + Math.floor(rnd() * 8) * 0.205; c = 0.65; a = 0.6; }   // lines of writing
+        else { a = 0.3; c = 0.15; }
+        x = side * q * 1.2; z = d * 0.78; y = -0.72 + page(q) + (v < 0.42 && rnd() < 0.35 ? -0.07 : 0);
+      } else if (sign === 'cross') {
+        const up = rnd() < 0.62, p = up ? onLine([0, -0.02], [0, 1.24], 0.15) : onLine([-0.4, 0.84], [0.4, 0.84], 0.15);
+        x = p[0]; y = p[1]; z = (rnd() - 0.5) * 0.12; c = 1; a = 1; s = rnd() < 0.06 ? 1.8 : 1.1;
+      } else {
+        const tri = star[rnd() < 0.5 ? 0 : 1], k = Math.floor(rnd() * 3), p = onLine(tri[k], tri[(k + 1) % 3], 0.07);
+        x = p[0]; y = p[1]; z = (rnd() - 0.5) * 0.1; c = 1; a = 1; s = rnd() < 0.08 ? 1.8 : 1.1;
       }
       set(sh, i, x, y, z, c, a, s);
     }
-    for (let i = L; i < N; i++) {           // dust drifting around
-      const r = 1.6 + rnd() * 0.9, u = rnd() * 2 - 1, th = rnd() * 6.283, q = Math.sqrt(1 - u * u);
-      set(sh, i, r * q * Math.cos(th), r * u * 0.8, r * q * Math.sin(th), rnd() < 0.3 ? 1 : 0, 0.26, 0.8);
+    return dust(sh);
+  }
+
+  // Two curved sabres crossed over a round shield (Oghuz Legends).
+  function makeSabres() {
+    const sh = blank();
+    for (let i = 0; i < L; i++) {
+      const u = rnd();
+      let x, y, z = 0, c = 0.3, a = 0.9, s = 1;
+      if (u < 0.5) {                         // the shield, a little domed
+        const v = rnd(), th = rnd() * 6.283;
+        let r = 0.86 + (rnd() - 0.5) * 0.05;
+        if (v > 0.8) { r = Math.sqrt(rnd()) * 0.16; c = 1; }                          // the boss
+        else if (v > 0.6) { r = 0.5 + (rnd() - 0.5) * 0.025; c = 0.7; a = 0.7; }
+        else if (v > 0.42) { r = Math.sqrt(rnd()) * 0.84; a = 0.28; c = 0.15; }
+        x = r * Math.cos(th); y = r * Math.sin(th); z = 0.22 * (1 - r * r) - 0.14;
+        if (v > 0.5 && v <= 0.6) {           // eight studs near the rim
+          const k = Math.floor(rnd() * 8) * Math.PI / 4, e = Math.sqrt(rnd()) * 0.045;
+          x = 0.68 * Math.cos(k) + e * Math.cos(th); y = 0.68 * Math.sin(k) + e * Math.sin(th); c = 1; a = 1; s = 1.2;
+        }
+      } else {
+        const side = u < 0.75 ? 1 : -1, q = rnd();
+        if (q < 0.84) {                      // the blade: an arc that narrows to its point
+          const f = rnd(), wd = 0.1 * (1 - Math.pow(f, 3)) + 0.012, th = -0.35 + f * 1.05;
+          const r = 1.95 + (rnd() < 0.55 ? (rnd() < 0.5 ? -0.5 : 0.5) : rnd() - 0.5) * wd;
+          x = r * Math.cos(th) - 1.72; y = r * Math.sin(th) - 0.12; c = 0.12; a = 1;
+        } else if (q < 0.93) {               // the grip
+          const p = onLine([0.1, -0.79], [0.02, -1.12], 0.07); x = p[0]; y = p[1]; c = 1; a = 1;
+        } else {                             // the guard
+          const p = onLine([-0.08, -0.74], [0.3, -0.84], 0.05); x = p[0]; y = p[1]; c = 1; a = 1; s = 1.2;
+        }
+        const k = 0.42, ct = Math.cos(k), st = Math.sin(k), x1 = x * ct - y * st - 0.12, y1 = x * st + y * ct;   // leaning over the shield
+        x = -side * (x1 + 0.12) * 1.05; y = y1 * 1.05 + 0.02; z = 0.2 + side * 0.05;
+      }
+      set(sh, i, x, y, z + (rnd() - 0.5) * 0.02, c, a, s);
+    }
+    return dust(sh);
+  }
+
+  // The three Flame Towers of Baku with a road running up to them (Azphalt).
+  function makeTowers() {
+    const sh = blank();
+    // each: foot (x, z), height, half width, which way its tip leans
+    const T3 = [[0.02, -0.42, 1.78, 0.25, 1], [-0.56, -0.1, 1.46, 0.23, 1], [0.56, -0.06, 1.36, 0.22, -1]];
+    const YF = -0.62;
+    for (let i = 0; i < L; i++) {
+      const u = rnd();
+      let x, y = YF, z, c = 0.3, a = 0.9, s = 1;
+      if (u < 0.76) {
+        const k = T3[u < 0.3 ? 0 : u < 0.54 ? 1 : 2];
+        let h = rnd(), th = rnd() * 6.283;
+        const v = rnd();
+        if (v < 0.42) h = Math.floor(rnd() * 15) / 15;               // the floors
+        else if (v < 0.76) th = Math.floor(rnd() * 4) * 1.5708 + 0.4;      // the edges
+        const wd = k[3] * Math.pow(Math.max(0, 1 - h), 0.55) * (1 + 0.42 * Math.sin(Math.PI * Math.min(1, h * 1.25)));
+        x = k[0] + wd * Math.cos(th) + k[4] * 0.16 * h * h; z = k[1] + wd * 0.72 * Math.sin(th); y = YF + h * k[2];
+        c = 0.25 + 0.75 * h; a = v < 0.76 ? 1 : 0.5; s = h > 0.95 ? 1.7 : 1;
+      } else {                               // the road: its two edges and the marks in the middle
+        const f = rnd(), v = rnd(), bend = 0.5 * Math.pow(f, 2) - 0.12;
+        z = 0.2 + f;
+        const half = 0.2;
+        if (v < 0.62) { x = bend + (rnd() < 0.5 ? -half : half); c = 0.15; }
+        else { x = bend; z = 0.2 + (Math.floor(rnd() * 7) + rnd() * 0.5) / 7; x = 0.5 * Math.pow(z - 0.2, 2) - 0.12; c = 1; a = 1; s = 1.2; }
+        x += (rnd() - 0.5) * 0.02;
+      }
+      set(sh, i, x, y, z, c, a, s);
+    }
+    for (let i = L; i < N; i++) {           // the lights of the city around
+      const th = rnd() * 6.283, r = 0.5 + Math.sqrt(rnd()) * 1.0, hot = rnd() < 0.12;
+      set(sh, i, r * Math.cos(th), YF + (rnd() < 0.3 ? rnd() * 0.16 : 0), r * Math.sin(th), hot ? 1 : 0.2, hot ? 0.95 : 0.55 - r * 0.2, hot ? 1.7 : 0.85);
     }
     return sh;
   }
@@ -423,8 +463,8 @@
     return sh;
   }
 
-  const makers = { mark: makeMark, globe: makeGlobe, drop: makeDrop, crystal: makeCrystal, tools: makeTools, anchor: makeAnchor, shield: makeShield,
-    compass: makeCompass, chain: makeChain, belt: makeBelt };
+  const makers = { mark: makeMark, globe: makeGlobe, drop: makeDrop, crystal: makeCrystal, anchor: makeAnchor, shield: makeShield,
+    chain: makeChain, belt: makeBelt, cross: () => makeBook('cross'), star: () => makeBook('star'), sabres: makeSabres, towers: makeTowers };
   const spin = {                          // how each shape turns: [y, z, x] angles
     mark: (t) => [Math.sin(t * 0.45) * 0.42, 0, Math.sin(t * 0.31) * 0.07],
     // The Earth starts facing the Caspian and turns toward the Atlantic.
@@ -433,8 +473,10 @@
     crystal: (t) => [t * 0.36, 0, 0.2],
     anchor: (t) => [Math.sin(t * 0.38) * 0.75, Math.sin(t * 0.5) * 0.05, 0.14],
     shield: (t) => [Math.sin(t * 0.33) * 0.42, 0, 0.05 + Math.sin(t * 0.27) * 0.05],
-    tools: (t) => [Math.sin(t * 0.4) * 0.5, Math.sin(t * 0.27) * 0.05, 0.1 + Math.sin(t * 0.31) * 0.08],
-    compass: (t) => [0.5 + Math.sin(t * 0.3) * 0.6, 0, 0.45 + Math.sin(t * 0.23) * 0.05],
+    cross: (t) => [Math.sin(t * 0.36) * 0.55, 0, 0.3],
+    star: (t) => [Math.sin(t * 0.36) * 0.55, 0, 0.3],
+    sabres: (t) => [Math.sin(t * 0.4) * 0.6, Math.sin(t * 0.27) * 0.05, 0.06],
+    towers: (t) => [Math.sin(t * 0.32) * 0.6, 0, 0.24],
     chain: (t) => [Math.sin(t * 0.3) * 0.35, 0, 0.3],
     belt: (t) => [t * 0.3, 0.25, 0.55],
     nebula: (t) => [t * 0.1, 0, 0.2],
@@ -442,7 +484,7 @@
   // Each picture takes MORPH seconds to form, then stays (turning) for its
   // own time here before the next one forms.
   const MORPH = 2.6;
-  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, tools: 8, anchor: 8, shield: 8, compass: 8, chain: 8, belt: 8 };
+  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, anchor: 8, shield: 8, chain: 8, belt: 8, cross: 8, star: 8, sabres: 8, towers: 8 };
   // A page may give every picture the same time instead, in seconds, its
   // forming included (data-each; the home page: 5, owner, 29 November 2026).
   // Each then stays for what is left of that time.
@@ -459,7 +501,7 @@
   // The wide shapes are drawn a little smaller: turning, they would reach
   // past the right edge of the screen on laptops (the picture sits partly
   // off screen there). Measured with sim/bounds.js: at most 1.26 R either side.
-  const SIZE = { tools: 0.86, compass: 0.8, belt: 0.88 };
+  const SIZE = { belt: 0.88, cross: 0.88, star: 0.88 };
   const sized = (n, sh) => {
     const k = SIZE[n] || 1;
     for (let i = 0; i < L * 3 && k !== 1; i++) sh.p[i] *= k;    // the shape, not the dust around it

@@ -29,9 +29,17 @@ private details out of this file.
 - [ ] Add an offer to `marinegram/offers.json` (rules in `README.md`) only
       after its company has passed the checks and paid.
 
+## The list of apps (owner, 23 December 2026)
+
+- [x] An Advertise button in the menu of every page.
+- [x] Bible Guardians, Torah Guardians, Oghuz Legends and Azphalt added;
+      Geo-Rulers removed (Petro-Rulers left on 6 December 2026); the other
+      apps' texts brought up to date.
+- [ ] Azphalt: settle the game's final name before its panel is published,
+      and send its real icon (the site has a stand-in).
+- [ ] Domino Global: keep it on the site or not.
+
 ## When the apps are published
 
-- [ ] MarineGram's page says "seven languages"; the app has 12. Change
-      `mg_lead`, `mg_desc`, `mg_p2`, `mg_band` and MarineGram's languages
-      in `APP_LANGS` (`_tools/build.py`); then
-      `_tools/test/test_petrogram_languages.py` passes again.
+- [x] MarineGram's page says twelve languages, as the app has
+      (23 December 2026).

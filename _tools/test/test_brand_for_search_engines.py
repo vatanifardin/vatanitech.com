@@ -139,7 +139,7 @@ class BrandForSearchEnginesTest(unittest.TestCase):
     def test_every_sitemap_address_has_a_day(self):
         today = datetime.date.today().isoformat()
         rows = lastmods()
-        self.assertGreaterEqual(len(rows), 60)
+        self.assertGreaterEqual(len(rows), 51)   # 63 until Geo-Rulers' 12 pages left (23 December 2026)
         for loc, row in rows.items():
             day = re.fullmatch(r'<loc>[^<]*</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>(<xhtml:link [^>]*/>)+', row)
             self.assertTrue(day, loc)

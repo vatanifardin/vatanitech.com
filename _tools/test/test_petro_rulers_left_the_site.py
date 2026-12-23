@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Petro-Rulers left the site on 6 December 2026: the app was never
-released, and its tools became part of PetroGram's paid Pro tab.
+"""Two apps left the site before they were released: Petro-Rulers on
+6 December 2026 (its tools became part of PetroGram's paid Pro tab) and
+Geo-Rulers on 23 December 2026 (no longer planned).
 Run: python3 -I -B _tools/test/test_petro_rulers_left_the_site.py
 
 The site is built in a temporary copy of this folder (the PetroGram and
 OreGram app folders must be there, as for build.py), so the real pages do
 not change. Checks:
-- the home page no longer shows Petro-Rulers (list of apps, panels, hero);
+- the home page no longer shows either app (list of apps, panels, hero);
+- the apps are the owner's list of 23 December 2026, in its order;
 - PetroGram is App 01 and its tab is the one open at the start;
 - the band of numbers shows 2,247 glossary terms;
-- the old addresses /petro-rulers/, /petro-rulers/privacy/ and
-  /petro-rulers/terms/ (and the same under /az/ and /ru/) are small pages,
-  closed to search engines, that move on to PetroGram's page, privacy
-  policy and terms of use in the same language, with a link as well;
-- the sitemap and the website's privacy notice no longer name Petro-Rulers.
+- the old addresses under /petro-rulers/ and /geo-rulers/ (and the same
+  under /az/ and /ru/) are small pages, closed to search engines, that move
+  on to PetroGram's or OreGram's pages in the same language, with a link as
+  well;
+- the sitemap and the website's privacy notice name neither app;
+- the price file the apps read (geo-rulers/data/prices.json) is still there.
 """
 
 import os
@@ -28,9 +31,17 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 MOVED = {'petro-rulers/': 'petrogram/', 'petro-rulers/privacy/': 'petrogram/privacy/',
-         'petro-rulers/terms/': 'petrogram/terms/'}
-# What the old pages say, in each language.
-SAYS = {'en': 'Petro-Rulers is now part of', 'az': 'Petro-Rulers indi', 'ru': 'Petro-Rulers теперь часть'}
+         'petro-rulers/terms/': 'petrogram/terms/',
+         'geo-rulers/': 'oregram/', 'geo-rulers/privacy/': 'oregram/privacy/',
+         'geo-rulers/terms/': 'oregram/terms/', 'geo-rulers/delete-account/': 'oregram/'}
+# What the old pages say, in each language: how the text begins, and the app it leads to.
+SAYS = {'petro-rulers': {'en': ('Petro-Rulers is now part of', 'PetroGram Pro'), 'az': ('Petro-Rulers indi', 'PetroGram Pro'),
+                         'ru': ('Petro-Rulers теперь часть', 'PetroGram Pro')},
+        'geo-rulers': {'en': ('Geo-Rulers was never released', 'OreGram'), 'az': ('Geo-Rulers heç vaxt buraxılmadı', 'OreGram'),
+                       'ru': ('Geo-Rulers так и не вышло', 'OreGram')}}
+# The apps on the home page (owner, 23 December 2026), in their order.
+APPS = ['petrogram', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians', 'bible-guardians',
+        'torah-guardians', 'oghuz-legends', 'azphalt']
 _WORK = None
 COPY = None
 
@@ -62,14 +73,18 @@ def read(path):
 
 
 class HomePage(unittest.TestCase):
-    def test_no_petro_rulers_in_the_list_the_panels_or_the_hero(self):
+    def test_neither_app_is_in_the_list_the_panels_or_the_hero(self):
         for l, pre in PRE.items():
             html = read(pre + 'index.html')
-            self.assertNotIn('Petro-Rulers', html, l)
-            self.assertNotIn('petro-rulers', html, l)
+            for word in ('Petro-Rulers', 'petro-rulers', 'Geo-Rulers', 'geo-rulers'):
+                self.assertNotIn(word, html, (l, word))
             shapes = re.search(r'data-shapes="([^"]*)"', html).group(1).split(',')
-            self.assertNotIn('tools', shapes, l)
             self.assertEqual(shapes[:3], ['mark', 'globe', 'drop'], l)
+            self.assertEqual(len(shapes), len(APPS) + 2, l)     # the logo, the Earth and a shape for each app
+            hero = read('assets/hero.js')
+            makers = hero[hero.index('const makers = {'):hero.index('const spin = {')]
+            for shape in shapes:
+                self.assertRegex(makers, r'\b' + shape + r':', (l, shape))
 
     def test_petrogram_is_app_01_and_open_at_the_start(self):
         for l, pre in PRE.items():
@@ -77,6 +92,7 @@ class HomePage(unittest.TestCase):
             tabs = re.findall(r'<button class="tab"[^>]*id="tab-([a-z-]+)"[^>]*aria-selected="(true|false)"[^>]*>'
                               r'<span class="n">(\d\d)</span>', html)
             self.assertEqual(tabs[0], ('petrogram', 'true', '01'), l)
+            self.assertEqual([s for s, _, _ in tabs], APPS, l)
             self.assertEqual([s for s, on, _ in tabs if on == 'true'], ['petrogram'], l)
             self.assertEqual([n for _, _, n in tabs], [f'{i + 1:02d}' for i in range(len(tabs))], l)
             panels = re.findall(r'<div class="panel( off)?" role="tabpanel" id="panel-([a-z-]+)"', html)
@@ -91,11 +107,12 @@ class HomePage(unittest.TestCase):
             html = read(pre + 'index.html')
             self.assertIn(f'<span data-count="2247">{shown[l]}</span>', html, l)
             self.assertNotIn('data-count="2230"', html, l)
-            self.assertIn('<span data-count="17">17</span>', html, l)   # languages: 14 on 7 December 2026, 17 on 8 December (test_petrogram_languages.py)
+            self.assertIn('<span data-count="23">23</span>', html, l)   # languages: 17 on 8 December 2026, 23 on 23 December (test_petrogram_languages.py)
+            self.assertIn(f'<span data-count="{len(APPS)}">{len(APPS)}</span>', html, l)
 
 
 class OldAddresses(unittest.TestCase):
-    def test_each_old_page_leads_to_petrogram_in_its_language(self):
+    def test_each_old_page_leads_on_in_its_language(self):
         for l, pre in PRE.items():
             for old, new in MOVED.items():
                 html = read(pre + old + 'index.html')
@@ -105,19 +122,24 @@ class OldAddresses(unittest.TestCase):
                 self.assertRegex(html, r'<meta http-equiv="refresh" content="\d+; url=' + re.escape(target) + '">', where)
                 main = html[html.index('<main'):html.index('</main>')]
                 self.assertIn(f'<a href="{target}">', main, where)
-                self.assertIn(SAYS[l], main, where)
-                self.assertIn('PetroGram Pro', main, where)
+                for words in SAYS[old.split('/')[0]][l]:
+                    self.assertIn(words, main, where)
                 self.assertIn(f'<html lang="{l}">', html, where)
                 self.assertNotIn('rel="canonical"', html, where)
 
     def test_old_pages_are_not_in_the_sitemap(self):
         sitemap = read('sitemap.xml')
         self.assertNotIn('petro-rulers', sitemap)
+        self.assertNotIn('geo-rulers', sitemap)
         self.assertIn('/petrogram/', sitemap)
 
-    def test_site_privacy_notice_no_longer_lists_petro_rulers(self):
+    def test_site_privacy_notice_lists_neither(self):
         for l, pre in PRE.items():
             self.assertNotIn('petro-rulers', read(pre + 'privacy/index.html'), l)
+            self.assertNotIn('geo-rulers', read(pre + 'privacy/index.html'), l)
+
+    def test_the_price_file_stays(self):
+        self.assertEqual(read('geo-rulers/data/prices.json'), read('oregram/data/prices.json'))
 
 
 if __name__ == '__main__':

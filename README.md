@@ -8,20 +8,27 @@ is the same pages under `/az/` and Russian under `/ru/`. The language menu
 in the header (and the links in the footer) lead to the same page in the
 other languages. Beside those footer links, every page says "Proudly made
 in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
-6 December 2026).
+6 December 2026). In the header of every page, the "Advertise" button
+(owner, 23 December 2026) leads to `marinegram/advertise/` in the same
+language. Where there is room for one button only (up to 760px wide),
+Contact makes way for it: Contact is also the hero's second button and in
+the footer (`.nav-contact` in `assets/site.css`; checked by
+`_tools/test/test_advertise_button.py`).
 
 - `index.html`: home. The hero is a cloud of light points that forms the
   logo, a turning Earth (real coastlines from PetroGram's own map), an
   oil drop and then a shape for each of the other apps, in the app's own
-  colour (since 28 November 2026): a geologist's compass (Geo-Rulers), crystals (OreGram), a ring of
+  colour (since 28 November 2026): crystals (OreGram), a ring of
   dominoes round the world (Domino Global), a line of falling dominoes
   (Domino Freedom), an anchor (MarineGram) and a shield with a crescent
   and a star, as on its icon (Quran Guardians, since 29 November 2026;
-  before, the arch and book of its first logo). Until 6 December 2026 a
-  protractor on a ruler (Petro-Rulers) came before the compass.
+  before, the arch and book of its first logo); since 23 December 2026 also
+  an open book under a cross (Bible Guardians), one under a six-pointed star
+  (Torah Guardians), two sabres crossed on a shield (Oghuz Legends) and the
+  Flame Towers of Baku with a road (Azphalt).
   The list, with the captions, is `HERO` in `_tools/build.py`; the shapes
-  are in `assets/hero.js` (the protractor of Geo-Rulers' page, the compass
-  and the ring of dominoes are drawn a little smaller there, `SIZE`, so that they stay on
+  are in `assets/hero.js` (the ring of dominoes and
+  the two books are drawn a little smaller there, `SIZE`, so that they stay on
   the screen). Each picture takes 5 seconds in all, its forming included
   (`HERO_EACH`, the page's `data-each`; owner, 29 November 2026): 2.6
   seconds to form (`MORPH` in `assets/hero.js`), then 2.4 seconds still. The
@@ -30,17 +37,18 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   every language (Azerbaijani capitals would write "DOMİNO").
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
-  languages across them (17 since 8 December 2026, when PetroGram went
+  languages across them (23 since 23 December 2026, with four new apps and
+  MarineGram's twelve languages; 17 from 8 December 2026, when PetroGram went
   to sixteen languages; 14 from 7 December, when it went from seven to
   thirteen; 11 before), the glossary terms (2,247: PetroGram 517
-  since 6 December 2026, OreGram 600, MarineGram 1,130) and the platforms every app is made for
-  (2: Android and iPhone; until 29 November 2026 this was OreGram's map
+  since 6 December 2026, OreGram 600, MarineGram 1,130) and the platforms
+  (3: Android, iPhone and, for Azphalt, Windows, since 23 December 2026;
+  2 before; until 29 November 2026 this was OreGram's map
   points, changed by the owner for a fact true of all the apps).
   The number of apps follows `ORDER` by itself, and so does the number of
   languages since 8 December 2026: every app's languages are listed in
   `APP_LANGS` in `_tools/build.py` (as each app's own code lists them), and
-  the band counts each language once (17: PetroGram's sixteen and Quran
-  Guardians' Urdu). PetroGram's own are `PG_LANGS`, the site's one list of
+  the band counts each language once. PetroGram's own are `PG_LANGS`, the site's one list of
   them (code, chip, the word "knowledge", and a name row `lname_<code>` in
   `_tools/site_texts.py`): its languages tile, on the home page and on its
   page, is made from it. The glossary terms were counted twice in the apps'
@@ -72,20 +80,26 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   until every script has had its turn (the page's first script, in
   `page()` of `_tools/build.py`). The list has one tab per app
   (`ORDER` in `_tools/build.py`), in the order the owner chose on
-  26 November 2026, with the two apps of
-  27 November 2026 added at the end: PetroGram, Geo-Rulers,
-  OreGram, Domino Global, Domino Freedom, MarineGram, Quran Guardians
-  (first called Hafiz, renamed on 28 November 2026; its folder
-  `/quran-guardians/` and key `quran-guardians` since the same day, its
-  text rows `hz_...` keep the old name). The first
+  26 November 2026; those added later stand at the end: PetroGram, OreGram,
+  Domino Global, Domino Freedom, MarineGram, Quran Guardians (first called
+  Hafiz, renamed on 28 November 2026; its folder `/quran-guardians/` and key
+  `quran-guardians` since the same day, its text rows `hz_...` keep the old
+  name), and since 23 December 2026 (owner) Bible Guardians (rows
+  `bb_...`), Torah Guardians (`tg_...`), Oghuz Legends (`og_...`) and
+  Azphalt (`ap_...`). These four have a panel and no page of their own yet.
+  Their facts come from the apps' own repositories on 22 December 2026:
+  change them when the apps change. The first
   tab, PetroGram's, is open at the start; an app's number ("App 02") is its
-  place in that list. The "-Gram" apps are reference books; Geo-Rulers is
-  measuring and camera tools only (ruler, protractor, camera scanner and a
-  short guide), the partner of OreGram (owner, 26 and 27 November 2026).
-  Petro-Rulers, PetroGram's partner and until then the first tab, was
-  never released: its tools became part of PetroGram's paid Pro tab, and
-  it left the site on 6 December 2026 (its old addresses: `petro-rulers/`
-  below). Every tab shows moving tiles in the app's own
+  place in that list. Two measuring apps left the site before they were
+  released: Petro-Rulers on 6 December 2026 (its tools became part of
+  PetroGram's paid Pro tab) and Geo-Rulers on 23 December 2026 (owner: no
+  longer planned); their old addresses lead on (`petro-rulers/` and
+  `geo-rulers/` below). Azphalt is a game for Windows (`RUNS_ON` in
+  `_tools/build.py` puts that on its panel); its map data must stay named
+  there (row `ap_p1`: OpenStreetMap and Microsoft). Torah Guardians' panel
+  shows Psalm 119:105 letter for letter as in the app (`TG_VERSE`: never
+  change it) with the source and licence of the Hebrew text under it; never
+  write that the app has the whole Talmud in English. Every tab shows moving tiles in the app's own
   colour, like PetroGram's (`panel_tiles` in `_tools/build.py`; the
   colours are `ACCENT`, each app's examples are `VSET`, shared with the
   app's page). The two domino games have their own drawings: a chain of
@@ -98,9 +112,7 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   The apps still being made are the `SOON` list in `_tools/build.py`.
   Icons and logo come from the PetroGram repository's `branding/` folder
   (PetroGram's icon since 26 November 2026: a hexagon with an oil drop and
-  a gas flame); the Geo-Rulers icon (`assets/img/geo-rulers-icon.png`, 256 × 256) from
-  the Geo-Rulers repository's `branding/apps/geo-rulers/icon-1024.png`,
-  and the OreGram icon (`assets/img/oregram-icon.png`, 256 × 256) from the
+  a gas flame); the OreGram icon (`assets/img/oregram-icon.png`, 256 × 256) from the
   OreGram repository's `branding/apps/oregram/icon-1024.png`; the
   MarineGram icon (`assets/img/marinegram-icon.png`, 256 × 256) from
   `branding/icon.png` of its repository; the Quran Guardians icon
@@ -110,8 +122,13 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   star; the site still had the one before, with the word حافظ). When an
   app's icon changes, make its 256 × 256 copy here again. The pages link
   every icon with a fingerprint (`app_icon()` in `_tools/build.py`), so a
-  new one shows at once. (`assets/img/petro-rulers-icon.png` is no longer
-  shown since 6 December 2026; it stays, so that no file is deleted.)
+  new one shows at once. (`assets/img/petro-rulers-icon.png` and
+  `geo-rulers-icon.png` are no longer shown since 6 and 23 December 2026;
+  they stay, so that no file is deleted.) The icons of 23 December 2026:
+  Bible Guardians from `docs/store/icon/app-store-1024.png` of its
+  repository, Torah Guardians from `docs/brand/icon/store_1024.png`, Oghuz
+  Legends from `game/Assets/Game/App/Icon/app-icon.png`. Azphalt has no
+  icon of its own yet: `azphalt-icon.png` is a stand-in made for the site.
 - `certificate/`: the page that shows one certificate of completion (28
   November 2026). The PetroGram app links to it as
   `/certificate/?id=pg-...` (two letters, a dash and 20 small hex
@@ -160,22 +177,18 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   builds the site in a temporary copy).
 - `petrogram/`: the PetroGram page, its privacy policy and terms of use
   (7 languages on one page; the app links to these).
-- `geo-rulers/`: the Geo-Rulers page (the app is still being made: no
-  store buttons, no screenshots yet; the slogans "Ore what?", "Mine your
-  business." and "Dig it." stay in English in every language), its privacy
-  policy and terms of use (7 languages on one page; the app links to
-  these). Since 29 November 2026 they are the tool app's own texts (in
-  `_tools/solo_texts_more.py`), and `geo-rulers/delete-account/` only says
-  that the app has no account and how to delete what it keeps on the
-  phone; the address stays, because the store forms name it.
-- The pages of Geo-Rulers and OreGram are built like PetroGram's (since
+- `geo-rulers/`, `geo-rulers/privacy/`, `geo-rulers/terms/`,
+  `geo-rulers/delete-account/` (and the same under `/az/` and `/ru/`):
+  Geo-Rulers' old addresses, since 23 December 2026 small pages like
+  Petro-Rulers' (below) that lead to OreGram's (rows `movedg_...`).
+  `geo-rulers/data/prices.json` stays where it is (below).
+- OreGram's page is built like PetroGram's (since
   27 November 2026): a hero of light points (`data-shapes` in `geo()`:
-  crystals and the Earth for OreGram, a protractor on a ruler and crystals
-  for Geo-Rulers; shapes `crystal` and `tools` in `assets/hero.js`) and a
-  grid of living tiles. OreGram shows PetroGram's tiles with mining
-  examples (rows `gr_...`; the table `V` in `_tools/build.py` swaps the
-  texts); Geo-Rulers has tiles of its own (`t_ruler`, `t_angle`, `t_scan`,
-  `t_pair`). Each app's pages wear its own accent colour instead of the
+  crystals and the Earth) and a grid of living tiles, PetroGram's with
+  mining examples (rows `gr_...`; the table `V` in `_tools/build.py` swaps
+  the texts). The slogans "Ore what?", "Mine your business." and "Dig it."
+  are English on the English page and rhyming translations on the others.
+  Each app's pages wear its own accent colour instead of the
   studio's teal: `ACCENT` in `_tools/build.py` sets `--acc` and `--acc2`
   on the page, and `assets/site.css` takes every accent from those two.
 - `marinegram/`, `quran-guardians/`: one page each (27 November
@@ -188,17 +201,9 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   texts; since 28 November 2026 it also covers location, microphone and gifts). They have no account, so no page for deleting one. When an app
   changes what it stores or sends, change its text and date there.
   `_tools/solo_texts.py` and `_tools/solo_texts_more.py` still hold
-  Petro-Rulers' policy and terms in seven languages, no longer published:
-  Geo-Rulers' are made from them (the same tool app), so change all
-  languages together. The Geo-Rulers policy says that
-  the app asks no server about updates (section 8). That stays true only
-  while the app's `lib/firebase_options.dart` is empty: once it holds the
-  app's own Firebase project, the app starts Firebase and the Remote Config
-  update check by itself. So, before such a build ships, sections 1, 8 and
-  10 of that app's policy must describe the check, in all seven languages,
-  with a new date (the note above the English policy in
-  `_tools/solo_texts.py`). The other apps' other languages are not written yet. MarineGram's page gives the app's own numbers as of 28 November 2026
-  (1,130 terms, 36 ship types, 36 ship systems, a 3D model of every ship type): change them when the app changes. Quran Guardians' page shows the first
+  the policies and terms of Petro-Rulers and Geo-Rulers in seven languages,
+  no longer published. The other apps' other languages are not written yet. MarineGram's page gives the app's own numbers as of 22 December 2026
+  (1,130 terms, 36 ship types, 53 technical topics, a 3D model of every ship type, twelve languages, and the career tools): change them when the app changes. Quran Guardians' page shows the first
   verse of the Quran exactly as in the Tanzil text the app uses (`BASMALA`
   in `_tools/build.py`: never change it) with a link to tanzil.net.
 - `marinegram/advertise/` (and the same under `/az/` and `/ru/`, in the
@@ -235,15 +240,11 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
   `moved_page()` in `_tools/build.py`, rows `moved_...` in
   `_tools/site_texts.py`). Checked by
   `_tools/test/test_petro_rulers_left_the_site.py`, with the home page
-  without Petro-Rulers.
+  without either app.
 - `oregram/`: four pages for OreGram (26 November 2026): the app's page,
   privacy policy, terms of use and page for deleting an account, with its
-  own name, icon (ore on gold) and colour (gold, `#B8860B`). OreGram began
-  as a twin of Geo-Rulers; since 27 November 2026 Geo-Rulers' page and tab
-  describe the tool app (rows `gx_...` in `_tools/site_texts.py`: its own
-  lead, band and six cards), and since 29 November 2026 its policy, terms
-  and delete page are its own too (above). The build makes OreGram's pages
-  with `geo()` and the `PAGES` list in `_tools/build.py`: its policy,
+  own name, icon (ore on gold) and colour (gold, `#B8860B`). The build makes
+  them with `geo()` and the `PAGES` list in `_tools/build.py`: its policy,
   terms and delete page are PetroGram's with the differences in
   `_tools/georulers_texts.py`.
 - `az/`, `ru/`: the same pages in Azerbaijani and Russian. Their privacy,
@@ -277,9 +278,7 @@ in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
     terms of use of OreGram say differently from PetroGram's (name, date,
     what the app is about, prices, and no App Check: PetroGram's policy
     names it since 29 November 2026, `APP_CHECK` in
-    `_tools/privacy_texts.py`), in seven languages (Geo-Rulers had the
-    same pages until 29 November 2026; its texts are now in
-    `_tools/solo_texts_more.py`). Everything else in those three pages is
+    `_tools/privacy_texts.py`), in seven languages. Everything else in those three pages is
     PetroGram's text, so a change to PetroGram's policy, terms or delete
     page reaches OreGram too; the build stops if a text to be replaced is
     no longer found. Its terms must say what the app's own terms say
@@ -349,8 +348,7 @@ The build reads a few privacy texts (sections 6b to 6j of each policy; 6h, the c
 two app folders: PetroGram (`~/Developer/petrogram` on the Mac,
 `~/petrogram` on the PC) and OreGram (`~/Developer/oregram`,
 `~/oregram`), from `docs/ACCOUNT_SETUP.md` part 3 and
-`docs/PRIVACY_ADDITIONS.md` of each (Geo-Rulers needs no folder since 29
-November 2026: its texts are on the site). Both folders must be there and
+`docs/PRIVACY_ADDITIONS.md` of each. Both folders must be there and
 up to date (`git pull`). To read an app from another folder for one run,
 name it in `PETROGRAM_APP` or `OREGRAM_APP`:
 `OREGRAM_APP=/path/to/oregram python3 -I _tools/build.py`. The PC has no
@@ -427,8 +425,11 @@ Tests (Python 3 only, no network, from this folder):
   `_tools/test/test_app_policies.py` build the site the same way (see
   `certificate/` and the app folders above).
 - `python3 -I -B _tools/test/test_petro_rulers_left_the_site.py` builds
-  it the same way: no Petro-Rulers on the home page, PetroGram App 01, the
-  numbers band, and Petro-Rulers' old addresses (see `petro-rulers/` above).
+  it the same way: the list of apps without Petro-Rulers and Geo-Rulers,
+  PetroGram App 01, the numbers band, and the old addresses of the two apps
+  that left (see `petro-rulers/` and `geo-rulers/` above).
+- `python3 -I -B _tools/test/test_advertise_button.py`: the Advertise
+  button in the header of every built page.
 - `python3 -I -B _tools/test/test_brand_for_search_engines.py` builds it
   the same way: the JSON-LD of the home pages, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the

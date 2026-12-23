@@ -11,8 +11,8 @@ Other inputs in this folder: flat_map.json (from make_land.py), terms.json
 (the app's terms of use in 7 languages), privacy_old.html + privacy_texts.py
 (the privacy policy and its 21 November 2026 changes), delete_texts.py (the
 page for deleting an account, in 7 languages), georulers_texts.py (what the
-privacy policy, delete page and terms of the two mining apps, Geo-Rulers and
-OreGram, say differently from PetroGram's).
+privacy policy, delete page and terms of the mining app, OreGram, say
+differently from PetroGram's).
 The folder name starts with "_", so GitHub Pages does not publish it.
 """
 import hashlib, html, json, os, re
@@ -115,9 +115,11 @@ I_FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 
 # The accent colour of an app's pages (a light tone of the app's own colour
 # and a lighter one), in place of the studio's teal: see --acc in site.css.
-ACCENT = {'oregram': ('226,176,64', '255,226,150'), 'geo-rulers': ('236,138,68', '255,200,156'),
+ACCENT = {'oregram': ('226,176,64', '255,226,150'),
           'marinegram': ('86,156,255', '176,214,255'), 'quran-guardians': ('52,190,130', '160,236,200'),
-          'domino-freedom': ('60,200,140', '170,240,205'), 'domino-global': ('178,120,255', '220,196,255')}
+          'domino-freedom': ('60,200,140', '170,240,205'), 'domino-global': ('178,120,255', '220,196,255'),
+          'bible-guardians': ('152,126,255', '212,200,255'), 'torah-guardians': ('104,196,250', '188,230,255'),
+          'oghuz-legends': ('236,96,80', '255,194,178'), 'azphalt': ('255,146,66', '255,208,166')}
 
 
 def lang_links(path):
@@ -219,12 +221,12 @@ def brand_data():
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
-    name: another app, whose name replaces PetroGram (and Geo-Rulers) in the
+    name: another app, whose name replaces PetroGram in the
     title and description; app: that app's folder on the site, for the footer;
     moved: for an old address (MOVED), the page it leads on to."""
     title, desc = html.escape(t(key + '_title')), html.escape(t(key + '_desc'))
     if name:
-        title, desc = (x.replace('PetroGram', name).replace('Geo-Rulers', name) for x in (title, desc))
+        title, desc = (x.replace('PetroGram', name) for x in (title, desc))
     tags = ''.join(f'<script src="{own(s)}" defer></script>\n' for s in scripts)
     inline = []  # the text of every inline script of the page, for csp()
     if moved:   # an old address: search engines stay out, and the page moves on by itself
@@ -266,6 +268,9 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     if fapp == 'marinegram':   # the page for businesses (AD_PATH), on every MarineGram page
         foot += f'''
       <a href="{u(AD_PATH)}">{t('ad_foot')}</a>'''
+    # The header's last button leads to the page for businesses (AD_PATH) on
+    # every page of the site (owner, 23 December 2026); on a phone, where
+    # only one button fits, it is the one that stays (assets/site.css).
     # An app's pages wear the app's own accent colour.
     tint = ' style="--acc:{};--acc2:{}"'.format(*ACCENT[app]) if app in ACCENT else ''
     # The page's first script. "js": things wait to appear as you scroll, as
@@ -312,7 +317,8 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     <nav class="nav" aria-label="{e('nav_main')}">
       <a href="{u('/#apps')}">{t('nav_apps')}</a>
       <a href="{u('/#principles')}">{t('nav_how')}</a>
-      <a class="btn" href="{u('/#contact')}">{t('nav_contact')}</a>
+      <a class="btn nav-contact" href="{u('/#contact')}">{t('nav_contact')}</a>
+      <a class="btn ad-btn" href="{u(AD_PATH)}">{t('ad_foot')}</a>
     </nav>
     <details class="lang">
       <summary aria-label="{e('lang')}: {NAMES[L]}">{I_GLOBE}<span>{L.upper()}</span></summary>
@@ -381,8 +387,8 @@ def t_conv(cls, d=0):
 def t_flash(cls, d=0):
     cards = tt('flash_cards')    # site.js flips through them
     viz = (f'<div class="flash" data-cards="{data(cards)}" aria-label="{e("flash_aria")}"><div class="flash-in">'
-           f'<div class="face front"><small>{t("flash_term")}</small><b>{cards[0][0]}</b></div>'
-           f'<div class="face back"><small>{t("flash_meaning")}</small><span>{cards[0][1]}</span></div>'
+           f'<div class="face front"><small>{tt("flash_term")}</small><b>{cards[0][0]}</b></div>'
+           f'<div class="face back"><small>{tt("flash_meaning")}</small><span>{cards[0][1]}</span></div>'
            '</div></div>')
     return tile(cls, viz, tt('flash_cap'), tt('flash_h'), tt('flash_p'), d)
 
@@ -436,52 +442,6 @@ def t_more(cls, d=0, width=520):
     viz = (f'<div class="chips" style="justify-content:center;max-width:{width}px">'
            + ''.join(f'<span class="chip">{i}</span>' for i in tt('more_items')) + '</div>')
     return tile(cls, viz, tt('more_cap'), tt('more_h'), tt('more_p'), d)
-
-
-# ---- Geo-Rulers' own tiles: a ruler, a protractor, the camera scanner and
-# the app it belongs with.
-ROCK = 'M108 100 L132 62 L176 40 L236 36 L282 58 L300 92 L286 104 L122 106 Z'
-FACETS = 'M132 62 L190 74 L236 36 M190 74 L176 40 M190 74 L282 58 M190 74 L210 105 M282 58 L286 104'
-
-
-def t_ruler(cls, d=0, art=None):
-    # 6 units to a millimetre; the sample lies from the 1 cm mark to 4.2 cm.
-    ticks = ''.join(f'<line class="tick" x1="{48 + i * 6}" x2="{48 + i * 6}" y1="118" y2="{134 if i % 10 == 0 else 128 if i % 5 == 0 else 124}"/>' for i in range(57))
-    nums = ''.join(f'<text x="{48 + i * 60}" y="150" text-anchor="middle">{i}</text>' for i in range(6))
-    viz = (f'<div class="rulerviz"><svg viewBox="0 0 420 170" role="img" aria-label="{html.escape(tt("gx_ruler_aria"))}">'
-           + (art or f'<path class="rock" d="{ROCK}"/><path class="facet" d="{FACETS}"/>') +
-           f'<rect class="body" x="30" y="118" width="372" height="42" rx="7"/>{ticks}{nums}'
-           '<line class="guide g1" x1="108" x2="108" y1="22" y2="118"/><line class="guide g2" x1="300" x2="300" y1="22" y2="118"/>'
-           '<g class="read"><line x1="108" x2="300" y1="22" y2="22"/>'
-           f'<text x="204" y="14" text-anchor="middle">{t("gx_ruler_read")}</text></g></svg></div>')
-    return tile(cls, viz, t('cap_measure'), t('gx_ruler_h'), tt('gx_ruler_p'), d)
-
-
-def t_angle(cls, d=0):
-    import math
-    ticks = ''
-    for k in range(19):
-        a, r = math.radians(k * 10), (98 if k % 3 == 0 else 108)
-        ticks += (f'<line class="tick" x1="{150 + 120 * math.cos(a):.1f}" y1="{160 - 120 * math.sin(a):.1f}" '
-                  f'x2="{150 + r * math.cos(a):.1f}" y2="{160 - r * math.sin(a):.1f}"/>')
-    nums = ''.join(f'<text x="{150 + 84 * math.cos(math.radians(k)):.1f}" y="{164 - 84 * math.sin(math.radians(k)):.1f}" text-anchor="middle">{k}</text>'
-                   for k in (30, 60, 90, 120, 150))
-    viz = (f'<div class="angle"><svg viewBox="0 0 300 180" role="img" aria-label="{e("gx_angle_aria")}">'
-           f'<path class="arc" d="M30 160 A120 120 0 0 1 270 160 Z"/>{ticks}{nums}'
-           '<line class="base" x1="14" x2="286" y1="160" y2="160"/>'
-           '<g class="needle"><line x1="150" y1="160" x2="262" y2="160"/><circle cx="262" cy="160" r="4"/></g>'
-           '<circle class="hub" cx="150" cy="160" r="6"/>'
-           '<text class="deg" x="150" y="128" text-anchor="middle">35°</text></svg></div>')
-    return tile(cls, viz, t('cap_measure'), t('gx_angle_h'), t('gx_angle_p'), d)
-
-
-def t_scan(cls, d=0, art=None):
-    rows = ''.join(f'<div class="row" style="--w:{w}%;--d:{i * .18:.2f}s"><span>{n}</span><b>{w}%</b><i></i></div>'
-                   for i, (n, w) in enumerate(zip(tt('gx_scan_names'), (82, 11, 5))))
-    viz = (f'<div class="scan" aria-label="{e("gx_scan_aria")}"><div class="finder">'
-           '<svg viewBox="100 28 208 86" aria-hidden="true">' + (art or f'<path class="rock" d="{ROCK}"/><path class="facet" d="{FACETS}"/>') + '</svg>'
-           f'<div class="beam"></div></div><div class="guess">{rows}</div></div>')
-    return tile(cls, viz, t('cap_camera'), tt('gx_h2'), tt('gx_p2'), d)
 
 
 def t_pair(cls, d, slug, other, title, text, link=True):
@@ -554,7 +514,79 @@ def t_sched(cls, d=0):
     viz = (f'<div class="sched"><svg viewBox="0 0 420 110" role="img" aria-label="{e("hz_sched_aria")}">'
            '<line class="rail" x1="30" x2="390" y1="44" y2="44"/><line class="go" pathLength="1" x1="30" x2="390" y1="44" y2="44"/>'
            f'{nodes}<text class="u" x="210" y="104" text-anchor="middle">{t("hz_days")}</text></svg></div>')
-    return tile(cls, viz, t('quiz_cap'), t('hz_sched_h'), t('hz_sched_p'), d)
+    return tile(cls, viz, t('quiz_cap'), tt('hz_sched_h'), tt('hz_sched_p'), d)
+
+
+# ---- Bible Guardians: the days of a reading plan, ticked off one by one.
+def t_plan(cls, d=0):
+    days = ''.join(f'<circle cx="{21 + i % 10 * 42}" cy="{20 + i // 10 * 38}" r="9" style="--d:{i * .22:.2f}s"/>' for i in range(30))
+    viz = (f'<div class="sched plan"><svg viewBox="0 0 420 116" role="img" aria-label="{e("bb_plan_aria")}">{days}</svg>'
+           + chips_of(t('bb_plan_chips')) + '</div>')
+    return tile(cls, viz, t('cap_day'), t('bb_plan_h'), t('bb_plan_p'), d)
+
+
+def chips_of(words, on=0):
+    """A row of small labels, one of them lit (none: on=None)."""
+    return '<div class="chips">' + ''.join(f'<span class="chip{" on" if i == on else ""}">{w}</span>' for i, w in enumerate(words)) + '</div>'
+
+
+# ---- Torah Guardians: a verse in Hebrew over its English (JPS 1917). It is
+# Psalm 119:105, letter for letter as in the app's own text (Miqra according
+# to the Masorah, CC BY-SA 4.0, named under it): never change it. It was
+# chosen because it does not hold the Name.
+TG_VERSE = 'נֵר־לְרַגְלִ֥י דְבָרֶ֑ךָ וְ֝א֗וֹר לִנְתִיבָתִֽי׃'
+TG_ENGLISH = 'Thy word is a lamp unto my feet, And a light unto my path.'
+TG_SOURCE = 'https://en.wikisource.org/wiki/User:Dovi/Miqra_according_to_the_Masorah'
+
+
+def t_hebrew(cls, d=0):
+    viz = (f'<div class="verse"><div class="ref">119 : 105</div>'
+           f'<div class="he" lang="he" dir="rtl" role="img" aria-label="{e("tg_verse_aria")}">{TG_VERSE}</div>'
+           f'<div class="en" lang="en">{TG_ENGLISH}</div>'
+           f'<a class="src" href="{TG_SOURCE}" rel="noopener">{t("tg_src")}</a></div>')
+    return tile(cls, viz, t('gr_cap_read'), t('tg_h1'), t('tg_p1'), d)
+
+
+def t_sky(cls, d, aria, chips, cap, title, text, on=0):
+    """The sun going over the sky (Torah Guardians: the times of the day;
+    Azphalt: the real sun over Baku)."""
+    viz = (f'<div class="sky"><svg viewBox="0 0 420 150" role="img" aria-label="{e(aria)}">'
+           '<path class="arc" d="M60 134A150 118 0 0 1 360 134"/>'
+           '<g class="sun"><circle class="halo" r="22"/><circle class="disc" r="11"/></g>'
+           '<path class="land" d="M14 134H406"/></svg>' + chips_of(t(chips), on) + '</div>')
+    return tile(cls, viz, t(cap), t(title), t(text), d)
+
+
+# ---- Oghuz Legends: two heroes, their health, and their sabres crossing.
+def t_duel(cls, d=0):
+    a, b = t('og_duel_names')
+    # a curved sabre, its hilt at (0, 0), the blade going up
+    sabre = ('<path class="blade" d="M-4 -8C-7 -46 0 -84 24 -112C16 -82 10 -46 5 -8Z"/>'
+             '<path class="hilt" d="M-13 -8H14"/><path class="hilt" d="M0 -8V14"/>')
+    viz = (f'<div class="duel" role="img" aria-label="{e("og_duel_aria")}">'
+           f'<div class="bars"><span class="hp"><b>{a}</b><i></i></span><span class="clock">60</span><span class="hp r"><b>{b}</b><i></i></span></div>'
+           '<svg viewBox="0 0 420 150" aria-hidden="true"><circle class="shield" cx="210" cy="78" r="56"/><circle class="shield in" cx="210" cy="78" r="42"/>'
+           f'<g transform="translate(160 132) rotate(32)"><g class="sw a">{sabre}</g></g>'
+           f'<g transform="translate(260 132) scale(-1 1) rotate(32)"><g class="sw b">{sabre}</g></g>'
+           '<g transform="translate(210 62)"><circle class="spark" r="7"/></g></svg></div>')
+    return tile(cls, viz, t('cap_fight'), t('og_h1'), t('og_p1'), d)
+
+
+# ---- Azphalt: a road that leads to the Flame Towers.
+def t_drive(cls, d=0):
+    flame = lambda x, h, w: (f'<path class="tower" d="M{x - w} 92C{x - w - 3} {92 - h * .5:g} {x - w * .4:g} {92 - h * .8:g} {x + w * .25:g} {92 - h}'
+                             f'C{x + w * .7:g} {92 - h * .75:g} {x + w + 3} {92 - h * .45:g} {x + w} 92Z"/>')
+    blocks = ''.join(f'<path class="block" d="M{x} 92v-{h}h{w}v{h}z"/>'
+                     for x, h, w in ((22, 14, 26), (54, 22, 18), (78, 12, 34), (252, 16, 24), (282, 28, 16), (304, 18, 30), (340, 24, 18), (364, 12, 34)))
+    viz = (f'<div class="drive"><svg viewBox="0 0 420 170" role="img" aria-label="{e("ap_drive_aria")}">'
+           f'{blocks}<path class="block" d="M129 92v-30h16v30zM131 62v-6h12v6z"/>'      # the Maiden Tower
+           + flame(192, 74, 11) + flame(222, 62, 10) + flame(170, 54, 9)
+           + '<path class="land" d="M8 92H412"/><path class="road" d="M204 92L78 170H342L216 92Z"/>'
+           '<path class="edge" d="M204 92L78 170M216 92L342 170"/>'
+           '<path class="lane" pathLength="100" d="M210 94V170"/>'
+           '<g class="car"><path class="body" d="M243 150q2 -14 9 -14h26q7 0 9 14l3 3v10h-50v-10z"/><path class="glass" d="M250 148q2 -8 5 -8h20q3 0 5 8z"/>'
+           '<path class="lamp" d="M243 156h8M279 156h8"/></g></svg></div>')
+    return tile(cls, viz, t('cap_drive'), t('ap_h1'), t('ap_p1'), d)
 
 
 # ---- The domino games: a chain of dominoes being laid, players round a table.
@@ -596,14 +628,19 @@ def t_table(cls, d, cap, title, text):
 # ---- Each app's own examples for the shared tiles (see V above), and the
 # places on its map. The app's page and its tab on the home page both use them.
 VSET = {
-    'geo-rulers': dict(flash_cards='gx_flash_cards', flash_cap='gr_cap_read', flash_h='gx_guide_h', flash_p='gx_guide_p', off_p='gr_c9_p'),
     'oregram': dict(map_aria='gr_map_aria', map_h='gr_c5_h', map_p='gr_c5_p', conv_pairs='gr_conv_pairs', conv_h='gr_c1_h', conv_p='gr_c1_p',
                     flash_cards='gr_flash_cards', flash_h='gr_c2_h', flash_p='gr_c2_p', quiz_q='gr_quiz_q', quiz_h='gr_quiz_h', quiz_p='gr_quiz_p',
                     off_p='gr_c9_p', market_h='gr_c7_h', market_p='gr_c7_p', talk_q='gr_talk_q', more_items='gr_more_items'),
-    'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p'),
+    'marinegram': dict(map_aria='mg_map_aria', map_h='mg_h1', map_p='mg_p1', flash_cards='mg_flash_cards', flash_h='mg_h2', flash_p='mg_p2', off_p='mg_off_p',
+                       more_items='mg_more_items', more_cap='cap_career', more_h='mg_more_h', more_p='mg_more_p'),
     'petrogram': dict(lang_h='pg_lang_h'),   # all of PG_LANGS (its sentence of names: pg_lang())
     'quran-guardians': dict(lang_h='hz_lang_h', lang_p='hz_lang_p', off_p='hz_off_p', more_items='hz_free_items', more_cap='cap_free', more_h='hz_h3', more_p='hz_p3'),
-    'domino-freedom': dict(off_p='df_p1'),
+    'domino-freedom': dict(off_p='df_p1', more_items='df_more_items', more_cap='cap_collect', more_h='df_more_h', more_p='df_more_p'),
+    'bible-guardians': dict(lang_h='bb_lang_h', lang_p='bb_lang_p', off_p='bb_off_p', more_items='bb_more_items', more_h='bb_more_h', more_p='bb_more_p'),
+    'torah-guardians': dict(hz_sched_h='tg_rev_h', hz_sched_p='tg_rev_p'),
+    'oghuz-legends': dict(flash_term='og_flash_front', flash_meaning='og_flash_back', flash_cards='og_flash_cards', flash_cap='cap_tales',
+                          flash_h='og_h2', flash_p='og_p2', more_items='og_stages', more_cap='map_cap', more_h='og_h3', more_p='og_p3'),
+    'azphalt': dict(more_items='ap_places', more_cap='map_cap', more_h='ap_h3', more_p='ap_p3'),
     'domino-global': dict(map_aria='dm_map_aria', map_cap='cap_together', map_h='dg_h2', map_p='dg_p2'),
 }
 # Well-known mining regions, great ports, and big cities (lon, lat).
@@ -615,6 +652,10 @@ CITIES = [(-74, 40.7), (-99.1, 19.4), (-46.6, -23.5), (-0.1, 51.5), (29, 41), (4
           (55.3, 25.2), (77.2, 28.6), (116.4, 39.9), (139.7, 35.7), (106.8, -6.2), (151.2, -33.9), (37.6, 55.8)]
 ORE_QUIZ = ('Nominal stripping ratio', 'Net smelter return', 'New surface reserve')
 HAFIZ_LANGS = ('Read|Читать|Oku|بخوان|اقرأ|پڑھیں|Baca|Oxu', ('EN', 'RU', 'TR', 'FA', 'AR', 'UR', 'ID', 'AZ'))
+# The first words of Genesis in the eight Bibles of Bible Guardians, as each
+# edition has them (they light up in turn).
+BIBLE_LANGS = ('In the beginning|Am Anfang|En el principio|Au commencement|Nel principio|Na początku|No princípio|В начале',
+               ('EN', 'DE', 'ES', 'FR', 'IT', 'PL', 'PT', 'RU'))
 # PetroGram's languages: the one list the site has of them, in the app's own
 # order (languageMenuOrder in the app's lib/strings.dart). Each is the app's
 # code, its chip and the word "knowledge" in it (site.js lights chip i with
@@ -633,20 +674,25 @@ PG_LANGS = [
 ]
 PG_CODES = [code for code, _, _ in PG_LANGS]
 
-# Every app's languages, as its own code lists them (8 December 2026):
-# PetroGram's are PG_LANGS; Geo-Rulers, OreGram and MarineGram: AppLang in
-# lib/strings.dart (MarineGram: lib/i18n.dart); Quran Guardians:
-# appLanguages in lib/strings.dart; Domino Freedom: languages in
-# lib/strings.dart. Domino Global has no app yet. The band of numbers on the
-# home page counts the languages of them all together (STATS).
+# Every app's languages, as its own code offers them (23 December 2026):
+# PetroGram's are PG_LANGS; OreGram: languageMenuOrder in lib/strings.dart
+# (the languages its menu offers);
+# MarineGram: AppLang in lib/i18n.dart; Quran Guardians: appLanguages in
+# lib/strings.dart; Domino Freedom: languages in lib/strings.dart; Bible
+# Guardians: lib/l10n/app_*.arb; Torah Guardians: Strings.translations in
+# lib/strings.dart; Oghuz Legends: the columns of its string table. Domino
+# Global has no app yet, and Azphalt no list of languages. The band of
+# numbers on the home page counts the languages of them all (STATS).
 SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
 APP_LANGS = {
     'petrogram': PG_CODES,
-    'geo-rulers': SEVEN,
     'oregram': SEVEN,
-    'marinegram': SEVEN,
+    'marinegram': ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh', 'fil', 'pt', 'tr', 'ur', 'hi'],
     'quran-guardians': ['en', 'ru', 'tr', 'fa', 'ar', 'ur', 'id', 'az'],
     'domino-freedom': ['az', 'en', 'ru'],
+    'bible-guardians': ['en', 'de', 'es', 'fr', 'it', 'pl', 'pt', 'ru'],
+    'torah-guardians': ['en', 'he', 'fr', 'es', 'ru', 'de', 'pt', 'yi'],
+    'oghuz-legends': ['az', 'tr', 'en', 'ru'],
 }
 ALL_LANGS = sorted(set().union(*APP_LANGS.values()))
 
@@ -666,7 +712,7 @@ def lang_names(codes):
 
 def pg_lang(cls, d=0):
     """PetroGram's languages tile (its tab on the home page and its own page),
-    all of PG_LANGS, where OreGram and Geo-Rulers keep the seven of t_lang()."""
+    all of PG_LANGS, where OreGram keeps the seven of t_lang()."""
     vset('petrogram')
     tile_ = t_lang(cls, d, '|'.join(w for _, _, w in PG_LANGS), [c for _, c, _ in PG_LANGS],
                    p=lang_names(PG_CODES))
@@ -677,20 +723,26 @@ def pg_lang(cls, d=0):
 def panel_tiles(slug, k):
     """The living tiles of an app's tab on the home page (three to five)."""
     vset(slug)
-    if slug == 'geo-rulers':
-        tiles = [t_ruler('w7'), t_scan('w5', .08), t_angle(''), t_flash('', .08),
-                 t_pair('', .16, slug, 'oregram', t(k + '_h3'), t(k + '_p3'))]
-    elif slug == 'oregram':
+    if slug == 'oregram':
         tiles = [t_map('w7', 0, MINES), t_conv('w5', .08), t_flash(''), t_quiz('', .08, ORE_QUIZ), t_lang('', .16)]
     elif slug == 'marinegram':
-        tiles = [t_map('w7', 0, PORTS), t_ship('w5', .08), t_flash(''), t_prop('', .08), t_hull('', .16)]
+        tiles = [t_map('w7', 0, PORTS), t_ship('w5', .08), t_flash(''), t_prop('', .08), t_hull('', .16), t_more('w8', .16, 620)]
     # The tiles go two to a row and a wide one (w7, w8) takes a whole row
     # (assets/site.css), so the wide ones and the pairs are kept together.
     elif slug == 'quran-guardians':
         tiles = [t_verse('w7'), t_hide('w5', .08), t_lang('', .08, *HAFIZ_LANGS), t_sched('w8', .16)]
     elif slug == 'domino-freedom':
         tiles = [t_domino('w7', 0, t('cap_light'), t('df_h3'), t('df_p3')), t_offline('', .08),
-                 t_table('', .16, t('cap_players'), t('df_h2'), t('df_p2'))]   # the others are computer players
+                 t_table('', .16, t('cap_players'), t('df_h2'), t('df_p2')),   # the others are computer players
+                 t_more('w8', .16, 620)]
+    elif slug == 'bible-guardians':
+        tiles = [t_lang('w7', 0, *BIBLE_LANGS), t_plan('', .08), t_offline('', .16), t_more('w8', .16, 620)]
+    elif slug == 'torah-guardians':
+        tiles = [t_hebrew('w7'), t_sky('', .08, 'tg_day_aria', 'tg_day_chips', 'cap_day', 'tg_day_h', 'tg_day_p', 2), t_sched('', .16)]
+    elif slug == 'oghuz-legends':
+        tiles = [t_duel('w7'), t_flash('', .08), t_more('', .16)]
+    elif slug == 'azphalt':
+        tiles = [t_drive('w7'), t_sky('', .08, 'ap_sky_aria', 'ap_sky_chips', 'cap_sky', 'ap_h2', 'ap_p2'), t_more('', .16)]
     else:
         tiles = [t_map('w7', 0, CITIES), t_domino('', .08, t('more_cap'), t('dg_h1'), t('dg_p1')),
                  t_pair('', .16, slug, 'domino-freedom', t('dg_h3'), t('dg_p3'), link=False)]
@@ -708,46 +760,49 @@ def band(words):
     return f'<div class="band" aria-hidden="true"><div class="band-track">{one}{one}</div></div>'
 
 
-# The apps that are still being made: address name, name, the colour of the
-# glow under the icon, and the captions of its three cards (rows of
-# site_texts.py; the texts of an app are its rows "<key>_sub", "<key>_lead",
-# "<key>_h1" ... "<key>_p3"). The icon is assets/img/<address name>-icon.png.
-# An app in PAGES has its own page at /<address name>/, and its panel links to it.
-# OreGram is the small pocket reference for geology and mining and uses
-# Geo-Rulers' old rows ("gr_..."). Geo-Rulers (rows "gx_...") is measuring
-# and camera tools only: the reference content is in its "-Gram" partner,
-# OreGram (owner, 26 and 27 November 2026). Petro-Rulers, the oil and gas
-# tool app, was never released: its tools became part of PetroGram's paid
-# Pro tab, so it left the site on 6 December 2026 (its old addresses lead
-# to PetroGram: MOVED below). MarineGram (rows "mg_...") and Quran Guardians (rows "hz_...")
-# joined on 27 November 2026.
+# The apps that are still being made: address name, name, the start of its
+# rows, and the colour of the glow under the icon (rows of site_texts.py: the
+# texts of an app are its rows "<key>_sub", "<key>_lead" ...). The icon is
+# assets/img/<address name>-icon.png. An app in PAGES or SOLO has its own page
+# at /<address name>/, and its panel links to it. MarineGram (rows "mg_...")
+# and Quran Guardians (rows "hz_...") joined on 27 November 2026; Bible
+# Guardians, Torah Guardians, Oghuz Legends and Azphalt on 23 December 2026
+# (owner), each with a panel here and no page of its own yet. Two apps left
+# before they were released: Petro-Rulers on 6 December 2026 (its tools
+# became part of PetroGram's paid Pro tab) and Geo-Rulers on 23 December 2026
+# (owner: no longer planned); their old addresses lead on (MOVED below).
 SOON = [
-    ('geo-rulers', 'Geo-Rulers', 'gx', '194,97,28', ('cap_measure', 'cap_camera', 'cap_family')),
-    ('oregram', 'OreGram', 'gr', '184,134,11', ('conv_cap', 'flash_cap', 'map_cap')),
-    ('marinegram', 'MarineGram', 'mg', '30,111,217', ('map_cap', 'flash_cap', 'more_cap')),
-    ('quran-guardians', 'Quran Guardians', 'hz', '212,175,55', ('gr_cap_read', 'flash_cap', 'cap_free')),
-    ('domino-freedom', 'Domino Freedom', 'df', '22,160,102', ('off_cap', 'cap_players', 'cap_light')),
-    ('domino-global', 'Domino Global', 'dg', '139,53,201', ('more_cap', 'cap_together', 'cap_family')),
+    ('oregram', 'OreGram', 'gr', '184,134,11'),
+    ('marinegram', 'MarineGram', 'mg', '30,111,217'),
+    ('quran-guardians', 'Quran Guardians', 'hz', '212,175,55'),
+    ('domino-freedom', 'Domino Freedom', 'df', '22,160,102'),
+    ('domino-global', 'Domino Global', 'dg', '139,53,201'),
+    ('bible-guardians', 'Bible Guardians', 'bb', '104,58,190'),
+    ('torah-guardians', 'Torah Guardians', 'tg', '40,92,200'),
+    ('oghuz-legends', 'Oghuz Legends', 'og', '176,40,34'),
+    ('azphalt', 'Azphalt', 'ap', '220,110,40'),
 ]
+# The platforms on an app's panel, where they are not Android and iPhone.
+RUNS_ON = {'azphalt': ('Windows PC',)}
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
 # and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
-# first, left on 6 December 2026, so PetroGram is App 01). An app's
+# first, left on 6 December 2026, so PetroGram is App 01; Geo-Rulers, the
+# second, left on 23 December 2026, when four apps joined: the other two
+# Guardians after the first, then the two games). An app's
 # number ("App 02") is its place in this list. The first tab is open at the start.
-ORDER = ['petrogram', 'geo-rulers', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians']
+ORDER = ['petrogram', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians', 'bible-guardians',
+         'torah-guardians', 'oghuz-legends', 'azphalt']
 
 
 def num(slug):
     return f'{ORDER.index(slug) + 1:02d}'
-# The apps with their own pages (all mining apps, with the texts of
-# Geo-Rulers): the app's folder on the computer, the environment variable
-# that can name another folder for one run (see app_folder), and the name as
-# the big heading of its page. OreGram's privacy policy, terms and delete
-# page are PetroGram's with its own differences (georulers_texts.py), so the
-# build reads its folder. Geo-Rulers, the tool app, has texts of its own
-# (solo_texts_more.py) and no account, so no folder (29 November 2026).
+# The mining app with its own pages: the app's folder on the computer, the
+# environment variable that can name another folder for one run (see
+# app_folder), and the name as the big heading of its page. OreGram's privacy
+# policy, terms and delete page are PetroGram's with its own differences
+# (georulers_texts.py), so the build reads its folder.
 PAGES = {
-    'geo-rulers': (None, None, 'Geo-<em class="s">Rulers</em>'),
     'oregram': ('oregram', 'OREGRAM_APP', 'Ore<em class="s">Gram</em>'),
 }
 
@@ -762,12 +817,12 @@ SOLO = {
 
 
 def tn(key, name):
-    """A text of a mining app: the rows "gr_..." are written for Geo-Rulers,
-    and another app's name takes its place (also in lists)."""
+    """A text of the rows "gr_...": they are written for OreGram, and
+    another app's name takes its place (also in lists)."""
     v = t(key)
     if isinstance(v, str):
-        return v.replace('Geo-Rulers', name)
-    return [x.replace('Geo-Rulers', name) for x in v]
+        return v.replace('OreGram', name)
+    return [x.replace('OreGram', name) for x in v]
 
 
 def app_tab(slug):
@@ -782,7 +837,8 @@ def app_tab(slug):
 
 
 def soon_panel(app):
-    slug, name, k, glow, caps = app
+    slug, name, k, glow = app
+    runs = ''.join(f'<span class="chip" lang="en">{x}</span>' for x in RUNS_ON.get(slug, ('Android', 'iPhone')))
     cards = '\n        '.join(panel_tiles(slug, k))
     acc = ACCENT[slug]
     subject = quote(t('next_subject') + ': ' + name)
@@ -792,7 +848,7 @@ def soon_panel(app):
       <div class="app-line">
         <img src="{app_icon(slug)}" alt="{html.escape(t('icon_alt_of').format(name))}" style="--glow:rgba({glow},.9)">
         <div><h3 lang="en" tabindex="-1">{name}</h3><div class="sub">{tn(k + '_sub', name)}</div></div>
-        <div class="chips"><span class="chip on">{t('dev')}</span><span class="chip" lang="en">Android</span><span class="chip" lang="en">iPhone</span></div>
+        <div class="chips"><span class="chip on">{t('dev')}</span>{runs}</div>
       </div>
       <p class="app-lead">{tn(k + '_lead', name)}</p>
       <div class="bento">
@@ -845,9 +901,11 @@ def panel_off(slug):
 # 2026: 5 seconds in total): 2.6 seconds to form (MORPH in assets/hero.js),
 # then still for the rest, 2.4 seconds. A new one every 5 seconds.
 HERO = [('mark', None, None), ('globe', 'cap_globe', None), ('drop', 'cap_drop', None),
-        ('compass', 'cap_gx', 'geo-rulers'), ('crystal', 'cap_gr', 'oregram'),
+        ('crystal', 'cap_gr', 'oregram'),
         ('belt', 'cap_dg', 'domino-global'), ('chain', 'cap_df', 'domino-freedom'),
-        ('anchor', 'cap_mg', 'marinegram'), ('shield', 'cap_hz', 'quran-guardians')]
+        ('anchor', 'cap_mg', 'marinegram'), ('shield', 'cap_hz', 'quran-guardians'),
+        ('cross', 'cap_bb', 'bible-guardians'), ('star', 'cap_tg', 'torah-guardians'),
+        ('sabres', 'cap_og', 'oghuz-legends'), ('towers', 'cap_ap', 'azphalt')]
 HERO_EACH = 5
 
 
@@ -873,12 +931,14 @@ def caption(k, key):
 STATS = [
     (len(ORDER), 'st_apps'),
     # Every language of APP_LANGS once: 11 from 28 November 2026, 14 from
-    # 7 December (PetroGram's pt ms de), 17 from 8 December (its nl nb ja).
+    # 7 December (PetroGram's pt ms de), 17 from 8 December (its nl nb ja),
+    # 23 from 23 December (MarineGram's fil hi, Bible Guardians' it pl,
+    # Torah Guardians' he yi).
     (len(ALL_LANGS), 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
-    # Android and iPhone: every app's panel shows both chips. Change it if an
-    # app leaves one of them or comes to another.
-    (2, 'st_platforms'),
+    # Android, iPhone and Windows (Azphalt), as the panels' chips say.
+    # Change it if an app comes to another.
+    (3, 'st_platforms'),
 ]
 
 
@@ -1071,11 +1131,10 @@ def petro():
 </main>'''
 
 
-# ------------------------------------------- Geo-Rulers and OreGram pages
+# --------------------------------------------------------- OreGram's page
 # The page of an app that is still being made: like PetroGram's, but with
 # no store buttons and no screenshots (there are none yet). The hero shows
-# a cluster of crystals (and, for OreGram, the turning Earth of its maps;
-# for Geo-Rulers a protractor on a ruler); the icon stands
+# a cluster of crystals and the turning Earth of its maps; the icon stands
 # where the screens would be. The slogans are English on the English page and rhyming translations on the others (owner, 26 Nov 2026).
 # slug: the app (one of PAGES); its number ("App 02") is its place on the home page.
 def geo(slug):
@@ -1085,22 +1144,15 @@ def geo(slug):
     alt = e('icon_alt_of').format(name)
     ore, _, dig = tn('gr_slogans', name)   # the second one heads the features (gr_feat_h2)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
-    # The features as living tiles, like PetroGram's page. The tool app has
-    # its own drawings; OreGram shows PetroGram's with mining examples.
+    # The features as living tiles, like PetroGram's page, with mining examples.
     vset(slug)
-    if k == 'gx':
-        shapes = 'tools,crystal'
-        tiles = [t_ruler('w7'), t_angle('w5', .08), t_scan('w7'), t_flash('w5', .08),
-                 t_lang(''), t_offline('', .08), t_pair('', .16, slug, 'oregram', t('gx_h3'), t('gx_p3'))]
-    else:
-        shapes = 'crystal,globe'
-        tiles = [t_map('w8', 0, MINES), t_conv('', .08), t_flash(''), t_quiz('', .08, ORE_QUIZ),
-                 t_offline('', .16), t_market('w7', 0, t('gr_market_chips')), t_talk('w5', .08), t_lang('w5'), t_more('w7', .08)]
+    tiles = [t_map('w8', 0, MINES), t_conv('', .08), t_flash(''), t_quiz('', .08, ORE_QUIZ),
+             t_offline('', .16), t_market('w7', 0, t('gr_market_chips')), t_talk('w5', .08), t_lang('w5'), t_more('w7', .08)]
     V.clear()
     cards = '\n      '.join(tiles)
     return f'''<main>
 <section class="app-hero">
-  <div class="sculpt"><canvas id="sculpture" data-shapes="{shapes}" aria-hidden="true"></canvas></div>
+  <div class="sculpt"><canvas id="sculpture" data-shapes="crystal,globe" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill rv"><i></i>{tn('gr_pill', name).format(n)}</span>
@@ -1109,7 +1161,7 @@ def geo(slug):
         <h1>{PAGES[slug][2]}</h1>
       </div>
       <p class="slogan rv" style="--d:.12s"><em class="s">{ore}</em></p>
-      <p class="lead rv" style="--d:.16s">{tn('gx_page_lead' if k == 'gx' else 'gr_page_lead', name)}</p>
+      <p class="lead rv" style="--d:.16s">{tn('gr_page_lead', name)}</p>
       <div class="actions rv" style="--d:.24s">
         <span class="btn" aria-disabled="true">{t('dev')}</span>
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
@@ -1118,7 +1170,7 @@ def geo(slug):
     </div>
   </div>
 </section>
-{band(tn('gx_band' if k == 'gx' else 'gr_band', name))}
+{band(tn('gr_band', name))}
 
 <section class="block">
   <div class="wrap">
@@ -1127,7 +1179,7 @@ def geo(slug):
         <p class="label"><span class="n">{t('feat_n')}</span> {t('feat_label')}</p>
         <h2>{tn('gr_feat_h2', name)}</h2>
       </div>
-      <p class="rv" style="--d:.1s">{tn('gx_feat_p' if k == 'gx' else 'gr_feat_p', name)}</p>
+      <p class="rv" style="--d:.1s">{tn('gr_feat_p', name)}</p>
     </div>
     <div class="bento">
       {cards}
@@ -1151,7 +1203,7 @@ def geo(slug):
   <div class="wrap">
     <div class="grid3">
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup_p')}</p></div>
-      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a>{'' if k == 'gx' else f'<br><a href="{u(f"/{slug}/delete-account/")}">{t("delete-account")} →</a>'}</p></div>
+      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a><br><a href="{u(f'/{slug}/delete-account/')}">{t('delete-account')} →</a></p></div>
       <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
     </div>
   </div>
@@ -1169,7 +1221,8 @@ def solo(slug):
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
     vset(slug)
     if slug == 'marinegram':
-        tiles = [t_map('w8', 0, PORTS), t_flash('', .08), t_ship('w7'), t_prop('w5', .08), t_hull('w5'), t_offline('w7', .08)]
+        tiles = [t_map('w8', 0, PORTS), t_flash('', .08), t_ship('w7'), t_prop('w5', .08), t_hull('w5'), t_offline('w7', .08),
+                 t_more('w12', 0, 900)]   # its career and tools
     else:
         tiles = [t_verse('w7'), t_hide('w5', .08), t_sched('w7'), t_lang('w5', .08, *HAFIZ_LANGS),
                  t_offline('w5'), t_more('w7', .08)]
@@ -1345,12 +1398,11 @@ def advertise():
 </main>'''
 
 
-# The privacy policy or the terms of use of an app in SOLO, or of Geo-Rulers
-# (kind: "privacy" or "terms"), from solo_texts.py and solo_texts_more.py:
-# every language the text has on the English page (the site's three, or all
-# seven of the app, as for Geo-Rulers), one on the others, like PetroGram's.
-# SOLO_DOCS also keeps Petro-Rulers' texts, no longer published (6 December
-# 2026): Geo-Rulers' are made from them (solo_texts_more.py).
+# The privacy policy or the terms of use of an app in SOLO (kind: "privacy"
+# or "terms"), from solo_texts.py: every language the text has on the
+# English page (the site's three, or all seven), one on the others, like
+# PetroGram's. SOLO_DOCS also keeps the texts of Petro-Rulers and Geo-Rulers,
+# no longer published (6 and 23 December 2026): neither app is on the site.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
 
@@ -1614,14 +1666,10 @@ exec(rd(T / 'delete_texts.py'))   # defines delete_secs(), no_account_secs() and
 # OreGram (PAGES, with an app folder): PetroGram's policy with the sections
 # 6b to 6g of the app's own folder, then the differences listed in
 # georulers_texts.py; and the terms of use with those differences.
-# Geo-Rulers (no folder) has texts of its own: solo_doc(), and its page
-# delete-account/ says that it has no account (no_account_secs()).
 exec(rd(T / 'georulers_texts.py'))  # defines name_grammar(), geo_adapt(), GEO_PRIV, GEO_DELETE, GEO_TERMS
 NAME = {a[0]: a[1] for a in SOON}
 geo_privacy_secs, geo_terms_secs = {}, {}
 for _slug, (_folder, _env, _h1) in PAGES.items():
-    if _slug in SOLO_DOCS:          # Geo-Rulers: texts of its own
-        continue
     _dir = app_folder(_folder, _env)
     assert _dir, f'{NAME[_slug]} app folder not found'
     geo_privacy_secs[_slug] = {l: geo_adapt(sec, GEO_PRIV[l], l, PRIV_DAY, NAME[_slug]) for l, sec in policy(_dir).items()}
@@ -1643,25 +1691,32 @@ def notfound():
 </main>'''
 
 
-# Petro-Rulers, the oil and gas tool app, was never released: its tools
-# became part of PetroGram's paid Pro tab, and it left the site on
-# 6 December 2026. Its old addresses keep working: each is a small page,
-# closed to search engines, that says so and moves on by itself after
-# MOVED_WAIT seconds (with a link for at once) to PetroGram's page, privacy
-# policy or terms of use, in the same language. Not in the sitemap.
+# Two apps left the site before they were released: Petro-Rulers, the oil and
+# gas tool app (its tools became part of PetroGram's paid Pro tab), on
+# 6 December 2026, and Geo-Rulers, the one for geology (no longer planned,
+# owner), on 23 December 2026. Their old addresses keep working: each is a
+# small page, closed to search engines, that says so and moves on by itself
+# after MOVED_WAIT seconds (with a link for at once) to the page, privacy
+# policy or terms of use of the app for the same field, in the same language.
+# Not in the sitemap.
+# old address: (new address, the app that left, the start of its rows, the row of the link)
 MOVED = {
-    '/petro-rulers/': ('/petrogram/', 'moved_go'),
-    '/petro-rulers/privacy/': ('/petrogram/privacy/', 'moved_go_privacy'),
-    '/petro-rulers/terms/': ('/petrogram/terms/', 'moved_go_terms'),
+    '/petro-rulers/': ('/petrogram/', 'Petro-Rulers', 'moved', 'moved_go'),
+    '/petro-rulers/privacy/': ('/petrogram/privacy/', 'Petro-Rulers', 'moved', 'moved_go_privacy'),
+    '/petro-rulers/terms/': ('/petrogram/terms/', 'Petro-Rulers', 'moved', 'moved_go_terms'),
+    '/geo-rulers/': ('/oregram/', 'Geo-Rulers', 'movedg', 'movedg_go'),
+    '/geo-rulers/privacy/': ('/oregram/privacy/', 'Geo-Rulers', 'movedg', 'movedg_go_privacy'),
+    '/geo-rulers/terms/': ('/oregram/terms/', 'Geo-Rulers', 'movedg', 'movedg_go_terms'),
+    '/geo-rulers/delete-account/': ('/oregram/', 'Geo-Rulers', 'movedg', 'movedg_go'),
 }
 MOVED_WAIT = 5
 
 
-def moved_page(target, go):
+def moved_page(target, left, k, go):
     return f'''<main class="doc" style="text-align:center;padding:160px 24px">
-<p class="label" lang="en">Petro-Rulers</p>
-<h1>{t('moved_h1')}</h1>
-<p>{t('moved_p')}</p>
+<p class="label" lang="en">{left}</p>
+<h1>{t(k + '_h1')}</h1>
+<p>{t(k + '_p')}</p>
 <p><a href="{u(target)}">{t(go)}</a></p>
 </main>'''
 
@@ -1726,23 +1781,16 @@ for L in LANGS:
     wr(out / 'petrogram/privacy/index.html', page('privacy', doc('privacy', privacy_secs), '/petrogram/privacy/', JS))
     wr(out / 'petrogram/delete-account/index.html',
        page('delete', doc('delete-account', delete_secs()), '/petrogram/delete-account/', JS))
-    # Geo-Rulers and OreGram: each one's page, and its privacy policy, delete
-    # page and terms of use. Geo-Rulers' texts are its own (SOLO_DOCS), and
-    # its delete page only says that it has no account (the address stays:
-    # the store forms name it).
+    # OreGram: its page, and its privacy policy, delete page and terms of use.
     for slug in PAGES:
         name = NAME[slug]
-        texts_of_its_own = slug in SOLO_DOCS
-        wr(out / slug / 'index.html',
-           page('gx' if SOON_BY[slug][2] == 'gx' else 'gr', geo(slug), f'/{slug}/', JS + ['/assets/land.js', '/assets/hero.js'], name=name, app=slug))
+        wr(out / slug / 'index.html', page('gr', geo(slug), f'/{slug}/', JS + ['/assets/land.js', '/assets/hero.js'], name=name, app=slug))
         wr(out / slug / 'privacy/index.html',
-           page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=name, app=slug) if texts_of_its_own else
            page('privacy', doc('privacy', geo_privacy_secs[slug], slug, name), f'/{slug}/privacy/', JS, name=name, app=slug))
         wr(out / slug / 'delete-account/index.html',
-           page('noacc', doc('delete-account', no_account_secs(slug), slug, name, 'noacc'), f'/{slug}/delete-account/', JS, name=name, app=slug) if texts_of_its_own else
            page('delete', doc('delete-account', geo_delete_secs(slug), slug, name), f'/{slug}/delete-account/', JS, name=name, app=slug))
         wr(out / slug / 'terms/index.html',
-           page('terms', solo_doc(slug, 'terms') if texts_of_its_own else doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
+           page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
     # MarineGram and Quran Guardians: each one's page, privacy policy and terms of use.
     for slug in SOLO:
         wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
@@ -1751,9 +1799,9 @@ for L in LANGS:
            page(SOON_BY[slug][2], solo(slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
     # MarineGram's page for businesses (advertise()).
     wr(out / AD_PATH.strip('/') / 'index.html', page('ad', advertise(), AD_PATH, JS, app='marinegram'))
-    # Petro-Rulers' old addresses (MOVED).
-    for old_path, (target, go) in MOVED.items():
-        wr(out / old_path.strip('/') / 'index.html', page('moved', moved_page(target, go), old_path, JS, moved=target))
+    # The old addresses of the apps that left (MOVED).
+    for old_path, (target, left, k, go) in MOVED.items():
+        wr(out / old_path.strip('/') / 'index.html', page(k, moved_page(target, left, k, go), old_path, JS, moved=target))
     wr(out / '404.html', page('nf', notfound(), '/404.html', JS, found=False))
     # A certificate shows a person's name: search engines stay out, and the
     # page is not in the sitemap.

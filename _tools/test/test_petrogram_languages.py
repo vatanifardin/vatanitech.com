@@ -17,7 +17,7 @@ Against that list it checks:
   home page and on its own page shows a chip and a word for every language
   and names each one, under the number word of that many; its page says that
   number in its description and lead; the band of numbers on the home page
-  counts every language of all the apps once; OreGram's and Geo-Rulers'
+  counts every language of all the apps once; OreGram's
   tiles keep their seven; Persian is named beside Arabic as right to left;
   PetroGram's privacy policy is in as many languages as the app's privacy
   texts (docs/PRIVACY_ADDITIONS.md: seven).
@@ -54,19 +54,27 @@ RTL = {'en': 'right-to-left', 'az': 'sağdan sola', 'ru': 'справа нале
 # Where each other app keeps its list of languages: (file, pattern of the
 # list). An enum lists bare names; a list of strings, quoted codes.
 APP_LISTS = {
-    'geo-rulers': ('lib/strings.dart', r'enum AppLang \{([^}]*)\}'),
-    'oregram': ('lib/strings.dart', r'enum AppLang \{([^}]*)\}'),
+    # OreGram: the languages its menu offers.
+    'oregram': ('lib/strings.dart', r'const List<AppLang> languageMenuOrder = \[([^\]]*)\]'),
     'marinegram': ('lib/i18n.dart', r'enum AppLang \{([^}]*)\}'),
     'quran-guardians': ('lib/strings.dart', r'const appLanguages = \[([^\]]*)\]'),
     'domino-freedom': ('lib/strings.dart', r'const languages = \[([^\]]*)\]'),
+    # Bible Guardians: one file of texts for each language; Torah Guardians:
+    # one entry of Strings.translations; Oghuz Legends: one column of the
+    # game's table. See codes_of().
+    'bible-guardians': ('lib/l10n/app_*.arb', r'app_(\w+)\.arb'),
+    'torah-guardians': ('lib/strings.dart', r"^    '([a-z]{2})': Strings\._\("),
+    'oghuz-legends': ('game/Assets/Localization/Source/strings.csv', r'\((\w+)\)'),
 }
+# The folder's name, where it is not the app's address name.
+FOLDERS = {'bible-guardians': 'bible_app', 'torah-guardians': 'torah_app'}
 
 
 def app_folder(folder, env=None):
-    places = [Path.home() / 'Developer' / folder, Path.home() / folder]
+    places = [Path.home() / 'Developer' / folder, Path.home() / folder, SITE.parent / folder]
     if env and os.environ.get(env):
         places = [Path(os.environ[env]).expanduser()]
-    return next((p for p in places if (p / 'lib').is_dir()), None)
+    return next((p for p in places if (p / 'lib').is_dir() or (p / 'game').is_dir()), None)
 
 
 PETROGRAM = app_folder('petrogram', 'PETROGRAM_APP')
@@ -74,7 +82,22 @@ PETROGRAM = app_folder('petrogram', 'PETROGRAM_APP')
 
 def codes_in(text):
     """The language codes of a Dart enum body or list: 'en, az' or "'en', 'az'"."""
-    return re.findall(r'[a-z]{2,3}', re.sub(r'//[^\n]*', '', text))
+    return re.findall(r'[a-z]{2,3}', re.sub(r'//[^\n]*', '', text).replace('AppLang.', ''))
+
+
+def codes_of(slug, folder, file, pattern):
+    """The languages of an app other than PetroGram, or None when its folder has no such file."""
+    if '*' in file:
+        return [re.search(pattern, p.name).group(1) for p in folder.glob(file)] or None
+    if not (folder / file).is_file():
+        return None
+    text = (folder / file).read_text(encoding='utf-8-sig')
+    if slug == 'oghuz-legends':
+        return re.findall(pattern, text.split('\n', 1)[0])
+    if slug == 'torah-guardians':
+        return re.findall(pattern, text, re.M)
+    body = re.search(pattern, text)
+    return codes_in(body.group(1)) if body else []
 
 
 def app_languages():
@@ -172,13 +195,13 @@ class TheListsMatchTheApps(unittest.TestCase):
         _, apps = build_lists()
         self.assertEqual(set(apps) - {'petrogram'}, set(APP_LISTS))
         for slug, (file, pattern) in APP_LISTS.items():
-            folder = app_folder(slug)
-            if folder is None or not (folder / file).is_file():
+            folder = app_folder(FOLDERS.get(slug, slug))
+            codes = codes_of(slug, folder, file, pattern) if folder else None
+            if codes is None:
                 continue   # that app is not on this computer
             with self.subTest(slug):
-                body = re.search(pattern, (folder / file).read_text(encoding='utf-8'))
-                self.assertIsNotNone(body, f'{slug}: no list of languages in {file}')
-                self.assertEqual(sorted(codes_in(body.group(1))), sorted(apps[slug]), slug)
+                self.assertTrue(codes, f'{slug}: no list of languages in {file}')
+                self.assertEqual(sorted(codes), sorted(apps[slug]), slug)
 
 
 class HomePage(unittest.TestCase):
@@ -247,11 +270,10 @@ class PetroGramPage(unittest.TestCase):
 
 
 class OtherApps(unittest.TestCase):
-    def test_oregram_and_geo_rulers_pages_keep_their_seven(self):
+    def test_oregrams_page_keeps_its_seven(self):
         for l, pre in PRE.items():
-            for slug in ('oregram', 'geo-rulers'):
-                tiles = lang_tiles(read(pre + slug + '/index.html'))
-                self.assertEqual([(h, c) for h, c, _, _ in tiles], [(SEVEN_H[l], SEVEN_CHIPS)], (l, slug))
+            tiles = lang_tiles(read(pre + 'oregram/index.html'))
+            self.assertEqual([(h, c) for h, c, _, _ in tiles], [(SEVEN_H[l], SEVEN_CHIPS)], l)
 
 
 if __name__ == '__main__':

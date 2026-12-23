@@ -20,8 +20,8 @@ SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}        # the site's languages
 DOC_LANGS = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
 # The apps whose pages are removed before the build (see setUpModule).
-# Petro-Rulers left the site on 6 December 2026: its old addresses are now
-# pages that lead to PetroGram's (test_petro_rulers_left_the_site.py).
+# Petro-Rulers and Geo-Rulers left the site on 6 and 23 December 2026: their
+# old addresses are now pages that lead on (test_petro_rulers_left_the_site.py).
 APPS = ('petrogram', 'petro-rulers', 'geo-rulers', 'oregram', 'marinegram', 'quran-guardians')
 TMP = OUT = None
 
@@ -54,7 +54,7 @@ def tearDownModule():
 
 
 def page(path, l='en', root=None):
-    """The page at the address path ('geo-rulers/privacy'), in language l,
+    """The page at the address path ('oregram/privacy'), in language l,
     as built here (or as it is in the folder root)."""
     with open(os.path.join(root or OUT, PRE[l] + path, 'index.html'), encoding='utf-8') as f:
         return f.read()
@@ -80,11 +80,13 @@ class Case(unittest.TestCase):
 
 
 class SevenLanguages(Case):
-    """Geo-Rulers has its policy and terms in the languages of the app: all of them on the English page, Arabic from right
-    to left, and a menu that leads to each one."""
+    """PetroGram and OreGram have their policy, terms and delete page in seven languages: all of them on the English
+    page, Arabic from right to left, and a menu that leads to each one."""
+
+    PATHS = [f'{app}/{kind}' for app in ('petrogram', 'oregram') for kind in ('privacy', 'terms', 'delete-account')]
 
     def test_english_page_has_every_language(self):
-        for path in ('geo-rulers/privacy', 'geo-rulers/terms', 'geo-rulers/delete-account'):
+        for path in self.PATHS:
             secs = sections(main(page(path)))
             self.assertEqual(list(secs), DOC_LANGS, path)
             self.assertEqual(secs['ar'][0], '<section id="ar" lang="ar" dir="rtl">', path)
@@ -93,85 +95,20 @@ class SevenLanguages(Case):
             self.has(nav, [f'href="#{l}"' for l in DOC_LANGS], path)
 
     def test_azerbaijani_and_russian_pages_link_the_others(self):
-        for path in ('geo-rulers/privacy', 'geo-rulers/terms', 'geo-rulers/delete-account'):
+        for path in self.PATHS:
             for l in ('az', 'ru'):
                 html = page(path, l)
                 self.assertEqual(list(sections(main(html))), [l], (path, l))
                 self.has(html, [f'href="/{path}/#{x}"' for x in ('ar', 'es', 'fr', 'zh')], (path, l))
 
     def test_policy_description_counts_the_languages(self):
-        for path in ('geo-rulers/privacy',):
+        for path in ('petrogram/privacy', 'oregram/privacy'):
             self.has(re.search(r'<meta name="description"[^>]*>', page(path)).group(0), ['in seven languages'], path)
 
 
-class MessagesKeptOnThePhone(Case):
-    """Section 2 of the Geo-Rulers policy says what the app keeps of a
-    message to us (lib/direct_message.dart of the app): the
-    draft of the message being written, and at most 20 waiting messages, the
-    oldest deleted first, with no time limit (the phone's clock may be
-    wrong). Geo-Rulers' delete page names the draft too."""
-
-    DRAFT = {'en': 'the draft of the message you are writing to us', 'az': 'mesajın qaralaması',
-             'ru': 'черновик сообщения', 'ar': 'مسودة الرسالة', 'es': 'el borrador del mensaje',
-             'fr': 'le brouillon du message', 'zh': '留言草稿'}
-    OLDEST = {'en': 'the oldest are deleted first', 'az': 'əvvəlcə ən köhnələri silinir',
-              'ru': 'сначала удаляются самые старые', 'ar': 'تُحذف الأقدم أولًا',
-              'es': 'se borran primero los más antiguos', 'fr': 'les plus anciens sont supprimés en premier',
-              'zh': '先删除最早的留言'}
-    # The time limit the apps no longer have.
-    DAYS = {'en': '30 days at most', 'az': 'ən çoxu 30 gün', 'ru': 'не дольше 30 дней',
-            'ar': '30 يومًا على الأكثر', 'es': 'como máximo 30 días', 'fr': '30 jours au maximum',
-            'zh': '最长 30 天'}
-
-    def check(self, l, text, where):
-        stored = text[text.index('<h2>2.'):text.index('<h2>3.')]
-        self.has(stored, [self.DRAFT[l], self.OLDEST[l]], where)
-        self.lacks(text, [self.DAYS[l]], where)
-
-    def test_policies_name_the_draft_and_no_time_limit(self):
-        for app in ('geo-rulers',):
-            secs = sections(main(page(f'{app}/privacy')))
-            self.assertEqual(list(secs), DOC_LANGS, app)
-            for l, (_, text) in secs.items():
-                self.check(l, text, (app, l))
-            for l in ('az', 'ru'):
-                self.check(l, main(page(f'{app}/privacy', l)), (app, l, 'page'))
-
-    def test_geo_rulers_delete_page_names_the_draft(self):
-        secs = sections(main(page('geo-rulers/delete-account')))
-        for l, (_, text) in secs.items():
-            self.has(text, [self.DRAFT[l]], l)
-        for l in ('az', 'ru'):
-            self.has(main(page('geo-rulers/delete-account', l)), [self.DRAFT[l]], (l, 'page'))
-
-
-class GeoRulersPages(Case):
-    """Geo-Rulers is a tool app without an account: its pages are its own,
-    not OreGram's."""
-
-    def test_policy_is_the_tool_apps(self):
-        for l, camera in (('en', 'camera'), ('az', 'kamera'), ('ru', 'камер')):
-            text = main(page('geo-rulers/privacy', l))
-            self.has(text, [camera], l)
-            self.lacks(text, ('scoreboard', 'sign-in', 'Sign in', 'Firebase', 'Firestore', 'Petro', 'OreGram'), l)
-
-    def test_terms_are_the_tool_apps(self):
-        for l in PRE:
-            self.lacks(main(page('geo-rulers/terms', l)), ('Petro', 'OreGram', 'scoreboard'), l)
-
-    def test_delete_page_says_there_is_no_account(self):
-        said = {'en': 'Geo-Rulers has no account', 'az': 'Geo-Rulers-da hesab yoxdur',
-                'ru': 'В Geo-Rulers нет аккаунта'}
-        for l in PRE:
-            html = page('geo-rulers/delete-account', l)
-            self.has(re.search(r'<title>(.*?)</title>', html).group(1), [said[l]], l)
-            self.has(main(html), [said[l]], l)
-            self.lacks(main(html), ('<ol>', 'Delete my account', 'Hesabımı sil', 'Delete my PetroGram account',
-                                    'scoreboard'), l)
-
-    def test_app_page_has_no_delete_link(self):
+class DeletePageIsLinked(Case):
+    def test_oregrams_page_links_its_delete_page(self):
         for l, pre in PRE.items():
-            self.lacks(page('geo-rulers', l), ['delete-account'], l)
             self.has(page('oregram', l), [f'href="/{pre}oregram/delete-account/"'], l)
 
 
