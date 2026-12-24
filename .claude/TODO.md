@@ -40,7 +40,43 @@ private details out of this file.
 - [x] Azphalt is on the site with its real icon (owner's decision,
       23 December 2026).
 - [ ] Azphalt: settle the game's final name; if it changes, change it here too.
-- [ ] Domino Global: keep it on the site or not.
+- [x] Domino Global: removed from the site (owner, 24 December 2026: there
+      is only Domino Freedom).
+
+## Site refresh (owner, 24 December 2026)
+
+Done on the branch `site-refresh-agah-azphalt`:
+
+- [x] Agah added: a panel on the home page and a page of its own (`/agah/`).
+      It stands last in the list (`ORDER` in `_tools/build.py`).
+- [x] Azphalt has a page of its own (`/azphalt/`) with four pictures from
+      the game and the names of its map data.
+- [x] The Advertise button did not show on computers with an ad blocker
+      (class names `ad-btn`, `ad-card`); the names are `biz-...` now.
+- [x] OreGram: ten languages, as the app has; five screens of the app on
+      its page.
+- [x] Audit of all pages: phone layout of long app names, contrast of the
+      small grey text, underlined links inside text, skip link, heading
+      levels, what a shared link shows, font preload.
+- [x] The apps stand in the order of the alphabet (Agah first, Torah
+      Guardians last); the moving pictures of the hero follow, after the
+      logo, the Earth and PetroGram's oil drop.
+- [x] Every app's panel has the same two buttons: "Discover" (its own
+      page) and "Technical support". Bible Guardians, Domino Freedom, Oghuz
+      Legends and Torah Guardians got a page for that; none of the four has
+      a privacy policy or terms on the site yet.
+- [ ] Publish the branch (merge into `main`): only when the owner says so.
+- [ ] Agah, Azphalt, Bible Guardians, Domino Freedom, Oghuz Legends and
+      Torah Guardians: write a privacy policy and terms of use before any
+      of them is released (then take the app out of `NO_DOCS`).
+- [ ] Azphalt's page says 82,000 km of road, 2 million buildings and 109
+      towns, the numbers of the game's `Docs/Country.md`: confirm them when
+      the whole map has been driven.
+- [ ] Left from the audit, for the owner to decide: a "pause motion"
+      button; longer page titles for the app pages (they are the bare app
+      name now); the footer's "Privacy policy" on the home page leads to
+      PetroGram's without saying so; lighter files for the icons of Oghuz
+      Legends and Azphalt and for PetroGram's five screens.
 
 ## When the apps are published
 

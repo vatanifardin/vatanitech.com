@@ -18,7 +18,7 @@ Against that list it checks:
   and names each one, under the number word of that many; its page says that
   number in its description and lead; the band of numbers on the home page
   counts every language of all the apps once; OreGram's
-  tiles keep their seven; Persian is named beside Arabic as right to left;
+  tiles show its ten; Persian is named beside Arabic as right to left;
   PetroGram's privacy policy is in as many languages as the app's privacy
   texts (docs/PRIVACY_ADDITIONS.md: seven).
 
@@ -46,8 +46,9 @@ NUMBER_WORDS = {
          'az': ('On altı dil', 'on altı dildə'),
          'ru': ('Шестнадцать языков', 'на шестнадцати языках')},
 }
-SEVEN_H = {'en': 'Seven languages', 'az': 'Yeddi dil', 'ru': 'Семь языков'}
-SEVEN_CHIPS = ['EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文']
+# OreGram's tile: ten languages since 24 December 2026 (seven before).
+ORE_H = {'en': 'Ten languages', 'az': 'On dil', 'ru': 'Десять языков'}
+ORE_CHIPS = ['EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文', 'PT', 'TR', 'ID']
 IN_SEVEN = {'en': 'in seven languages', 'az': 'yeddi dildə', 'ru': 'на семи языках'}
 PERSIAN = {'en': 'Persian', 'az': 'fars', 'ru': 'персидск'}
 RTL = {'en': 'right-to-left', 'az': 'sağdan sola', 'ru': 'справа налево'}
@@ -65,16 +66,19 @@ APP_LISTS = {
     'bible-guardians': ('lib/l10n/app_*.arb', r'app_(\w+)\.arb'),
     'torah-guardians': ('lib/strings.dart', r"^    '([a-z]{2})': Strings\._\("),
     'oghuz-legends': ('game/Assets/Localization/Source/strings.csv', r'\((\w+)\)'),
+    # Agah (a program for Windows, not a Flutter app): one entry of its texts
+    # for each language of its window.
+    'agah': ('ui/strings.js', r"^([a-z]{2}): \{ "),
 }
 # The folder's name, where it is not the app's address name.
-FOLDERS = {'bible-guardians': 'bible_app', 'torah-guardians': 'torah_app'}
+FOLDERS = {'bible-guardians': 'bible_app', 'torah-guardians': 'torah_app', 'agah': 'agah-repo'}
 
 
 def app_folder(folder, env=None):
     places = [Path.home() / 'Developer' / folder, Path.home() / folder, SITE.parent / folder]
     if env and os.environ.get(env):
         places = [Path(os.environ[env]).expanduser()]
-    return next((p for p in places if (p / 'lib').is_dir() or (p / 'game').is_dir()), None)
+    return next((p for p in places if any((p / d).is_dir() for d in ('lib', 'game', 'ui'))), None)
 
 
 PETROGRAM = app_folder('petrogram', 'PETROGRAM_APP')
@@ -94,7 +98,7 @@ def codes_of(slug, folder, file, pattern):
     text = (folder / file).read_text(encoding='utf-8-sig')
     if slug == 'oghuz-legends':
         return re.findall(pattern, text.split('\n', 1)[0])
-    if slug == 'torah-guardians':
+    if slug in ('torah-guardians', 'agah'):
         return re.findall(pattern, text, re.M)
     body = re.search(pattern, text)
     return codes_in(body.group(1)) if body else []
@@ -116,7 +120,7 @@ def build_lists():
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             found[node.targets[0].id] = node.value
     pg = ast.literal_eval(found['PG_LANGS'])
-    names = {'PG_CODES': [c for c, _, _ in pg], 'SEVEN': ast.literal_eval(found['SEVEN'])}
+    names = {'PG_CODES': [c for c, _, _ in pg], 'ORE_CODES': ast.literal_eval(found['ORE_CODES'])}
     apps = {ast.literal_eval(k): (names[v.id] if isinstance(v, ast.Name) else ast.literal_eval(v))
             for k, v in zip(found['APP_LANGS'].keys, found['APP_LANGS'].values)}
     return pg, apps
@@ -166,7 +170,7 @@ def lang_tiles(html):
     """[(heading, chips, words, text)] of every languages tile in the html."""
     found = []
     for m in re.finditer(r'<div class="langs7"><div class="langword" data-words="([^"]*)">.*?<div class="chips">(.*?)</div>'
-                         r'.*?<h4>(.*?)</h4><p>(.*?)</p>', html, re.S):
+                         r'.*?<h[34]>(.*?)</h[34]><p>(.*?)</p>', html, re.S):
         chips = re.findall(r'<span class="chip[^"]*">([^<]*)</span>', m.group(2))
         found.append((m.group(3), chips, m.group(1).split('|'), m.group(4)))
     return found
@@ -216,10 +220,10 @@ class HomePage(unittest.TestCase):
     def test_petrogram_panel_shows_all_its_languages(self):
         self.check_tile(lambda pre: panel(read(pre + 'index.html'), 'petrogram'))
 
-    def test_oregram_panel_keeps_its_seven(self):
+    def test_oregram_panel_shows_its_ten(self):
         for l, pre in PRE.items():
             tiles = lang_tiles(panel(read(pre + 'index.html'), 'oregram'))
-            self.assertEqual([(h, c) for h, c, _, _ in tiles], [(SEVEN_H[l], SEVEN_CHIPS)], l)
+            self.assertEqual([(h, c) for h, c, _, _ in tiles], [(ORE_H[l], ORE_CHIPS)], l)
 
     def check_tile(self, html_of):
         pg, _ = build_lists()
@@ -270,10 +274,10 @@ class PetroGramPage(unittest.TestCase):
 
 
 class OtherApps(unittest.TestCase):
-    def test_oregrams_page_keeps_its_seven(self):
+    def test_oregrams_page_shows_its_ten(self):
         for l, pre in PRE.items():
             tiles = lang_tiles(read(pre + 'oregram/index.html'))
-            self.assertEqual([(h, c) for h, c, _, _ in tiles], [(SEVEN_H[l], SEVEN_CHIPS)], l)
+            self.assertEqual([(h, c) for h, c, _, _ in tiles], [(ORE_H[l], ORE_CHIPS)], l)
 
 
 if __name__ == '__main__':

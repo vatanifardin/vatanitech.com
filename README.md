@@ -10,10 +10,17 @@ other languages. Beside those footer links, every page says "Proudly made
 in Azerbaijan" (row `foot_made` in `_tools/site_texts.py`; owner,
 6 December 2026). In the header of every page, the "Advertise" button
 (owner, 23 December 2026) leads to `marinegram/advertise/` in the same
-language. Where there is room for one button only (up to 760px wide),
+language. Where there is room for one button only (up to 820px wide),
 Contact makes way for it: Contact is also the hero's second button and in
 the footer (`.nav-contact` in `assets/site.css`; checked by
-`_tools/test/test_advertise_button.py`). The footer of every page has an
+`_tools/test/test_advertise_button.py`). The button's and the cards' class
+names start with `biz-`, never with `ad-`: until 24 December 2026 they were
+`ad-btn` and `ad-card`, two names that the ad blockers' lists hide
+(EasyList, AdGuard), so on a computer with an ad blocker the button was not
+there at all, while phones showed it. The same test now refuses any class
+name of that kind (`ad-...`, `ads`, `banner`, `sponsor...`, `promo...`).
+Every page starts with a link that skips to its content (row `skip`; it
+shows only with the keyboard's focus on it). The footer of every page has an
 "Advertise" link too, and the home page three more buttons (owner,
 23 December 2026: in several places): on a wide card under the list of apps
 (`ad_home()` in `_tools/build.py`), in MarineGram's panel (`ad_hero()`) and
@@ -22,14 +29,15 @@ under the email address in Contact.
 - `index.html`: home. The hero is a cloud of light points that forms the
   logo, a turning Earth (real coastlines from PetroGram's own map), an
   oil drop and then a shape for each of the other apps, in the app's own
-  colour (since 28 November 2026): crystals (OreGram), a ring of
-  dominoes round the world (Domino Global), a line of falling dominoes
-  (Domino Freedom), an anchor (MarineGram) and a shield with a crescent
+  colour (since 28 November 2026): crystals (OreGram), a line of falling
+  dominoes (Domino Freedom), an anchor (MarineGram) and a shield with a crescent
   and a star, as on its icon (Quran Guardians, since 29 November 2026;
   before, the arch and book of its first logo); since 23 December 2026 also
   an open book under a cross (Bible Guardians), one under a six-pointed star
   (Torah Guardians), two sabres crossed on a shield (Oghuz Legends) and the
-  Flame Towers of Baku with a road (Azphalt).
+  Flame Towers of Baku with a road (Azphalt); since 24 December 2026 an eye
+  round a bright pupil, as on its icon (Agah). Domino Global's ring of
+  dominoes round the world left with the app on 24 December 2026.
   The list, with the captions, is `HERO` in `_tools/build.py`; the shapes
   are in `assets/hero.js` (the ring of dominoes and
   the two books are drawn a little smaller there, `SIZE`, so that they stay on
@@ -83,17 +91,40 @@ under the email address in Contact.
   slow connection never shows them all: the closed panels stay hidden
   until every script has had its turn (the page's first script, in
   `page()` of `_tools/build.py`). The list has one tab per app
-  (`ORDER` in `_tools/build.py`), in the order the owner chose on
-  26 November 2026; those added later stand at the end: PetroGram, OreGram,
-  Domino Global, Domino Freedom, MarineGram, Quran Guardians (first called
+  (`ORDER` in `_tools/build.py`), in the order of the alphabet since
+  24 December 2026 (before: the order the owner chose on 26 November 2026,
+  later apps at the end). The apps, as they came: PetroGram, OreGram,
+  Domino Freedom, MarineGram, Quran Guardians (first called
   Hafiz, renamed on 28 November 2026; its folder `/quran-guardians/` and key
   `quran-guardians` since the same day, its text rows `hz_...` keep the old
   name), and since 23 December 2026 (owner) Bible Guardians (rows
   `bb_...`), Torah Guardians (`tg_...`), Oghuz Legends (`og_...`) and
-  Azphalt (`ap_...`). These four have a panel and no page of their own yet.
+  Azphalt (`ap_...`), and since 24 December 2026 (owner) Agah (`ag_...`), an
+  offline assistant for Windows that answers from the user's own PDF manuals
+  (facts from its repository's README, version 0.2.4: never say how often it
+  is right, its tests were not checked by an engineer). Domino Global left
+  the site on 24 December 2026 (owner: there is only Domino Freedom).
+  Azphalt and Agah have a page of their own (`azphalt/`, `agah/`: `solo()`
+  with `NO_DOCS`, since 24 December 2026) but no privacy policy and no terms
+  of use yet, so nothing on the site leads to one; write those before either
+  is released, then take the app out of `NO_DOCS`. Since 24 December 2026
+  (owner) every app's panel ends with the same two buttons: "Discover", which
+  opens the app's own page, and "Technical support", an email to support
+  with the app's name in its subject (`support()`; MarineGram's panel has
+  Advertise as a third). So Bible Guardians, Domino Freedom, Oghuz Legends
+  and Torah Guardians got a page that day too (`solo()`, the tiles of their
+  panels, also in `NO_DOCS`), and the build stops for an app with no page.
+  The apps stand in the order of the alphabet since the same day (owner):
+  Agah is App 01 and PetroGram App 08; a new app goes to its place by name,
+  and the build stops if `ORDER` is not sorted. Azphalt's page
+  shows four pictures taken in the game (`SHOTS`; `assets/img/azphalt-*.webp`,
+  1280 x 720, from the game repository's `Saved/Photos` and `Saved/After`)
+  and names the owners of its map data under them (row `ap_credits`). Its
+  numbers (82,000 km of road, 2 million buildings, 109 towns: row `ap_p1`)
+  are those of the game repository's `Docs/Country.md` on 24 December 2026.
   Their facts come from the apps' own repositories on 22 December 2026:
   change them when the apps change. The first
-  tab, PetroGram's, is open at the start; an app's number ("App 02") is its
+  tab (Agah's, since the alphabetical order) is open at the start; an app's number ("App 02") is its
   place in that list. Two measuring apps left the site before they were
   released: Petro-Rulers on 6 December 2026 (its tools became part of
   PetroGram's paid Pro tab) and Geo-Rulers on 23 December 2026 (owner: no
@@ -193,6 +224,13 @@ under the email address in Contact.
   mining examples (rows `gr_...`; the table `V` in `_tools/build.py` swaps
   the texts). The slogans "Ore what?", "Mine your business." and "Dig it."
   are English on the English page and rhyming translations on the others.
+  Since 24 December 2026 the page shows five screens of the app
+  (`assets/img/ore-*.webp`, 540 x 960, from the app repository's
+  `store/screenshots`; make them again when the app's look changes) and
+  says ten languages, as the app's menu offers since that day (`ORE_CODES`
+  in `_tools/build.py`; rows `lang_h`, `lang_p`, `gr_lead`, `gr_desc`,
+  `gr_page_lead`; `_tools/test/test_petrogram_languages.py` compares the
+  list with the app).
   Each app's pages wear its own accent colour instead of the
   studio's teal: `ACCENT` in `_tools/build.py` sets `--acc` and `--acc2`
   on the page, and `assets/site.css` takes every accent from those two.
@@ -434,8 +472,14 @@ Tests (Python 3 only, no network, from this folder):
   PetroGram App 01, the numbers band, and the old addresses of the two apps
   that left (see `petro-rulers/` and `geo-rulers/` above).
 - `python3 -I -B _tools/test/test_advertise_button.py`: the Advertise
-  button in the header and the footer of every built page, and the three more
-  on the home page.
+  button in the header and the footer of every built page, the three more
+  on the home page, and no class name that an ad blocker hides.
+- `python3 -I -B _tools/test/test_agah_and_azphalt_pages.py`: Domino Global
+  is on no page; Agah's and Azphalt's pages exist in three languages; no
+  link inside the site leads to a page that is not there; every page starts
+  with the skip link and says what a shared link shows (`og:...`); no
+  heading level is skipped on an app's page; every moving picture a page
+  names exists in `assets/hero.js`.
 - `python3 -I -B _tools/test/test_brand_for_search_engines.py` builds it
   the same way: the JSON-LD of the home pages, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the

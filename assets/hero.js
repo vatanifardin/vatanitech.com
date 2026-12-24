@@ -429,42 +429,38 @@
     return sh;
   }
 
-  // A chain of dominoes lying round the world like a ring (Domino Global).
-  function makeBelt() {
+  // An eye round a bright pupil, as on Agah's icon (the assistant that reads
+  // your manuals): two lids from corner to corner, the white between them,
+  // the ring of the iris and the pupil in the app's own colour. It bulges
+  // toward us like a lens, and leans as the icon's does.
+  function makeEye() {
     const sh = blank();
-    const RS = 0.8, RB = 1.16, W = 0.29, T = 0.07, n = 12, tiles = pairs(n);
-    tiles[n - 1][1] = tiles[0][0];            // the ring closes: the last tile matches the first
-    const globe = Math.floor(L * 0.32);
-    let i = 0;
-    for (; i < globe; i++) {                  // the Earth as a net of meridians and parallels
-      let lat, lon;
-      if (rnd() < 0.55) { lon = Math.floor(rnd() * 12) * Math.PI / 6; lat = (rnd() - 0.5) * Math.PI; }
-      else { lat = (Math.floor(rnd() * 5) - 2) * Math.PI / 6; lon = rnd() * 6.283; }
-      set(sh, i, RS * Math.cos(lat) * Math.sin(lon), RS * Math.sin(lat), RS * Math.cos(lat) * Math.cos(lon), 0.3, 0.7, 1);
-    }
-    for (let k = 0; k < 16; k++, i++) {       // players, here and there
-      const lat = (rnd() - 0.5) * 2.2, lon = rnd() * 6.283;
-      set(sh, i, RS * Math.cos(lat) * Math.sin(lon), RS * Math.sin(lat), RS * Math.cos(lat) * Math.cos(lon), 1, 1, 2.1);
-    }
-    const per = Math.floor((L - i) / n);
-    for (let k = 0; k < n; k++) {
-      const ph = k / n * 6.283, rx = Math.cos(ph), rz = Math.sin(ph), m = k === n - 1 ? L - i : per;
-      for (let j = 0; j < m && i < L; j++, i++) {
-        const [cu, cv2, side, c, a, s] = tilePoint(tiles[k][0], tiles[k][1]);
-        const rr = RB + cu * W, along = (cv2 - 1) * W;   // across = outward, along = round the ring
-        set(sh, i, rr * rx - along * rz, -side * T / 2, rr * rz + along * rx, c, a, s);
+    const HALF = 1.22, lid = (x) => 0.6 * Math.pow(Math.max(0, Math.cos(x / HALF * 1.5708)), 0.8);
+    const IRIS = 0.4, PUPIL = 0.2, k = 0.17, ck = Math.cos(k), sk = Math.sin(k);
+    for (let i = 0; i < L; i++) {
+      const u = rnd();
+      let x = 0, y = 0, c = 0.1, a = 0.9, s = 1;
+      if (u < 0.4) {                         // the lids
+        x = (rnd() * 2 - 1) * HALF; y = (rnd() < 0.5 ? 1 : -1) * lid(x) + (rnd() - 0.5) * 0.04; a = 1;
+      } else if (u < 0.72) {                 // the white of the eye, round the iris
+        for (let n = 0; n < 12; n++) {
+          x = (rnd() * 2 - 1) * HALF; y = (rnd() * 2 - 1) * lid(x);
+          if (Math.hypot(x, y) > IRIS + 0.05) break;
+        }
+        c = 0; a = 0.5;
+      } else if (u < 0.82) {                 // the iris
+        const th = rnd() * 6.283, r = IRIS + (rnd() - 0.5) * 0.03; x = r * Math.cos(th); y = r * Math.sin(th); c = 0.6;
+      } else {                               // the pupil
+        const th = rnd() * 6.283, r = Math.sqrt(rnd()) * PUPIL; x = r * Math.cos(th); y = r * Math.sin(th); c = 1; a = 1; s = 1.3;
       }
+      const z = 0.3 * (1 - Math.pow(x / HALF, 2)) * (1 - Math.pow(y / 0.62, 2)) + (rnd() - 0.5) * 0.03;
+      set(sh, i, x * ck - y * sk, x * sk + y * ck, z, c, a, s);
     }
-    for (let k = 0; k < L; k++) sh.p[k * 3 + 1] += 0.12;   // a little higher: the near side of the ring looks bigger
-    for (; i < N; i++) {                      // dust drifting around
-      const r = 1.6 + rnd() * 0.9, u = rnd() * 2 - 1, th = rnd() * 6.283, q = Math.sqrt(1 - u * u);
-      set(sh, i, r * q * Math.cos(th), r * u * 0.8, r * q * Math.sin(th), rnd() < 0.3 ? 1 : 0, 0.26, 0.8);
-    }
-    return sh;
+    return dust(sh);
   }
 
   const makers = { mark: makeMark, globe: makeGlobe, drop: makeDrop, crystal: makeCrystal, anchor: makeAnchor, shield: makeShield,
-    chain: makeChain, belt: makeBelt, cross: () => makeBook('cross'), star: () => makeBook('star'), sabres: makeSabres, towers: makeTowers };
+    chain: makeChain, cross: () => makeBook('cross'), star: () => makeBook('star'), sabres: makeSabres, towers: makeTowers, eye: makeEye };
   const spin = {                          // how each shape turns: [y, z, x] angles
     mark: (t) => [Math.sin(t * 0.45) * 0.42, 0, Math.sin(t * 0.31) * 0.07],
     // The Earth starts facing the Caspian and turns toward the Atlantic.
@@ -478,13 +474,13 @@
     sabres: (t) => [Math.sin(t * 0.4) * 0.6, Math.sin(t * 0.27) * 0.05, 0.06],
     towers: (t) => [Math.sin(t * 0.32) * 0.6, 0, 0.24],
     chain: (t) => [Math.sin(t * 0.3) * 0.35, 0, 0.3],
-    belt: (t) => [t * 0.3, 0.25, 0.55],
+    eye: (t) => [Math.sin(t * 0.36) * 0.5, 0, 0.06],
     nebula: (t) => [t * 0.1, 0, 0.2],
   };
   // Each picture takes MORPH seconds to form, then stays (turning) for its
   // own time here before the next one forms.
   const MORPH = 2.6;
-  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, anchor: 8, shield: 8, chain: 8, belt: 8, cross: 8, star: 8, sabres: 8, towers: 8 };
+  const hold = { mark: 4.6, globe: 9, drop: 5.2, crystal: 8, anchor: 8, shield: 8, chain: 8, cross: 8, star: 8, sabres: 8, towers: 8, eye: 8 };
   // A page may give every picture the same time instead, in seconds, its
   // forming included (data-each; the home page: 5, owner, 29 November 2026).
   // Each then stays for what is left of that time.
@@ -501,7 +497,7 @@
   // The wide shapes are drawn a little smaller: turning, they would reach
   // past the right edge of the screen on laptops (the picture sits partly
   // off screen there). Measured with sim/bounds.js: at most 1.26 R either side.
-  const SIZE = { belt: 0.88, cross: 0.88, star: 0.88 };
+  const SIZE = { cross: 0.88, star: 0.88, eye: 0.9 };
   const sized = (n, sh) => {
     const k = SIZE[n] || 1;
     for (let i = 0; i < L * 3 && k !== 1; i++) sh.p[i] *= k;    // the shape, not the dust around it

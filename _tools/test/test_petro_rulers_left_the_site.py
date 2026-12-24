@@ -8,8 +8,9 @@ The site is built in a temporary copy of this folder (the PetroGram and
 OreGram app folders must be there, as for build.py), so the real pages do
 not change. Checks:
 - the home page no longer shows either app (list of apps, panels, hero);
-- the apps are the owner's list of 23 December 2026, in its order;
-- PetroGram is App 01 and its tab is the one open at the start;
+- the apps are the owner's list, in the order of the alphabet (24 December
+  2026);
+- the first app is App 01 and its tab is the one open at the start;
 - the band of numbers shows 2,247 glossary terms;
 - the old addresses under /petro-rulers/ and /geo-rulers/ (and the same
   under /az/ and /ru/) are small pages, closed to search engines, that move
@@ -39,9 +40,11 @@ SAYS = {'petro-rulers': {'en': ('Petro-Rulers is now part of', 'PetroGram Pro'),
                          'ru': ('Petro-Rulers теперь часть', 'PetroGram Pro')},
         'geo-rulers': {'en': ('Geo-Rulers was never released', 'OreGram'), 'az': ('Geo-Rulers heç vaxt buraxılmadı', 'OreGram'),
                        'ru': ('Geo-Rulers так и не вышло', 'OreGram')}}
-# The apps on the home page (owner, 23 December 2026), in their order.
-APPS = ['petrogram', 'oregram', 'domino-global', 'domino-freedom', 'marinegram', 'quran-guardians', 'bible-guardians',
-        'torah-guardians', 'oghuz-legends', 'azphalt']
+# The apps on the home page (owner, 23 December 2026; on 24 December 2026
+# Domino Global left, there is only Domino Freedom, and Agah came), in the
+# order of the alphabet (owner, 24 December 2026).
+APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
+        'oregram', 'petrogram', 'quran-guardians', 'torah-guardians']
 _WORK = None
 COPY = None
 
@@ -86,20 +89,21 @@ class HomePage(unittest.TestCase):
             for shape in shapes:
                 self.assertRegex(makers, r'\b' + shape + r':', (l, shape))
 
-    def test_petrogram_is_app_01_and_open_at_the_start(self):
+    def test_the_first_app_is_app_01_and_open_at_the_start(self):
         for l, pre in PRE.items():
             html = read(pre + 'index.html')
             tabs = re.findall(r'<button class="tab"[^>]*id="tab-([a-z-]+)"[^>]*aria-selected="(true|false)"[^>]*>'
                               r'<span class="n">(\d\d)</span>', html)
-            self.assertEqual(tabs[0], ('petrogram', 'true', '01'), l)
+            self.assertEqual(tabs[0], (APPS[0], 'true', '01'), l)
             self.assertEqual([s for s, _, _ in tabs], APPS, l)
-            self.assertEqual([s for s, on, _ in tabs if on == 'true'], ['petrogram'], l)
+            self.assertEqual([s for s, on, _ in tabs if on == 'true'], [APPS[0]], l)
             self.assertEqual([n for _, _, n in tabs], [f'{i + 1:02d}' for i in range(len(tabs))], l)
             panels = re.findall(r'<div class="panel( off)?" role="tabpanel" id="panel-([a-z-]+)"', html)
-            self.assertEqual(panels[0], ('', 'petrogram'), l)
+            self.assertEqual(panels[0], ('', APPS[0]), l)
             self.assertTrue(all(off for off, _ in panels[1:]), l)
             self.assertIn(f'<span id="count">01 / {len(tabs):02d}</span>', html, l)
-        self.assertIn('App 01', read('petrogram/index.html'))
+        self.assertIn(f'App {APPS.index("petrogram") + 1:02d}', read('petrogram/index.html'))
+        self.assertEqual(APPS, sorted(APPS, key=lambda s: s.replace('-', ' ')))
 
     def test_the_band_counts_2247_glossary_terms(self):
         shown = {'en': '2,247', 'az': '2247', 'ru': '2247'}

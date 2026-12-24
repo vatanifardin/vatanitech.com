@@ -27,22 +27,41 @@ class AdvertiseButton(unittest.TestCase):
             lang = re.search(r'<html lang="(\w+)"', html).group(1)
             pre, word = WORD[lang]
             header = html[html.index('<header'):html.index('</header>')]
-            self.assertIn(f'<a class="btn ad-btn" href="{pre}/marinegram/advertise/">{word}</a>', header, p.relative_to(SITE))
+            self.assertIn(f'<a class="btn biz-btn" href="{pre}/marinegram/advertise/">{word}</a>', header, p.relative_to(SITE))
             footer = html[html.index('<footer'):html.index('</footer>')]
             self.assertEqual(footer.count(f'<a href="{pre}/marinegram/advertise/">{word}</a>'), 1, p.relative_to(SITE))
 
     def test_in_three_more_places_of_the_home_page(self):
         for lang, (pre, word) in WORD.items():
             html = (SITE / pre.lstrip('/') / 'index.html').read_text(encoding='utf-8')
-            button = f'<a class="btn ad-btn" href="{pre}/marinegram/advertise/">'
-            panel = html[html.index('id="panel-marinegram"'):html.index('id="panel-quran-guardians"')]
+            button = f'<a class="btn biz-btn" href="{pre}/marinegram/advertise/">'
+            start = html.index('id="panel-marinegram"')
+            panel = html[start:html.index('role="tabpanel"', start + 1)]     # up to the next app's panel
             contact = html[html.index('id="contact"'):html.index('</main>')]
             # The card is outside the panels: a closed app would hide it.
             card = html[html.index('class="showcase-foot"'):html.index('id="principles"')]
-            self.assertIn('ad-home', card, lang)
+            self.assertIn('biz-home', card, lang)
             for place in (panel, contact, card):
                 self.assertEqual(place.count(button), 1, lang)
             self.assertEqual(html.count(button), 4, lang)   # these three and the header's
+
+    def test_no_class_name_an_ad_blocker_hides(self):
+        # Ad blockers hide every element whose class is on their lists
+        # (EasyList and AdGuard have ".ad-btn" and ".ad-card"): on a desktop
+        # browser with one, the Advertise buttons were not there at all
+        # (owner, 24 December 2026). So the classes of this page and its
+        # buttons start with "biz-", and no class of the site may look like
+        # an advertisement's.
+        looks_like_an_ad = re.compile(r'^(ads?|adv|advert\w*|sponsor\w*|banner|promo\w*)([-_].*)?$|[-_]ads?$', re.I)
+        css = (SITE / 'assets/site.css').read_text(encoding='utf-8')
+        names = set(re.findall(r'\.(-?[A-Za-z_][\w-]*)', re.sub(r'/\*.*?\*/|url\([^)]*\)', '', css, flags=re.S)))
+        for p in SITE.rglob('*.html'):
+            if any(x.startswith(('.', '_')) for x in p.relative_to(SITE).parts):
+                continue
+            for classes in re.findall(r'\sclass="([^"]*)"', p.read_text(encoding='utf-8')):
+                names.update(classes.split())
+        self.assertGreater(len(names), 100)
+        self.assertEqual(sorted(n for n in names if looks_like_an_ad.search(n)), [])
 
     def test_the_page_it_leads_to_is_there(self):
         for pre, _ in WORD.values():

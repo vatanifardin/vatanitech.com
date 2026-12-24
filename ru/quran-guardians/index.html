@@ -11,7 +11,12 @@
 <meta property="og:site_name" content="Vatani Tech">
 <meta property="og:title" content="Quran Guardians · Vatani Tech">
 <meta property="og:description" content="Quran Guardians: бесплатное приложение без рекламы для чтения и заучивания Корана, с чтениями, тафсиром, хадисами и временем намаза, на восьми языках. В разработке.">
-<meta property="og:image" content="https://vatanitech.com/assets/img/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vatanitech.com/assets/img/quran-guardians-icon.png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta property="og:image:alt" content="Значок приложения Quran Guardians">
+<meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://vatanitech.com/ru/quran-guardians/">
 <meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="https://vatanitech.com/ru/quran-guardians/">
@@ -22,11 +27,14 @@
 <link rel="alternate" hreflang="x-default" href="https://vatanitech.com/quran-guardians/">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/fonts.css?v=7c769f36" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=f52065ef">
+<link rel="stylesheet" href="/assets/site.css?v=33e45a20">
 <script>(function(h){h.classList.add('js','js-one');function late(){if(!window.VL_READY)h.classList.remove('js')}setTimeout(late,4000);document.addEventListener('DOMContentLoaded',function(){h.classList.remove('js-one');late()})})(document.documentElement)</script>
 </head>
 <body data-copied="Адрес почты скопирован: " data-write="Напишите нам: " style="--acc:52,190,130;--acc2:160,236,200">
+<a class="skip" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/ru/" aria-label="Vatani Tech: главная"><svg viewBox="0 0 120 100" aria-hidden="true"><polyline points="15,15 60,85 105,15" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.7,15 60,51.4 83.3,15" fill="none" stroke="#2cc4b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vatani</b><span>Tech</span></a>
@@ -34,7 +42,7 @@
       <a href="/ru/#apps">Приложения</a>
       <a href="/ru/#principles">Наш подход</a>
       <a class="btn nav-contact" href="/ru/#contact">Контакты</a>
-      <a class="btn ad-btn" href="/ru/marinegram/advertise/">Реклама</a>
+      <a class="btn biz-btn" href="/ru/marinegram/advertise/">Реклама</a>
     </nav>
     <details class="lang">
       <summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span>RU</span></summary>
@@ -42,12 +50,12 @@
     </details>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="app-hero">
   <div class="sculpt"><canvas id="sculpture" data-shapes="shield" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill rv"><i></i>Приложение 06 · Коран</span>
+      <span class="pill rv"><i></i>Приложение 09 · Коран</span>
       <div class="top rv" style="--d:.08s">
         <img class="app-icon" src="/assets/img/quran-guardians-icon.png?v=482d553b" alt="Значок приложения Quran Guardians" style="--glow:rgba(212,175,55,.95)">
         <h1 lang="en">Quran <em class="s">Guardians</em></h1>
@@ -55,8 +63,8 @@
       <p class="slogan rv" style="--d:.12s"><em class="s">Читайте Коран и учите его наизусть.</em></p>
       <p class="lead rv" style="--d:.16s">Бесплатное приложение для чтения Корана и заучивания его наизусть: с чтениями, кратким тафсиром, хадисами и временем намаза. Без рекламы, без учётной записи, без сбора данных. На восьми языках.</p>
       <div class="actions rv" style="--d:.24s">
-        <span class="btn" aria-disabled="true">В разработке</span>
-        <a class="btn solid" href="mailto:support@vatanitech.com?subject=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BC%D0%BD%D0%B5%20%D0%BE%20%D0%BD%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%D1%85%3A%20Quran%20Guardians">Держите меня в курсе <span class="arr">→</span></a>
+        <span class="btn off">В разработке</span>
+        <a class="btn solid" href="mailto:support@vatanitech.com?subject=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BC%D0%BD%D0%B5%20%D0%BE%20%D0%BD%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%D1%85%3A%20Quran%20Guardians">Держите меня в курсе <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <p class="store-note rv" style="--d:.3s">Пока нет в магазинах · Android и iPhone · работает офлайн</p>
     </div>
@@ -76,31 +84,31 @@
     <div class="bento">
       <article class="tile glow rv w7" style="--d:0.00s">
 <div class="viz"><div class="verse"><div class="ref">1 : 1</div><div class="ar" lang="ar" dir="rtl" role="img" aria-label="Первый аят Корана на арабском">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="tr" aria-hidden="true"><i></i><i></i></div><div class="chips"><span class="chip on">EN</span><span class="chip">TR</span><span class="chip">FA</span><span class="chip">UR</span><span class="chip">ID</span><span class="chip">AZ</span></div><a class="src" href="https://tanzil.net" rel="noopener">Арабский текст: проект Tanzil</a></div></div>
-<div class="cap">Читайте</div><h4>Все 114 сур</h4><p>Арабский текст в османском начертании и перевод смыслов под каждым аятом: на английском, турецком, персидском, урду, индонезийском или азербайджанском.</p>
+<div class="cap">Читайте</div><h3>Все 114 сур</h3><p>Арабский текст в османском начертании и перевод смыслов под каждым аятом: на английском, турецком, персидском, урду, индонезийском или азербайджанском.</p>
 </article>
       <article class="tile glow rv w5" style="--d:0.08s">
 <div class="viz"><div class="hidebox"><div class="hide" lang="ar" dir="rtl" role="img" aria-label="Слова аята, скрытые для заучивания"><span><b style="animation:none">بِسْمِ</b></span><span><b style="--d:0.0s">ٱللَّهِ</b></span><span><b style="--d:0.5s">ٱلرَّحْمَٰنِ</b></span><span><b style="--d:1.0s">ٱلرَّحِيمِ</b></span></div><div class="chips"><span class="chip">Показать всё</span><span class="chip on">Первые слова</span><span class="chip">Скрыть всё</span></div></div></div>
-<div class="cap">Учите</div><h4>Заучивание по частям</h4><p>Короткие части примерно по десять аятов: скрывайте слова, открывайте их касанием, затем проверяйте себя.</p>
+<div class="cap">Учите</div><h3>Заучивание по частям</h3><p>Короткие части примерно по десять аятов: скрывайте слова, открывайте их касанием, затем проверяйте себя.</p>
 </article>
       <article class="tile glow rv w7" style="--d:0.00s">
 <div class="viz"><div class="sched"><svg viewBox="0 0 420 110" role="img" aria-label="Повторение через 1, 3, 7, 14, 30, 60 и 120 дней"><line class="rail" x1="30" x2="390" y1="44" y2="44"/><line class="go" pathLength="1" x1="30" x2="390" y1="44" y2="44"/><circle cx="30" cy="44" r="8" style="--d:0.00s"/><text x="30" y="78" text-anchor="middle">1</text><circle cx="90" cy="44" r="8" style="--d:0.75s"/><text x="90" y="78" text-anchor="middle">3</text><circle cx="150" cy="44" r="8" style="--d:1.50s"/><text x="150" y="78" text-anchor="middle">7</text><circle cx="210" cy="44" r="8" style="--d:2.25s"/><text x="210" y="78" text-anchor="middle">14</text><circle cx="270" cy="44" r="8" style="--d:3.00s"/><text x="270" y="78" text-anchor="middle">30</text><circle cx="330" cy="44" r="8" style="--d:3.75s"/><text x="330" y="78" text-anchor="middle">60</text><circle cx="390" cy="44" r="8" style="--d:4.50s"/><text x="390" y="78" text-anchor="middle">120</text><text class="u" x="210" y="104" text-anchor="middle">дней</text></svg></div></div>
-<div class="cap">Тренируйтесь</div><h4>Повторение, которое возвращается вовремя</h4><p>Заученная часть возвращается на повторение через 1, 3, 7, 14, 30, 60 и 120 дней, а забытая — завтра.</p>
+<div class="cap">Тренируйтесь</div><h3>Повторение, которое возвращается вовремя</h3><p>Заученная часть возвращается на повторение через 1, 3, 7, 14, 30, 60 и 120 дней, а забытая — завтра.</p>
 </article>
       <article class="tile glow rv w5" style="--d:0.08s">
 <div class="viz"><div class="langs7"><div class="langword" data-words="Read|Читать|Oku|بخوان|اقرأ|پڑھیں|Baca|Oxu">Read</div><div class="chips"><span class="chip on">EN</span><span class="chip">RU</span><span class="chip">TR</span><span class="chip">FA</span><span class="chip">AR</span><span class="chip">UR</span><span class="chip">ID</span><span class="chip">AZ</span></div></div></div>
-<div class="cap">Понимайте</div><h4>Восемь языков</h4><p>Английский, русский, турецкий, персидский, арабский, урду, индонезийский и азербайджанский.</p>
+<div class="cap">Понимайте</div><h3>Восемь языков</h3><p>Английский, русский, турецкий, персидский, арабский, урду, индонезийский и азербайджанский.</p>
 </article>
       <article class="tile glow rv w5" style="--d:0.00s">
 <div class="viz"><div class="offline"><span></span><span></span><span></span><div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12.2a10 10 0 0 1 13 0"/><path d="M9 15.8a5 5 0 0 1 6 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/><path d="M4 3l16 18"/></svg></div></div></div>
-<div class="cap">Где угодно</div><h4>Нет связи? Не проблема.</h4><p>Дома, в мечети или в пути: Коран, переводы и сохранённые чтения работают офлайн.</p>
+<div class="cap">Где угодно</div><h3>Нет связи? Не проблема.</h3><p>Дома, в мечети или в пути: Коран, переводы и сохранённые чтения работают офлайн.</p>
 </article>
       <article class="tile glow rv w7" style="--d:0.08s">
 <div class="viz"><div class="chips" style="justify-content:center;max-width:520px"><span class="chip">Бесплатно</span><span class="chip">Без рекламы</span><span class="chip">Без учётной записи</span><span class="chip">Данные не собираются</span><span class="chip">Работает офлайн</span><span class="chip">Размер текста</span><span class="chip">Продолжить чтение</span><span class="chip">Прогресс по сурам</span></div></div>
-<div class="cap">Бесплатно</div><h4>Бесплатно и без рекламы</h4><p>Нет рекламы, нет учётной записи, данные не собираются. Всё, что вы сохраняете, остаётся в телефоне.</p>
+<div class="cap">Бесплатно</div><h3>Бесплатно и без рекламы</h3><p>Нет рекламы, нет учётной записи, данные не собираются. Всё, что вы сохраняете, остаётся в телефоне.</p>
 </article>
       <article class="tile glow rv w12" style="--d:0.00s">
 <div class="viz"><div class="chips" style="justify-content:center;max-width:900px"><span class="chip">9 чтецов</span><span class="chip">Аудио офлайн</span><span class="chip">Краткий тафсир</span><span class="chip">Хадисы</span><span class="chip">Поиск</span><span class="chip">Закладки и заметки</span><span class="chip">Цвета таджвида</span><span class="chip">Постраничный вид</span><span class="chip">Ежедневный план</span><span class="chip">Игры для заучивания</span><span class="chip">Время намаза</span><span class="chip">Компас киблы</span><span class="chip">Тасбих</span><span class="chip">Исламский календарь</span><span class="chip">99 имён Аллаха</span><span class="chip">Азкары и дуа</span><span class="chip">Калькулятор закята</span><span class="chip">Халяль ли это?</span><span class="chip">Особые дни</span><span class="chip">Путь для начинающих</span><span class="chip">Виджеты</span><span class="chip">Файл копии</span></div></div>
-<div class="cap">И ещё</div><h4>Слушайте, понимайте, молитесь</h4><p>Чтения девяти чтецов, краткий тафсир (на арабском, турецком, персидском, индонезийском и азербайджанском), энциклопедия хадисов и вкладка «Намаз» со временем намаза и киблой.</p>
+<div class="cap">И ещё</div><h3>Слушайте, понимайте, молитесь</h3><p>Чтения девяти чтецов, краткий тафсир (на арабском, турецком, персидском, индонезийском и азербайджанском), энциклопедия хадисов и вкладка «Намаз» со временем намаза и киблой.</p>
 </article>
     </div>
   </div>
@@ -113,7 +121,7 @@
       <p class="label">В разработке</p>
       <h3>Скоро.</h3>
       <p>Quran Guardians сейчас создаётся и проходит испытания. В App Store и Google Play его пока нет: напишите нам, и мы сообщим, когда он появится.</p>
-      <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn" href="mailto:support@vatanitech.com?subject=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BC%D0%BD%D0%B5%20%D0%BE%20%D0%BD%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%D1%85%3A%20Quran%20Guardians">Держите меня в курсе <span class="arr">→</span></a></div>
+      <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn" href="mailto:support@vatanitech.com?subject=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BC%D0%BD%D0%B5%20%D0%BE%20%D0%BD%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%D1%85%3A%20Quran%20Guardians">Держите меня в курсе <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -148,6 +156,6 @@
   <div class="wordmark" aria-hidden="true">Vatani Tech</div>
 </footer>
 <script src="/assets/site.js?v=2822039e" defer></script>
-<script src="/assets/hero.js?v=0a2a529d" defer></script>
+<script src="/assets/hero.js?v=fd72dbcc" defer></script>
 </body>
 </html>
