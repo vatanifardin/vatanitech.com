@@ -8,6 +8,46 @@ folders whose names start with a dot, so it never appears on the website
 The owner's to-do list for the site is `.claude/TODO.md`: read it at the start,
 and tick or add items there when the owner decides something.
 
+## How the site is worked on
+
+- `git pull` before any change: a price robot commits to `main`. A push to
+  `main` publishes the site, so commit and push only when the owner says so.
+- Never edit a built page by hand. The pages are written by
+  `python -I _tools/build.py`; the site's texts are the rows of
+  `_tools/site_texts.py` (English, Azerbaijani, Russian). `README.md` says
+  what must never be moved or changed.
+- After a change, before publishing:
+  `python -I -B -m unittest discover -s _tools/test -p "test_*.py"` and
+  `node --test _tools/test/certificate_page.test.mjs`, and look at the page
+  in a browser (`python -m http.server 8765`), on a phone's width too.
+- On the PC the files have Windows line ends and the build writes Unix ones:
+  after a build many pages look changed and are not (`git diff --stat` tells).
+  With `python -I`, a script that prints Azerbaijani or Russian needs
+  `sys.stdout.reconfigure(encoding='utf-8')`.
+
+## The apps' privacy policies (owner, 24 December 2026)
+
+- They are written in one place, the private repository `privacy-policies`
+  (on the PC: `~/Projects/privacy-policies`), one file for each app and
+  language: `<app>/privacy.<language>.md`. This repository holds no sentence
+  of a policy. The build reads the files (`policy_secs()` in
+  `_tools/build.py`) and stops without that folder (`POLICIES_REPO` names
+  another place).
+- To change a policy: its file there (text and date, every language), build
+  here, run the tests, then commit and push both repositories. A push there
+  alone changes nothing online. Both READMEs say this at length.
+- Before writing, changing or publishing a policy, read the app's own
+  repository as it is that day (`git fetch` or GitHub, not an old checkout):
+  on 24 December 2026 two apps had changed what they store a few hours after
+  their policies were written. A policy says only what the app's code does.
+- All ten apps have a policy on the site. Bible Guardians, Domino Freedom,
+  Oghuz Legends and Torah Guardians have no terms of use yet (`NO_TERMS` in
+  `_tools/build.py`). Terms of use, the pages for deleting an account and the
+  website's own notice (`/privacy/`) are still written in this repository.
+- OreGram's policy is its own text now: it no longer follows PetroGram's.
+- No lawyer has read these texts. What is still to settle for each app is in
+  the README of that repository and in `.claude/TODO.md`.
+
 ## Motion and interaction rules (owner, 30 November 2026)
 
 Apply these when the owner asks for changes to the pages. Do not redesign
