@@ -27,3 +27,14 @@ anything that was not asked for.
 - Doherty threshold: respond within 400 ms.
 - Always respect `prefers-reduced-motion`: with it set, no movement (an
   instant change or a short fade at most).
+
+## Backups of retired apps (24 December 2026)
+
+- **Petro-Rulers' icon** (a pump jack whose beam is a ruler, yellow
+  `#FFC400` on `#15171A`) is kept in `.claude/backups/petro-rulers-icon/`:
+  the editable `icon.svg`, `icon_foreground.svg`, and `icon-1024.png` for a
+  store. The app became part of PetroGram Pro. It is only a backup: do not
+  show it on the site or link to it.
+- **Geo-Rulers** became part of OreGram Pro. The job "Geo-Rulers monthly
+  prices" (`.github/workflows/geo-rulers-prices.yml`) and `_tools/geo-rulers/`
+  must stay: they write OreGram's prices.
