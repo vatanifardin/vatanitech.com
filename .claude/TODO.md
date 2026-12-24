@@ -100,9 +100,12 @@ Done on the branch `site-refresh-agah-azphalt`:
       statistics (they left it on 19 December), and has the new section 6i; its
       page for deleting an account no longer names them. OreGram shows 16
       languages; the home page counts 25 in all the apps.
-- [ ] OreGram's policy (sections 1, 5 and 8) names only the "Remove ads"
-      purchase; the app also has Pro (`pro`, `pro_upgrade` in
-      `lib/entitlement.dart`). Add it before Pro is sold.
+- [x] OreGram's policy names both purchases, "Remove ads" and Pro (`pro`,
+      `pro_upgrade` in `lib/entitlement.dart`), and says what the phone keeps
+      about them (owner, 24 December 2026).
+- [ ] OreGram's terms of use (section 5) and its page for deleting an account
+      name only "Remove ads". The terms must say what the app's own terms say
+      (`lib/strings_services.dart`): add Pro in both places together.
 - [ ] Have a native speaker read the Azerbaijani and Russian terms of the four
       apps, and a lawyer the refund part of Domino Freedom's.
 - [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies

@@ -273,6 +273,19 @@ class GooglesArService(Case):
                 self.has(eight, ['Google Play Services for AR', 'ARCore', i], (app, l))
 
 
+class OreGramNamesBothPurchases(Case):
+    """OreGram sells "Remove ads" and Pro (Products in lib/entitlement.dart of
+    the app): its policy names Pro in the summary and in sections 2 to 5, 8
+    and 10, in every language."""
+
+    def test_pro_is_named_wherever_remove_ads_is(self):
+        for l, (_, text) in sections(main(page('oregram/privacy'))).items():
+            for n in (1, 2, 3, 4, 5, 8, 10):
+                part = text[text.index(f'<h2>{n}.'):]
+                end = part.find('<h2>', 4)
+                self.has(part[:end], ['Pro'], (l, n))
+
+
 class NoCrashReportsInOreGram(Case):
     """Sentry and PostHog left OreGram on 19 December 2026
     (test/no_tracking_test.dart of the app): its policy and its page for
