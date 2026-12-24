@@ -33,10 +33,9 @@ PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The apps whose policy is on the site, and the languages of each.
 SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
 THREE = ['en', 'az', 'ru']
-APPS = {'agah': THREE, 'azphalt': THREE, 'marinegram': THREE, 'oregram': SEVEN, 'petrogram': SEVEN,
-        'quran-guardians': THREE}
-# The drafts: in the repository, not on the site (NO_DOCS in build.py).
-DRAFTS = ('bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
+APPS = {'agah': THREE, 'azphalt': THREE, 'bible-guardians': THREE, 'domino-freedom': THREE, 'marinegram': THREE,
+        'oghuz-legends': THREE, 'oregram': SEVEN, 'petrogram': SEVEN, 'quran-guardians': THREE,
+        'torah-guardians': THREE}
 MARKUP = ('<img src=x onerror=alert(document.domain)>', '<script>alert(1)</script>')
 
 
@@ -148,29 +147,19 @@ class PoliciesComeFromTheRepository(unittest.TestCase):
             az = re.search(r'<section id="az"[^>]*>(.*?)</section>', english_page, re.S).group(1)
             self.assertIn(f'<p>{new}</p>', az)
 
-    def test_the_drafts_are_not_on_the_site_and_the_build_can_read_them(self):
-        """A draft is written the way the build reads a policy, so that it
-        can go on the site the day its app is released: here each draft is
-        built in the place of a published policy."""
-        for app in DRAFTS:
-            self.assertEqual(sorted(f.name for f in (POLICIES / app).glob('privacy.*')),
-                             [f'privacy.{l}.md' for l in sorted(THREE)], app)
+    def test_every_app_of_the_site_has_its_policy(self):
+        """Each app with a page has its policy page, in the sitemap, and no
+        policy says it is a draft (owner, 24 December 2026: all ten are
+        published)."""
+        sitemap = read(SITE / 'sitemap.xml')
+        for app in APPS:
             for pre in PRE.values():
-                self.assertFalse((SITE / pre / app / 'privacy').exists(), (app, pre))
-        stand_in = dict(zip(DRAFTS, ('agah', 'azphalt', 'marinegram', 'quran-guardians')))
-        with tempfile.TemporaryDirectory() as work:
-            policies = copy_of_the_policies(work)
-            for draft, app in stand_in.items():
-                for l in THREE:
-                    shutil.copy(POLICIES / draft / f'privacy.{l}.md', policies / app / f'privacy.{l}.md')
-            copy, run = build(work, policies)
-            self.assertEqual(run.returncode, 0, run.stderr[-2000:])
-            for draft, app in stand_in.items():
-                for l in THREE:
-                    want = words(read(POLICIES / draft / f'privacy.{l}.md'))
-                    page = read(copy / PRE[l] / app / 'privacy' / 'index.html')
-                    got = words(re.search(rf'<section id="{l}"[^>]*>(.*?)</section>', page, re.S).group(1))
-                    self.assertTrue(got == want, (draft, l))
+                self.assertTrue((SITE / pre / app / 'index.html').is_file(), (app, pre))
+                self.assertIn(f'<loc>https://vatanitech.com/{pre}{app}/privacy/</loc>', sitemap)
+            for f in (POLICIES / app).glob('privacy.*.md'):
+                text = read(f)
+                for word in ('<!--', 'draft', 'not published', 'layihə', 'dərc edilməyib', 'проект от', 'не опубликована'):
+                    self.assertNotIn(word, text, f.name)
 
     def test_markup_in_a_file_is_shown_as_text(self):
         with tempfile.TemporaryDirectory() as work:

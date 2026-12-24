@@ -443,6 +443,7 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
 /* Principles */
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; background: linear-gradient(180deg, rgba(20,28,54,.55), rgba(9,13,26,.7)); }
 .card .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 26px; color: var(--teal-2);
   background: linear-gradient(140deg, rgba(var(--acc),.2), rgba(30,42,90,.35)); border: 1px solid rgba(var(--acc),.35); }
@@ -598,7 +599,7 @@ html:not(.js-one) .showcase:not(.on) .tabs, html:not(.js-one) .showcase:not(.on)
   section.block { padding: 84px 0; }
   .tile, .tile.w5, .tile.w6, .tile.w7, .tile.w8 { grid-column: span 12; min-height: 0; }
   .panels .tile, .panels .tile.w5, .panels .tile.w6 { grid-column: span 12; }
-  .grid4, .grid3 { grid-template-columns: 1fr; }
+  .grid4, .grid3, .grid2 { grid-template-columns: 1fr; }
   .site-footer nav { margin-left: 0; }
   .showcase-foot > span { display: none; }
   .showcase-foot { justify-content: flex-end; }

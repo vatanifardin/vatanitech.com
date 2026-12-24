@@ -18,8 +18,8 @@ SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The pages of 24 December 2026 (the last four got theirs so that every app
 # on the home page has one to discover). Agah and Azphalt have a privacy
-# policy and terms of use (_tools/solo_texts_pc.py); the other four have
-# none yet.
+# policy and terms of use (terms: _tools/solo_texts_pc.py); the other four
+# have a privacy policy and no terms of use yet (NO_TERMS in build.py).
 NEW = ('agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
 WRITTEN = {'agah': 'Agah', 'azphalt': 'Azphalt'}
 NOT_WRITTEN = tuple(s for s in NEW if s not in WRITTEN)
@@ -94,14 +94,26 @@ class TheNewPages(unittest.TestCase):
                 self.assertRegex(links[1][1], r'^mailto:support@vatanitech\.com\?subject=\S+$', (lang, slug))
                 self.assertEqual(links[1][2].strip(), WORDS[lang], (lang, slug))
 
-    def test_no_link_to_a_policy_that_is_not_written(self):
+    def test_no_link_to_terms_that_are_not_written(self):
+        """The four other apps have a privacy policy (owner, 24 December
+        2026) and no terms of use yet: nothing leads to terms, and each app's
+        page leads to its policy twice, a card and the footer."""
+        sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
         for slug in NOT_WRITTEN:
             for pre in PRE.values():
-                self.assertFalse((SITE / pre / slug / 'privacy').exists(), slug)
                 self.assertFalse((SITE / pre / slug / 'terms').exists(), slug)
+                path = f'/{pre}{slug}/privacy/'
+                html = (SITE / pre / slug / 'privacy' / 'index.html').read_text(encoding='utf-8')
+                own = (SITE / pre / slug / 'index.html').read_text(encoding='utf-8')
+                self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
+                self.assertEqual(own.count(f'href="{path}"'), 2, path)
+                self.assertIn('class="grid2"', own, path)
+                self.assertRegex(html, r'<h1[^>]*>[^<]*' + slug.replace('-', ' ').title(), path)
+                self.assertIn('support@vatanitech.com', html, path)
+                self.assertIn(f'href="/{pre}{slug}/"', html, path)
         for name, html in pages():
             for slug in NOT_WRITTEN:
-                self.assertNotRegex(html, rf'href="[^"]*/{slug}/(privacy|terms)/', name)
+                self.assertNotRegex(html, rf'href="[^"]*/{slug}/terms/', name)
 
     def test_agah_and_azphalt_have_a_policy_and_terms(self):
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')

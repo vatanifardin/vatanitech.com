@@ -254,12 +254,13 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     fname, fapp = (name or NAME[app], app) if app else ('PetroGram', 'petrogram')
     foot = '' if fapp == 'petrogram' else f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
       '''
-    # An app with no privacy policy or terms of use of its own yet (NO_DOCS)
-    # links only its page and the website's notice: PetroGram's policy under
-    # another app's name would mislead.
-    if fapp not in NO_DOCS:
-        foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
-      <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
+    # Every app has a privacy policy of its own; an app with no terms of use
+    # yet (NO_TERMS) links none: PetroGram's terms under another app's name
+    # would mislead.
+    foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
+      '''
+    if fapp not in NO_TERMS:
+        foot += f'''<a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
       '''
     foot += f'''<a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
     # The page for businesses (AD_PATH), in the footer of every page (owner,
@@ -850,12 +851,12 @@ SOON = [
 ]
 # The platforms on an app's panel, where they are not Android and iPhone.
 RUNS_ON = {'azphalt': ('Windows PC',), 'agah': ('Windows PC',)}
-# The apps that have no privacy policy and no terms of use on the site yet:
-# their pages and footers link none. (The four apps that got a page on
-# 24 December 2026 so that every app on the home page has one to discover:
-# owner. Azphalt and Agah left this list the same day, when their policies
-# and terms were written: solo_texts_pc.py.)
-NO_DOCS = ('bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
+# The apps that have a privacy policy on the site but no terms of use yet:
+# their pages and footers link the policy only. (The four apps that got a
+# page on 24 December 2026 so that every app on the home page has one to
+# discover, and their privacy policy the same day: owner. When an app's terms
+# are written, in SOLO_DOCS, take it out of this list.)
+NO_TERMS = ('bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
 # and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
@@ -1334,8 +1335,8 @@ def geo(slug):
 # texts are the rows "<key>_..." of site_texts.py (key: "mg", "hz", "ap" or
 # "ag"). Azphalt and Agah (24 December 2026) are programs for Windows:
 # their note and "coming soon" text say so (rows "<key>_note" and
-# pc_soon_p). An app with no policy pages of its own yet (NO_DOCS) has no
-# three cards at the end. Azphalt's page also shows pictures taken in the
+# pc_soon_p). An app with no terms of use yet (NO_TERMS) has two cards at
+# the end, not three. Azphalt's page also shows pictures taken in the
 # game (SHOTS).
 SHOTS = {
     # the files are assets/img/<name>.webp (1280 x 720), their captions the row ap_shots
@@ -1375,7 +1376,7 @@ def solo(slug):
     _, name, k, glow = SOON_BY[slug][:4]
     icon, alt = app_icon(slug), e('icon_alt_of').format(name)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
-    docs = slug not in NO_DOCS
+    has_terms = slug not in NO_TERMS
     # A program for Windows says so, and that it cannot be downloaded yet; an
     # app for phones, that it is not in the stores yet.
     note = t(k + '_note') if k + '_note' in TX else t('gr_note')
@@ -1413,13 +1414,14 @@ def solo(slug):
         tiles.append(t_more('w12', 0, 900))
     V.clear()
     cards = '\n      '.join(tiles)
+    terms_card = f'''
+      <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>''' if has_terms else ''
     cards3 = f'''
 <section class="block" style="padding-top:20px">
   <div class="wrap">
-    <div class="grid3">
+    <div class="{'grid3' if has_terms else 'grid2'}">
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup3_p')}</p></div>
-      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>
-      <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
+      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>{terms_card}
     </div>{ad_card(slug)}
   </div>
 </section>
@@ -1472,7 +1474,7 @@ def solo(slug):
     </div>
   </div>
 </section>
-{cards3 if docs else ''}</main>'''
+{cards3}</main>'''
 
 
 def ad_hero(slug):
@@ -1852,8 +1854,7 @@ def site_privacy():
     Lines as in solo_texts.py ("# " heading, "## " section, "@ " date line,
     "- " list item); [text](address) is a link, an address of this site gets
     the language's prefix; {APPS} lists the apps' own privacy policies."""
-    # (not the apps of NO_DOCS: they have a page, but no policy to lead to yet)
-    apps = [('petrogram', 'PetroGram')] + [(s, NAME[s]) for s in list(PAGES) + list(SOLO) if s not in NO_DOCS]
+    apps = [('petrogram', 'PetroGram')] + [(s, NAME[s]) for s in list(PAGES) + list(SOLO)]
     lines = []
     for line in SITE_PRIVACY[L].strip().split('\n'):
         lines += [f'- [{n}](/{s}/privacy/)' for s, n in apps] if line == '{APPS}' else [line]
@@ -2016,10 +2017,10 @@ for L in LANGS:
         wr(out / slug / 'terms/index.html',
            page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
     # Agah, Azphalt, MarineGram and Quran Guardians: each one's page, privacy
-    # policy and terms of use. The apps of NO_DOCS: the page only.
+    # policy and terms of use. The apps of NO_TERMS: the page and the policy.
     for slug in SOLO:
-        if slug not in NO_DOCS:
-            wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
+        wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
+        if slug not in NO_TERMS:
             wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], app_page(solo, slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
@@ -2038,7 +2039,7 @@ for L in LANGS:
 # The list of pages for search engines, each with its other languages.
 PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
-PATHS += [f'/{s}/{x}' for s in SOLO for x in (('',) if s in NO_DOCS else ('', 'privacy/', 'terms/'))]
+PATHS += [f'/{s}/{x}' for s in SOLO for x in (('', 'privacy/') if s in NO_TERMS else ('', 'privacy/', 'terms/'))]
 PATHS += [AD_PATH]
 
 

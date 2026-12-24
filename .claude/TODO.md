@@ -76,15 +76,19 @@ Done on the branch `site-refresh-agah-azphalt`:
       any policy text, nor reads the app folders (README, "The apps' privacy
       policies"). To change a policy: its file there, build here, commit
       and push both.
-- [ ] Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians:
-      their privacy policies are drafts in the repository of the policies
-      (three languages, 24 December 2026), not on the site. Before an app
-      is released: the owner reads its draft and sets its date, its terms
-      of use are written (`SOLO_DOCS`), then the app comes out of `NO_DOCS`
-      and its pages are built.
-- [ ] The website's own notice (`/privacy/`) says "Each of our apps has its
-      own privacy policy". On the site that is true of six apps; the other
-      four have drafts only. Publish the drafts, or change the sentence.
+- [x] Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians:
+      their privacy policies are on the site (owner, 24 December 2026: "they
+      must be published"), dated that day, so all ten apps have one and the
+      website's own notice is right to say so.
+- [ ] The same four apps have no terms of use yet (`NO_TERMS`): write them
+      before each app is released. Before release also settle the points
+      listed for each app in the README of the repository of the policies
+      (Domino Freedom's policy describes play with friends and an account
+      that are not switched on yet; Oghuz Legends: Unity's `submitAnalytics`
+      setting was switched off on 24 December 2026, and a network capture of
+      a release build is still to be made). Oghuz Legends' and Domino
+      Freedom's policies follow the apps as they stood that day (the age
+      question; App Check for rooms): when an app changes, its policy first.
 - [ ] PetroGram's app folder still keeps a copy of sections 6b to 6j of its
       policy (`docs/ACCOUNT_SETUP.md` part 3, `docs/PRIVACY_ADDITIONS.md`),
       from when the build read them there. Decide: keep the copy in step by

@@ -113,16 +113,17 @@ under the email address in Contact.
   what it stores or sends. Agah goes online
   for one thing, the download of a language model on the user's click;
   Azphalt for nothing, and its policy says what the game's own "Privacy
-  policy" page says). An app in `NO_DOCS` has a page, but no policy and no
-  terms on the site yet, so nothing on the site leads to one (its policy is
-  a draft in the repository of the policies): settle those before the app
-  is released, then take it out of `NO_DOCS`. Since 24 December 2026
+  policy" page says). An app in `NO_TERMS` has a page and a privacy policy
+  (owner, 24 December 2026: every app's policy is published), but no terms
+  of use yet, so nothing on the site leads to terms and its page ends with
+  two cards, not three: write its terms (`SOLO_DOCS`) before the app is
+  released, then take it out of `NO_TERMS`. Since 24 December 2026
   (owner) every app's panel ends with the same two buttons: "Discover", which
   opens the app's own page, and "Technical support", an email to support
   with the app's name in its subject (`support()`; MarineGram's panel has
   Advertise as a third). So Bible Guardians, Domino Freedom, Oghuz Legends
   and Torah Guardians got a page that day too (`solo()`, the tiles of their
-  panels, also in `NO_DOCS`), and the build stops for an app with no page.
+  panels, also in `NO_TERMS`), and the build stops for an app with no page.
   The apps stand in the order of the alphabet since the same day (owner):
   Agah is App 01 and PetroGram App 08; a new app goes to its place by name,
   and the build stops if `ORDER` is not sorted. Azphalt's page
@@ -425,10 +426,10 @@ files and writes the pages `/<app>/privacy/` from them (`policy_secs()` in
   language menu; PetroGram's and OreGram's also in Arabic, Spanish, French
   and Chinese. The English page shows every language, `/az/` and `/ru/`
   their own.
-- The repository also holds drafts for the four apps of `NO_DOCS` (Bible
-  Guardians, Domino Freedom, Oghuz Legends, Torah Guardians). The build does
-  not read them: a draft goes on the site when the app is taken out of
-  `NO_DOCS`, which also needs its terms of use (`SOLO_DOCS`).
+- All ten apps' policies are on the site (owner, 24 December 2026). Those of
+  Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians were
+  drafts until that day; the README of that repository lists what is still
+  to settle for each before its app is released.
 - Terms of use and the pages for deleting an account are still written
   here (`_tools/terms.json`, `_tools/solo_texts.py`,
   `_tools/solo_texts_pc.py`, `_tools/delete_texts.py`,
