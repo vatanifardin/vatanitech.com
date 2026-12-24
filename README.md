@@ -49,7 +49,8 @@ under the email address in Contact.
   every language (Azerbaijani capitals would write "DOMİNO").
   Under the hero, a band of four numbers about all the apps together
   (`STATS` in `_tools/build.py`, since 28 November 2026): the apps, the
-  languages across them (23 since 23 December 2026, with four new apps and
+  languages across them (25 since 24 December 2026, with OreGram's Korean and
+  Traditional Chinese; 23 from 23 December, with four new apps and
   MarineGram's twelve languages; 17 from 8 December 2026, when PetroGram went
   to sixteen languages; 14 from 7 December, when it went from seven to
   thirteen; 11 before), the glossary terms (2,247: PetroGram 517
@@ -246,7 +247,7 @@ under the email address in Contact.
   Since 24 December 2026 the page shows five screens of the app
   (`assets/img/ore-*.webp`, 540 x 960, from the app repository's
   `store/screenshots`; make them again when the app's look changes) and
-  says ten languages, as the app's menu offers since that day (`ORE_CODES`
+  says sixteen languages, as the app's menu offers since that day (`ORE_CODES`
   in `_tools/build.py`; rows `lang_h`, `lang_p`, `gr_lead`, `gr_desc`,
   `gr_page_lead`; `_tools/test/test_petrogram_languages.py` compares the
   list with the app).
@@ -337,7 +338,8 @@ under the email address in Contact.
     and rebuild. The build stops if a language is missing.
   - `_tools/georulers_texts.py`: what the delete page and terms of use of
     OreGram say differently from PetroGram's (name, date, what the app is
-    about), in seven languages. Everything else in those two pages is
+    about), in seven languages (since 24 December 2026 also no crash reports or
+    statistics on the delete page). Everything else in those two pages is
     PetroGram's text, so a change to PetroGram's terms or delete page
     reaches OreGram too; the build stops if a text to be replaced is no
     longer found. Its terms must say what the app's own terms say

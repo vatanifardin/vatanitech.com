@@ -187,7 +187,9 @@ class AppCheckInPetroGramOnly(Case):
 class RightsNameEveryPartThatSendsData(Case):
     """Section 10 of the PetroGram and OreGram policies: we hold data from the
     app not only when a person joins the scoreboard, but for every part of the
-    app that sends it, and the section points to each of them (6 to 6h)."""
+    app that sends it, and the section points to each of them (6 to 6h).
+    OreGram sends no crash reports, statistics or messages (6c, 6d, 6g) since
+    19 December 2026, so its section 10 names the other parts only."""
 
     OLD = {'en': 'only if you join the scoreboard', 'az': 'yalnız reytinqə qoşulsanız',
            'ru': 'только если вы участвуете в рейтинге', 'ar': 'إلا إذا انضممت إلى لوحة المتصدرين',
@@ -195,6 +197,7 @@ class RightsNameEveryPartThatSendsData(Case):
            'zh': '只在您加入排行榜或创建账号时'}
     PARTS = ('6b', '6c', '6d', '6f', '6g', '6h')
     PARTS_AR = ('6ب', '6ج', '6د', '6و', '6ز', '6ح')
+    NOT_ORE = ('6c', '6d', '6g', '6ج', '6د', '6ز')
 
     def test_section_10_names_every_part(self):
         for app in ('petrogram', 'oregram'):
@@ -202,7 +205,11 @@ class RightsNameEveryPartThatSendsData(Case):
             self.assertEqual(list(secs), DOC_LANGS, app)
             for l, (_, text) in secs.items():
                 rights = text[text.index('<h2>10.'):text.index('<h2>11.')]
-                self.has(rights, self.PARTS_AR if l == 'ar' else self.PARTS, (app, l))
+                parts = self.PARTS_AR if l == 'ar' else self.PARTS
+                if app == 'oregram':
+                    self.lacks(rights, self.NOT_ORE, (app, l))
+                    parts = [p for p in parts if p not in self.NOT_ORE]
+                self.has(rights, parts, (app, l))
                 self.lacks(rights, [self.OLD[l]], (app, l))
 
 
@@ -211,11 +218,12 @@ class ServerInPetroGramOnly(Case):
     app's docs). Since 7 December 2026 the summary and sections 3, 8 and 10
     of its policy say so too, so that they do not contradict 6j (section 3
     said the app asks the EIA itself), and the policy has a date of its own.
-    OreGram has no server: its policy and its date stay as they were."""
+    OreGram has no server, and its policy names none. Both policies have been
+    dated 24 December 2026 since they name Google's AR service."""
 
-    DATE = {'en': '7 December 2026', 'az': '7 dekabr 2026', 'ru': '7 декабря 2026 г.',
-            'ar': '7 ديسمبر 2026', 'es': '7 de diciembre de 2026', 'fr': '7 décembre 2026',
-            'zh': '2026 年 12 月 7 日'}
+    DATE = {'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.',
+            'ar': '24 ديسمبر 2026', 'es': '24 de diciembre de 2026', 'fr': '24 décembre 2026',
+            'zh': '2026 年 12 月 24 日'}
     OLD_DATE = {'en': '29 November 2026', 'az': '29 noyabr 2026', 'ru': '29 ноября 2026 г.',
                 'ar': '29 نوفمبر 2026', 'es': '29 de noviembre de 2026', 'fr': '29 novembre 2026',
                 'zh': '2026 年 11 月 29 日'}
@@ -224,13 +232,14 @@ class ServerInPetroGramOnly(Case):
     def part(text, a, b):
         return text[text.index(a):text.index(b)]
 
-    def test_petrogram_has_its_own_date(self):
-        secs = sections(main(page('petrogram/privacy')))
-        self.assertEqual(list(secs), DOC_LANGS)
-        for l, (_, text) in secs.items():
-            meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
-            self.has(meta, [self.DATE[l]], l)
-            self.lacks(meta, [self.OLD_DATE[l]], l)
+    def test_both_have_their_new_date(self):
+        for path in ('petrogram/privacy', 'oregram/privacy', 'oregram/delete-account'):
+            secs = sections(main(page(path)))
+            self.assertEqual(list(secs), DOC_LANGS, path)
+            for l, (_, text) in secs.items():
+                meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
+                self.has(meta, [self.DATE[l]], (path, l))
+                self.lacks(meta, [self.OLD_DATE[l]], (path, l))
 
     def test_petrogram_summary_and_sections_3_8_10_point_to_6j(self):
         for l, (_, text) in sections(main(page('petrogram/privacy'))).items():
@@ -244,10 +253,44 @@ class ServerInPetroGramOnly(Case):
             market = sec3[sec3.index('api.eia.gov'):]
             self.has(market[:market.index('</li>')], ['1.3.0', j], l)
 
-    def test_oregram_names_no_server_and_keeps_its_date(self):
+    def test_oregram_names_no_server(self):
         for l, (_, text) in sections(main(page('oregram/privacy'))).items():
             self.lacks(text, ['Cloud Functions', '6j', '6ي', '1.3.0'], l)
-            self.has(text, [self.OLD_DATE[l]], l)
+
+
+class GooglesArService(Case):
+    """AR measuring on Android runs on Google Play Services for AR (ARCore) in
+    PetroGram and OreGram; Google asks such apps to name it. Both policies do,
+    in section 6i and among the services of section 8, in every language."""
+
+    def test_both_policies_name_it(self):
+        for app in ('petrogram', 'oregram'):
+            for l, (_, text) in sections(main(page(f'{app}/privacy'))).items():
+                i = '6ط' if l == 'ar' else '6i'
+                six = text[text.index(f'<h2>{i}.'):]
+                eight = text[text.index('<h2>8.'):text.index('<h2>9.')]
+                self.has(six[:six.index('<h2>', 4)], ['Google Play Services for AR (ARCore)'], (app, l))
+                self.has(eight, ['Google Play Services for AR', 'ARCore', i], (app, l))
+
+
+class NoCrashReportsInOreGram(Case):
+    """Sentry and PostHog left OreGram on 19 December 2026
+    (test/no_tracking_test.dart of the app): its policy and its page for
+    deleting an account name neither, and 6c, 6d and 6i are there."""
+
+    def test_oregram_names_neither(self):
+        for path in ('oregram/privacy', 'oregram/delete-account'):
+            for l in PRE:
+                self.lacks(main(page(path, l)), ['Sentry', 'PostHog'], (path, l))
+        for l, (_, text) in sections(main(page('oregram/privacy'))).items():
+            self.has(text, ['<h2>6ج.', '<h2>6د.', '<h2>6ط.'] if l == 'ar' else ['<h2>6c.', '<h2>6d.', '<h2>6i.'], l)
+
+    def test_the_delete_page_has_one_item_less_than_petrograms(self):
+        def kept(app):
+            return {l: [len(re.findall('<li>', u)) for u in re.findall(r'<ul>(.*?)</ul>', text, re.S)][1]
+                    for l, (_, text) in sections(main(page(f'{app}/delete-account'))).items()}
+        petro, ore = kept('petrogram'), kept('oregram')
+        self.assertEqual(ore, {l: n - 1 for l, n in petro.items()})
 
 
 class DeleteOnEveryPhone(Case):

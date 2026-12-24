@@ -437,9 +437,11 @@ def t_quiz(cls, d=0, opts=('Bottom oil pressure', 'Blowout preventer', 'Barrel o
     return tile(cls, viz, t('quiz_cap'), tt('quiz_h'), tt('quiz_p'), d)
 
 
-def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识|Conhecimento|Bilgi|Pengetahuan',
-           codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文', 'PT', 'TR', 'ID'), p=None):
-    # (the words and codes it shows when none are given: OreGram's ten, ORE_CODES below)
+def t_lang(cls, d=0, words='Knowledge|Bilik|Знание|معرفة|Conocimiento|Savoir|知识|Conhecimento|Bilgi|Pengetahuan'
+                             '|知識|Wissen|دانش|지식|Conoscenza|知識',
+           codes=('EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '简体', 'PT', 'TR', 'ID', '日本語', 'DE', 'FA', '한국어', 'IT', '繁體'), p=None):
+    # (the words and codes it shows when none are given: OreGram's sixteen, ORE_CODES below;
+    # it has both kinds of Chinese, so its chips name the writing: 简体 and 繁體)
     chips = ''.join(f'<span class="chip{" on" if i == 0 else ""}">{c}</span>' for i, c in enumerate(codes))
     viz = (f'<div class="langs7"><div class="langword" data-words="{words}">{words.split("|")[0]}</div>'
            f'<div class="chips">{chips}</div></div>')
@@ -737,10 +739,11 @@ PG_CODES = [code for code, _, _ in PG_LANGS]
 # lib/strings.dart; Oghuz Legends: the columns of its string table; Agah:
 # the languages of ui/strings.js. Azphalt has no list of languages. The band
 # of numbers on the home page counts the languages of them all (STATS).
-# OreGram: ten since 24 December 2026 (Portuguese, Turkish and Indonesian
-# came into its menu); seven before. Its number word is in the rows lang_h,
+# OreGram: sixteen since the evening of 24 December 2026 (ten that morning,
+# seven before); zhHant is Traditional Chinese, a language of its own in the
+# app's menu and in the count. Its number word is in the rows lang_h,
 # gr_lead, gr_desc and gr_page_lead of site_texts.py.
-ORE_CODES = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh', 'pt', 'tr', 'id']
+ORE_CODES = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh', 'pt', 'tr', 'id', 'ja', 'de', 'fa', 'ko', 'it', 'zhHant']
 APP_LANGS = {
     'petrogram': PG_CODES,
     'oregram': ORE_CODES,
@@ -770,7 +773,7 @@ def lang_names(codes):
 
 def pg_lang(cls, d=0):
     """PetroGram's languages tile (its tab on the home page and its own page),
-    all of PG_LANGS, where OreGram keeps the ten of t_lang()."""
+    all of PG_LANGS, where OreGram keeps the sixteen of t_lang()."""
     vset('petrogram')
     tile_ = t_lang(cls, d, '|'.join(w for _, _, w in PG_LANGS), [c for _, c, _ in PG_LANGS],
                    p=lang_names(PG_CODES))
@@ -1049,7 +1052,7 @@ STATS = [
     # Every language of APP_LANGS once: 11 from 28 November 2026, 14 from
     # 7 December (PetroGram's pt ms de), 17 from 8 December (its nl nb ja),
     # 23 from 23 December (MarineGram's fil hi, Bible Guardians' it pl,
-    # Torah Guardians' he yi).
+    # Torah Guardians' he yi), 25 from 24 December (OreGram's ko zhHant).
     (len(ALL_LANGS), 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
     # Android, iPhone and Windows (Azphalt), as the panels' chips say.
@@ -1921,7 +1924,7 @@ for _slug in PAGES:
 
 
 def geo_delete_secs(slug):
-    # The page keeps PetroGram's date (DEL_DAY in delete_texts.py).
+    # PetroGram's date (DEL_DAY in delete_texts.py) becomes the page's own (GEO_DELETE).
     return {l: geo_adapt(sec, GEO_DELETE.get(l, []), l, DEL_DAY, NAME[slug], DEL_DAY)
             for l, sec in delete_secs(slug).items()}
 

@@ -1,6 +1,6 @@
 {
  "/": [
-  "a073184cdd42bd9b76a4b81c1a0e6a74a27c13e8",
+  "e72ec7f7a86f05557cdda7e856f1e863a9d82c33",
   "2026-12-24"
  ],
  "/agah/": [
@@ -16,7 +16,7 @@
   "2026-12-24"
  ],
  "/az/": [
-  "9f81b59c384666ba42a293b8bcd915a4de5a2188",
+  "9a4eac2ee6161584b4392568d3334bbcd9e5669b",
   "2026-12-24"
  ],
  "/az/agah/": [
@@ -96,15 +96,15 @@
   "2026-12-24"
  ],
  "/az/oregram/": [
-  "3292a00efe545f39aa80b1ee83ce63b63b5a6b58",
+  "174d29d1952cf154a9145aeec56febffa3e88244",
   "2026-12-24"
  ],
  "/az/oregram/delete-account/": [
-  "dec1bf7c6ff09406193435e0e594c628762a3da5",
+  "3d685f1c48c4f5d580a98a692d27cb705b988733",
   "2026-12-24"
  ],
  "/az/oregram/privacy/": [
-  "b956a1cd247d0cfd6020dbd5c04502661a0e6c37",
+  "34b32fd0d454b7ab027407d1f2c51e3a22b41cae",
   "2026-12-24"
  ],
  "/az/oregram/terms/": [
@@ -120,7 +120,7 @@
   "2026-12-24"
  ],
  "/az/petrogram/privacy/": [
-  "f8ee6abd83394fed076517ca9af4247c0d720084",
+  "41241a212c1c3bfc9c72dadaa7531195a5e397c2",
   "2026-12-24"
  ],
  "/az/petrogram/terms/": [
@@ -228,15 +228,15 @@
   "2026-12-24"
  ],
  "/oregram/": [
-  "789528932cf7309df1b076686eee6a88f3867199",
+  "f37fb8d9a6830aeb2fb20495d0a174c5ebafb49d",
   "2026-12-24"
  ],
  "/oregram/delete-account/": [
-  "e740bd0a79789a5ffc3a0629324e33bba193123b",
+  "24172f63d5c7ebfc9261806774eddddb2aebea6a",
   "2026-12-24"
  ],
  "/oregram/privacy/": [
-  "a767d0b8fd81b265678d8755be071c5cf0873e91",
+  "0ef7047e6616fbd40f1183e474c72919ea1a88c8",
   "2026-12-24"
  ],
  "/oregram/terms/": [
@@ -252,7 +252,7 @@
   "2026-12-24"
  ],
  "/petrogram/privacy/": [
-  "61de918465d7fe77864acecfc095f1af442a1641",
+  "f163fc8de75c903aba709511ae658b0118d18129",
   "2026-12-24"
  ],
  "/petrogram/terms/": [
@@ -280,7 +280,7 @@
   "2026-12-24"
  ],
  "/ru/": [
-  "27f2804d7f212b40890e2b2e529ae1de1d95c233",
+  "769622d1bb093ae87ed8850a6eda4f1bac49b902",
   "2026-12-24"
  ],
  "/ru/agah/": [
@@ -360,15 +360,15 @@
   "2026-12-24"
  ],
  "/ru/oregram/": [
-  "17a1017de1a3ea0634fea08769541875d875a02d",
+  "cac283e78f206f9ffe19d5e2248c9fd2316aab68",
   "2026-12-24"
  ],
  "/ru/oregram/delete-account/": [
-  "7f57f9f85b6d0ebe5efd780515a9c8697ab0429d",
+  "8e59ff42a1afa385d8fced7d05c806617afed3b9",
   "2026-12-24"
  ],
  "/ru/oregram/privacy/": [
-  "02c7ed4f0ef93e1867ac93bf41c4b45abd2f1b4f",
+  "dd8aaa2fc19ffec3838bce0bc7ff30742c304637",
   "2026-12-24"
  ],
  "/ru/oregram/terms/": [
@@ -384,7 +384,7 @@
   "2026-12-24"
  ],
  "/ru/petrogram/privacy/": [
-  "899cc7025296001030a978f7c4b607d49ccc11de",
+  "a0e668a3a807c40176b36a16495d63e38e6b9964",
   "2026-12-24"
  ],
  "/ru/petrogram/terms/": [

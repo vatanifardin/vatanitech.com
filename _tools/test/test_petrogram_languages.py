@@ -18,7 +18,7 @@ Against that list it checks:
   and names each one, under the number word of that many; its page says that
   number in its description and lead; the band of numbers on the home page
   counts every language of all the apps once; OreGram's
-  tiles show its ten; Persian is named beside Arabic as right to left;
+  tiles show its sixteen; Persian is named beside Arabic as right to left;
   PetroGram's page says its privacy policy is in seven languages, and the
   policy page has seven.
 
@@ -46,9 +46,9 @@ NUMBER_WORDS = {
          'az': ('On altı dil', 'on altı dildə'),
          'ru': ('Шестнадцать языков', 'на шестнадцати языках')},
 }
-# OreGram's tile: ten languages since 24 December 2026 (seven before).
-ORE_H = {'en': 'Ten languages', 'az': 'On dil', 'ru': 'Десять языков'}
-ORE_CHIPS = ['EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '中文', 'PT', 'TR', 'ID']
+# OreGram's tile: sixteen languages since 24 December 2026 (seven before).
+ORE_H = {'en': 'Sixteen languages', 'az': 'On altı dil', 'ru': 'Шестнадцать языков'}
+ORE_CHIPS = ['EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '简体', 'PT', 'TR', 'ID', '日本語', 'DE', 'FA', '한국어', 'IT', '繁體']
 IN_SEVEN = {'en': 'in seven languages', 'az': 'yeddi dildə', 'ru': 'на семи языках'}
 PERSIAN = {'en': 'Persian', 'az': 'fars', 'ru': 'персидск'}
 RTL = {'en': 'right-to-left', 'az': 'sağdan sola', 'ru': 'справа налево'}
@@ -85,8 +85,9 @@ PETROGRAM = app_folder('petrogram', 'PETROGRAM_APP')
 
 
 def codes_in(text):
-    """The language codes of a Dart enum body or list: 'en, az' or "'en', 'az'"."""
-    return re.findall(r'[a-z]{2,3}', re.sub(r'//[^\n]*', '', text).replace('AppLang.', ''))
+    """The language codes of a Dart enum body or list: 'en, az' or "'en', 'az'"
+    (zhHant, OreGram's Traditional Chinese, is one code)."""
+    return re.findall(r'[a-z]{2,3}(?:[A-Z][a-z]+)?', re.sub(r'//[^\n]*', '', text).replace('AppLang.', ''))
 
 
 def codes_of(slug, folder, file, pattern):
@@ -220,7 +221,7 @@ class HomePage(unittest.TestCase):
     def test_petrogram_panel_shows_all_its_languages(self):
         self.check_tile(lambda pre: panel(read(pre + 'index.html'), 'petrogram'))
 
-    def test_oregram_panel_shows_its_ten(self):
+    def test_oregram_panel_shows_its_sixteen(self):
         for l, pre in PRE.items():
             tiles = lang_tiles(panel(read(pre + 'index.html'), 'oregram'))
             self.assertEqual([(h, c) for h, c, _, _ in tiles], [(ORE_H[l], ORE_CHIPS)], l)
@@ -274,10 +275,16 @@ class PetroGramPage(unittest.TestCase):
 
 
 class OtherApps(unittest.TestCase):
-    def test_oregrams_page_shows_its_ten(self):
+    def test_oregrams_page_shows_its_sixteen(self):
+        _, apps = build_lists()
         for l, pre in PRE.items():
-            tiles = lang_tiles(read(pre + 'oregram/index.html'))
+            html = read(pre + 'oregram/index.html')
+            tiles = lang_tiles(html)
             self.assertEqual([(h, c) for h, c, _, _ in tiles], [(ORE_H[l], ORE_CHIPS)], l)
+            # one chip and one word for each language of the app's menu
+            self.assertEqual((len(tiles[0][1]), len(tiles[0][2])), (len(apps['oregram']),) * 2, l)
+            for part in (r'<meta name="description" content="([^"]*)"', r'<p class="lead[^"]*"[^>]*>(.*?)</p>'):
+                self.assertIn(NUMBER_WORDS[16][l][1], re.search(part, html, re.S).group(1), (l, part))
 
 
 if __name__ == '__main__':

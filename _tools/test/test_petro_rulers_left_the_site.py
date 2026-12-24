@@ -111,7 +111,7 @@ class HomePage(unittest.TestCase):
             html = read(pre + 'index.html')
             self.assertIn(f'<span data-count="2247">{shown[l]}</span>', html, l)
             self.assertNotIn('data-count="2230"', html, l)
-            self.assertIn('<span data-count="23">23</span>', html, l)   # languages: 17 on 8 December 2026, 23 on 23 December (test_petrogram_languages.py)
+            self.assertIn('<span data-count="25">25</span>', html, l)   # languages: 17 on 8 December 2026, 23 on 23 December, 25 on 24 December (test_petrogram_languages.py)
             self.assertIn(f'<span data-count="{len(APPS)}">{len(APPS)}</span>', html, l)
 
 

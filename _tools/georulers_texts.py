@@ -55,8 +55,15 @@ def geo_adapt(sec, pairs, l, day, name, to):
     return sec
 
 
-# The page for deleting an account needs only the name and the date.
-GEO_DELETE = {}
+# The page for deleting an account: the name, a date of its own, and one item
+# less under "What is not deleted": OreGram has had no crash reports and no
+# usage statistics since 19 December 2026 (test/no_tracking_test.dart of the app).
+GEO_DELETE_DATE = {
+    'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.', 'ar': '24 ديسمبر 2026',
+    'es': '24 de diciembre de 2026', 'fr': '24 décembre 2026', 'zh': '2026 年 12 月 24 日',
+}
+GEO_DELETE = {_l: [(f"    <li>{_d['keep_items'][2]}</li>\n", ''), (GEO_DATE[_l].format(DEL_DAY), GEO_DELETE_DATE[_l])]
+              for _l, _d in DEL.items()}
 
 
 # The terms of use: PetroGram's terms (terms.json) with the name changed and

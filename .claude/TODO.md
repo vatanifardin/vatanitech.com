@@ -53,7 +53,7 @@ Done on the branch `site-refresh-agah-azphalt`:
       the game and the names of its map data.
 - [x] The Advertise button did not show on computers with an ad blocker
       (class names `ad-btn`, `ad-card`); the names are `biz-...` now.
-- [x] OreGram: ten languages, as the app has; five screens of the app on
+- [x] OreGram: sixteen languages, as the app has; five screens of the app on
       its page.
 - [x] Audit of all pages: phone layout of long app names, contrast of the
       small grey text, underlined links inside text, skip link, heading
@@ -93,13 +93,16 @@ Done on the branch `site-refresh-agah-azphalt`:
       nothing for real money: true today. Rewrite it before crystals or ads
       are switched on (what the stores, Google's ads and the server receive),
       from the code as it is built then.
-- [ ] The site is behind two apps (their folders were updated in the evening of
-      24 December 2026; two tests fail until this is done). PetroGram's
-      policy, section 6i, must name Google Play Services for AR (ARCore) on
-      Android, in all seven languages (the app's
-      `docs/PRIVACY_ADDITIONS.md`), with a new date. OreGram offers 16
-      languages; the site shows ten (`APP_LANGS`, its page's texts and tiles).
-      Look whether OreGram's policy needs the ARCore sentence too.
+- [x] The site is in step with PetroGram and OreGram as they were in the
+      evening of 24 December 2026. Both policies name Google Play Services for
+      AR (ARCore) in sections 6i and 8, in seven languages, dated that day.
+      OreGram's policy also says that the app has no crash reports or
+      statistics (they left it on 19 December), and has the new section 6i; its
+      page for deleting an account no longer names them. OreGram shows 16
+      languages; the home page counts 25 in all the apps.
+- [ ] OreGram's policy (sections 1, 5 and 8) names only the "Remove ads"
+      purchase; the app also has Pro (`pro`, `pro_upgrade` in
+      `lib/entitlement.dart`). Add it before Pro is sold.
 - [ ] Have a native speaker read the Azerbaijani and Russian terms of the four
       apps, and a lawyer the refund part of Domino Freedom's.
 - [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies

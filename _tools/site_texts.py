@@ -144,9 +144,9 @@ TX = {
 'gr_sub': ('Ore what? The pocket reference for geology and mining.',
            'Yerin altı — bilik qatı. Geologiya və dağ-mədən işi üzrə cib bələdçisi.',
            'Руда? Сюда! Карманный справочник по геологии и горному делу.'),
-'gr_lead': ('What PetroGram does for oil &amp; gas, OreGram does for geology and mining: calculators, a glossary of 600 terms, quizzes, maps of mines and deposits and monthly metal prices, in ten languages and working without a signal.',
-            'PetroGram-ın neft-qaz üçün etdiyini OreGram geologiya və dağ-mədən işi üçün edir: kalkulyatorlar, 600 terminli lüğət, testlər, mədən və yataq xəritələri və metalların aylıq qiymətləri: on dildə və şəbəkə olmadan.',
-            'То, что PetroGram делает для нефти и газа, OreGram делает для геологии и горного дела: калькуляторы, глоссарий из 600 терминов, тесты, карты рудников и месторождений и ежемесячные цены на металлы, на десяти языках и без связи.'),
+'gr_lead': ('What PetroGram does for oil &amp; gas, OreGram does for geology and mining: calculators, a glossary of 600 terms, quizzes, maps of mines and deposits and monthly metal prices, in sixteen languages and working without a signal.',
+            'PetroGram-ın neft-qaz üçün etdiyini OreGram geologiya və dağ-mədən işi üçün edir: kalkulyatorlar, 600 terminli lüğət, testlər, mədən və yataq xəritələri və metalların aylıq qiymətləri: on altı dildə və şəbəkə olmadan.',
+            'То, что PetroGram делает для нефти и газа, OreGram делает для геологии и горного дела: калькуляторы, глоссарий из 600 терминов, тесты, карты рудников и месторождений и ежемесячные цены на металлы, на шестнадцати языках и без связи.'),
 'gr_h1': ('Converter and calculators', 'Konverter və kalkulyatorlar', 'Конвертер и калькуляторы'),
 'gr_p1': ('Units with ore grades, troy ounces and carats, and calculators for tonnage, grade, stripping ratio and recovery.',
           'Filiz miqdarı, troy unsiyası və karatla vahidlər, tonnaj, miqdar, açılış əmsalı və çıxarım kalkulyatorları.',
@@ -571,12 +571,12 @@ TX = {
            'Mövzu üzrə məşq edin, gündəlik seriyanı qoruyun, nişanlar qazanın və istəsəniz reytinq cədvəlinə qoşulun.',
            'Тренируйтесь по темам, не прерывайте ежедневную серию, получайте значки и, если хотите, участвуйте в таблице лидеров.'),
 'lang_cap': ('Understand', 'Anlayın', 'Понимайте'),
-# lang_h and lang_p: the ten languages OreGram offers (ORE_CODES in build.py;
-# seven until 24 December 2026); PetroGram's are pg_lang_h and pg_lang_p.
-'lang_h': ('Ten languages', 'On dil', 'Десять языков'),
-'lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French, Simplified Chinese, Portuguese, Turkish and Indonesian, fully translated.',
-           'İngilis, Azərbaycan, rus, ərəb, ispan, fransız, sadələşdirilmiş Çin, portuqal, türk və İndoneziya dilləri: tam tərcümə olunub.',
-           'Английский, азербайджанский, русский, арабский, испанский, французский, упрощённый китайский, португальский, турецкий и индонезийский: всё переведено полностью.'),
+# lang_h and lang_p: the sixteen languages OreGram offers (ORE_CODES in
+# build.py; since 24 December 2026); PetroGram's are pg_lang_h and pg_lang_p.
+'lang_h': ('Sixteen languages', 'On altı dil', 'Шестнадцать языков'),
+'lang_p': ('English, Azerbaijani, Russian, Arabic, Spanish, French, Simplified and Traditional Chinese, Portuguese, Turkish, Indonesian, Japanese, German, Persian, Korean and Italian, fully translated.',
+           'İngilis, Azərbaycan, rus, ərəb, ispan, fransız, sadələşdirilmiş və ənənəvi Çin, portuqal, türk, İndoneziya, yapon, alman, fars, Koreya və italyan dilləri: tam tərcümə olunub.',
+           'Английский, азербайджанский, русский, арабский, испанский, французский, упрощённый и традиционный китайский, португальский, турецкий, индонезийский, японский, немецкий, персидский, корейский и итальянский: всё переведено полностью.'),
 # PetroGram's languages tile: all the languages of PG_LANGS in build.py
 # (sixteen since 8 December 2026; thirteen from 7 December, seven before).
 # The number word here, in pg_desc and in pg_lead goes with the length of
@@ -707,18 +707,18 @@ TX = {
 # ------------------------------------------------------- OreGram page
 # No screenshots and no store buttons yet: the app is still being made.
 'gr_title': ('OreGram · Vatani Tech', 'OreGram · Vatani Tech', 'OreGram · Vatani Tech'),
-'gr_desc': ('OreGram: the offline pocket reference for geology and mining, in ten languages. In development.',
-            'OreGram: geologiya və dağ-mədən işi üzrə oflayn cib bələdçisi, on dildə. Hazırlanır.',
-            'OreGram: карманный офлайн-справочник по геологии и горному делу на десяти языках. В разработке.'),
+'gr_desc': ('OreGram: the offline pocket reference for geology and mining, in sixteen languages. In development.',
+            'OreGram: geologiya və dağ-mədən işi üzrə oflayn cib bələdçisi, on altı dildə. Hazırlanır.',
+            'OreGram: карманный офлайн-справочник по геологии и горному делу на шестнадцати языках. В разработке.'),
 # {} is the app's number (its place on the home page, see ORDER in build.py).
 'gr_pill': ('App {} · Geology &amp; mining', 'Tətbiq {} · Geologiya və dağ-mədən', 'Приложение {} · Геология и горное дело'),
 # The three slogans: English, then the rhyming translations (see "OreGram" above).
 'gr_slogans': (['Ore what?', 'Mine your business.', 'Dig it.'],
                ['Yerin altı — bilik qatı.', 'Mədən sizin işiniz, biz sizin köməkçiniz.', 'Dərin qazın, çox qazanın.'],
                ['Руда? Сюда!', 'Горное дело — делайте смело.', 'Копните глубже — знайте лучше.']),
-'gr_page_lead': ('The offline pocket reference for geology and mining professionals and students. Calculate, learn, explore and prepare, in ten languages.',
-                 'Geologiya və dağ-mədən işi üzrə mütəxəssislər və tələbələr üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on dildə.',
-                 'Карманный офлайн-справочник для специалистов и студентов в области геологии и горного дела. Считайте, учитесь, исследуйте и готовьтесь: на десяти языках.'),
+'gr_page_lead': ('The offline pocket reference for geology and mining professionals and students. Calculate, learn, explore and prepare, in sixteen languages.',
+                 'Geologiya və dağ-mədən işi üzrə mütəxəssislər və tələbələr üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on altı dildə.',
+                 'Карманный офлайн-справочник для специалистов и студентов в области геологии и горного дела. Считайте, учитесь, исследуйте и готовьтесь: на шестнадцати языках.'),
 'gr_note': ('Not in the stores yet · Android and iPhone · works offline',
             'Hələ mağazalarda yoxdur · Android və iPhone · oflayn işləyir',
             'Пока нет в магазинах · Android и iPhone · работает офлайн'),
