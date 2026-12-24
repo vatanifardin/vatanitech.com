@@ -269,9 +269,9 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     fname, fapp = (name or NAME[app], app) if app else ('PetroGram', 'petrogram')
     foot = '' if fapp == 'petrogram' else f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
       '''
-    # An app with no privacy policy or terms of use of its own yet (NO_DOCS:
-    # the two programs for Windows) links only its page and the website's
-    # notice: PetroGram's policy under another app's name would mislead.
+    # An app with no privacy policy or terms of use of its own yet (NO_DOCS)
+    # links only its page and the website's notice: PetroGram's policy under
+    # another app's name would mislead.
     if fapp not in NO_DOCS:
         foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
       <a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
@@ -866,10 +866,11 @@ SOON = [
 # The platforms on an app's panel, where they are not Android and iPhone.
 RUNS_ON = {'azphalt': ('Windows PC',), 'agah': ('Windows PC',)}
 # The apps that have no privacy policy and no terms of use on the site yet:
-# their pages and footers link none. (The two programs for Windows, and
-# since 24 December 2026 the four apps that got a page that day so that
-# every app on the home page has one to discover: owner.)
-NO_DOCS = ('azphalt', 'agah', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
+# their pages and footers link none. (The four apps that got a page on
+# 24 December 2026 so that every app on the home page has one to discover:
+# owner. Azphalt and Agah left this list the same day, when their policies
+# and terms were written: solo_texts_pc.py.)
+NO_DOCS = ('bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
 # and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
@@ -1348,11 +1349,11 @@ def geo(slug):
 # The page of an app that is still being made (SOLO): hero, band, living
 # tiles, the "coming soon" box and the links to its privacy policy and terms. Its
 # texts are the rows "<key>_..." of site_texts.py (key: "mg", "hz", "ap" or
-# "ag"). Azphalt and Agah (24 December 2026) are programs for Windows with
-# no policy pages of their own yet (NO_DOCS): their note and "coming soon"
-# text say so (rows "<key>_note" and pc_soon_p) and the three cards at the
-# end are left out. Azphalt's page also shows pictures taken in the game
-# (SHOTS).
+# "ag"). Azphalt and Agah (24 December 2026) are programs for Windows:
+# their note and "coming soon" text say so (rows "<key>_note" and
+# pc_soon_p). An app with no policy pages of its own yet (NO_DOCS) has no
+# three cards at the end. Azphalt's page also shows pictures taken in the
+# game (SHOTS).
 SHOTS = {
     # the files are assets/img/<name>.webp (1280 x 720), their captions the row ap_shots
     'azphalt': ['azphalt-flame-towers', 'azphalt-neftchilar', 'azphalt-rain-night', 'azphalt-lahij'],
@@ -1615,6 +1616,7 @@ def advertise():
 # no longer published (6 and 23 December 2026): neither app is on the site.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
+exec(rd(T / 'solo_texts_pc.py'))            # adds the two programs for Windows, Agah and Azphalt
 
 
 def solo_doc(slug, kind):
@@ -2002,8 +2004,8 @@ for L in LANGS:
            page('delete', doc('delete-account', geo_delete_secs(slug), slug, name), f'/{slug}/delete-account/', JS, name=name, app=slug))
         wr(out / slug / 'terms/index.html',
            page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
-    # MarineGram and Quran Guardians: each one's page, privacy policy and terms
-    # of use. Azphalt and Agah: the page only (NO_DOCS).
+    # Agah, Azphalt, MarineGram and Quran Guardians: each one's page, privacy
+    # policy and terms of use. The apps of NO_DOCS: the page only.
     for slug in SOLO:
         if slug not in NO_DOCS:
             wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))

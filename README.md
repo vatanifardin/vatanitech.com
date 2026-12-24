@@ -104,10 +104,16 @@ under the email address in Contact.
   (facts from its repository's README, version 0.2.4: never say how often it
   is right, its tests were not checked by an engineer). Domino Global left
   the site on 24 December 2026 (owner: there is only Domino Freedom).
-  Azphalt and Agah have a page of their own (`azphalt/`, `agah/`: `solo()`
-  with `NO_DOCS`, since 24 December 2026) but no privacy policy and no terms
-  of use yet, so nothing on the site leads to one; write those before either
-  is released, then take the app out of `NO_DOCS`. Since 24 December 2026
+  Azphalt and Agah have a page of their own (`azphalt/`, `agah/`: `solo()`,
+  since 24 December 2026) and, since the same day (owner), a privacy policy
+  and terms of use each (`_tools/solo_texts_pc.py`, written from what each
+  program's code does: read the notes at its top, and change the text and
+  its date when a program changes what it stores or sends. Agah goes online
+  for one thing, the download of a language model on the user's click;
+  Azphalt for nothing, and its policy says what the game's own "Privacy
+  policy" page says). An app in `NO_DOCS` has a page but no policy and no
+  terms yet, so nothing on the site leads to one: write those before the app
+  is released, then take it out of `NO_DOCS`. Since 24 December 2026
   (owner) every app's panel ends with the same two buttons: "Discover", which
   opens the app's own page, and "Technical support", an email to support
   with the app's name in its subject (`support()`; MarineGram's panel has

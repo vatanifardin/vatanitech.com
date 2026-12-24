@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The site after 24 December 2026 (owner): Domino Global is gone, Agah is on
-the home page, and Agah and Azphalt each have a page in the three languages.
-Neither has a privacy policy or terms of use yet, so their footers must not
-lead to a page that does not exist. Also here: every page starts with the
+the home page, and Agah and Azphalt each have a page in the three languages,
+with a privacy policy and terms of use of their own. The four apps that have
+neither yet must not lead to a page that does not exist. Also here: every page starts with the
 link that skips to its content, says what a shared link shows, and the
 moving picture named for each app exists in assets/hero.js.
 Run: python3 -I -B _tools/test/test_agah_and_azphalt_pages.py
@@ -16,9 +16,21 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
-# A page, but no policy and no terms yet (the last four got their page so
-# that every app on the home page has one to discover).
+# The pages of 24 December 2026 (the last four got theirs so that every app
+# on the home page has one to discover). Agah and Azphalt have a privacy
+# policy and terms of use (_tools/solo_texts_pc.py); the other four have
+# none yet.
 NEW = ('agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
+WRITTEN = {'agah': 'Agah', 'azphalt': 'Azphalt'}
+NOT_WRITTEN = tuple(s for s in NEW if s not in WRITTEN)
+# What each policy must go on saying while it is true of the program: the
+# one use of the internet (Agah) or none at all (Azphalt).
+SAYS = {
+    ('agah', 'privacy'): {'en': 'huggingface.co', 'az': 'huggingface.co', 'ru': 'huggingface.co'},
+    ('agah', 'terms'): {'en': 'read the source page yourself', 'az': 'mənbə səhifəni özünüz oxuyun', 'ru': 'прочитайте страницу источника сами'},
+    ('azphalt', 'privacy'): {'en': 'does not use the internet', 'az': 'internetdən istifadə etmir', 'ru': 'не использует интернет'},
+    ('azphalt', 'terms'): {'en': 'OpenStreetMap contributors', 'az': 'OpenStreetMap contributors', 'ru': 'OpenStreetMap contributors'},
+}
 WORDS = {'en': 'Technical support', 'az': 'Texniki dəstək', 'ru': 'Техническая поддержка'}
 
 
@@ -83,13 +95,44 @@ class TheNewPages(unittest.TestCase):
                 self.assertEqual(links[1][2].strip(), WORDS[lang], (lang, slug))
 
     def test_no_link_to_a_policy_that_is_not_written(self):
-        for slug in NEW:
+        for slug in NOT_WRITTEN:
             for pre in PRE.values():
                 self.assertFalse((SITE / pre / slug / 'privacy').exists(), slug)
                 self.assertFalse((SITE / pre / slug / 'terms').exists(), slug)
         for name, html in pages():
-            for slug in NEW:
+            for slug in NOT_WRITTEN:
                 self.assertNotRegex(html, rf'href="[^"]*/{slug}/(privacy|terms)/', name)
+
+    def test_agah_and_azphalt_have_a_policy_and_terms(self):
+        sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
+        for slug, name in WRITTEN.items():
+            for lang, pre in PRE.items():
+                own = (SITE / pre / slug / 'index.html').read_text(encoding='utf-8')
+                for kind in ('privacy', 'terms'):
+                    path = f'/{pre}{slug}/{kind}/'
+                    html = (SITE / pre / slug / kind / 'index.html').read_text(encoding='utf-8')
+                    self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
+                    # the app's page leads to it twice: a card and the footer
+                    self.assertGreaterEqual(own.count(f'href="{path}"'), 2, path)
+                    # it is this program's text, in this page's language
+                    self.assertRegex(html, rf'<h1[^>]*>[^<]*{name}', path)
+                    self.assertIn(SAYS[slug, kind][lang], html, path)
+                    self.assertNotIn('PetroGram privacy', html, path)
+                    self.assertNotIn('{MAIL}', html, path)
+                    self.assertIn('support@vatanitech.com', html, path)
+                    # the other pages of the app lead back to the app's page
+                    self.assertIn(f'href="/{pre}{slug}/"', html, path)
+
+    def test_the_two_policies_say_what_the_programs_do(self):
+        """Agah goes online for one thing, a model from Hugging Face on the
+        user's click; Azphalt for nothing. Neither policy may name an
+        account, ads or statistics as something the program has."""
+        for slug in WRITTEN:
+            html = (SITE / slug / 'privacy' / 'index.html').read_text(encoding='utf-8')
+            for word in ('no account', 'no ads', 'no usage statistics', 'no crash reports'):
+                self.assertIn(word, html, (slug, word))
+            for other in ('Firebase', 'Google Play', 'App Store', 'AdMob'):
+                self.assertNotIn(other, html, (slug, other))
 
     def test_every_link_inside_the_site_leads_somewhere(self):
         for name, html in pages():

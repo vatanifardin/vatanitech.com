@@ -65,10 +65,14 @@ Done on the branch `site-refresh-agah-azphalt`:
       page) and "Technical support". Bible Guardians, Domino Freedom, Oghuz
       Legends and Torah Guardians got a page for that; none of the four has
       a privacy policy or terms on the site yet.
-- [ ] Publish the branch (merge into `main`): only when the owner says so.
-- [ ] Agah, Azphalt, Bible Guardians, Domino Freedom, Oghuz Legends and
-      Torah Guardians: write a privacy policy and terms of use before any
-      of them is released (then take the app out of `NO_DOCS`).
+- [x] Publish the branch (merge into `main`): done on 24 December 2026.
+- [x] Agah and Azphalt: a privacy policy and terms of use each, in the
+      three languages (`_tools/solo_texts_pc.py`), written from what each
+      program's code does on 24 December 2026. Change the text and its date
+      when a program changes what it stores or sends.
+- [ ] Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians:
+      write a privacy policy and terms of use before any of them is
+      released (then take the app out of `NO_DOCS`).
 - [ ] Azphalt's page says 82,000 km of road, 2 million buildings and 109
       towns, the numbers of the game's `Docs/Country.md`: confirm them when
       the whole map has been driven.
