@@ -99,9 +99,12 @@ Done on the branch `site-refresh-agah-azphalt`:
       the whole map has been driven.
 - [ ] Left from the audit, for the owner to decide: a "pause motion"
       button; longer page titles for the app pages (they are the bare app
-      name now); the footer's "Privacy policy" on the home page leads to
-      PetroGram's without saying so; lighter files for the icons of Oghuz
-      Legends and Azphalt and for PetroGram's five screens.
+      name now); lighter files for the icons of Oghuz Legends and Azphalt
+      and for PetroGram's five screens.
+- [x] The footer's "Privacy policy" and "Terms of use" on the home page and
+      the other pages that are not an app's led to PetroGram's only: they
+      lead to lists of all the apps now (`/policies/`, `/terms/`; owner,
+      24 December 2026).
 
 ## When the apps are published
 

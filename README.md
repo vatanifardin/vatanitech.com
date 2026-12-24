@@ -221,6 +221,13 @@ under the email address in Contact.
   Checks: `node --test _tools/test/certificate_page.test.mjs` (the script)
   and `_tools/test/test_certificate_page_markup.py` (the built page; it
   builds the site in a temporary copy).
+- `policies/`, `terms/` (and the same under `/az/` and `/ru/`): the lists
+  of every app's privacy policy and terms of use (`app_list()`, `LISTS` in
+  `_tools/build.py`; 24 December 2026). The footer of every page that is not
+  an app's (home, website privacy, certificate, "not found", the old
+  addresses) leads to them; an app's pages lead to that app's own. An app of
+  `NO_TERMS` is not in the list of terms. Checked by
+  `_tools/test/test_policy_and_terms_lists.py`.
 - `petrogram/`: the PetroGram page, its privacy policy and terms of use
   (7 languages on one page; the app links to these).
 - `geo-rulers/`, `geo-rulers/privacy/`, `geo-rulers/terms/`,

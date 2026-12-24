@@ -21,6 +21,17 @@ TX = {
 'foot_made': ('Proudly made in Azerbaijan', 'Azərbaycanda qürurla hazırlanıb', 'С гордостью сделано в Азербайджане'),
 'privacy': ('Privacy policy', 'Məxfilik siyasəti', 'Политика конфиденциальности'),
 'terms': ('Terms of use', 'İstifadə şərtləri', 'Условия использования'),
+# The lists of every app's privacy policy (/policies/) and terms (/terms/).
+'pols': ('Privacy policies', 'Məxfilik siyasətləri', 'Политики конфиденциальности'),
+'pols_title': ('Privacy policies · Vatani Tech', 'Məxfilik siyasətləri · Vatani Tech', 'Политики конфиденциальности · Vatani Tech'),
+'pols_desc': ('The privacy policy of every Vatani Tech app.', 'Vatani Tech-in hər tətbiqinin məxfilik siyasəti.', 'Политика конфиденциальности каждого приложения Vatani Tech.'),
+'pols_p': ('Each app has its own privacy policy. Choose an app.', 'Hər tətbiqin öz məxfilik siyasəti var. Tətbiqi seçin.', 'У каждого приложения своя политика конфиденциальности. Выберите приложение.'),
+'trms': ('Terms of use', 'İstifadə şərtləri', 'Условия использования'),
+'trms_title': ('Terms of use · Vatani Tech', 'İstifadə şərtləri · Vatani Tech', 'Условия использования · Vatani Tech'),
+'trms_desc': ('The terms of use of the Vatani Tech apps.', 'Vatani Tech tətbiqlərinin istifadə şərtləri.', 'Условия использования приложений Vatani Tech.'),
+'trms_p': ('Choose an app to read its terms of use. The other apps are still in development, and their terms are not published yet.',
+           'İstifadə şərtlərini oxumaq üçün tətbiqi seçin. Digər tətbiqlər hələ hazırlanır və onların şərtləri hələ dərc edilməyib.',
+           'Выберите приложение, чтобы прочитать его условия использования. Остальные приложения ещё в разработке, и их условия пока не опубликованы.'),
 # The little message after a click on an email link (the address follows).
 'copied': ('Email address copied: ', 'E-poçt ünvanı kopyalandı: ', 'Адрес почты скопирован: '),
 'write_to': ('Write to us at ', 'Bizə yazın: ', 'Напишите нам: '),

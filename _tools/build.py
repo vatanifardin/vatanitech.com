@@ -246,21 +246,22 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
             inline.append('(function(){var m=location.pathname.match(/^\\/(az|ru)(\\/|$)/);'
                           "if(m&&!/\\/404\\.html$/.test(location.pathname))location.replace('/'+m[1]+'/404.html')})()")
             seo += f'<script>{inline[-1]}</script>\n'
-    # The footer leads to PetroGram's pages; on the pages of another app, to
-    # that app's own page, privacy policy and terms of use. Every page also
-    # links the website's own privacy notice (/privacy/). The link to
-    # PetroGram's own page is left out (owner, 9 December 2026); another
-    # app's pages still lead to that app's page first.
-    fname, fapp = (name or NAME[app], app) if app else ('PetroGram', 'petrogram')
-    foot = '' if fapp == 'petrogram' else f'''<a href="{u(f'/{fapp}/')}">{fname}</a>
+    # On an app's pages the footer leads to that app's own page, privacy
+    # policy and terms of use (PetroGram's own page is left out: owner,
+    # 9 December 2026). On every other page (home, website privacy,
+    # certificate, "not found", the old addresses) it leads to the lists of
+    # all the apps' policies and terms (LISTS): until 24 December 2026 those
+    # pages led to PetroGram's without saying so (owner). Every page also
+    # links the website's own privacy notice (/privacy/).
+    fapp = app or ('petrogram' if path.startswith('/petrogram/') else None)
+    foot = '' if fapp in (None, 'petrogram') else f'''<a href="{u(f'/{fapp}/')}">{name or NAME[fapp]}</a>
       '''
     # Every app has a privacy policy of its own; an app with no terms of use
-    # yet (NO_TERMS) links none: PetroGram's terms under another app's name
-    # would mislead.
-    foot += f'''<a href="{u(f'/{fapp}/privacy/')}">{t('privacy')}</a>
+    # yet (NO_TERMS) links none: another app's terms would mislead.
+    foot += f'''<a href="{u(f'/{fapp}/privacy/' if fapp else LISTS['privacy'])}">{t('privacy' if fapp else 'pols')}</a>
       '''
     if fapp not in NO_TERMS:
-        foot += f'''<a href="{u(f'/{fapp}/terms/')}">{t('terms')}</a>
+        foot += f'''<a href="{u(f'/{fapp}/terms/' if fapp else LISTS['terms'])}">{t('terms')}</a>
       '''
     foot += f'''<a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
     # The page for businesses (AD_PATH), in the footer of every page (owner,
@@ -877,6 +878,34 @@ if _names != sorted(_names):
 
 def num(slug):
     return f'{ORDER.index(slug) + 1:02d}'
+
+
+# The two pages that list every app's privacy policy and every app's terms of
+# use (owner, 24 December 2026): the footer of each page that is not an
+# app's leads to them.
+LISTS = {'privacy': '/policies/', 'terms': '/terms/'}
+
+
+def app_list(kind):
+    """The page LISTS[kind]: one row for each app that has the document
+    (all but NO_TERMS have terms), in the order of the alphabet."""
+    k = 'pols' if kind == 'privacy' else 'trms'
+    apps = [s for s in ORDER if kind == 'privacy' or s not in NO_TERMS]
+    names = dict(NAME, petrogram='PetroGram')
+    rows = '\n'.join(f'''<li><a href="{u(f'/{s}/{kind}/')}"><img src="{app_icon(s)}" alt="" width="44" height="44">'''
+                     f'<span>{names[s]}</span></a></li>' for s in apps)
+    return f'''<main class="doc">
+<p class="label"><span class="n">Vatani Tech /</span> {t(k)}</p>
+<section id="{L}" lang="{L}">
+<h1>{t(k)}</h1>
+<p>{t(k + '_p')}</p>
+<ul class="app-list">
+{rows}
+</ul>
+</section>
+</main>'''
+
+
 # The mining app with its own pages: the name as the big heading of its page.
 # OreGram's terms and delete page are PetroGram's with its own differences
 # (georulers_texts.py); its privacy policy is its own file (policy_secs()).
@@ -1854,7 +1883,7 @@ def site_privacy():
     Lines as in solo_texts.py ("# " heading, "## " section, "@ " date line,
     "- " list item); [text](address) is a link, an address of this site gets
     the language's prefix; {APPS} lists the apps' own privacy policies."""
-    apps = [('petrogram', 'PetroGram')] + [(s, NAME[s]) for s in list(PAGES) + list(SOLO)]
+    apps = [(s, 'PetroGram' if s == 'petrogram' else NAME[s]) for s in ORDER]
     lines = []
     for line in SITE_PRIVACY[L].strip().split('\n'):
         lines += [f'- [{n}](/{s}/privacy/)' for s, n in apps] if line == '{APPS}' else [line]
@@ -2001,6 +2030,8 @@ for L in LANGS:
     out = OUT / PRE[L].lstrip('/')
     wr(out / 'index.html', page('home', home(), '/', JS + ['/assets/land.js', '/assets/hero.js']))
     wr(out / 'privacy/index.html', page('sitepriv', site_privacy(), '/privacy/', JS))
+    wr(out / 'policies/index.html', page('pols', app_list('privacy'), LISTS['privacy'], JS))
+    wr(out / 'terms/index.html', page('trms', app_list('terms'), LISTS['terms'], JS))
     wr(out / 'petrogram/index.html', page('pg', app_page(petro), '/petrogram/', JS + ['/assets/hero.js']))
     wr(out / 'petrogram/terms/index.html', page('terms', doc('terms', terms_secs), '/petrogram/terms/', JS))
     wr(out / 'petrogram/privacy/index.html', page('privacy', doc('privacy', privacy_secs), '/petrogram/privacy/', JS))
@@ -2038,6 +2069,7 @@ for L in LANGS:
 
 # The list of pages for search engines, each with its other languages.
 PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
+PATHS += list(LISTS.values())
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in (('', 'privacy/') if s in NO_TERMS else ('', 'privacy/', 'terms/'))]
 PATHS += [AD_PATH]
