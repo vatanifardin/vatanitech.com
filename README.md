@@ -113,17 +113,19 @@ under the email address in Contact.
   what it stores or sends. Agah goes online
   for one thing, the download of a language model on the user's click;
   Azphalt for nothing, and its policy says what the game's own "Privacy
-  policy" page says). An app in `NO_TERMS` has a page and a privacy policy
-  (owner, 24 December 2026: every app's policy is published), but no terms
-  of use yet, so nothing on the site leads to terms and its page ends with
-  two cards, not three: write its terms (`SOLO_DOCS`) before the app is
-  released, then take it out of `NO_TERMS`. Since 24 December 2026
+  policy" page says). The terms of use of Bible Guardians, Domino Freedom,
+  Oghuz Legends and Torah Guardians are in `_tools/solo_texts_four.py`
+  (owner, 24 December 2026): the notes at its top name the fact in each
+  app's repository that every text rests on, and what must be rewritten
+  before something is sold, switched on or reviewed. A new app needs its
+  terms there and its policy in the other repository, or the build stops.
+  Since 24 December 2026
   (owner) every app's panel ends with the same two buttons: "Discover", which
   opens the app's own page, and "Technical support", an email to support
   with the app's name in its subject (`support()`; MarineGram's panel has
   Advertise as a third). So Bible Guardians, Domino Freedom, Oghuz Legends
   and Torah Guardians got a page that day too (`solo()`, the tiles of their
-  panels, also in `NO_TERMS`), and the build stops for an app with no page.
+  panels), and the build stops for an app with no page.
   The apps stand in the order of the alphabet since the same day (owner):
   Agah is App 01 and PetroGram App 08; a new app goes to its place by name,
   and the build stops if `ORDER` is not sorted. Azphalt's page
@@ -225,8 +227,8 @@ under the email address in Contact.
   of every app's privacy policy and terms of use (`app_list()`, `LISTS` in
   `_tools/build.py`; 24 December 2026). The footer of every page that is not
   an app's (home, website privacy, certificate, "not found", the old
-  addresses) leads to them; an app's pages lead to that app's own. An app of
-  `NO_TERMS` is not in the list of terms. Checked by
+  addresses) leads to them; an app's pages lead to that app's own.
+  Checked by
   `_tools/test/test_policy_and_terms_lists.py`.
 - `petrogram/`: the PetroGram page, its privacy policy and terms of use
   (7 languages on one page; the app links to these).
@@ -439,7 +441,8 @@ files and writes the pages `/<app>/privacy/` from them (`policy_secs()` in
   to settle for each before its app is released.
 - Terms of use and the pages for deleting an account are still written
   here (`_tools/terms.json`, `_tools/solo_texts.py`,
-  `_tools/solo_texts_pc.py`, `_tools/delete_texts.py`,
+  `_tools/solo_texts_pc.py`, `_tools/solo_texts_four.py`,
+  `_tools/delete_texts.py`,
   `_tools/georulers_texts.py`), and so is the website's own notice
   (`_tools/site_privacy_texts.py`).
 - Until 24 December 2026 the build put PetroGram's policy together from an

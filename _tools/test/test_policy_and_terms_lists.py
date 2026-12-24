@@ -14,7 +14,6 @@ SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends', 'oregram',
         'petrogram', 'quran-guardians', 'torah-guardians']
-NO_TERMS = {'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians'}
 
 
 def read(path):
@@ -25,12 +24,11 @@ class Lists(unittest.TestCase):
     def test_each_list_names_every_app_with_the_document(self):
         sitemap = read('sitemap.xml')
         for pre in PRE.values():
-            for folder, kind, apps in (('policies', 'privacy', APPS),
-                                       ('terms', 'terms', [a for a in APPS if a not in NO_TERMS])):
+            for folder, kind in (('policies', 'privacy'), ('terms', 'terms')):
                 html = read(f'{pre}{folder}/index.html')
                 rows = re.search(r'<ul class="app-list">(.*?)</ul>', html, re.S).group(1)
-                self.assertEqual(re.findall(r'href="([^"]+)"', rows), [f'/{pre}{a}/{kind}/' for a in apps])
-                for a in apps:
+                self.assertEqual(re.findall(r'href="([^"]+)"', rows), [f'/{pre}{a}/{kind}/' for a in APPS])
+                for a in APPS:
                     self.assertTrue((SITE / pre / a / kind / 'index.html').is_file(), (pre, a, kind))
                 self.assertIn(f'<loc>https://vatanitech.com/{pre}{folder}/</loc>', sitemap)
 
@@ -47,7 +45,7 @@ class Lists(unittest.TestCase):
             found = [h for h in re.findall(r'href="([^"#]+)"', re.sub(r'<div class="foot-langs".*', '', footer, flags=re.S))
                      if re.search(r'/(privacy|terms|policies)/$', h) and h != f'/{pre}privacy/']
             if top in APPS:
-                want = [f'/{pre}{top}/privacy/'] + ([] if top in NO_TERMS else [f'/{pre}{top}/terms/'])
+                want = [f'/{pre}{top}/privacy/'] + [f'/{pre}{top}/terms/']
             else:
                 want = [f'/{pre}policies/', f'/{pre}terms/']
             self.assertEqual(found[:len(want)], want, name)

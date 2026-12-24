@@ -40,9 +40,7 @@ and tick or add items there when the owner decides something.
   repository as it is that day (`git fetch` or GitHub, not an old checkout):
   on 24 December 2026 two apps had changed what they store a few hours after
   their policies were written. A policy says only what the app's code does.
-- All ten apps have a policy on the site. Bible Guardians, Domino Freedom,
-  Oghuz Legends and Torah Guardians have no terms of use yet (`NO_TERMS` in
-  `_tools/build.py`). Terms of use, the pages for deleting an account and the
+- All ten apps have a policy and terms of use on the site. Terms of use, the pages for deleting an account and the
   website's own notice (`/privacy/`) are still written in this repository.
 - OreGram's policy is its own text now: it no longer follows PetroGram's.
 - No lawyer has read these texts. What is still to settle for each app is in

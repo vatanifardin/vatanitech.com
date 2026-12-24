@@ -256,12 +256,10 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     fapp = app or ('petrogram' if path.startswith('/petrogram/') else None)
     foot = '' if fapp in (None, 'petrogram') else f'''<a href="{u(f'/{fapp}/')}">{name or NAME[fapp]}</a>
       '''
-    # Every app has a privacy policy of its own; an app with no terms of use
-    # yet (NO_TERMS) links none: another app's terms would mislead.
+    # Every app has a privacy policy and terms of use of its own.
     foot += f'''<a href="{u(f'/{fapp}/privacy/' if fapp else LISTS['privacy'])}">{t('privacy' if fapp else 'pols')}</a>
       '''
-    if fapp not in NO_TERMS:
-        foot += f'''<a href="{u(f'/{fapp}/terms/' if fapp else LISTS['terms'])}">{t('terms')}</a>
+    foot += f'''<a href="{u(f'/{fapp}/terms/' if fapp else LISTS['terms'])}">{t('terms')}</a>
       '''
     foot += f'''<a href="{u('/privacy/')}">{t('sitepriv')}</a>'''
     # The page for businesses (AD_PATH), in the footer of every page (owner,
@@ -852,12 +850,6 @@ SOON = [
 ]
 # The platforms on an app's panel, where they are not Android and iPhone.
 RUNS_ON = {'azphalt': ('Windows PC',), 'agah': ('Windows PC',)}
-# The apps that have a privacy policy on the site but no terms of use yet:
-# their pages and footers link the policy only. (The four apps that got a
-# page on 24 December 2026 so that every app on the home page has one to
-# discover, and their privacy policy the same day: owner. When an app's terms
-# are written, in SOLO_DOCS, take it out of this list.)
-NO_TERMS = ('bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
 # and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
@@ -887,13 +879,12 @@ LISTS = {'privacy': '/policies/', 'terms': '/terms/'}
 
 
 def app_list(kind):
-    """The page LISTS[kind]: one row for each app that has the document
-    (all but NO_TERMS have terms), in the order of the alphabet."""
+    """The page LISTS[kind]: one row for each app, in the order of the
+    alphabet."""
     k = 'pols' if kind == 'privacy' else 'trms'
-    apps = [s for s in ORDER if kind == 'privacy' or s not in NO_TERMS]
     names = dict(NAME, petrogram='PetroGram')
     rows = '\n'.join(f'''<li><a href="{u(f'/{s}/{kind}/')}"><img src="{app_icon(s)}" alt="" width="44" height="44">'''
-                     f'<span>{names[s]}</span></a></li>' for s in apps)
+                     f'<span>{names[s]}</span></a></li>' for s in ORDER)
     return f'''<main class="doc">
 <p class="label"><span class="n">Vatani Tech /</span> {t(k)}</p>
 <section id="{L}" lang="{L}">
@@ -1364,8 +1355,7 @@ def geo(slug):
 # texts are the rows "<key>_..." of site_texts.py (key: "mg", "hz", "ap" or
 # "ag"). Azphalt and Agah (24 December 2026) are programs for Windows:
 # their note and "coming soon" text say so (rows "<key>_note" and
-# pc_soon_p). An app with no terms of use yet (NO_TERMS) has two cards at
-# the end, not three. Azphalt's page also shows pictures taken in the
+# pc_soon_p). Azphalt's page also shows pictures taken in the
 # game (SHOTS).
 SHOTS = {
     # the files are assets/img/<name>.webp (1280 x 720), their captions the row ap_shots
@@ -1405,7 +1395,6 @@ def solo(slug):
     _, name, k, glow = SOON_BY[slug][:4]
     icon, alt = app_icon(slug), e('icon_alt_of').format(name)
     mail = f'mailto:support@vatanitech.com?subject={quote(t("next_subject") + ": " + name)}'
-    has_terms = slug not in NO_TERMS
     # A program for Windows says so, and that it cannot be downloaded yet; an
     # app for phones, that it is not in the stores yet.
     note = t(k + '_note') if k + '_note' in TX else t('gr_note')
@@ -1443,14 +1432,13 @@ def solo(slug):
         tiles.append(t_more('w12', 0, 900))
     V.clear()
     cards = '\n      '.join(tiles)
-    terms_card = f'''
-      <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>''' if has_terms else ''
     cards3 = f'''
 <section class="block" style="padding-top:20px">
   <div class="wrap">
-    <div class="{'grid3' if has_terms else 'grid2'}">
+    <div class="grid3">
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup3_p')}</p></div>
-      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>{terms_card}
+      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>
+      <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
     </div>{ad_card(slug)}
   </div>
 </section>
@@ -1626,13 +1614,14 @@ def advertise():
 # The privacy policy or the terms of use of an app in SOLO (kind: "privacy"
 # or "terms"): every language the text has on the English page (the site's
 # three, or all seven), one on the others, like PetroGram's. The terms of use
-# are in solo_texts.py and solo_texts_pc.py (SOLO_DOCS); the privacy policy
-# is read from the repository of the policies (policy_secs()). SOLO_DOCS also
+# are in solo_texts.py, solo_texts_pc.py and solo_texts_four.py (SOLO_DOCS);
+# the privacy policy is read from the repository of the policies (policy_secs()). SOLO_DOCS also
 # keeps the texts of Petro-Rulers and Geo-Rulers, no longer published (6 and
 # 23 December 2026): neither app is on the site.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
 exec(rd(T / 'solo_texts_pc.py'))            # adds the two programs for Windows, Agah and Azphalt
+exec(rd(T / 'solo_texts_four.py'))          # adds Bible Guardians, Domino Freedom, Oghuz Legends, Torah Guardians
 
 
 def solo_doc(slug, kind):
@@ -2048,11 +2037,10 @@ for L in LANGS:
         wr(out / slug / 'terms/index.html',
            page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
     # Agah, Azphalt, MarineGram and Quran Guardians: each one's page, privacy
-    # policy and terms of use. The apps of NO_TERMS: the page and the policy.
+    # policy and terms of use.
     for slug in SOLO:
         wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
-        if slug not in NO_TERMS:
-            wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
+        wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], app_page(solo, slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
     # MarineGram's page for businesses (advertise()).
@@ -2071,7 +2059,7 @@ for L in LANGS:
 PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
 PATHS += list(LISTS.values())
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
-PATHS += [f'/{s}/{x}' for s in SOLO for x in (('', 'privacy/') if s in NO_TERMS else ('', 'privacy/', 'terms/'))]
+PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
 PATHS += [AD_PATH]
 
 

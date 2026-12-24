@@ -18,11 +18,29 @@ SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The pages of 24 December 2026 (the last four got theirs so that every app
 # on the home page has one to discover). Agah and Azphalt have a privacy
-# policy and terms of use (terms: _tools/solo_texts_pc.py); the other four
-# have a privacy policy and no terms of use yet (NO_TERMS in build.py).
+# policy and terms of use (terms: _tools/solo_texts_pc.py), and so have the
+# other four (_tools/solo_texts_four.py).
 NEW = ('agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
 WRITTEN = {'agah': 'Agah', 'azphalt': 'Azphalt'}
-NOT_WRITTEN = tuple(s for s in NEW if s not in WRITTEN)
+THE_FOUR = tuple(s for s in NEW if s not in WRITTEN)
+# What the terms of the four must go on saying while it is true of the app
+# (the facts are at the top of solo_texts_four.py).
+TERMS_SAY = {
+    # tips unlock nothing; the one text under a licence, with its owners
+    'bible-guardians': {'en': ['A tip unlocks nothing', 'CC BY 3.0 BR'], 'az': ['Bəxşiş heç nəyi açmır', 'CC BY 3.0 BR'],
+                        'ru': ['Чаевые ничего не открывают', 'CC BY 3.0 BR']},
+    # nothing is sold; rooms and the account are switched off
+    'domino-freedom': {'en': ['sold for real money', 'not switched on in the app yet'],
+                       'az': ['heç nə real pula satılmır', 'hələ işə salınmayıb'],
+                       'ru': ['ничего не продаётся за настоящие деньги', 'пока не включены']},
+    # 13 and over; the shop is for trying out
+    'oghuz-legends': {'en': ['aged 13 and over', 'no real money is taken'], 'az': ['13 yaşdan yuxarı', 'real pul tutulmur'],
+                      'ru': ['от 13 лет', 'настоящие деньги не списываются']},
+    # no rulings; the AI translation nobody has reviewed; no rabbi has reviewed the times
+    'torah-guardians': {'en': ['does not give rulings', 'scholars have not reviewed it yet', 'a rabbi has not reviewed'],
+                        'az': ['hökm vermir', 'alimlər onu hələ yoxlamayıb', 'hələ ravvin yoxlamayıb'],
+                        'ru': ['не выносит решений', 'учёные его ещё не проверяли', 'раввин эти настройки ещё не проверял']},
+}
 # What each policy must go on saying while it is true of the program: the
 # one use of the internet (Agah) or none at all (Azphalt).
 SAYS = {
@@ -94,26 +112,35 @@ class TheNewPages(unittest.TestCase):
                 self.assertRegex(links[1][1], r'^mailto:support@vatanitech\.com\?subject=\S+$', (lang, slug))
                 self.assertEqual(links[1][2].strip(), WORDS[lang], (lang, slug))
 
-    def test_no_link_to_terms_that_are_not_written(self):
-        """The four other apps have a privacy policy (owner, 24 December
-        2026) and no terms of use yet: nothing leads to terms, and each app's
-        page leads to its policy twice, a card and the footer."""
+    def test_the_four_have_a_policy_and_terms(self):
+        """Each of the four other apps has both, in the sitemap; its page
+        leads to each twice, a card and the footer; its terms say what the
+        app does today, in every language."""
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
-        for slug in NOT_WRITTEN:
-            for pre in PRE.values():
-                self.assertFalse((SITE / pre / slug / 'terms').exists(), slug)
-                path = f'/{pre}{slug}/privacy/'
-                html = (SITE / pre / slug / 'privacy' / 'index.html').read_text(encoding='utf-8')
+        for slug in THE_FOUR:
+            for lang, pre in PRE.items():
                 own = (SITE / pre / slug / 'index.html').read_text(encoding='utf-8')
-                self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
-                self.assertEqual(own.count(f'href="{path}"'), 2, path)
-                self.assertIn('class="grid2"', own, path)
-                self.assertRegex(html, r'<h1[^>]*>[^<]*' + slug.replace('-', ' ').title(), path)
-                self.assertIn('support@vatanitech.com', html, path)
-                self.assertIn(f'href="/{pre}{slug}/"', html, path)
-        for name, html in pages():
-            for slug in NOT_WRITTEN:
-                self.assertNotRegex(html, rf'href="[^"]*/{slug}/terms/', name)
+                for kind in ('privacy', 'terms'):
+                    path = f'/{pre}{slug}/{kind}/'
+                    html = (SITE / pre / slug / kind / 'index.html').read_text(encoding='utf-8')
+                    self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
+                    self.assertEqual(own.count(f'href="{path}"'), 2, path)
+                    self.assertRegex(html, r'<h1[^>]*>[^<]*' + slug.replace('-', ' ').title(), path)
+                    self.assertIn('support@vatanitech.com', html, path)
+                    self.assertNotIn('{MAIL}', html, path)
+                    self.assertIn(f'href="/{pre}{slug}/"', html, path)
+                terms = (SITE / pre / slug / 'terms' / 'index.html').read_text(encoding='utf-8')
+                own_part = re.search(rf'<section id="{lang}".*?</section>', terms, re.S).group(0)
+                for words in TERMS_SAY[slug][lang]:
+                    self.assertIn(words, own_part, (slug, lang))
+
+    def test_the_four_terms_have_the_same_parts_in_every_language(self):
+        for slug in THE_FOUR:
+            html = (SITE / slug / 'terms' / 'index.html').read_text(encoding='utf-8')
+            shape = [[(t, len(re.findall(f'<{t}[ >]', part))) for t in ('h1', 'h2', 'p', 'li')]
+                     for part in re.findall(r'<section id="\w+".*?</section>', html, re.S)]
+            self.assertEqual(len(shape), 3, slug)
+            self.assertTrue(shape[0] == shape[1] == shape[2], (slug, shape))
 
     def test_agah_and_azphalt_have_a_policy_and_terms(self):
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')

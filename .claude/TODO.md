@@ -80,9 +80,14 @@ Done on the branch `site-refresh-agah-azphalt`:
       their privacy policies are on the site (owner, 24 December 2026: "they
       must be published"), dated that day, so all ten apps have one and the
       website's own notice is right to say so.
-- [ ] The same four apps have no terms of use yet (`NO_TERMS`): write them
-      before each app is released. Before release also settle the points
-      listed for each app in the README of the repository of the policies
+- [x] The same four apps have terms of use, in the three languages
+      (`_tools/solo_texts_four.py`; owner, 24 December 2026).
+- [ ] Rewrite those terms when their facts change (the notes at the top of
+      that file): Domino Freedom before crystals, ads, rooms or the account
+      come; Oghuz Legends before anything is sold (refund wording from a
+      lawyer), and its page inside the game with them; Torah Guardians when a
+      rabbi or scholars have reviewed the times and the AI translation.
+- [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies
       (Domino Freedom's policy describes play with friends and an account
       that are not switched on yet; Oghuz Legends: Unity's `submitAnalytics`
       setting was switched off on 24 December 2026, and a network capture of

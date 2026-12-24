@@ -29,9 +29,7 @@ TX = {
 'trms': ('Terms of use', 'İstifadə şərtləri', 'Условия использования'),
 'trms_title': ('Terms of use · Vatani Tech', 'İstifadə şərtləri · Vatani Tech', 'Условия использования · Vatani Tech'),
 'trms_desc': ('The terms of use of the Vatani Tech apps.', 'Vatani Tech tətbiqlərinin istifadə şərtləri.', 'Условия использования приложений Vatani Tech.'),
-'trms_p': ('Choose an app to read its terms of use. The other apps are still in development, and their terms are not published yet.',
-           'İstifadə şərtlərini oxumaq üçün tətbiqi seçin. Digər tətbiqlər hələ hazırlanır və onların şərtləri hələ dərc edilməyib.',
-           'Выберите приложение, чтобы прочитать его условия использования. Остальные приложения ещё в разработке, и их условия пока не опубликованы.'),
+'trms_p': ('Each app has its own terms of use. Choose an app.', 'Hər tətbiqin öz istifadə şərtləri var. Tətbiqi seçin.', 'У каждого приложения свои условия использования. Выберите приложение.'),
 # The little message after a click on an email link (the address follows).
 'copied': ('Email address copied: ', 'E-poçt ünvanı kopyalandı: ', 'Адрес почты скопирован: '),
 'write_to': ('Write to us at ', 'Bizə yazın: ', 'Напишите нам: '),
