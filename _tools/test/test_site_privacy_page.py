@@ -4,7 +4,8 @@
 the footer, the sitemap lists all three, and each names every outside host
 that a page's Content-Security-Policy lets the browser use (so the notice
 stays in step with what the site loads). The site is copied to a temporary
-folder and built there (app folders as for build.py).
+folder and built there (with the folder of the apps' privacy policies, as
+for build.py).
   python3 -I -B _tools/test/test_site_privacy_page.py
 """
 import os
@@ -33,7 +34,7 @@ def setUpModule():
     run = subprocess.run([sys.executable, '-I', '-B', str(COPY / '_tools' / 'build.py')], cwd=COPY,
                          env=dict(os.environ), capture_output=True, text=True, encoding='utf-8')
     if run.returncode and 'folder not found' in run.stderr:
-        raise unittest.SkipTest('an app folder was not found: ' + run.stderr.strip()[-200:])
+        raise unittest.SkipTest('a folder the build needs was not found: ' + run.stderr.strip()[-200:])
     assert run.returncode == 0, run.stderr[-2000:]
     WRITTEN = sorted(p for p in COPY.rglob('*.html') if p.stat().st_mtime >= start)
 

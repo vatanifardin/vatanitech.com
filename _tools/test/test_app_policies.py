@@ -3,9 +3,10 @@
 that _tools/build.py writes. Run: python3 -I _tools/test/test_app_policies.py
 
 The site is built in a temporary copy of this folder, so the real pages do
-not change. The build reads PetroGram's and OreGram's app folders: name them
-in PETROGRAM_APP and OREGRAM_APP (README.md); without them the test is
-skipped.
+not change. The build reads the apps' privacy policies from the repository
+"privacy-policies" (README.md); without its folder the test is skipped. What
+a policy must say is checked here on the page, so a change to a policy file
+that takes one of these things out is caught before it is published.
 """
 
 import os
@@ -28,9 +29,6 @@ TMP = OUT = None
 
 def setUpModule():
     global TMP, OUT
-    missing = [k for k in ('PETROGRAM_APP', 'OREGRAM_APP') if not os.environ.get(k)]
-    if missing:
-        raise unittest.SkipTest('set ' + ' and '.join(missing) + ' to the app folders (README.md)')
     TMP = tempfile.mkdtemp(prefix='site-test-')
     OUT = os.path.join(TMP, 'site')
     shutil.copytree(SITE, OUT, ignore=shutil.ignore_patterns('.git'))
@@ -45,6 +43,8 @@ def setUpModule():
                          capture_output=True, text=True, encoding='utf-8', errors='replace')
     if run.returncode:
         shutil.rmtree(TMP, ignore_errors=True)
+        if 'folder not found' in run.stderr:
+            raise unittest.SkipTest('a folder the build needs was not found: ' + run.stderr.strip()[-200:])
         raise RuntimeError('the build failed:\n' + run.stdout + run.stderr)
 
 
@@ -151,11 +151,11 @@ class OtherPagesUnchanged(Case):
 
 
 class PagesOfTheAppFolders(Case):
-    """PetroGram's policy (sections 6b to 6h come from the app folder) and the
-    delete pages of PetroGram and OreGram are in the repository as the build
-    writes them: when the apps' docs change, build with the new docs and
-    commit the pages together (until 29 November 2026 they still had the old
-    section 6h)."""
+    """PetroGram's policy and the delete pages of PetroGram and OreGram are
+    in the repository as the build writes them: when a policy file changes,
+    build and commit the pages together. (Until 24 December 2026 the build
+    took sections 6b to 6j of the policy from the app's folder, hence the
+    name.)"""
 
     def test_same_as_in_the_repository(self):
         for path in ('petrogram/privacy', 'petrogram/delete-account', 'oregram/delete-account'):

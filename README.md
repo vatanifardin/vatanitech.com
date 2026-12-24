@@ -106,13 +106,16 @@ under the email address in Contact.
   the site on 24 December 2026 (owner: there is only Domino Freedom).
   Azphalt and Agah have a page of their own (`azphalt/`, `agah/`: `solo()`,
   since 24 December 2026) and, since the same day (owner), a privacy policy
-  and terms of use each (`_tools/solo_texts_pc.py`, written from what each
-  program's code does: read the notes at its top, and change the text and
-  its date when a program changes what it stores or sends. Agah goes online
+  and terms of use each (the terms in `_tools/solo_texts_pc.py`, the policy
+  in the repository of the policies, see "The apps' privacy policies" below;
+  both written from what each program's code does: read the notes at the top
+  of that file, and change the texts and the date when a program changes
+  what it stores or sends. Agah goes online
   for one thing, the download of a language model on the user's click;
   Azphalt for nothing, and its policy says what the game's own "Privacy
-  policy" page says). An app in `NO_DOCS` has a page but no policy and no
-  terms yet, so nothing on the site leads to one: write those before the app
+  policy" page says). An app in `NO_DOCS` has a page, but no policy and no
+  terms on the site yet, so nothing on the site leads to one (its policy is
+  a draft in the repository of the policies): settle those before the app
   is released, then take it out of `NO_DOCS`. Since 24 December 2026
   (owner) every app's panel ends with the same two buttons: "Discover", which
   opens the app's own page, and "Technical support", an email to support
@@ -245,10 +248,13 @@ under the email address in Contact.
   (shapes `anchor`, `shield` in `assets/hero.js`), band, living
   tiles and the "coming soon" box, in the app's accent colour. Each has its
   own privacy policy and terms of use (`/<app>/privacy/`, `/<app>/terms/`),
-  written for that app in the site's three languages in
-  `_tools/solo_texts.py` (read the notes at its top: the policy of Quran Guardians follows the app's own privacy
-  texts; since 28 November 2026 it also covers location, microphone and gifts). They have no account, so no page for deleting one. When an app
-  changes what it stores or sends, change its text and date there.
+  written for that app in the site's three languages: the terms in
+  `_tools/solo_texts.py`, the policy in the repository of the policies (see
+  "The apps' privacy policies" below). Read the notes at the top of
+  `_tools/solo_texts.py`: the policy of Quran Guardians follows the app's own privacy
+  texts; since 28 November 2026 it also covers location, microphone and gifts. They have no account, so no page for deleting one. When an app
+  changes what it stores or sends, change its policy there (text and date),
+  and its terms here if they say it too.
   `_tools/solo_texts.py` and `_tools/solo_texts_more.py` still hold
   the policies and terms of Petro-Rulers and Geo-Rulers in seven languages,
   no longer published. The other apps' other languages are not written yet. MarineGram's page gives the app's own numbers as of 22 December 2026
@@ -293,9 +299,10 @@ under the email address in Contact.
 - `oregram/`: four pages for OreGram (26 November 2026): the app's page,
   privacy policy, terms of use and page for deleting an account, with its
   own name, icon (ore on gold) and colour (gold, `#B8860B`). The build makes
-  them with `geo()` and the `PAGES` list in `_tools/build.py`: its policy,
-  terms and delete page are PetroGram's with the differences in
-  `_tools/georulers_texts.py`.
+  them with `geo()` and the `PAGES` list in `_tools/build.py`: its terms
+  and delete page are PetroGram's with the differences in
+  `_tools/georulers_texts.py`; its privacy policy is a text of its own in
+  the repository of the policies.
 - `az/`, `ru/`: the same pages in Azerbaijani and Russian. Their privacy,
   terms and delete pages show that one language and link to the others
   (Arabic, Spanish, French and Chinese: their part of the English page).
@@ -318,21 +325,16 @@ under the email address in Contact.
   - `_tools/site_texts.py`: every text of the site, one row per text:
     English, Azerbaijani, Russian. To change or add a text, edit it there
     and rebuild. The build stops if a language is missing.
-  - `_tools/server_texts.py`: PetroGram's server (section 6j of the app's
-    docs, version 1.3.0) in the summary and sections 3, 8 and 10 of
-    PetroGram's policy only, and that policy's own date (`PG_PRIV_DATE`,
-    7 December 2026); applied only when the app's docs have a 6j in every
-    language. OreGram's policy never gets them.
-  - `_tools/georulers_texts.py`: what the privacy policy, delete page and
-    terms of use of OreGram say differently from PetroGram's (name, date,
-    what the app is about, prices, and no App Check: PetroGram's policy
-    names it since 29 November 2026, `APP_CHECK` in
-    `_tools/privacy_texts.py`), in seven languages. Everything else in those three pages is
-    PetroGram's text, so a change to PetroGram's policy, terms or delete
-    page reaches OreGram too; the build stops if a text to be replaced is
-    no longer found. Its terms must say what the app's own terms say
+  - `_tools/georulers_texts.py`: what the delete page and terms of use of
+    OreGram say differently from PetroGram's (name, date, what the app is
+    about), in seven languages. Everything else in those two pages is
+    PetroGram's text, so a change to PetroGram's terms or delete page
+    reaches OreGram too; the build stops if a text to be replaced is no
+    longer found. Its terms must say what the app's own terms say
     (`lib/strings_services.dart` and `lib/zh/zh_services.dart` in the
-    OreGram repository): change them together.
+    OreGram repository): change them together. (Until 24 December 2026
+    OreGram's privacy policy was made the same way; it is now its own text,
+    see "The apps' privacy policies" below.)
   - `python3 -I _tools/make_land.py` rebuilds the globe and map dots.
   - Search engines (6 December 2026, so that Google knows "Vatani Tech" as
     a name instead of changing it to "Watani Tech"): the home page of each
@@ -370,7 +372,8 @@ under the email address in Contact.
   `kind` or `v` is ignored entirely (phones keep their last list). Add an
   offer only once its company has passed the checks of
   `/marinegram/advertise/`. MarineGram's privacy policy describes this
-  download (`_tools/solo_texts.py`): change both if the app's use of the
+  download (`marinegram/privacy.*.md` in the repository of the policies):
+  change both if the app's use of the
   file changes.
 - `geo-rulers/data/prices.json` and `oregram/data/prices.json`: the
   monthly metal and mineral prices that the Geo-Rulers and OreGram apps
@@ -393,19 +396,61 @@ under the email address in Contact.
   Never edit `prices.json` by hand, and do not move it: each app has its
   address built in.
 
-The build reads a few privacy texts (sections 6b to 6j of each policy; 6h, the certificate, only where the app has it; 6i, camera, photos and Pro data on the phone, only in PetroGram: the build takes it since 6 December 2026, and the pages get it when they are built with PetroGram's docs that have it, after its branch with the Pro tools is merged; owner, 6 December 2026; 6j, PetroGram's server functions, planned by its security work: the build takes it as an eighth section from 6c on, since December 2026, and the pages get it once PetroGram's docs have it) from
-two app folders: PetroGram (`~/Developer/petrogram` on the Mac,
-`~/petrogram` on the PC) and OreGram (`~/Developer/oregram`,
-`~/oregram`), from `docs/ACCOUNT_SETUP.md` part 3 and
-`docs/PRIVACY_ADDITIONS.md` of each. Both folders must be there and
-up to date (`git pull`). To read an app from another folder for one run,
-name it in `PETROGRAM_APP` or `OREGRAM_APP`:
-`OREGRAM_APP=/path/to/oregram python3 -I _tools/build.py`. The PC has no
+### The apps' privacy policies
+
+Every app's privacy policy is written in one place (owner, 24 December
+2026): the repository `privacy-policies` (github.com/vatanifardin,
+private), one file for each app and language, `<app>/privacy.<language>.md`
+(`petrogram/privacy.en.md`, `agah/privacy.ru.md` ...). The build reads those
+files and writes the pages `/<app>/privacy/` from them (`policy_secs()` in
+`_tools/build.py`); this repository holds no sentence of a policy. So:
+
+- To change a policy, change its file there (the text, and its date), run
+  the build here, look at the page, and commit and push both repositories.
+  Until the build has run and this repository is pushed, the website still
+  shows the old text.
+- The folder must be on the computer and up to date (`git pull`), in
+  `~/Developer/privacy-policies`, `~/Projects/privacy-policies` or
+  `~/privacy-policies`. To read another folder for one run, name it in
+  `POLICIES_REPO`: `POLICIES_REPO=/path/to/privacy-policies python3 -I
+  _tools/build.py`. Without the folder the build stops and writes nothing.
+- A file is plain text with a little Markdown: `# ` the title, `## ` a
+  heading, `- ` a list item, `*a line in stars*` the small grey lines under
+  the title, `**strong**`, `[text](https://...)`, `<name@host>`; an empty
+  line ends a paragraph. Everything else is shown as it is written, so
+  nothing in a file can become markup, and the build stops at a heading or a
+  link it does not know. The README of that repository says the same.
+- A policy is on the site in the languages it has files for: the site's
+  three (English, Azerbaijani, Russian) at least, in the order of the
+  language menu; PetroGram's and OreGram's also in Arabic, Spanish, French
+  and Chinese. The English page shows every language, `/az/` and `/ru/`
+  their own.
+- The repository also holds drafts for the four apps of `NO_DOCS` (Bible
+  Guardians, Domino Freedom, Oghuz Legends, Torah Guardians). The build does
+  not read them: a draft goes on the site when the app is taken out of
+  `NO_DOCS`, which also needs its terms of use (`SOLO_DOCS`).
+- Terms of use and the pages for deleting an account are still written
+  here (`_tools/terms.json`, `_tools/solo_texts.py`,
+  `_tools/solo_texts_pc.py`, `_tools/delete_texts.py`,
+  `_tools/georulers_texts.py`), and so is the website's own notice
+  (`_tools/site_privacy_texts.py`).
+- Until 24 December 2026 the build put PetroGram's policy together from an
+  older page, lists of changes and the docs of the app's folder
+  (`docs/ACCOUNT_SETUP.md` part 3, `docs/PRIVACY_ADDITIONS.md`), and made
+  OreGram's from PetroGram's. Those files are gone from `_tools/`, and the
+  build no longer reads the app folders. PetroGram's docs still keep a copy
+  of sections 6b to 6j: when the policy changes, make them say the same
+  (`_tools/test/test_policies_come_from_the_repository.py` tells when they
+  differ). OreGram's policy no longer follows PetroGram's by itself: when
+  both apps change the same thing, change both policies.
+
+The PC has no
 Python of its own; the one inside the Android SDK works:
 `%LOCALAPPDATA%\Android\Sdk\ndk\<version>\toolchains\llvm\prebuilt\windows-x86_64\python3\python.exe -I _tools\build.py`.
 `python3 -I _tools/test/test_app_policies.py` builds the site in a
-temporary copy and checks the apps' policies, terms and delete pages; it
-needs `PETROGRAM_APP` and `OREGRAM_APP` set (it is skipped otherwise).
+temporary copy and checks what the apps' policies, terms and delete pages
+must say (it is skipped without the folder of the policies): run it after
+changing a policy file, before publishing.
 
 Preview: `python3 -m http.server 8765` in this folder, then open
 http://localhost:8765 (and `/az/`, `/ru/`).
@@ -465,14 +510,22 @@ Tests (Python 3 only, no network, from this folder):
   workflow keeps its pins, its read-only build job and no token on disk.
 - `python3 -I -B _tools/test/test_no_private_details.py`: no private
   e-mail address in the repository and no home folder in the scripts.
-- `python3 -I -B _tools/test/test_pages_have_csp.py`,
-  `_tools/test/test_site_privacy_page.py` and
-  `_tools/test/test_build_refuses_markup_in_app_docs.py`: these build
-  the site in a temporary folder (the PetroGram and OreGram app folders
+- `python3 -I -B _tools/test/test_pages_have_csp.py` and
+  `_tools/test/test_site_privacy_page.py`: these build
+  the site in a temporary folder (the folder of the apps' privacy policies
   must be there, as for `build.py`) and check every page.
 - `_tools/test/test_certificate_page_markup.py` and
   `_tools/test/test_app_policies.py` build the site the same way (see
-  `certificate/` and the app folders above).
+  `certificate/` and "The apps' privacy policies" above).
+- `python3 -I -B _tools/test/test_policies_come_from_the_repository.py`
+  builds it the same way, with changed copies of the policy files: a
+  sentence added to a file is on that app's page and nowhere else; the pages
+  in this repository are what the build writes from the files as they are;
+  markup in a file is shown as text; a link that is not `https://` or
+  `mailto:`, an unknown heading, a missing language or a missing folder
+  stops the build; no sentence of a policy is in `_tools/`; PetroGram's
+  parts 6b to 6j are in order in every language and say what the app's docs
+  say.
 - `python3 -I -B _tools/test/test_petro_rulers_left_the_site.py` builds
   it the same way: the list of apps without Petro-Rulers and Geo-Rulers,
   PetroGram App 01, the numbers band, and the old addresses of the two apps
@@ -493,11 +546,7 @@ Tests (Python 3 only, no network, from this folder):
 - `python3 -I -B _tools/test/test_petrogram_languages.py` builds it the
   same way and checks PetroGram's languages against the app (see the band
   of numbers above).
-- `python3 -I -B _tools/test/test_petrogram_section_6i.py` builds it the
-  same way, with a copy of PetroGram's docs that has a section 6i (and a
-  6j) in every language: 6i comes right after 6h in PetroGram's policy
-  (6ط in Arabic), 6j right after 6i (6ي in Arabic), and a ninth section
-  from 6c on stops the build.
+
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`
   (about two minutes; `certificate_page.test.mjs` runs with Node.js, see

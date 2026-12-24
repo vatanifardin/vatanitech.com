@@ -7,8 +7,8 @@ outside address the page and its scripts use, and nothing more: only
 server functions (europe-west1-petrogram-9bc6a.cloudfunctions.net, where
 certificateLookup answers; since December 2026 it no longer asks
 firestore.googleapis.com). The site is
-copied to a temporary folder and built there (app folders as for build.py:
-PETROGRAM_APP, OREGRAM_APP, or ~/Developer/<app>, ~/<app>).
+copied to a temporary folder and built there (the build needs the folder of
+the apps' privacy policies: README.md).
   python3 -I -B _tools/test/test_pages_have_csp.py
 """
 import base64
@@ -41,7 +41,7 @@ def setUpModule():
     run = subprocess.run([sys.executable, '-I', '-B', str(COPY / '_tools' / 'build.py')], cwd=COPY,
                          env=dict(os.environ), capture_output=True, text=True, encoding='utf-8')
     if run.returncode and 'folder not found' in run.stderr:
-        raise unittest.SkipTest('an app folder was not found: ' + run.stderr.strip()[-200:])
+        raise unittest.SkipTest('a folder the build needs was not found: ' + run.stderr.strip()[-200:])
     assert run.returncode == 0, run.stderr[-2000:]
     WRITTEN = sorted(p for p in COPY.rglob('*.html') if p.stat().st_mtime >= start)
 

@@ -7,8 +7,8 @@ than the page can know.
 Run from the site folder:
   python3 -I -B -m unittest discover -s _tools/test -p 'test_*.py'
 The site is built in a temporary copy, so the pages of this folder stay as
-they are. The build reads the app folders as always (see README.md); to
-read them from other folders, name them in PETROGRAM_APP and OREGRAM_APP.
+they are. The build reads the folder of the apps' privacy policies as
+always (see README.md); to read another one, name it in POLICIES_REPO.
 """
 import os
 import re

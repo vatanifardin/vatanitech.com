@@ -67,12 +67,29 @@ Done on the branch `site-refresh-agah-azphalt`:
       a privacy policy or terms on the site yet.
 - [x] Publish the branch (merge into `main`): done on 24 December 2026.
 - [x] Agah and Azphalt: a privacy policy and terms of use each, in the
-      three languages (`_tools/solo_texts_pc.py`), written from what each
-      program's code does on 24 December 2026. Change the text and its date
-      when a program changes what it stores or sends.
+      three languages (terms: `_tools/solo_texts_pc.py`), written from what
+      each program's code does on 24 December 2026. Change the text and its
+      date when a program changes what it stores or sends.
+- [x] One place for every app's privacy policy (owner, 24 December 2026):
+      the repository `privacy-policies`, `<app>/privacy.<language>.md`. The
+      build reads the six published policies from it and no longer keeps
+      any policy text, nor reads the app folders (README, "The apps' privacy
+      policies"). To change a policy: its file there, build here, commit
+      and push both.
 - [ ] Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians:
-      write a privacy policy and terms of use before any of them is
-      released (then take the app out of `NO_DOCS`).
+      their privacy policies are drafts in the repository of the policies
+      (three languages, 24 December 2026), not on the site. Before an app
+      is released: the owner reads its draft and sets its date, its terms
+      of use are written (`SOLO_DOCS`), then the app comes out of `NO_DOCS`
+      and its pages are built.
+- [ ] The website's own notice (`/privacy/`) says "Each of our apps has its
+      own privacy policy". On the site that is true of six apps; the other
+      four have drafts only. Publish the drafts, or change the sentence.
+- [ ] PetroGram's app folder still keeps a copy of sections 6b to 6j of its
+      policy (`docs/ACCOUNT_SETUP.md` part 3, `docs/PRIVACY_ADDITIONS.md`),
+      from when the build read them there. Decide: keep the copy in step by
+      hand (a test tells when it differs), or replace it with a line that
+      points to the repository of the policies. The same for OreGram's docs.
 - [ ] Azphalt's page says 82,000 km of road, 2 million buildings and 109
       towns, the numbers of the game's `Docs/Country.md`: confirm them when
       the whole map has been driven.

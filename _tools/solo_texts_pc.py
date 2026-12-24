@@ -1,12 +1,16 @@
-# Privacy policies and terms of use of the two programs for Windows, Agah and
-# Azphalt (24 December 2026), in the site's three languages: /<app>/privacy/
-# and /<app>/terms/. Added to SOLO_DOCS of solo_texts.py (same plain lines:
-# "# " the title, "@ " a small grey line, "## " a heading, "- " a list item,
-# anything else a paragraph; {MAIL} is the support address).
+# Terms of use of the two programs for Windows, Agah and Azphalt (24 December
+# 2026), in the site's three languages: /<app>/terms/. Added to SOLO_DOCS of
+# solo_texts.py (same plain lines: "# " the title, "@ " a small grey line,
+# "## " a heading, "- " a list item, anything else a paragraph; {MAIL} is the
+# support address).
 #
-# Each sentence says what the program does as its repository stood on
-# 24 December 2026. When a program changes what it stores or sends, change
-# its text here, change the date, and rebuild.
+# Their privacy policies are in the repository "privacy-policies"
+# (<app>/privacy.<language>.md); the build reads them from there (build.py:
+# policy_secs). The notes below say what each program stores and sends, as
+# its repository stood on 24 December 2026: they are the facts the policies
+# and the terms rest on. When a program changes what it stores or sends,
+# change its policy there (text and date), its terms here if they say it
+# too, and rebuild.
 #   - Agah (repository "agah", version 0.2.4): no account, ads, statistics,
 #     crash reports or update check. Its only use of the internet is
 #     fetch() in core/worker.mjs: the download of a language model
@@ -18,90 +22,10 @@
 #     settings.json, log.txt (no question text), models/. Nothing is
 #     encrypted. Uninstalling leaves that folder (build/installer.nsi). The
 #     button names in quotation marks are the program's own (ui/strings.js):
-#     change them here when they change there. The terms say what its README
+#     change them in the policy and here when they change there. The terms say what its README
 #     says under "Known limits": no engineer has checked its tests; three of
 #     the sample documents were written for testing.
 SOLO_DOCS['agah'] = {
-  'privacy': {
-    'en': '''# Agah Privacy Policy
-@ Effective date: 24 December 2026
-@ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
-## 1. Summary
-Agah is a program for Windows PC that answers questions from your own PDF documents. It is still being made and is not released yet. Agah collects no personal data: it has no account, no ads, no usage statistics, no crash reports and no update check. Your documents, your questions and the answers stay on your computer: the search and the language model run on the computer itself, and nothing is sent to us or to anyone else. The program uses the internet for one thing only: to download a language model when you press “Download” (section 3).
-## 2. Information stored on your computer
-Agah keeps the following on your computer:
-- a copy of every PDF you add, the text read from it (for a scanned page, the text read from its picture) and the index it searches in;
-- your last 300 questions and their answers, with the quoted lines, the names and pages of the documents and your “Correct / Wrong” marks;
-- its settings: the language, the language model you chose and, if you loaded a model from a file, where that file is;
-- a log of its work: times, the name of the model, how long each question took, whether an answer was found, and error messages. The log does not hold the text of your questions; an error message can contain the name or location of a file;
-- the language models you download, and the technical files of its window (such as a cache).
-These are in Agah's own data folder in your Windows user profile (AppData); a language model can also be in a “models” folder beside the program. The program does not encrypt them: whoever can open your Windows account can read them. None of it is sent anywhere.
-“Remove” beside a document deletes its copy, its text and its index; questions already answered from it stay in the history until you press “Delete question history” in Settings. “Save as CSV” writes the questions and answers to a file in a place you choose; that file is then yours to keep or delete. Uninstalling removes the program only: your documents, the history, the log and the models stay in the data folder until you delete that folder yourself.
-Your documents may contain personal data of other people. Agah only reads them on your computer; you stay responsible for them.
-## 3. Internet use
-Agah works without the internet. Its window cannot open any internet address. Reading the PDFs, reading scanned pages, searching and writing the answer all happen on your computer.
-The one exception is the language model, which must be on the computer before the first question. When you press “Download” in the program, and only then, it downloads the model you chose (Gemma 4 E2B, about 3 GB, or Gemma 4 E4B, about 5 GB) from Hugging Face (huggingface.co), a website for AI models. The program adds no account, no identifier and nothing about you or your documents to the request. As with any download, the servers of Hugging Face and of the delivery network it uses receive your computer's IP address and handle it under Hugging Face's own privacy policy. The program checks the downloaded file and deletes it if it arrived damaged. You can do without the download: “Load a model from a file (USB)” takes a model file you already have.
-## 4. Third-party services
-Agah sends no data to any third party. Only the download of a model reaches Hugging Face (section 3). The Gemma models were made by Google, but they run on your computer: Google receives nothing from the program.
-## 5. Children
-The program does not collect personal data from anyone, including children.
-## 6. Changes
-The program is in development. If a later version adds features that use the internet, such as an update check, crash reports or statistics, this policy will be updated before that version is published. The date at the top shows the latest version.
-## 7. Contact
-Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
-    'az': '''# Agah Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 24 dekabr 2026
-@ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
-## 1. Xülasə
-Agah Windows kompüteri üçün proqramdır: suallarınıza öz PDF sənədlərinizdən cavab verir. Proqram hələ hazırlanır və buraxılmayıb. Agah heç bir şəxsi məlumat toplamır: onda hesab, reklam, istifadə statistikası, xəta hesabatları və yeniləmə yoxlaması yoxdur. Sənədləriniz, suallarınız və cavablar kompüterinizdə qalır: axtarış və dil modeli kompüterin özündə işləyir, nə bizə, nə də başqasına heç nə göndərilmir. Proqram internetdən yalnız bir iş üçün istifadə edir: “Yüklə” düyməsini basdıqda dil modelini yükləmək üçün (bölmə 3).
-## 2. Kompüterinizdə saxlanılan məlumat
-Agah kompüterinizdə bunları saxlayır:
-- əlavə etdiyiniz hər PDF-in surətini, ondan oxunan mətni (skan olunmuş səhifədə şəkildən oxunan mətni) və axtarış üçün indeksi;
-- son 300 sualınızı və onların cavablarını: sitat gətirilən sətirlər, sənədlərin adları və səhifələri və “Düzdür / Səhvdir” qeydlərinizlə birlikdə;
-- ayarlarını: dili, seçdiyiniz dil modelini və modeli fayldan yükləmisinizsə, həmin faylın yerini;
-- iş jurnalını: vaxtlar, modelin adı, hər sualın nə qədər çəkdiyi, cavabın tapılıb-tapılmadığı və xəta mesajları. Jurnalda suallarınızın mətni olmur; xəta mesajında faylın adı və ya yeri ola bilər;
-- yüklədiyiniz dil modellərini və pəncərəsinin texniki fayllarını (məsələn, keş).
-Bunlar Windows istifadəçi profilinizdə (AppData) Agah-ın öz məlumat qovluğundadır; dil modeli proqramın yanındakı “models” qovluğunda da ola bilər. Proqram onları şifrələmir: Windows hesabınızı aça bilən hər kəs onları oxuya bilər. Bunların heç biri heç yerə göndərilmir.
-Sənədin yanındakı “Sil” düyməsi onun surətini, mətnini və indeksini silir; ondan artıq cavablandırılmış suallar Ayarlarda “Suallar tarixçəsini sil” düyməsini basana qədər tarixçədə qalır. “CSV kimi saxla” sualları və cavabları seçdiyiniz yerdə fayla yazır; sonra o faylı saxlamaq və ya silmək sizin işinizdir. Proqramı sildikdə yalnız proqramın özü silinir: sənədləriniz, tarixçə, jurnal və modellər məlumat qovluğunda qalır və siz o qovluğu özünüz silənə qədər orada olur.
-Sənədlərinizdə başqa şəxslərin şəxsi məlumatları ola bilər. Agah onları yalnız kompüterinizdə oxuyur; onlara görə məsuliyyət sizdə qalır.
-## 3. İnternetdən istifadə
-Agah internetsiz işləyir. Pəncərəsi heç bir internet ünvanını aça bilmir. PDF-lərin oxunması, skan olunmuş səhifələrin oxunması, axtarış və cavabın yazılması kompüterinizdə baş verir.
-Yeganə istisna dil modelidir: o, ilk sualdan əvvəl kompüterdə olmalıdır. Proqramda “Yüklə” düyməsini basdıqda, yalnız onda, proqram seçdiyiniz modeli (Gemma 4 E2B, təxminən 3 GB, və ya Gemma 4 E4B, təxminən 5 GB) Hugging Face-dən (huggingface.co), süni intellekt modelləri saytından yükləyir. Proqram sorğuya hesab, identifikator və sizin, yaxud sənədləriniz haqqında heç nə əlavə etmir. Hər yükləmədə olduğu kimi, Hugging Face-in və onun istifadə etdiyi çatdırılma şəbəkəsinin serverləri kompüterinizin IP ünvanını alır və onu Hugging Face-in öz məxfilik siyasətinə uyğun emal edir. Proqram yüklənmiş faylı yoxlayır və fayl zədəli gəlibsə, onu silir. Yükləmədən də keçinmək olar: “Modeli fayldan yüklə (USB)” sizdə artıq olan model faylını götürür.
-## 4. Üçüncü tərəf xidmətləri
-Agah heç bir üçüncü tərəfə məlumat göndərmir. Hugging Face-ə yalnız modelin yüklənməsi çatır (bölmə 3). Gemma modellərini Google yaradıb, amma onlar sizin kompüterinizdə işləyir: Google proqramdan heç nə almır.
-## 5. Uşaqlar
-Proqram heç kimdən, o cümlədən uşaqlardan şəxsi məlumat toplamır.
-## 6. Dəyişikliklər
-Proqram hazırlanma mərhələsindədir. Sonrakı versiyaya internetdən istifadə edən funksiyalar (məsələn, yeniləmə yoxlaması, xəta hesabatları və ya statistika) əlavə olunarsa, bu siyasət həmin versiya dərc edilməzdən əvvəl yenilənəcək. Yuxarıdakı tarix son versiyanı göstərir.
-## 7. Əlaqə
-Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
-    'ru': '''# Политика конфиденциальности Agah
-@ Дата вступления в силу: 24 декабря 2026 г.
-@ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
-## 1. Кратко
-Agah — программа для ПК с Windows, которая отвечает на вопросы по вашим собственным PDF-документам. Она ещё создаётся и пока не выпущена. Agah не собирает персональные данные: в ней нет аккаунта, рекламы, статистики использования, отчётов о сбоях и проверки обновлений. Ваши документы, вопросы и ответы остаются на вашем компьютере: поиск и языковая модель работают на самом компьютере, и ничего не отправляется ни нам, ни кому-либо ещё. Интернет используется только для одного: чтобы скачать языковую модель, когда вы нажимаете «Скачать» (раздел 3).
-## 2. Данные, которые хранятся на вашем компьютере
-Agah хранит на вашем компьютере:
-- копию каждого добавленного PDF, прочитанный из него текст (для отсканированной страницы — текст, прочитанный с её изображения) и индекс для поиска;
-- ваши последние 300 вопросов и ответы на них: с процитированными строками, названиями и страницами документов и вашими отметками «Верно / Неверно»;
-- свои настройки: язык, выбранную языковую модель и, если вы загрузили модель из файла, расположение этого файла;
-- журнал работы: время, название модели, сколько занял каждый вопрос, найден ли ответ, и сообщения об ошибках. Текста ваших вопросов в журнале нет; в сообщении об ошибке может быть имя или расположение файла;
-- скачанные вами языковые модели и технические файлы своего окна (например, кэш).
-Всё это лежит в собственной папке данных Agah в вашем профиле пользователя Windows (AppData); языковая модель может также находиться в папке «models» рядом с программой. Программа их не шифрует: прочитать их может любой, кто может войти в вашу учётную запись Windows. Ничто из этого никуда не отправляется.
-Кнопка «Удалить» рядом с документом удаляет его копию, текст и индекс; вопросы, на которые уже был дан ответ по этому документу, остаются в истории, пока вы не нажмёте «Удалить историю вопросов» в настройках. «Сохранить как CSV» записывает вопросы и ответы в файл в выбранном вами месте; дальше хранить или удалить этот файл решаете вы. Удаление программы удаляет только саму программу: ваши документы, история, журнал и модели остаются в папке данных, пока вы сами не удалите эту папку.
-В ваших документах могут быть персональные данные других людей. Agah только читает их на вашем компьютере; ответственность за них остаётся на вас.
-## 3. Использование интернета
-Agah работает без интернета. Её окно не может открыть ни один интернет-адрес. Чтение PDF, чтение отсканированных страниц, поиск и составление ответа происходят на вашем компьютере.
-Единственное исключение — языковая модель: она должна быть на компьютере до первого вопроса. Когда вы нажимаете в программе «Скачать», и только тогда, программа скачивает выбранную модель (Gemma 4 E2B, около 3 ГБ, или Gemma 4 E4B, около 5 ГБ) с Hugging Face (huggingface.co), сайта моделей искусственного интеллекта. Программа не добавляет к запросу ни аккаунта, ни идентификатора, ни чего-либо о вас или ваших документах. Как и при любой загрузке, серверы Hugging Face и сети доставки, которой он пользуется, получают IP-адрес вашего компьютера и обрабатывают его по собственной политике конфиденциальности Hugging Face. Программа проверяет скачанный файл и удаляет его, если он пришёл повреждённым. Можно обойтись и без загрузки: «Загрузить модель из файла (USB)» берёт файл модели, который у вас уже есть.
-## 4. Сторонние сервисы
-Agah не отправляет данные третьим лицам. До Hugging Face доходит только загрузка модели (раздел 3). Модели Gemma созданы Google, но работают на вашем компьютере: Google ничего не получает от программы.
-## 5. Дети
-Программа не собирает персональные данные ни у кого, включая детей.
-## 6. Изменения
-Программа находится в разработке. Если в следующей версии появятся функции, использующие интернет (например, проверка обновлений, отчёты о сбоях или статистика), эта политика будет обновлена до публикации такой версии. Дата вверху показывает последнюю версию.
-## 7. Контакты
-Vatani Tech (Fardin Vatani), Баку, Азербайджан. Электронная почта: {MAIL}''',
-  },
   'terms': {
     'en': '''# Agah – Terms of use
 By using Agah you agree to these terms. They are short and written in plain language.
@@ -166,77 +90,6 @@ Agah находится в разработке и пока не выпущен�
 #     README says: distances and timetables are for play, not navigation.
 #     Azphalt is a working title.
 SOLO_DOCS['azphalt'] = {
-  'privacy': {
-    'en': '''# Azphalt Privacy Policy
-@ Effective date: 24 December 2026
-@ Developer: Vatani Tech (Fardin Vatani), Baku, Azerbaijan
-## 1. Summary
-Azphalt is an open-world driving game for Windows PC, set on the roads of Azerbaijan. It is still being made and is not released yet; Azphalt is its working title. The game collects no personal data: it has no account, no sign-in, no ads, no purchases, no usage statistics and no crash reports. It does not use the internet: there is no online play, and its map is stored with the game. Everything it saves stays on your computer.
-## 2. Information stored on your computer
-The game saves the following on your computer:
-- your drive: where the car is, the car and its damage, the distance driven, the streets you have explored, and the game's day, clock and weather;
-- your career: money, jobs done, how many times the police caught you or you got away, penalty points, medals, and the cars you own with their upgrades, paint and wear;
-- your settings: speedometer, sound, picture, traffic, police, headlights and window.
-The game never asks for your name or for any other text. It writes these files every minute, when you pause and when you leave, and keeps one earlier copy of each. Unreal Engine, on which the game is built, keeps technical files in the same place: picture settings, a cache that makes the picture load faster and, in some builds, a log that helps to find faults.
-All of this is in the game's own folder in your Windows user profile (AppData); the “Privacy policy” page in the game's menu shows the exact folder. None of it is sent anywhere. “New game” replaces the stored drive or career. To remove everything, close the game and delete that folder. The folder is apart from the game's own files, so deleting the game does not delete it.
-## 3. Internet use and devices
-The game does not use the internet. It has no online play, no leaderboards, no cloud saves and no update check, and it opens no web pages. The map of the whole country comes with the game: nothing is downloaded while you play.
-The game is played with the keyboard, the mouse or a gamepad. It does not use the microphone, the camera or your location: the map shows Azerbaijan, but the game does not know where you are.
-## 4. Third-party services
-The game sends no data to any third party. It is built with Unreal Engine of Epic Games; the engine's crash reporter is left out of the game, and the game sends nothing to Epic Games.
-## 5. Children
-The game does not collect personal data from anyone, including children.
-## 6. Changes
-The game is in development. If a later version adds features that use the internet, such as online play, purchases, an account, crash reports or statistics, this policy will be updated before that version is published. The date at the top shows the latest version.
-## 7. Contact
-Vatani Tech (Fardin Vatani), Baku, Azerbaijan. Email: {MAIL}''',
-    'az': '''# Azphalt Məxfilik Siyasəti
-@ Qüvvəyə minmə tarixi: 24 dekabr 2026
-@ Tərtibatçı: Vatani Tech (Fardin Vatani), Bakı, Azərbaycan
-## 1. Xülasə
-Azphalt Windows kompüteri üçün açıq dünyalı sürücülük oyunudur; hadisələr Azərbaycanın yollarında baş verir. Oyun hələ hazırlanır və buraxılmayıb; Azphalt onun işçi adıdır. Oyun heç bir şəxsi məlumat toplamır: onda hesab, giriş, reklam, alış, istifadə statistikası və xəta hesabatları yoxdur. O, internetdən istifadə etmir: onlayn oyun yoxdur, xəritəsi isə oyunla birlikdə saxlanılır. Saxladığı hər şey kompüterinizdə qalır.
-## 2. Kompüterinizdə saxlanılan məlumat
-Oyun kompüterinizdə bunları saxlayır:
-- sürüşünüzü: maşının yerini, maşını və onun zədələrini, qət edilən məsafəni, kəşf etdiyiniz küçələri, oyunun gününü, saatını və havasını;
-- karyeranızı: pulu, görülən işləri, polisin sizi neçə dəfə tutduğunu və neçə dəfə qaçdığınızı, cərimə ballarını, medalları və sahib olduğunuz maşınları: təkmilləşdirmələri, rəngi və köhnəlməsi ilə;
-- ayarlarınızı: spidometr, səs, təsvir, nəqliyyat axını, polis, faralar və pəncərə.
-Oyun heç vaxt adınızı və ya başqa mətn soruşmur. Bu faylları hər dəqiqə, fasilə verdikdə və oyundan çıxdıqda yazır və hər birinin bir əvvəlki surətini saxlayır. Oyunun qurulduğu Unreal Engine də eyni yerdə texniki fayllar saxlayır: təsvir ayarları, təsvirin daha tez yüklənməsi üçün keş və bəzi yığmalarda nasazlıqları tapmağa kömək edən jurnal.
-Bunların hamısı Windows istifadəçi profilinizdə (AppData) oyunun öz qovluğundadır; dəqiq qovluğu oyunun menyusundakı “Privacy policy” səhifəsi göstərir. Bunların heç biri heç yerə göndərilmir. “New game” saxlanmış sürüşü və ya karyeranı əvəz edir. Hər şeyi silmək üçün oyunu bağlayın və həmin qovluğu silin. Bu qovluq oyunun öz fayllarından ayrıdır, ona görə oyunu sildikdə o silinmir.
-## 3. İnternetdən istifadə və cihazlar
-Oyun internetdən istifadə etmir. Onda onlayn oyun, liderlər cədvəli, bulud yaddaşı və yeniləmə yoxlaması yoxdur və o, heç bir veb-səhifə açmır. Bütün ölkənin xəritəsi oyunla birlikdə gəlir: oynayarkən heç nə yüklənmir.
-Oyun klaviatura, siçan və ya geympadla oynanılır. O, mikrofondan, kameradan və yerinizdən istifadə etmir: xəritə Azərbaycanı göstərir, amma oyun sizin harada olduğunuzu bilmir.
-## 4. Üçüncü tərəf xidmətləri
-Oyun heç bir üçüncü tərəfə məlumat göndərmir. O, Epic Games şirkətinin Unreal Engine mühərriki ilə qurulub; mühərrikin xəta hesabatı proqramı oyuna daxil edilməyib və oyun Epic Games-ə heç nə göndərmir.
-## 5. Uşaqlar
-Oyun heç kimdən, o cümlədən uşaqlardan şəxsi məlumat toplamır.
-## 6. Dəyişikliklər
-Oyun hazırlanma mərhələsindədir. Sonrakı versiyaya internetdən istifadə edən funksiyalar (məsələn, onlayn oyun, alışlar, hesab, xəta hesabatları və ya statistika) əlavə olunarsa, bu siyasət həmin versiya dərc edilməzdən əvvəl yenilənəcək. Yuxarıdakı tarix son versiyanı göstərir.
-## 7. Əlaqə
-Vatani Tech (Fardin Vatani), Bakı, Azərbaycan. E-poçt: {MAIL}''',
-    'ru': '''# Политика конфиденциальности Azphalt
-@ Дата вступления в силу: 24 декабря 2026 г.
-@ Разработчик: Vatani Tech (Fardin Vatani), Баку, Азербайджан
-## 1. Кратко
-Azphalt — игра о вождении в открытом мире для ПК с Windows; действие происходит на дорогах Азербайджана. Она ещё создаётся и пока не выпущена; Azphalt — её рабочее название. Игра не собирает персональные данные: в ней нет аккаунта, входа, рекламы, покупок, статистики использования и отчётов о сбоях. Она не использует интернет: онлайн-игры нет, а карта хранится вместе с игрой. Всё, что она сохраняет, остаётся на вашем компьютере.
-## 2. Данные, которые хранятся на вашем компьютере
-Игра сохраняет на вашем компьютере:
-- вашу поездку: где находится машина, машину и её повреждения, пройденное расстояние, улицы, которые вы открыли, день, время и погоду в игре;
-- вашу карьеру: деньги, выполненные задания, сколько раз полиция вас поймала и сколько раз вы ушли, штрафные баллы, медали и ваши машины с их улучшениями, окраской и износом;
-- ваши настройки: спидометр, звук, изображение, движение, полиция, фары и окно.
-Игра никогда не спрашивает ваше имя или какой-либо другой текст. Она записывает эти файлы каждую минуту, при паузе и при выходе, и хранит одну предыдущую копию каждого. Unreal Engine, на котором построена игра, хранит там же технические файлы: настройки изображения, кэш, который ускоряет загрузку изображения, и, в некоторых сборках, журнал, помогающий находить неисправности.
-Всё это лежит в собственной папке игры в вашем профиле пользователя Windows (AppData); точную папку показывает страница «Privacy policy» в меню игры. Ничто из этого никуда не отправляется. «New game» заменяет сохранённую поездку или карьеру. Чтобы удалить всё, закройте игру и удалите эту папку. Она находится отдельно от файлов самой игры, поэтому при удалении игры не удаляется.
-## 3. Использование интернета и устройства
-Игра не использует интернет. В ней нет онлайн-игры, таблиц лидеров, облачных сохранений и проверки обновлений, и она не открывает веб-страницы. Карта всей страны идёт вместе с игрой: во время игры ничего не скачивается.
-В игру играют с клавиатуры, мышью или с геймпадом. Она не использует микрофон, камеру и ваше местоположение: карта показывает Азербайджан, но игра не знает, где вы находитесь.
-## 4. Сторонние сервисы
-Игра не отправляет данные третьим лицам. Она построена на Unreal Engine компании Epic Games; программа отчётов о сбоях этого движка в игру не включена, и игра ничего не отправляет Epic Games.
-## 5. Дети
-Игра не собирает персональные данные ни у кого, включая детей.
-## 6. Изменения
-Игра находится в разработке. Если в следующей версии появятся функции, использующие интернет (например, онлайн-игра, покупки, аккаунт, отчёты о сбоях или статистика), эта политика будет обновлена до публикации такой версии. Дата вверху показывает последнюю версию.
-## 7. Контакты
-Vatani Tech (Fardin Vatani), Баку, Азербайджан. Электронная почта: {MAIL}''',
-  },
   'terms': {
     'en': '''# Azphalt – Terms of use
 By playing Azphalt you agree to these terms. They are short and written in plain language.

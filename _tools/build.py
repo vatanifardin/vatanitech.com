@@ -8,11 +8,11 @@ pages under /az/ and Russian under /ru/. Every text of the site is one row of
 site_texts.py (English, Azerbaijani, Russian); the page layout is here.
 
 Other inputs in this folder: flat_map.json (from make_land.py), terms.json
-(the app's terms of use in 7 languages), privacy_old.html + privacy_texts.py
-(the privacy policy and its 21 November 2026 changes), delete_texts.py (the
-page for deleting an account, in 7 languages), georulers_texts.py (what the
-privacy policy, delete page and terms of the mining app, OreGram, say
-differently from PetroGram's).
+(the app's terms of use in 7 languages), delete_texts.py (the page for
+deleting an account, in 7 languages), georulers_texts.py (what the delete
+page and terms of the mining app, OreGram, say differently from
+PetroGram's). The apps' privacy policies are not here: the build reads them
+from the repository "privacy-policies" (policy_secs() below).
 The folder name starts with "_", so GitHub Pages does not publish it.
 """
 import hashlib, html, json, os, re
@@ -21,21 +21,6 @@ from urllib.parse import quote
 
 T = Path(__file__).resolve().parent
 OUT = T.parent
-
-
-def app_folder(folder, env):
-    """The folder of an app (some privacy texts are read from its docs): the
-    Mac keeps it in ~/Developer/<folder>, the PC in ~/<folder>. Another place
-    can be given for one run in the environment variable <env>, for example
-    OREGRAM_APP=/path/to/oregram python3 -I _tools/build.py"""
-    places = [Path.home() / 'Developer' / folder, Path.home() / folder]
-    if os.environ.get(env):
-        places = [Path(os.environ[env]).expanduser()]
-    return next((p for p in places if (p / 'docs').is_dir()), None)
-
-
-APP = app_folder('petrogram', 'PETROGRAM_APP')
-assert APP, 'PetroGram app folder not found'
 
 
 def rd(p):
@@ -891,13 +876,11 @@ if _names != sorted(_names):
 
 def num(slug):
     return f'{ORDER.index(slug) + 1:02d}'
-# The mining app with its own pages: the app's folder on the computer, the
-# environment variable that can name another folder for one run (see
-# app_folder), and the name as the big heading of its page. OreGram's privacy
-# policy, terms and delete page are PetroGram's with its own differences
-# (georulers_texts.py), so the build reads its folder.
+# The mining app with its own pages: the name as the big heading of its page.
+# OreGram's terms and delete page are PetroGram's with its own differences
+# (georulers_texts.py); its privacy policy is its own file (policy_secs()).
 PAGES = {
-    'oregram': ('oregram', 'OREGRAM_APP', 'Ore<em class="s">Gram</em>'),
+    'oregram': 'Ore<em class="s">Gram</em>',
 }
 
 
@@ -1277,7 +1260,7 @@ def geo(slug):
       <span class="pill rv"><i></i>{tn('gr_pill', name).format(n)}</span>
       <div class="top rv" style="--d:.08s">
         <img class="app-icon" src="{icon}" alt="{alt}" style="--glow:rgba({glow},.95)">
-        <h1 lang="en">{PAGES[slug][2]}</h1>
+        <h1 lang="en">{PAGES[slug]}</h1>
       </div>
       <p class="slogan rv" style="--d:.12s"><em class="s">{ore}</em></p>
       <p class="lead rv" style="--d:.16s">{tn('gr_page_lead', name)}</p>
@@ -1610,21 +1593,28 @@ def advertise():
 
 
 # The privacy policy or the terms of use of an app in SOLO (kind: "privacy"
-# or "terms"), from solo_texts.py: every language the text has on the
-# English page (the site's three, or all seven), one on the others, like
-# PetroGram's. SOLO_DOCS also keeps the texts of Petro-Rulers and Geo-Rulers,
-# no longer published (6 and 23 December 2026): neither app is on the site.
+# or "terms"): every language the text has on the English page (the site's
+# three, or all seven), one on the others, like PetroGram's. The terms of use
+# are in solo_texts.py and solo_texts_pc.py (SOLO_DOCS); the privacy policy
+# is read from the repository of the policies (policy_secs()). SOLO_DOCS also
+# keeps the texts of Petro-Rulers and Geo-Rulers, no longer published (6 and
+# 23 December 2026): neither app is on the site.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
 exec(rd(T / 'solo_texts_pc.py'))            # adds the two programs for Windows, Agah and Azphalt
 
 
 def solo_doc(slug, kind):
-    texts = SOLO_DOCS[slug][kind]
+    # The privacy policy comes from the repository of the policies
+    # (policy_secs()); the terms of use are written here (SOLO_DOCS).
+    ready = policy_secs(slug) if kind == 'privacy' else None
+    texts = ready or SOLO_DOCS[slug][kind]
     langs = [l for l in DOC_LANGS if l in texts]    # in the order of the language menu
     assert langs[:len(LANGS)] == list(LANGS) and len(langs) == len(texts), ('solo_doc', slug, kind, list(texts))
 
     def section(l):
+        if ready:
+            return ready[l]
         parts, items = [], []
         def flush():
             if items:
@@ -1665,7 +1655,7 @@ def solo_privacy_key(slug):
     """The rows of the title and description of a privacy policy made by
     solo_doc(): "privacy_..." says that it is in seven languages,
     "sprivacy_..." does not."""
-    return 'privacy' if len(SOLO_DOCS[slug]['privacy']) == len(DOC_LANGS) else 'sprivacy'
+    return 'privacy' if len(policy_secs(slug)) == len(DOC_LANGS) else 'sprivacy'
 
 
 # ------------------------------------------------------ privacy and terms
@@ -1674,6 +1664,125 @@ def solo_privacy_key(slug):
 # Russian pages show their own language and link to the others.
 DOC_LANGS = {'en': 'English', 'az': 'Azərbaycanca', 'ru': 'Русский', 'ar': 'العربية',
              'es': 'Español', 'fr': 'Français', 'zh': '简体中文'}
+
+
+# ------------------------------------------- the apps' privacy policies
+# Every app's privacy policy is written in one place (owner, 24 December
+# 2026): the repository "privacy-policies", <app>/privacy.<language>.md, one
+# file for each language. The build reads them from its folder and writes no
+# word of a policy itself: to change a policy, change its file there, build,
+# and commit both repositories. The folder is looked for in
+# ~/Developer/privacy-policies, ~/Projects/privacy-policies and
+# ~/privacy-policies; another place can be given for one run in the
+# environment variable POLICIES_REPO.
+def policies_folder():
+    places = [Path.home() / 'Developer' / 'privacy-policies', Path.home() / 'Projects' / 'privacy-policies',
+              Path.home() / 'privacy-policies']
+    if os.environ.get('POLICIES_REPO'):
+        places = [Path(os.environ['POLICIES_REPO']).expanduser()]
+    return next((p for p in places if (p / 'petrogram' / 'privacy.en.md').is_file()), None)
+
+
+POLICIES = policies_folder()
+if not POLICIES:
+    raise SystemExit('build stopped: privacy-policies folder not found (the repository of the apps\' privacy '
+                     'policies); clone it to ~/Projects/privacy-policies or name its place in POLICIES_REPO')
+
+
+def policy_stop(where, why):
+    # (the lines quoted in a message are written with ascii(): a console
+    # that is not UTF-8 can show any message)
+    raise SystemExit(f'build stopped: {where}: {why}')
+
+
+def policy_inline(s, where):
+    """One paragraph, heading or list item of a policy file as HTML. The file
+    is plain text: every "<" and "&" is written out as text, so nothing in a
+    file can become markup. Known forms only: **strong**, [text](https://...
+    or mailto:...), <name@host> and <span dir="ltr">...</span> (a run from
+    left to right inside Arabic)."""
+    x = html.escape(s, quote=False)
+    x = x.replace('&lt;span dir="ltr"&gt;', '<span dir="ltr">').replace('&lt;/span&gt;', '</span>')
+    if x.count('<span dir="ltr">') != x.count('</span>'):
+        policy_stop(where, f'a <span dir="ltr"> without its </span>, or the other way round: {ascii(s[:70])}')
+    x = re.sub(r'&lt;([\w.+-]+@[\w-]+(?:\.[\w-]+)+)&gt;', r'<a href="mailto:\1">\1</a>', x)
+    x = re.sub(r'\[([^\]\n]+)\]\(((?:https://|mailto:)[^)\s"<>]+)\)', r'<a href="\2">\1</a>', x)
+    x = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', x)
+    if '](' in x or '**' in x:
+        policy_stop(where, f'a link that is not https:// or mailto:, or a ** without its pair: {ascii(s[:70])}')
+    return x
+
+
+def policy_html(text, where):
+    """A policy file (the small part of Markdown that the files use) as the
+    HTML of one <section>: "# " the title, "## " a heading, "- " a list
+    item, a paragraph whose lines are each *in stars* the small grey lines
+    (date, developer), anything else a paragraph; an empty line ends a
+    paragraph or a list, two spaces at the end of a line break the line.
+    Notes between <!-- and --> are for the people who edit the file and are
+    left out."""
+    # A policy gives the support address, never a private one (the build
+    # refused one in PetroGram's policy before, too).
+    if 'gmail' in text.lower():
+        policy_stop(where, 'a Gmail address or the word "gmail": a policy gives support@vatanitech.com only')
+    parts, para, items = [], [], []
+
+    def flush():
+        if items:
+            parts.append('<ul>\n' + '\n'.join(f'<li>{policy_inline(x, where)}</li>' for x in items) + '\n</ul>')
+            items.clear()
+        if para:
+            small = all(re.fullmatch(r'\*[^*]+\*', x.strip()) for x in para)
+            lines = [x.strip()[1:-1] if small else x for x in para]
+            body = ''
+            for i, x in enumerate(lines):
+                body += policy_inline(x.strip(), where)
+                if i < len(lines) - 1:
+                    body += '<br>\n' if small or x.endswith('  ') else ' '
+            parts.append(f'<p class="meta">{body}</p>' if small else f'<p>{body}</p>')
+            para.clear()
+
+    for line in re.sub(r'<!--.*?-->', '', text.replace('\r\n', '\n'), flags=re.S).split('\n'):
+        if not line.strip():
+            flush()
+        elif line.startswith('#'):
+            flush()
+            m = re.fullmatch(r'(##?) (\S.*)', line.rstrip())
+            if not m:
+                policy_stop(where, f'a heading that is not "# " or "## ": {ascii(line[:70])}')
+            tag = 'h1' if m.group(1) == '#' else 'h2'
+            parts.append(f'<{tag}>{policy_inline(m.group(2), where)}</{tag}>')
+        elif line.startswith('- '):
+            if para:
+                flush()
+            items.append(line[2:].strip())
+        elif items and line.startswith('  '):
+            items[-1] += ' ' + line.strip()       # a list item that goes on in the next line
+        else:
+            if items:
+                flush()
+            para.append(line.rstrip('\n'))
+    flush()
+    if sum(p.startswith('<h1>') for p in parts) != 1 or not parts[0].startswith('<h1>'):
+        policy_stop(where, 'a policy starts with its title ("# "), and has one')
+    return '\n'.join(parts)
+
+
+def policy_secs(slug):
+    """The privacy policy of an app: language -> its <section>, in the order
+    of the language menu. The site's three languages must be there."""
+    secs = {}
+    for l in DOC_LANGS:
+        f = POLICIES / slug / f'privacy.{l}.md'
+        if f.is_file():
+            hl = 'zh-Hans' if l == 'zh' else l
+            rtl = ' dir="rtl"' if l == 'ar' else ''
+            secs[l] = f'<section id="{l}" lang="{hl}"{rtl}>\n{policy_html(rd(f), f"{slug}/{f.name}")}\n</section>'
+    other = sorted(f.name for f in (POLICIES / slug).glob('privacy.*') if f.name[8:-3] not in secs or f.suffix != '.md')
+    if list(secs)[:len(LANGS)] != list(LANGS) or other:
+        policy_stop(slug, f'its policy needs privacy.en.md, privacy.az.md and privacy.ru.md; found {sorted(secs)}'
+                    + (f' and files the build does not know: {other}' if other else ''))
+    return secs
 
 
 def langnav(slug, app='petrogram'):
@@ -1732,49 +1841,6 @@ def terms(name='PetroGram', changes=None):
 
 terms_secs = terms()
 
-exec(rd(T / 'privacy_texts.py'))  # defines PRIV and ZH_SECTION
-old = rd(T / 'privacy_old.html')
-
-
-def block_6b(app, lang_label):
-    md = rd(app / 'docs/ACCOUNT_SETUP.md')
-    i = md.index(f'**{lang_label}.** ')
-    j = md.find('\n\n', i)
-    txt = ' '.join(md[i:j].split('\n')).split('** ', 1)[1]
-    num, rest = txt.split(' ', 1)
-    title, body = rest.split('. ', 1)
-    return f'<h2>{section_number(num, app)}. {html.escape(title)}</h2>\n  <p>{html.escape(body)}</p>'
-
-
-def blocks_6c(app, heading):
-    md = rd(app / 'docs/PRIVACY_ADDITIONS.md')
-    i = md.index(f'## {heading}\n')
-    j = md.find('\n## ', i + 3)
-    chunk = md[i:j if j > 0 else None]
-    out = [f'<h2>{section_number(m.group(1), app)}. {html.escape(m.group(2))}</h2>\n  <p>{html.escape(m.group(3))}</p>'
-           for m in re.finditer(r'\*\*(6\S+?)\s(.+?)[.。]\*\*\s(.+)', chunk)]
-    # 6c to 6g, 6h (the certificate) in the apps that have it, 6i (camera,
-    # photos and Pro data on the phone) in PetroGram since 6 December 2026,
-    # and 6j (PetroGram's server functions, planned by its security work of
-    # 6 December 2026).
-    if not 5 <= len(out) <= 8:
-        raise SystemExit(f'build stopped: {len(out)} sections from 6c on under "{heading}" in the docs of {app} '
-                         '(5 to 8 expected, 6c to 6j); correct the docs, or teach blocks_6c the new section')
-    return '\n\n  '.join(out)
-
-
-def section_number(token, app):
-    """The number of a section read from an app's docs ("6b.", "6ج.", "6هـ."),
-    without its full stop and made safe for the page. The docs come from
-    another repository: the build stops on anything that is not 6 and one
-    to three letters, before any page is written."""
-    num = token.rstrip('.')
-    if not re.fullmatch(r'6\w{1,3}', num):
-        raise SystemExit(f'build stopped: the section number {token!r} in the docs of {app} '
-                         'is not "6" and one to three letters; correct the docs and build again')
-    return html.escape(num)
-
-
 # The website's own privacy notice (/privacy/, in the three languages), from
 # site_privacy_texts.py: it says what the site loads and from where, so it
 # changes with page() and csp() (README.md).
@@ -1817,81 +1883,26 @@ def site_privacy():
 </main>'''
 
 
-def policy(app):
-    """The PetroGram privacy policy (language -> HTML), with sections 6b to 6g
-    read from the docs of the app folder given."""
-    secs = {}
-    for l in ['en', 'az', 'ru', 'ar', 'es', 'fr']:
-        a = old.index(f'<section id="{l}"')
-        sec = old[a:old.index('</section>', a) + len('</section>')]
-        p = PRIV[l]
-        for x, y in p['replace']:
-            assert sec.count(x) == 1, (l, x[:60], sec.count(x))
-            sec = sec.replace(x, y)
-        s0 = sec.index(p['sum_start'])
-        s1 = sec.index(p['sum_end'], s0) + len(p['sum_end'])
-        sec = sec[:s0] + p['summary'] + sec[s1:]
-        k = sec.index('<h2>7.')
-        sec = sec[:k] + block_6b(app, p['label6b']) + '\n\n  ' + blocks_6c(app, p['heading6c']) + '\n\n  ' + sec[k:]
-        for marker, add in [(p['sec3'], p['bullet3']), (p['sec8'], p['bullets8'])]:
-            m0 = sec.index(marker)
-            m1 = sec.index('</ul>', m0)
-            if marker == p['sec8']:          # the old last item ended the list with "."
-                last = sec.rindex('.</li>', m0, m1)
-                sec = sec[:last] + p['semi'] + sec[last + 1:]
-                m1 = sec.index('</ul>', m0)
-            sec = sec[:m1] + add + '\n  ' + sec[m1:]
-        assert 'gmail' not in sec, l
-        secs[l] = sec
-    secs['zh'] = ZH_SECTION.replace('{BLOCKS6CF}', blocks_6c(app, '简体中文'))
-    return secs
-
-
-exec(rd(T / 'server_texts.py'))  # defines PG_SERVER (PetroGram's server, 6j) and PG_PRIV_DATE
-
-
-def petrogram_server(secs):
-    """PetroGram's policy with the summary and sections 3, 8 and 10 naming its
-    server and with its own date (server_texts.py), when the app's docs have
-    a section 6j in every language; unchanged when they have none (older
-    docs). OreGram's policy is built from policy() without this."""
-    has = {l: ('<h2>6ي. ' if l == 'ar' else '<h2>6j. ') in sec for l, sec in secs.items()}
-    if not any(has.values()):
-        return secs
-    if not all(has.values()):
-        raise SystemExit('build stopped: PetroGram\'s docs have a section 6j in some languages only: '
-                         + ', '.join(l for l, h in has.items() if not h) + ' lack it')
-    out = {}
-    for l, sec in secs.items():
-        for x, y in PG_SERVER[l]:
-            if sec.count(x) != 1:
-                raise SystemExit(f'build stopped: server_texts.py ({l}) expects this text once in PetroGram\'s '
-                                 f'policy, found {sec.count(x)} times: {x[:80]!r}')
-            sec = sec.replace(x, y)
-        out[l] = sec
-    return out
-
-
-privacy_secs = petrogram_server(policy(APP))
+# PetroGram's privacy policy, as its files in the repository of the policies
+# say it (until 24 December 2026 it was put together here from an older page,
+# lists of changes and the docs of the app's folder).
+privacy_secs = policy_secs('petrogram')
 
 exec(rd(T / 'delete_texts.py'))   # defines delete_secs(), no_account_secs() and their rows of TX
 
-# OreGram (PAGES, with an app folder): PetroGram's policy with the sections
-# 6b to 6g of the app's own folder, then the differences listed in
-# georulers_texts.py; and the terms of use with those differences.
-exec(rd(T / 'georulers_texts.py'))  # defines name_grammar(), geo_adapt(), GEO_PRIV, GEO_DELETE, GEO_TERMS
+# OreGram (PAGES): its privacy policy from its own files (policy_secs()); its
+# terms of use are PetroGram's with the differences listed in
+# georulers_texts.py.
+exec(rd(T / 'georulers_texts.py'))  # defines name_grammar(), geo_adapt(), GEO_DELETE, GEO_TERMS
 NAME = {a[0]: a[1] for a in SOON}
 geo_privacy_secs, geo_terms_secs = {}, {}
-for _slug, (_folder, _env, _h1) in PAGES.items():
-    _dir = app_folder(_folder, _env)
-    assert _dir, f'{NAME[_slug]} app folder not found'
-    geo_privacy_secs[_slug] = {l: geo_adapt(sec, GEO_PRIV[l], l, PRIV_DAY, NAME[_slug]) for l, sec in policy(_dir).items()}
+for _slug in PAGES:
+    geo_privacy_secs[_slug] = policy_secs(_slug)
     geo_terms_secs[_slug] = terms(NAME[_slug], GEO_TERMS)
 
 
 def geo_delete_secs(slug):
-    # The page keeps PetroGram's date (DEL_DAY in delete_texts.py), not the
-    # date of OreGram's privacy policy (GEO_DAY).
+    # The page keeps PetroGram's date (DEL_DAY in delete_texts.py).
     return {l: geo_adapt(sec, GEO_DELETE.get(l, []), l, DEL_DAY, NAME[slug], DEL_DAY)
             for l, sec in delete_secs(slug).items()}
 

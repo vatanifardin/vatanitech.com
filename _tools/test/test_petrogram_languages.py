@@ -19,8 +19,8 @@ Against that list it checks:
   number in its description and lead; the band of numbers on the home page
   counts every language of all the apps once; OreGram's
   tiles show its ten; Persian is named beside Arabic as right to left;
-  PetroGram's privacy policy is in as many languages as the app's privacy
-  texts (docs/PRIVACY_ADDITIONS.md: seven).
+  PetroGram's page says its privacy policy is in seven languages, and the
+  policy page has seven.
 
 When the app gets a new language, this test fails until the site has it:
 add it to PG_LANGS and its name row, then the number words below and in
@@ -146,7 +146,7 @@ def setUpModule():
     run = subprocess.run([sys.executable, '-I', '-B', str(COPY / '_tools' / 'build.py')], cwd=COPY,
                          env=dict(os.environ), capture_output=True, text=True, encoding='utf-8')
     if run.returncode and 'folder not found' in run.stderr:
-        raise unittest.SkipTest('an app folder was not found: ' + run.stderr.strip()[-200:])
+        raise unittest.SkipTest('a folder the build needs was not found: ' + run.stderr.strip()[-200:])
     assert run.returncode == 0, run.stderr[-2000:]
 
 
@@ -262,9 +262,9 @@ class PetroGramPage(unittest.TestCase):
             self.assertEqual(len(rtl), 1, l)
             self.assertIn(PERSIAN[l], rtl[0], l)
 
-    def test_privacy_policy_in_as_many_languages_as_the_apps_texts(self):
-        docs = (PETROGRAM / 'docs' / 'PRIVACY_ADDITIONS.md').read_text(encoding='utf-8')
-        self.assertEqual(len(re.findall(r'^## ', docs, re.M)), 7, 'the app\'s privacy texts are no longer in seven '
+    def test_privacy_policy_in_as_many_languages_as_the_page_says(self):
+        policy = read('petrogram/privacy/index.html')
+        self.assertEqual(len(re.findall(r'<section id="\w+"', policy)), 7, 'the privacy policy is no longer in seven '
                          'languages: change prv_p in site_texts.py and this test')
         for l, pre in PRE.items():
             html = read(pre + 'petrogram/index.html')

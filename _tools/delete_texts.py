@@ -3,7 +3,7 @@
 # public page where a person can ask to delete their account: it names the
 # app and the developer, shows the steps and says what is deleted and kept.
 #
-# build.py runs this file after site_texts.py and privacy_texts.py. It gives:
+# build.py runs this file after site_texts.py. It gives:
 #   - three rows of TX (the page's label, title and description; English,
 #     Azerbaijani, Russian, like the rows of site_texts.py);
 #   - DEL: the text of the page, one block per language;

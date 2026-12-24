@@ -3,8 +3,8 @@
 "Watani Tech"), 6 December 2026.
 Run: python3 -I -B _tools/test/test_brand_for_search_engines.py
 
-The site is built in a temporary copy of this folder (the PetroGram and
-OreGram app folders must be there, as for build.py), so the real pages do
+The site is built in a temporary copy of this folder (the folder of the
+apps' privacy policies must be there, as for build.py), so the real pages do
 not change. Checks:
 - the home page of each language (/, /az/, /ru/) says who the studio is in
   schema.org JSON-LD (Organization and WebSite), valid JSON, the same in
@@ -40,7 +40,7 @@ def build():
     run = subprocess.run([sys.executable, '-I', '-B', str(COPY / '_tools' / 'build.py')], cwd=COPY,
                          env=dict(os.environ), capture_output=True, text=True, encoding='utf-8')
     if run.returncode and 'folder not found' in run.stderr:
-        raise unittest.SkipTest('an app folder was not found: ' + run.stderr.strip()[-200:])
+        raise unittest.SkipTest('a folder the build needs was not found: ' + run.stderr.strip()[-200:])
     assert run.returncode == 0, run.stderr[-2000:]
 
 
