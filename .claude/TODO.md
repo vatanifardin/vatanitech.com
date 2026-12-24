@@ -103,9 +103,10 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [x] OreGram's policy names both purchases, "Remove ads" and Pro (`pro`,
       `pro_upgrade` in `lib/entitlement.dart`), and says what the phone keeps
       about them (owner, 24 December 2026).
-- [ ] OreGram's terms of use (section 5) and its page for deleting an account
-      name only "Remove ads". The terms must say what the app's own terms say
-      (`lib/strings_services.dart`): add Pro in both places together.
+- [x] OreGram's terms of use (section 5) and its page for deleting an account
+      name Pro beside "Remove ads" (owner, 24 December 2026). The app's own
+      terms (`tm_5` in `lib/strings_services.dart` and the language folders)
+      say the same: publish the page and push the app together.
 - [ ] Have a native speaker read the Azerbaijani and Russian terms of the four
       apps, and a lawyer the refund part of Domino Freedom's.
 - [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies

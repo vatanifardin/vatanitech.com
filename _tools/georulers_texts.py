@@ -64,13 +64,31 @@ GEO_DELETE_DATE = {
 }
 GEO_DELETE = {_l: [(f"    <li>{_d['keep_items'][2]}</li>\n", ''), (GEO_DATE[_l].format(DEL_DAY), GEO_DELETE_DATE[_l])]
               for _l, _d in DEL.items()}
+# Pro (24 December 2026): the purchases that deleting the account leaves alone.
+for _l, _pair in {
+    'en': ('The "Remove ads" purchase.</strong> It belongs to your Google Play or App Store account, not to your OreGram account. Deleting the account does not change it.',
+           'The "Remove ads" and "Pro" purchases.</strong> They belong to your Google Play or App Store account, not to your OreGram account. Deleting the account does not change them.'),
+    'az': ('«Reklamı sil» alışı.</strong> O, OreGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onu dəyişmir.',
+           '«Reklamı sil» və «Pro» alışları.</strong> Onlar OreGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onları dəyişmir.'),
+    'ru': ('Покупка «Убрать рекламу».</strong> Она относится к вашему аккаунту Google Play или App Store, а не к аккаунту OreGram. Удаление аккаунта её не затрагивает.',
+           'Покупки «Убрать рекламу» и «Pro».</strong> Они относятся к вашему аккаунту Google Play или App Store, а не к аккаунту OreGram. Удаление аккаунта их не затрагивает.'),
+    'ar': ('شراء «إزالة الإعلانات».</strong> يتبع حسابك في Google Play أو App Store، وليس حسابك في OreGram. حذف الحساب لا يغيّره.',
+           'شراء «إزالة الإعلانات» و«Pro».</strong> تتبع هاتان العمليتان حسابك في Google Play أو App Store، وليس حسابك في OreGram. حذف الحساب لا يغيّرهما.'),
+    'es': ('La compra «Quitar anuncios».</strong> Pertenece a tu cuenta de Google Play o del App Store, no a tu cuenta de OreGram. Eliminar la cuenta no la cambia.',
+           'Las compras «Quitar anuncios» y «Pro».</strong> Pertenecen a tu cuenta de Google Play o del App Store, no a tu cuenta de OreGram. Eliminar la cuenta no las cambia.'),
+    'fr': ('L’achat « Supprimer les pubs ».</strong> Il est lié à votre compte Google Play ou App Store, pas à votre compte OreGram. Supprimer le compte ne le change pas.',
+           'Les achats « Supprimer les pubs » et « Pro ».</strong> Ils sont liés à votre compte Google Play ou App Store, pas à votre compte OreGram. Supprimer le compte ne les change pas.'),
+    'zh': ('“去除广告”购买。</strong>它属于您的 Google Play 或 App Store 账户，而不属于您的 OreGram 账号。删除账号不会影响它。',
+           '“去除广告”和“Pro”购买。</strong>它们属于您的 Google Play 或 App Store 账户，而不属于您的 OreGram 账号。删除账号不会影响它们。'),
+}.items():
+    GEO_DELETE[_l].append(_pair)
 
 
 # The terms of use: PetroGram's terms (terms.json) with the name changed and
 # what the OreGram app says differently, in its lib/strings_services.dart
 # and lib/zh/zh_services.dart: section 1 names mining standards (ISO, JORC,
-# NI 43-101), section 3 (market data) names its sources, and the date is
-# 25 November 2026 (GEO_TERMS_DAY). (These were the terms of the reference
+# NI 43-101), section 3 (market data) names its sources, section 5 names the
+# "Pro" purchase (GEO_TM_5), and the date is 24 December 2026. (These were the terms of the reference
 # app Geo-Rulers; the tool app Geo-Rulers has its own, solo_texts_more.py.)
 # Every pair is (PetroGram's text, OreGram's text); the build stops if a
 # text is not found exactly once.
@@ -124,7 +142,18 @@ GEO_TM_4 = {
     'zh': '账号和排行榜都是可选的。请选择一个得体的名字；冒犯性的名字可被举报并删除。蓝色认证标记只表示公司邮箱已验证，不代表职位或资质。你可以随时在应用中删除账号。',
 }
 
-GEO_TERMS_DAY = 25   # November 2026: the date of the app's terms of use
+# Section 5 of the app's terms (tm_5) names "Pro" beside "Remove ads" since
+# 24 December 2026. The app and this page change together, word for word.
+GEO_TM_5 = {
+    'en': 'The app is free and shows ads. “Remove ads” and “Pro” are one-time purchases handled by Google Play or the App Store under their terms. “Pro” opens the Pro tools and also removes the ads; if you already own “Remove ads”, you can buy “Pro” at a lower price. Restore your purchases with “Restore purchase”.',
+    'az': 'Tətbiq pulsuzdur və reklam göstərir. “Reklamı sil” və “Pro” Google Play və ya App Store tərəfindən onların şərtlərinə əsasən həyata keçirilən birdəfəlik alışlardır. “Pro” Pro alətlərini açır və reklamı da silir; “Reklamı sil” artıq sizdədirsə, “Pro”nu daha aşağı qiymətə ala bilərsiniz. Alışlarınızı “Alışı bərpa et” ilə bərpa edin.',
+    'ru': 'Приложение бесплатное и показывает рекламу. «Убрать рекламу» и «Pro» — разовые покупки через Google Play или App Store на их условиях. «Pro» открывает инструменты Pro и тоже убирает рекламу; если у вас уже есть «Убрать рекламу», «Pro» можно купить дешевле. Восстановить покупки можно кнопкой «Восстановить покупку».',
+    'ar': 'التطبيق مجاني ويعرض إعلانات. «إزالة الإعلانات» و«Pro» عمليتا شراء لمرة واحدة تتمان عبر Google Play أو App Store وفق شروطهما. يفتح «Pro» أدوات Pro ويزيل الإعلانات أيضًا؛ وإذا كنت تملك «إزالة الإعلانات» فيمكنك شراء «Pro» بسعر أقل. ويمكنك استعادة مشترياتك عبر «استعادة الشراء».',
+    'es': 'La app es gratuita y muestra anuncios. «Quitar anuncios» y «Pro» son compras únicas gestionadas por Google Play o la App Store según sus condiciones. «Pro» abre las herramientas Pro y también quita los anuncios; si ya tienes «Quitar anuncios», puedes comprar «Pro» a un precio más bajo. Recupera tus compras con «Restaurar compra».',
+    'fr': 'L’app est gratuite et affiche des publicités. « Supprimer les pubs » et « Pro » sont des achats uniques gérés par Google Play ou l’App Store selon leurs conditions. « Pro » ouvre les outils Pro et supprime aussi les pubs ; si vous possédez déjà « Supprimer les pubs », vous pouvez acheter « Pro » à un prix plus bas. Récupérez vos achats avec « Restaurer l’achat ».',
+    'zh': '本应用免费并显示广告。“去除广告”和“Pro”是一次性购买，由 Google Play 或 App Store 按其条款处理。“Pro”开放 Pro 工具，同时也会去除广告；如果你已拥有“去除广告”，可以用较低的价格购买“Pro”。可通过“恢复购买”恢复已购项目。',
+}
+_petro_terms = json.loads(rd(T / 'terms.json'))
 for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('az', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('ru', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
@@ -133,9 +162,11 @@ for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('fr', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('zh', ('（API、ISO、IWCF…）', '（ISO、JORC、NI 43-101…）'))]:
     # section 1: the standards; the date (PetroGram's terms are of 1 December,
-    # PETRO_TERMS_DATE; OreGram's stay of 25 November)
-    GEO_TERMS[_l] += [_std, (PETRO_TERMS_DATE[_l], GEO_DATE[_l].format(GEO_TERMS_DAY))]
+    # PETRO_TERMS_DATE; OreGram's of 24 December, like its delete page)
+    GEO_TERMS[_l] += [_std, (PETRO_TERMS_DATE[_l], GEO_DELETE_DATE[_l])]
     # section 4: OreGram's app keeps the wording PetroGram had until 1 December
     GEO_TERMS[_l].append((PETRO_TM_4[_l], GEO_TM_4[_l]))
+    # section 5: the "Pro" purchase
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'], GEO_TM_5[_l]))
 # The app writes "company’s" with a curly apostrophe.
 GEO_TERMS['en'].append(("your company's procedures", 'your company’s procedures'))

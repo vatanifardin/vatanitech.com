@@ -285,6 +285,17 @@ class OreGramNamesBothPurchases(Case):
                 end = part.find('<h2>', 4)
                 self.has(part[:end], ['Pro'], (l, n))
 
+    def test_the_terms_name_it_in_section_5(self):
+        for l, (_, text) in sections(main(page('oregram/terms'))).items():
+            self.has(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
+        for l, (_, text) in sections(main(page('petrogram/terms'))).items():
+            self.lacks(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
+
+    def test_the_delete_page_leaves_both_purchases(self):
+        for l, (_, text) in sections(main(page('oregram/delete-account'))).items():
+            kept = re.findall(r'<ul>(.*?)</ul>', text, re.S)[1]
+            self.has(re.findall(r'<li>(.*?)</li>', kept, re.S)[1], ['Pro', 'Google Play'], l)
+
 
 class NoCrashReportsInOreGram(Case):
     """Sentry and PostHog left OreGram on 19 December 2026
