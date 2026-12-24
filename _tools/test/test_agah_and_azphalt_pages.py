@@ -29,10 +29,10 @@ TERMS_SAY = {
     # tips unlock nothing; the one text under a licence, with its owners
     'bible-guardians': {'en': ['A tip unlocks nothing', 'CC BY 3.0 BR'], 'az': ['Bəxşiş heç nəyi açmır', 'CC BY 3.0 BR'],
                         'ru': ['Чаевые ничего не открывают', 'CC BY 3.0 BR']},
-    # nothing is sold; rooms and the account are switched off
-    'domino-freedom': {'en': ['sold for real money', 'not switched on in the app yet'],
-                       'az': ['heç nə real pula satılmır', 'hələ işə salınmayıb'],
-                       'ru': ['ничего не продаётся за настоящие деньги', 'пока не включены']},
+    # true before and after crystals, ads, rooms and the account are switched on
+    'domino-freedom': {'en': ['it is not switched on yet', 'never an advantage', 'No ad interrupts a game', 'the balance goes below zero'],
+                       'az': ['hələ işə salınmayıb', 'heç vaxt üstünlük vermir', 'Heç bir reklam oyunu yarımçıq kəsmir', 'balans sıfırdan aşağı düşür'],
+                       'ru': ['ещё не включено', 'никогда — преимущество', 'Игру реклама никогда не прерывает', 'баланс опускается ниже нуля']},
     # 13 and over; the shop is for trying out
     'oghuz-legends': {'en': ['aged 13 and over', 'no real money is taken'], 'az': ['13 yaşdan yuxarı', 'real pul tutulmur'],
                       'ru': ['от 13 лет', 'настоящие деньги не списываются']},

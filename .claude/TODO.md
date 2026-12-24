@@ -83,10 +83,25 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [x] The same four apps have terms of use, in the three languages
       (`_tools/solo_texts_four.py`; owner, 24 December 2026).
 - [ ] Rewrite those terms when their facts change (the notes at the top of
-      that file): Domino Freedom before crystals, ads, rooms or the account
-      come; Oghuz Legends before anything is sold (refund wording from a
+      that file): Oghuz Legends before anything is sold (refund wording from a
       lawyer), and its page inside the game with them; Torah Guardians when a
       rabbi or scholars have reviewed the times and the AI translation.
+- [x] Domino Freedom's terms already cover crystals, ads, playing with friends
+      and the account, from the approved design of the shop (owner,
+      24 December 2026).
+- [ ] Domino Freedom's privacy policy says that the app has no ads and sells
+      nothing for real money: true today. Rewrite it before crystals or ads
+      are switched on (what the stores, Google's ads and the server receive),
+      from the code as it is built then.
+- [ ] The site is behind two apps (their folders were updated in the evening of
+      24 December 2026; two tests fail until this is done). PetroGram's
+      policy, section 6i, must name Google Play Services for AR (ARCore) on
+      Android, in all seven languages (the app's
+      `docs/PRIVACY_ADDITIONS.md`), with a new date. OreGram offers 16
+      languages; the site shows ten (`APP_LANGS`, its page's texts and tiles).
+      Look whether OreGram's policy needs the ARCore sentence too.
+- [ ] Have a native speaker read the Azerbaijani and Russian terms of the four
+      apps, and a lawyer the refund part of Domino Freedom's.
 - [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies
       (Domino Freedom's policy describes play with friends and an account
       that are not switched on yet; Oghuz Legends: Unity's `submitAnalytics`

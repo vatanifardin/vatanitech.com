@@ -21,12 +21,13 @@
 #     reviewed these settings yet". CHANGE sections 2 and 3 when scholars or a
 #     rabbi have reviewed them. Never call a tip a donation, charity or
 #     tzedakah (docs/release/TIPS_SETUP.md).
-#   - Domino Freedom ("domino-freedom", 21054c6): playing with friends and the
-#     account are written and switched off (lib/main.dart); nothing is sold,
-#     coins are won by playing and buy only looks (docs/STORE_FORMS.md);
-#     crystals are hidden until they can be bought (lib/wallet.dart:
-#     crystalsOnSale). CHANGE sections 2 and 3 before crystals are sold, ads
-#     are shown, or rooms and the account are switched on.
+#   - Domino Freedom ("domino-freedom", 36bf187): written so that it is true
+#     before and after crystals, ads, rooms and the account are switched on
+#     (owner, 24 December 2026). Today all four are off (lib/main.dart;
+#     lib/wallet.dart: crystalsOnSale). What it says of them is the design the
+#     owner approved (docs/superpowers/specs/2026-12-22-coins-crystals-shop-
+#     design.md: sections 1, 2, 5, 6): CHANGE it if the app is built another
+#     way. The text has no prices and no numbers, so those may change freely.
 #   - Oghuz Legends ("oghuz-legends", cc63144): keep these in step with the
 #     game's own page (legal.terms.* and legal.credits.* in its strings.csv);
 #     13 and over, monthly limit under 18 (docs/COMPLIANCE.md 2.3 and 3); the
@@ -97,70 +98,88 @@ SOLO_DOCS['domino-freedom'] = {
 By playing Domino Freedom you agree to these terms. They are short and written in plain language.
 ## 1. The games
 Domino Freedom has three domino games played in Azerbaijan: Domino 101, Telefon and Bağlama. People play them by slightly different rules from place to place. The app follows the rules written inside it, and some of them can be switched on or off; they may differ from the ones you play by at home.
-## 2. Coins and designs
-Coins are won by playing. They buy only looks, such as tables and tiles, and give no advantage in a game. Nothing in the app is sold for real money. Coins and designs cannot be bet, given to someone else or turned into money, and they have no value outside the game. Domino Freedom is not a gambling game.
+## 2. What this version has
+Playing with friends, the account, crystals and ads are added to the app step by step. If the app does not show you one of them, it is not switched on yet, and what these terms say about it applies only once it is.
+## 3. Coins, crystals and designs
+Coins are won by playing, and losing costs nothing. Crystals can only be bought with real money. Both buy only looks, such as tables and tiles, and never an advantage in a game. Crystals can be turned into coins, but coins cannot be turned into crystals.
+Coins, crystals and designs are for use inside the app only. They cannot be bet, given to someone else or turned into money. The shop shows what you get before you buy: there are no random boxes. Domino Freedom is not a gambling game.
 Without an account your coins and designs are kept only on your phone. If you delete the app they are lost, unless your phone's own backup brings them back.
-## 3. Playing with friends and the account
-Playing with friends and the optional account are not switched on in the app yet. When they are, these rules apply to them:
-- choose a nickname that does not insult anyone and does not pretend to be someone else;
-- give a room code only to people you know: anyone who has it can enter the waiting room;
-- do not use programs that change the game or the wallet, and do not disturb the games of others;
-- keep the password of your account to yourself.
-You can delete your account in the app. Its coins, crystals and designs are then lost and cannot be brought back. A game with friends needs the internet and can break off when a connection is lost.
-## 4. Still being made
-Domino Freedom is in development and has not been released. Things may change or go wrong. If you see a mistake, please write to us.
-## 5. No warranty
+## 4. Buying crystals
+Crystals are sold through the App Store or Google Play, at the price that the store shows you, and the payment is under the store's own terms. You need an account to buy them, so that they are not lost with the phone. If you have paid and the crystals do not arrive, write to us.
+You ask for a refund from the store. When the store refunds a purchase, its crystals are taken back from your account. If you have already spent them, the balance goes below zero, and designs cannot be bought with crystals until it is above zero again; the designs you own stay yours. Nothing here limits the rights that the law gives you as a buyer.
+If you are under age, buy only with the permission of a parent or guardian.
+## 5. Ads
+An ad starts only when you choose to watch one for coins. No ad interrupts a game. The number of ads that give coins in a day is limited. The ads come from other companies, which are responsible for what they offer.
+## 6. Playing with friends and the account
+- Choose a nickname that does not insult anyone and does not pretend to be someone else.
+- Give a room code only to people you know: anyone who has it can enter the waiting room.
+- Do not use programs that change the game or the wallet, and do not disturb the games of others.
+- Keep the password of your account to yourself. A child should make an account only together with a parent or guardian.
+You can delete your account in the app. Its coins, crystals and designs are then lost for good, also those bought with money. A game with friends needs the internet and can break off when a connection is lost.
+## 7. No warranty
 The app is provided “as is”, without any warranty. To the extent the law allows, the developer is not liable for any loss or damage resulting from its use.
-## 6. Content
+## 8. Content
 The app, its designs and its sounds belong to the developer. The domino games themselves belong to everyone. You may share screenshots and videos of your play for personal, non-commercial use.
-## 7. Changes and contact
-These terms may change with new versions of the app. If a later version sells anything or shows ads, these terms will be updated before that version is published. Questions: write to {MAIL}. Privacy: see the privacy policy.
+## 9. Changes and contact
+The app is still being worked on: things may change or go wrong. If you see a mistake, please write to us. These terms may change with new versions of the app. Questions: write to {MAIL}. Privacy: see the privacy policy.
 @ Last updated: 24 December 2026''',
     'az': '''# Domino Freedom – İstifadə şərtləri
 Domino Freedom oynamaqla bu şərtlərlə razılaşırsınız. Onlar qısadır və sadə dillə yazılıb.
 ## 1. Oyunlar
 Domino Freedom-da Azərbaycanda oynanılan üç domino oyunu var: Domino 101, Telefon və Bağlama. Müxtəlif yerlərdə onları bir az fərqli qaydalarla oynayırlar. Tətbiq öz içində yazılan qaydalara əməl edir və onların bəzilərini açıb-bağlamaq olur; bu qaydalar sizin evdə oynadığınız qaydalardan fərqlənə bilər.
-## 2. Sikkələr və dizaynlar
-Sikkələr oynamaqla qazanılır. Onlarla yalnız görünüş, məsələn, masa və daşlar alınır və onlar oyunda üstünlük vermir. Tətbiqdə heç nə real pula satılmır. Sikkələri və dizaynları mərcə qoymaq, başqasına vermək və ya pula çevirmək olmur, oyundan kənarda onların dəyəri yoxdur. Domino Freedom qumar oyunu deyil.
+## 2. Bu versiyada nə var
+Dostlarla oyun, hesab, kristallar və reklam tətbiqə addım-addım əlavə olunur. Tətbiq onlardan birini sizə göstərmirsə, o hələ işə salınmayıb və bu şərtlərin onun haqqında dedikləri yalnız işə salınandan sonra tətbiq olunur.
+## 3. Sikkələr, kristallar və dizaynlar
+Sikkələr oynamaqla qazanılır, uduzanda isə heç nə itirmirsiniz. Kristalları yalnız real pulla almaq olur. Hər ikisi ilə yalnız görünüş, məsələn, masa və daşlar alınır və onlar oyunda heç vaxt üstünlük vermir. Kristalları sikkəyə çevirmək olur, sikkələri kristala çevirmək olmur.
+Sikkələr, kristallar və dizaynlar yalnız tətbiqin içində istifadə üçündür. Onları mərcə qoymaq, başqasına vermək və ya pula çevirmək olmur. Mağaza nə aldığınızı əvvəlcədən göstərir: təsadüfi qutular yoxdur. Domino Freedom qumar oyunu deyil.
 Hesab olmadan sikkələriniz və dizaynlarınız yalnız telefonunuzda saxlanılır. Tətbiqi silsəniz, telefonunuzun öz ehtiyat nüsxəsi onları qaytarmasa, itirlər.
-## 3. Dostlarla oyun və hesab
-Dostlarla oyun və istəyə bağlı hesab tətbiqdə hələ işə salınmayıb. İşə salınanda onlara bu qaydalar aid olacaq:
-- heç kimi təhqir etməyən və özünü başqası kimi təqdim etməyən ad seçin;
-- otağın kodunu yalnız tanıdığınız adamlara verin: kodu olan hər kəs gözləmə otağına girə bilər;
-- oyunu və ya pulqabını dəyişən proqramlardan istifadə etməyin və başqalarının oyununa mane olmayın;
-- hesabınızın parolunu heç kimə verməyin.
-Hesabınızı tətbiqdə silə bilərsiniz. Onda hesabdakı sikkələr, kristallar və dizaynlar itir və onları qaytarmaq olmur. Dostlarla oyun üçün internet lazımdır və əlaqə kəsiləndə oyun yarımçıq qala bilər.
-## 4. Hələ hazırlanır
-Domino Freedom hazırlanma mərhələsindədir və buraxılmayıb. Nəsə dəyişə və ya səhv işləyə bilər. Səhv görsəniz, xahiş edirik, bizə yazın.
-## 5. Zəmanət yoxdur
+## 4. Kristalların alınması
+Kristallar App Store və ya Google Play vasitəsilə, mağazanın sizə göstərdiyi qiymətə satılır və ödəniş mağazanın öz şərtlərinə əsasən aparılır. Onları almaq üçün hesab lazımdır ki, telefonla birlikdə itməsinlər. Pul ödəmisinizsə, amma kristallar gəlməyibsə, bizə yazın.
+Pulun qaytarılmasını mağazadan istəyirsiniz. Mağaza alışın pulunu qaytaranda onun kristalları hesabınızdan geri götürülür. Onları artıq xərcləmisinizsə, balans sıfırdan aşağı düşür və yenidən sıfırdan yuxarı qalxana qədər kristalla dizayn almaq olmur; sahib olduğunuz dizaynlar sizdə qalır. Burada yazılanlar qanunun alıcı kimi sizə verdiyi hüquqları məhdudlaşdırmır.
+Yetkinlik yaşına çatmamısınızsa, yalnız valideynin və ya qəyyumun icazəsi ilə alın.
+## 5. Reklam
+Reklam yalnız siz sikkə üçün ona baxmağı seçəndə başlayır. Heç bir reklam oyunu yarımçıq kəsmir. Bir gündə sikkə verən reklamların sayı məhduddur. Reklamlar başqa şirkətlərdən gəlir və təklif etdiklərinə görə onlar cavabdehdir.
+## 6. Dostlarla oyun və hesab
+- Heç kimi təhqir etməyən və özünü başqası kimi təqdim etməyən ad seçin.
+- Otağın kodunu yalnız tanıdığınız adamlara verin: kodu olan hər kəs gözləmə otağına girə bilər.
+- Oyunu və ya pulqabını dəyişən proqramlardan istifadə etməyin və başqalarının oyununa mane olmayın.
+- Hesabınızın parolunu heç kimə verməyin. Uşaq hesabı yalnız valideyn və ya qəyyumla birlikdə açmalıdır.
+Hesabınızı tətbiqdə silə bilərsiniz. Onda hesabdakı sikkələr, kristallar və dizaynlar, o cümlədən pulla alınanlar, həmişəlik itir. Dostlarla oyun üçün internet lazımdır və əlaqə kəsiləndə oyun yarımçıq qala bilər.
+## 7. Zəmanət yoxdur
 Tətbiq heç bir zəmanət olmadan “olduğu kimi” təqdim olunur. Qanunun icazə verdiyi həddə tərtibatçı onun istifadəsindən yaranan heç bir itki və ya ziyana görə məsuliyyət daşımır.
-## 6. Məzmun
+## 8. Məzmun
 Tətbiq, onun dizaynları və səsləri tərtibatçıya məxsusdur. Domino oyunlarının özü isə hamınındır. Oyununuzun ekran görüntülərini və videolarını şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.
-## 7. Dəyişikliklər və əlaqə
-Bu şərtlər tətbiqin yeni versiyaları ilə dəyişə bilər. Sonrakı versiyada nəsə satılsa və ya reklam göstərilsə, bu şərtlər həmin versiya dərc edilməzdən əvvəl yenilənəcək. Suallar üçün {MAIL} ünvanına yazın. Məxfilik: “Məxfilik siyasəti”nə baxın.
+## 9. Dəyişikliklər və əlaqə
+Tətbiq üzərində iş davam edir: nəsə dəyişə və ya səhv işləyə bilər. Səhv görsəniz, xahiş edirik, bizə yazın. Bu şərtlər tətbiqin yeni versiyaları ilə dəyişə bilər. Suallar üçün {MAIL} ünvanına yazın. Məxfilik: “Məxfilik siyasəti”nə baxın.
 @ Son yenilənmə: 24 dekabr 2026''',
     'ru': '''# Domino Freedom – Условия использования
 Играя в Domino Freedom, вы соглашаетесь с этими условиями. Они короткие и написаны простым языком.
 ## 1. Игры
 В Domino Freedom три игры в домино, в которые играют в Азербайджане: Домино 101, Телефон и Баглама. В разных местах в них играют по немного разным правилам. Приложение следует правилам, которые записаны в нём самом, и некоторые из них можно включать и выключать; они могут отличаться от тех, по которым вы играете дома.
-## 2. Монеты и дизайны
-Монеты зарабатываются игрой. За них можно получить только внешний вид, например столы и камни, и преимущества в игре они не дают. В приложении ничего не продаётся за настоящие деньги. Монеты и дизайны нельзя ставить на кон, передать другому или обменять на деньги, и вне игры они ничего не стоят. Domino Freedom — не азартная игра на деньги.
+## 2. Что есть в этой версии
+Игра с друзьями, учётная запись, кристаллы и реклама добавляются в приложение постепенно. Если приложение вам чего-то из этого не показывает, значит, оно ещё не включено, и то, что сказано о нём в этих условиях, действует только после включения.
+## 3. Монеты, кристаллы и дизайны
+Монеты зарабатываются игрой, а проигрыш ничего не стоит. Кристаллы можно только купить за настоящие деньги. За то и другое можно получить только внешний вид, например столы и камни, и никогда — преимущество в игре. Кристаллы можно превратить в монеты, а монеты в кристаллы нельзя.
+Монеты, кристаллы и дизайны предназначены только для использования внутри приложения. Их нельзя ставить на кон, передать другому или обменять на деньги. Магазин показывает, что вы получите, ещё до покупки: случайных наборов нет. Domino Freedom — не азартная игра на деньги.
 Без учётной записи монеты и дизайны хранятся только на вашем телефоне. Если удалить приложение, они пропадут, если только их не вернёт резервная копия самого телефона.
-## 3. Игра с друзьями и учётная запись
-Игра с друзьями и необязательная учётная запись в приложении пока не включены. Когда они появятся, для них действуют такие правила:
-- выберите имя, которое никого не оскорбляет и не выдаёт вас за другого человека;
-- давайте код комнаты только знакомым: любой, у кого он есть, может войти в комнату ожидания;
-- не используйте программы, которые изменяют игру или кошелёк, и не мешайте чужим играм;
-- никому не сообщайте пароль своей учётной записи.
-Учётную запись можно удалить в приложении. Тогда её монеты, кристаллы и дизайны пропадают, и вернуть их нельзя. Для игры с друзьями нужен интернет, и при потере связи игра может прерваться.
-## 4. Ещё создаётся
-Domino Freedom находится в разработке и пока не выпущена. Что-то может измениться или работать с ошибкой. Если вы заметите ошибку, пожалуйста, напишите нам.
-## 5. Без гарантий
+## 4. Покупка кристаллов
+Кристаллы продаются через App Store или Google Play по цене, которую показывает магазин, и оплата проходит на его собственных условиях. Для покупки нужна учётная запись, чтобы кристаллы не пропали вместе с телефоном. Если вы заплатили, а кристаллы не пришли, напишите нам.
+Возврат денег нужно запрашивать у магазина приложений. Когда он возвращает деньги за покупку, её кристаллы списываются с вашей учётной записи. Если вы их уже потратили, баланс опускается ниже нуля, и покупать дизайны за кристаллы нельзя, пока он снова не станет выше нуля; дизайны, которые у вас есть, остаются вашими. Сказанное здесь не ограничивает права, которые закон даёт вам как покупателю.
+Если вы несовершеннолетний, покупайте только с разрешения родителя или опекуна.
+## 5. Реклама
+Реклама начинается, только если вы сами решили посмотреть её за монеты. Игру реклама никогда не прерывает. Число роликов, за которые в день дают монеты, ограничено. Рекламу предоставляют другие компании, и за то, что они предлагают, отвечают они.
+## 6. Игра с друзьями и учётная запись
+- Выберите имя, которое никого не оскорбляет и не выдаёт вас за другого человека.
+- Давайте код комнаты только знакомым: любой, у кого он есть, может войти в комнату ожидания.
+- Не используйте программы, которые изменяют игру или кошелёк, и не мешайте чужим играм.
+- Никому не сообщайте пароль своей учётной записи. Ребёнку следует создавать учётную запись только вместе с родителем или опекуном.
+Учётную запись можно удалить в приложении. Тогда её монеты, кристаллы и дизайны, в том числе купленные за деньги, пропадают навсегда. Для игры с друзьями нужен интернет, и при потере связи игра может прерваться.
+## 7. Без гарантий
 Приложение предоставляется «как есть», без каких-либо гарантий. В пределах, допускаемых законом, разработчик не несёт ответственности за любые убытки или ущерб от его использования.
-## 6. Содержимое
+## 8. Содержимое
 Приложение, его дизайны и звуки принадлежат разработчику. Сами игры в домино принадлежат всем. Вы можете делиться скриншотами и видео своей игры для личного некоммерческого использования.
-## 7. Изменения и связь
-Эти условия могут меняться с новыми версиями приложения. Если в одной из следующих версий что-то будет продаваться или появится реклама, эти условия будут обновлены до её публикации. Вопросы: пишите на {MAIL}. Конфиденциальность: см. «Политику конфиденциальности».
+## 9. Изменения и связь
+Работа над приложением продолжается: что-то может измениться или работать с ошибкой. Если вы заметите ошибку, пожалуйста, напишите нам. Эти условия могут меняться с новыми версиями приложения. Вопросы: пишите на {MAIL}. Конфиденциальность: см. «Политику конфиденциальности».
 @ Последнее обновление: 24 декабря 2026 г.''',
   },
 }
