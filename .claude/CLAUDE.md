@@ -43,6 +43,15 @@ and tick or add items there when the owner decides something.
 - All ten apps have a policy and terms of use on the site. Terms of use, the pages for deleting an account and the
   website's own notice (`/privacy/`) are still written in this repository.
 - OreGram's policy is its own text now: it no longer follows PetroGram's.
+- OreGram's terms are the app's own, word for word, in the site's seven
+  languages: `tm_...` in `lib/strings_services.dart` and
+  `lib/zh/zh_services.dart` of the app (nine more languages in its other
+  language folders), and `_tools/georulers_texts.py` here (`GEO_TM_5` is
+  section 5, the purchases). Change both together, with the date, and push
+  both. No test here compares them with the app: compare them by hand.
+- What the apps sell must be the same in the policy, the terms and the page
+  for deleting an account. OreGram: "Remove ads" and "Pro" (since
+  24 December 2026; `lib/entitlement.dart`).
 - No lawyer has read these texts. What is still to settle for each app is in
   the README of that repository and in `.claude/TODO.md`.
 

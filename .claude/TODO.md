@@ -106,9 +106,13 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [x] OreGram's terms of use (section 5) and its page for deleting an account
       name Pro beside "Remove ads" (owner, 24 December 2026). The app's own
       terms (`tm_5` in `lib/strings_services.dart` and the language folders)
-      say the same: publish the page and push the app together.
+      say the same. Both were pushed on 25 December 2026; people see the new
+      terms in the app after its next release.
 - [ ] Have a native speaker read the Azerbaijani and Russian terms of the four
       apps, and a lawyer the refund part of Domino Freedom's.
+- [ ] Have native speakers read the new texts about Pro: OreGram's policy
+      (sections 1 to 5, 8 and 10) and delete page in six languages, and
+      section 5 of its terms in fifteen (the app's).
 - [ ] Before each of the four is released, settle the points listed for each app in the README of the repository of the policies
       (Domino Freedom's policy describes play with friends and an account
       that are not switched on yet; Oghuz Legends: Unity's `submitAnalytics`
@@ -120,7 +124,10 @@ Done on the branch `site-refresh-agah-azphalt`:
       policy (`docs/ACCOUNT_SETUP.md` part 3, `docs/PRIVACY_ADDITIONS.md`),
       from when the build read them there. Decide: keep the copy in step by
       hand (a test tells when it differs), or replace it with a line that
-      points to the repository of the policies. The same for OreGram's docs.
+      points to the repository of the policies. The same for OreGram's docs;
+      its `CLAUDE.md` ("External services") also still says that the website
+      makes OreGram's policy from PetroGram's and from those docs, which
+      ended on 24 December 2026.
 - [ ] Azphalt's page says 82,000 km of road, 2 million buildings and 109
       towns, the numbers of the game's `Docs/Country.md`: confirm them when
       the whole map has been driven.
