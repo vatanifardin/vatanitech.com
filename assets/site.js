@@ -182,8 +182,8 @@
 
   // The menu with the map of the site (build.py, site_menu()). On a wide
   // screen one app is always open, its pages beside the list: the mouse over
-  // another app shows that one (after a moment, so that the way to the pages
-  // may cross other names), and a click with the mouse goes to its page. On a
+  // another app shows that one (after a moment, and a longer one while the
+  // mouse moves to the right, as its way to the pages crosses other names), and a click with the mouse goes to its page. On a
   // phone, and from the keyboard, an app opens and closes under its name.
   part(() => {
     const menu = document.querySelector('.menu');
@@ -193,7 +193,8 @@
     const wide = window.matchMedia('(min-width: 900px)');
     const only = (app) => apps.forEach((a) => { if (a.open !== (a === app)) a.open = a === app; });
     const close = (back) => { menu.open = false; if (back) button.focus(); };
-    let timer = 0, mouse = false;
+    let timer = 0, mouse = false, lastX = 0, right = false;
+    panel.addEventListener('pointermove', (e) => { right = e.clientX > lastX + 1; lastX = e.clientX; }, { passive: true, capture: true });
     const settle = () => { if (wide.matches && !apps.some((a) => a.open)) only(first); };
     settle();
     wide.addEventListener('change', settle);
@@ -202,7 +203,7 @@
       name.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'mouse' || !wide.matches) return;
         clearTimeout(timer);
-        timer = setTimeout(() => only(app), 90);
+        timer = setTimeout(() => only(app), right || e.clientX > lastX + 1 ? 280 : 90);
       });
       name.addEventListener('pointerleave', () => clearTimeout(timer));
       name.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; });

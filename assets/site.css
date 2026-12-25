@@ -777,7 +777,7 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 
 /* The menu with the map of the whole site (three lines, at the end of the
    header; site_menu() in build.py). The three lines turn into a cross, the
-   panel comes down like a blind, and the page behind it is dimmed. */
+   panel slides down a little, and the page behind it is dimmed. */
 .menu > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 999px; cursor: pointer; list-style: none; user-select: none;
   font: 500 12px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--text); border: 1px solid var(--line-2); background: rgba(12,18,36,.5); transition: border-color .25s; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -792,8 +792,8 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .site-header:has(.menu[open])::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; z-index: -1; background: rgba(2,3,8,.72); animation: dim .2s; }
 @keyframes dim { from { opacity: 0; } }
 .menu-panel { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 71px); max-height: calc(100dvh - 71px); overflow-y: auto; overscroll-behavior: contain;
-  background: #070b17; border-bottom: 1px solid var(--line-2); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); animation: blind .24s cubic-bezier(.2,.7,.2,1); }
-@keyframes blind { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  background: #070b17; border-bottom: 1px solid var(--line-2); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); animation: unroll .2s cubic-bezier(.2,.7,.2,1); }
+@keyframes unroll { from { transform: translateY(-14px); opacity: 0; } }   /* never clip-path: Chrome then let clicks fall through the open menu */
 .site-header .menu-panel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 44px; align-items: start; height: auto; padding-top: 28px; padding-bottom: 32px; }
 .menu-panel .label { margin: 0 0 12px; }
 .m-app > summary { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 12px; border-radius: 13px; cursor: pointer; list-style: none; font-size: 15.5px; font-weight: 500; color: #c9d0e3; }
