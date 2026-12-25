@@ -164,6 +164,11 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [x] Torah Guardians' page and its panel on the home page say that nearly
       all of the English Talmud is an AI translation that scholars have not
       reviewed yet (owner's decision). Take it off when that changes.
+- [x] MarineGram's privacy policy and terms of use brought up to date with
+      the app (owner, 25 December 2026): sensors, reminders, backups,
+      purchases, paid offers, and a section against copying.
+- [ ] MarineGram: a lawyer reads the terms once, above all section 5, "Our
+      content"; native speakers read the new Azerbaijani and Russian texts.
 
 ## When the apps are published
 

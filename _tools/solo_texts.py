@@ -35,8 +35,10 @@
 #   - MarineGram: no account and no personal data. Its only internet use
 #     (since 21 December 2026, the Offers part of Jobs, on the app's branch
 #     feature/offers) is downloading the public list marinegram/offers.json
-#     from this site (GitHub Pages), when Jobs -> Offers is opened or pulled
-#     down, at most every 6 hours; nothing about the user is sent. Offers,
+#     from this site (GitHub Pages), when Jobs -> Offers is opened (at most
+#     every 6 hours) or pulled down; nothing about the user is sent. The
+#     extra CV designs are a one-time purchase through the stores. The terms
+#     name both, and forbid copying, since 25 December 2026. Offers,
 #     "Email the company" and "Report" open the phone's browser or email
 #     app. The AR button of the 3D view (Android only) opens Google's AR
 #     viewer, which uses the camera.
@@ -257,9 +259,13 @@ MarineGram is a reference and learning tool. Its map, glossary, descriptions of 
 The app is provided “as is”, without any warranty. To the extent the law allows, the developer is not liable for any loss or damage resulting from its use.
 ## 3. Content
 Texts, drawings and data in the app belong to the developer or their owners. The map is made with Natural Earth data, which is in the public domain. Some 3D models were made by other authors and are used under the Creative Commons Attribution 4.0 licence; each is credited in the app, under the model. You may share screenshots for personal, non-commercial use.
-## 4. Changes and contact
+## 4. Purchases and offers
+The extra designs for the PDF CV are a one-time purchase through Google Play or the App Store. The store takes the payment, and refunds follow the store's own rules. The rest of the app is free. Job posts, partner offers, courses and port services in the app are paid listings of other companies, marked "Sponsored". We check each one before it is shown, but the company alone is responsible for what it offers, and any agreement is between you and that company. Never pay anyone for a job. If a listing looks wrong, tap "Report".
+## 5. Our content
+The texts, translations, drawings, our own 3D models and the way the data is put together belong to Vatani Tech. You may use them in the app for yourself and quote short parts with our name. You may not copy, republish, sell or collect them in bulk by hand or with software (scraping), or use them to build another app, website or data set, without our written permission. Some parts belong to others or are free for everyone, and their own licences apply: map data from Natural Earth, ports from the World Port Index and Wikidata, some 3D models by the artists named in the app, and open-source software.
+## 6. Changes and contact
 These terms may change with new versions of the app. Questions: write to {MAIL}. Privacy: see the privacy policy.
-@ Last updated: 28 November 2026''',
+@ Last updated: 25 December 2026''',
     'az': r'''# MarineGram – İstifadə şərtləri
 MarineGram-dan istifadə etməklə bu şərtlərlə razılaşırsınız. Onlar qısadır və sadə dillə yazılıb.
 ## 1. Yalnız öyrənmək üçün
@@ -268,9 +274,13 @@ MarineGram məlumat və öyrənmə vasitəsidir. Xəritəsi, lüğəti, gəmilə
 Tətbiq heç bir zəmanət olmadan “olduğu kimi” təqdim olunur. Qanunun icazə verdiyi həddə tərtibatçı onun istifadəsindən yaranan heç bir itki və ya ziyana görə məsuliyyət daşımır.
 ## 3. Məzmun
 Tətbiqdəki mətnlər, rəsmlər və məlumatlar tərtibatçıya və ya onların sahiblərinə məxsusdur. Xəritə ictimai mülkiyyətdə olan Natural Earth məlumatları ilə hazırlanıb. Bəzi 3D modelləri başqa müəlliflər hazırlayıb və onlar Creative Commons Attribution 4.0 lisenziyası ilə istifadə olunur; hər birinin müəllifi tətbiqdə, modelin altında göstərilir. Ekran görüntülərini şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.
-## 4. Dəyişikliklər və əlaqə
+## 4. Alışlar və təkliflər
+PDF CV üçün əlavə dizaynlar Google Play və ya App Store vasitəsilə birdəfəlik alışdır. Ödənişi mağaza qəbul edir, pulun qaytarılması mağazanın öz qaydaları ilə aparılır. Tətbiqin qalan hissəsi pulsuzdur. Tətbiqdəki iş elanları, tərəfdaş təklifləri, kurslar və liman xidmətləri başqa şirkətlərin ödənişli elanlarıdır və "Sponsorlu" kimi işarələnir. Hər birini göstərməzdən əvvəl yoxlayırıq, lakin təklifinə görə yalnız şirkətin özü məsuliyyət daşıyır və hər hansı razılaşma sizinlə həmin şirkət arasındadır. İş üçün heç kimə pul ödəməyin. Elan şübhəli görünürsə, "Şikayət et" düyməsinə toxunun.
+## 5. Məzmunumuz
+Mətnlər, tərcümələr, çertyojlar, öz 3D modellərimiz və məlumatların tərtibatı Vatani Tech-ə məxsusdur. Onlardan tətbiqdə özünüz üçün istifadə edə və adımızı göstərməklə qısa hissələri sitat gətirə bilərsiniz. Yazılı icazəmiz olmadan onları kopyalamaq, yenidən dərc etmək, satmaq, əl ilə və ya proqramla kütləvi toplamaq (scraping) və ya başqa tətbiq, sayt və ya məlumat bazası yaratmaq üçün istifadə etmək olmaz. Bəzi hissələr başqalarına məxsusdur və ya hamı üçün sərbəstdir, onlara öz lisenziyaları aiddir: Natural Earth xəritə məlumatı, World Port Index və Wikidata limanları, tətbiqdə adı göstərilən müəlliflərin bəzi 3D modelləri və açıq mənbəli proqramlar.
+## 6. Dəyişikliklər və əlaqə
 Bu şərtlər tətbiqin yeni versiyaları ilə dəyişə bilər. Suallar üçün {MAIL} ünvanına yazın. Məxfilik: “Məxfilik siyasəti”nə baxın.
-@ Son yenilənmə: 28 noyabr 2026''',
+@ Son yenilənmə: 25 dekabr 2026''',
     'ru': r'''# MarineGram – Условия использования
 Используя MarineGram, вы соглашаетесь с этими условиями. Они короткие и написаны простым языком.
 ## 1. Только для обучения
@@ -279,9 +289,13 @@ MarineGram — справочный и учебный инструмент. Ег
 Приложение предоставляется «как есть», без каких-либо гарантий. В пределах, допускаемых законом, разработчик не несёт ответственности за любые убытки или ущерб от его использования.
 ## 3. Содержимое
 Тексты, рисунки и данные в приложении принадлежат разработчику или их владельцам. Карта создана на основе данных Natural Earth, находящихся в общественном достоянии. Некоторые 3D-модели созданы другими авторами и используются по лицензии Creative Commons Attribution 4.0; автор каждой указан в приложении под моделью. Вы можете делиться скриншотами для личного некоммерческого использования.
-## 4. Изменения и связь
+## 4. Покупки и предложения
+Дополнительные варианты оформления резюме в PDF — разовая покупка через Google Play или App Store. Оплату принимает магазин, возврат денег идёт по правилам магазина. Остальное в приложении бесплатно. Вакансии, предложения партнёров, курсы и портовые услуги в приложении — платные объявления других компаний с пометкой «Реклама». Мы проверяем каждое перед показом, но за своё предложение отвечает только сама компания, и любой договор заключается между вами и ею. Никогда не платите за работу. Если объявление кажется подозрительным, нажмите «Пожаловаться».
+## 5. Наше содержание
+Тексты, переводы, рисунки, наши собственные 3D-модели и подборка данных принадлежат Vatani Tech. Вы можете пользоваться ими в приложении для себя и цитировать короткие части с указанием нашего имени. Без нашего письменного разрешения нельзя копировать их, публиковать заново, продавать, массово собирать вручную или программами (скрейпинг) и использовать для создания другого приложения, сайта или базы данных. Некоторые части принадлежат другим или свободны для всех, и для них действуют их собственные лицензии: данные карты Natural Earth, порты из World Port Index и Wikidata, некоторые 3D-модели авторов, названных в приложении, и программы с открытым кодом.
+## 6. Изменения и связь
 Эти условия могут меняться с новыми версиями приложения. Вопросы: пишите на {MAIL}. Конфиденциальность: см. «Политику конфиденциальности».
-@ Последнее обновление: 28 ноября 2026 г.''',
+@ Последнее обновление: 25 декабря 2026 г.''',
   },
 },
 'quran-guardians': {
