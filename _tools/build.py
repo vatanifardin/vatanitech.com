@@ -1292,7 +1292,7 @@ def geo(slug):
         <span class="btn off">{t('dev')}</span>
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
       </div>
-      <p class="store-note rv" style="--d:.3s">{tn('gr_note', name)}</p>
+      <p class="store-note rv" style="--d:.3s">{tn('gr_ads_note', name)}</p>
     </div>
   </div>
 </section>

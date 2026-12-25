@@ -113,9 +113,9 @@ TX = {
          'Diqqətlə hazırlanır, mənbələrlə yoxlanılır və hər bildirişlə daha da yaxşılaşır.',
          'Тщательно подготовлено, сверено с источниками и улучшается с каждым сообщением об ошибке.'),
 'p4_h': ('Privacy respected', 'Məxfiliyə hörmət', 'Уважаем конфиденциальность'),
-'p4_p': ('No unnecessary data. What you write stays on your phone unless you choose otherwise.',
-         'Lazımsız məlumat toplanmır. Yazdıqlarınız, özünüz başqa cür seçməsəniz, telefonunuzda qalır.',
-         'Никаких лишних данных. То, что вы пишете, остаётся на вашем телефоне, если вы сами не решите иначе.'),
+'p4_p': ('No unnecessary data. What you write stays on your device unless you choose otherwise.',
+         'Lazımsız məlumat toplanmır. Yazdıqlarınız, özünüz başqa cür seçməsəniz, cihazınızda qalır.',
+         'Никаких лишних данных. То, что вы пишете, остаётся на вашем устройстве, если вы сами не решите иначе.'),
 'contact_h2': ('Questions, ideas<br>or <em class="s">corrections?</em>',
                'Sual, ideya<br>və ya <em class="s">düzəliş?</em>',
                'Вопросы, идеи<br>или <em class="s">исправления?</em>'),
@@ -722,6 +722,12 @@ TX = {
 'gr_note': ('Not in the stores yet · Android and iPhone · works offline',
             'Hələ mağazalarda yoxdur · Android və iPhone · oflayn işləyir',
             'Пока нет в магазинах · Android и iPhone · работает офлайн'),
+# OreGram's own note (25 December 2026): what the app shows and sells, as its
+# policy (sections 4 and 5) and terms say. "gr_note" above is for the apps
+# that have neither ads nor purchases to name.
+'gr_ads_note': ('Not in the stores yet · free with ads · one purchase removes them · optional Pro tools for a one-time price · no account needed',
+                'Hələ mağazalarda yoxdur · pulsuz, reklamla · bir alış reklamı silir · istəyə görə Pro alətləri, birdəfəlik ödənişlə · hesab tələb olunmur',
+                'Пока нет в магазинах · бесплатно, с рекламой · одна покупка её убирает · инструменты Pro по желанию, разовая оплата · аккаунт не нужен'),
 # The moving band: the slogans between the parts of the app.
 'gr_band': (['Ore what?', 'Calculators', 'Glossary', 'Mine your business.', 'Maps', 'Quizzes', 'Dig it.', 'Prices', 'Interviews'],
             ['Yerin altı — bilik qatı.', 'Kalkulyatorlar', 'Lüğət', 'Mədən sizin işiniz, biz sizin köməkçiniz.', 'Xəritələr', 'Testlər', 'Dərin qazın, çox qazanın.', 'Qiymətlər', 'Müsahibələr'],
