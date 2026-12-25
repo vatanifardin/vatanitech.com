@@ -54,6 +54,10 @@ a:hover { text-decoration: underline; }
 .skip { position: fixed; left: 12px; top: 12px; z-index: 200; padding: 12px 18px; border-radius: 12px; background: #fff; color: #0a0e1c; font-weight: 600; transform: translateY(-200%); }
 .skip:focus { transform: none; text-decoration: none; }
 main:focus { outline: none; }
+/* Where the keyboard is: a clear ring round every link and button (the
+   browser's own is one thin line, hard to see on this dark page). */
+:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 3px; }
+main:focus-visible { outline: none; }
 img { max-width: 100%; display: block; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 h1, h2, h3, h4 { letter-spacing: -.03em; margin: 0; }

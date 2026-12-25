@@ -180,6 +180,14 @@
     }
   });
 
+  // The app's screens: on a phone they scroll sideways, and then the keyboard
+  // must be able to reach them (the arrows scroll what has the focus).
+  part(() => all('.fan').forEach((fan) => {
+    const reach = () => { if (fan.scrollWidth > fan.clientWidth + 1 && getComputedStyle(fan).overflowX === 'auto') fan.tabIndex = 0; else fan.removeAttribute('tabindex'); };
+    reach();
+    window.addEventListener('resize', reach, { passive: true });
+  }));
+
   window.VL_READY = fine;   // the page keeps what the scripts set up (see the top)
   if (still) return;
   const playing = (el) => { const t = el.closest('.tile'); return !t || t.classList.contains('live'); };

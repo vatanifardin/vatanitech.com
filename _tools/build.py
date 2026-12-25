@@ -329,7 +329,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
 <a class="skip" href="#main">{t('skip')}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{u('/')}" aria-label="{e('home_aria')}">{MARK}<b>Vatani</b><span>Tech</span></a>
+    <a class="brand" href="{u('/')}" aria-label="{e('home_aria')}">{MARK}<b>Vatani</b> <span>Tech</span></a>
     <nav class="nav" aria-label="{e('nav_main')}">
       <a href="{u('/#apps')}">{t('nav_apps')}</a>
       <a href="{u('/#principles')}">{t('nav_how')}</a>
@@ -337,7 +337,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
       <a class="btn biz-btn" href="{u(AD_PATH)}">{t('ad_foot')}</a>
     </nav>
     <details class="lang">
-      <summary aria-label="{e('lang')}: {NAMES[L]}">{I_GLOBE}<span>{L.upper()}</span></summary>
+      <summary aria-label="{L.upper()} · {e('lang')}: {NAMES[L]}">{I_GLOBE}<span>{L.upper()}</span></summary>
       <div class="lang-menu">{switch}</div>
     </details>
   </div>
@@ -345,7 +345,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
 {body}
 <footer class="site-footer">
   <div class="wrap">
-    <a class="brand" href="{u('/')}" aria-label="{e('home_aria')}">{MARK}<b>Vatani</b><span>Tech</span></a>
+    <a class="brand" href="{u('/')}" aria-label="{e('home_aria')}">{MARK}<b>Vatani</b> <span>Tech</span></a>
     <span>© 2026 Vatani Tech · {t('foot_place')}</span>
     <nav aria-label="{e('nav_footer')}">
       {foot}
@@ -1200,7 +1200,7 @@ def petro():
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t('pg_pill').format(num('petrogram'))}</span>
       <div class="top rv" style="--d:.08s">
-        <img class="app-icon" src="{app_icon('petrogram')}" alt="{e('icon_alt')}">
+        <img class="app-icon" width="256" height="256" src="{app_icon('petrogram')}" alt="{e('icon_alt')}">
         <h1 lang="en">Petro<em class="s">Gram</em></h1>
       </div>
       <p class="lead rv" style="--d:.16s">{t('pg_lead')}</p>
@@ -1295,7 +1295,7 @@ def geo(slug):
     <div class="hero-copy">
       <span class="pill rv"><i></i>{tn('gr_pill', name).format(n)}</span>
       <div class="top rv" style="--d:.08s">
-        <img class="app-icon" src="{icon}" alt="{alt}" style="--glow:rgba({glow},.95)">
+        <img class="app-icon" width="256" height="256" src="{icon}" alt="{alt}" style="--glow:rgba({glow},.95)">
         <h1 lang="en">{PAGES[slug]}</h1>
       </div>
       <p class="slogan rv" style="--d:.12s"><em class="s">{ore}</em></p>
@@ -1343,7 +1343,7 @@ def geo(slug):
 <section class="block" style="padding-top:20px">
   <div class="wrap">
     <div class="soon rv">
-      <div class="orbit"><img src="{icon}" alt="{alt}" style="--glow:rgba({glow},.9)"></div>
+      <div class="orbit"><img src="{icon}" alt="{alt}" width="256" height="256" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)"></div>
       <p class="label">{t('dev')}</p>
       <h3>{dig}</h3>
       <p>{tn('gr_soon_p', name)}</p>
@@ -1465,7 +1465,7 @@ def solo(slug):
     <div class="hero-copy">
       <span class="pill rv"><i></i>{t(k + '_pill').format(num(slug))}</span>
       <div class="top rv" style="--d:.08s">
-        <img class="app-icon" src="{icon}" alt="{alt}" style="--glow:rgba({glow},.95)">
+        <img class="app-icon" width="256" height="256" src="{icon}" alt="{alt}" style="--glow:rgba({glow},.95)">
         <h1 lang="en">{SOLO[slug][0]}</h1>
       </div>
       <p class="slogan rv" style="--d:.12s"><em class="s">{t(k + '_sub')}</em></p>
@@ -1498,7 +1498,7 @@ def solo(slug):
 <section class="block" style="padding-top:20px">
   <div class="wrap">
     <div class="soon rv">
-      <div class="orbit"><img src="{icon}" alt="{alt}" style="--glow:rgba({glow},.9)"></div>
+      <div class="orbit"><img src="{icon}" alt="{alt}" width="256" height="256" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)"></div>
       <p class="label">{t('dev')}</p>
       <h3>{t('soon_h')}</h3>
       <p>{soon_p}</p>
