@@ -142,10 +142,10 @@ Done on the branch `site-refresh-agah-azphalt`:
       lead to lists of all the apps now (`/policies/`, `/terms/`; owner,
       24 December 2026).
 
-## Improvements of 25 December 2026 (branch, not published yet)
+## Improvements of 25 December 2026
 
-- [ ] Publish the branch, once the readers have checked the new texts
-      (owner, 25 December 2026).
+- [x] Published on 25 December 2026, before the readers' corrections
+      (owner's decision): put those in when they come.
 - [ ] The hydrostatic pressure calculator
       (`/petrogram/hydrostatic-pressure/`) is a draft, closed to search
       engines: check the formula and the texts, then open it or drop it
