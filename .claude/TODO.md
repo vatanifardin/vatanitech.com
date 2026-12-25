@@ -144,14 +144,19 @@ Done on the branch `site-refresh-agah-azphalt`:
 
 ## Improvements of 25 December 2026 (branch, not published yet)
 
-- [ ] Look at the branch and decide whether to publish it.
+- [ ] Publish the branch, once the readers have checked the new texts
+      (owner, 25 December 2026).
 - [ ] The hydrostatic pressure calculator
       (`/petrogram/hydrostatic-pressure/`) is a draft, closed to search
       engines: check the formula and the texts, then open it or drop it
       (README, "The hydrostatic pressure calculator").
 - [ ] Have native speakers read the new Azerbaijani and Russian texts: the
       titles and descriptions of the ten apps, the notice and first
-      paragraph of the Advertise page, OreGram's note, the calculator.
+      paragraph of the Advertise page, OreGram's note, the calculator, and
+      the sentence about the AI translation on Torah Guardians.
+- [x] Torah Guardians' page and its panel on the home page say that nearly
+      all of the English Talmud is an AI translation that scholars have not
+      reviewed yet (owner's decision). Take it off when that changes.
 
 ## When the apps are published
 

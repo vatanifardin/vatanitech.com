@@ -61,6 +61,16 @@ def pages():
             yield p.relative_to(SITE).as_posix(), html
 
 
+class TorahGuardiansSaysWhoTranslated(unittest.TestCase):
+    def test_the_home_page_and_its_own_page_name_the_ai_translation(self):
+        # True while its terms say it too (TERMS_SAY above).
+        say = {'en': 'an AI translation that scholars have not reviewed yet', 'az': 'süni intellektin tərcüməsidir və alimlər onu hələ yoxlamayıb',
+               'ru': 'сделан искусственным интеллектом, и учёные его ещё не проверяли'}
+        for lang, pre in PRE.items():
+            for page in ('index.html', 'torah-guardians/index.html'):
+                self.assertIn(say[lang], (SITE / pre / page).read_text(encoding='utf-8'), (lang, page))
+
+
 class DominoGlobalLeft(unittest.TestCase):
     def test_no_page_names_it(self):
         for name, html in pages():

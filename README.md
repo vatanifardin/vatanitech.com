@@ -147,7 +147,10 @@ under the email address in Contact.
   there (row `ap_p1`: OpenStreetMap and Microsoft). Torah Guardians' panel
   shows Psalm 119:105 letter for letter as in the app (`TG_VERSE`: never
   change it) with the source and licence of the Hebrew text under it; never
-  write that the app has the whole Talmud in English. Every tab shows moving tiles in the app's own
+  write that the app has the whole Talmud in English. Its text also says,
+  as the app's terms do, that nearly all of the English Talmud is an AI
+  translation not yet reviewed by scholars (`tg_p1`, owner, 25 December
+  2026): it stays until that is no longer so. Every tab shows moving tiles in the app's own
   colour, like PetroGram's (`panel_tiles` in `_tools/build.py`; the
   colours are `ACCENT`, each app's examples are `VSET`, shared with the
   app's page). The two domino games have their own drawings: a chain of
