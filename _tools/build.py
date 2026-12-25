@@ -1285,6 +1285,7 @@ def petro():
       {t_more('w7', .08)}
     </div>
     {hydro_card()}
+    {article_card('petrogram')}
   </div>
 </section>
 
@@ -1371,7 +1372,7 @@ def geo(slug):
     </div>
     <div class="bento">
       {cards}
-    </div>
+    </div>{article_card(slug)}
   </div>
 </section>
 
@@ -1541,7 +1542,7 @@ def solo(slug):
     </div>
     <div class="bento">
       {cards}
-    </div>
+    </div>{article_card(slug)}
   </div>
 </section>
 {shots(slug, k)}
@@ -2161,6 +2162,47 @@ def hydro_card():
             f'<h3>{t("hp_card_h")}</h3><p>{t("hp_card_p")} <a href="{u(HYDRO)}">{t("hp_card_go")}</a></p></div>')
 
 
+# ---------------------------------------------------------- the articles
+# One question a page, answered in its first sentence, with its sources
+# (owner, 25 December 2026). The texts are in article_texts.py; the app's own
+# page leads to its article (article_card()).
+exec(rd(T / 'article_texts.py'))   # defines ARTICLES and their rows of TX
+for _app, (_path, _key, _day, _src) in ARTICLES.items():
+    assert len({tuple(k for k, _ in b) for b in TX[_key + '_body']}) == 1, ('an article differs between the languages', _key)
+
+
+def article(app):
+    path, k, day, sources = ARTICLES[app]
+    name = 'PetroGram' if app == 'petrogram' else NAME[app]
+    links = {s: f'<a href="{a}" lang="en">{text}</a>' for s, (a, text) in sources.items()}
+    links['calc'] = f'<a href="{u(HYDRO)}">{t("a_calc")}</a>'
+    out = []
+    for kind, x in t(k + '_body'):
+        if kind == 'ul':
+            out.append('<ul>\n' + '\n'.join(f'  <li>{i.format(**links)}</li>' for i in x) + '\n</ul>')
+        else:
+            out.append({'h': '<h2>{}</h2>', 'p': '<p>{}</p>', 'f': '<p class="calc-formula">{}</p>'}[kind].format(x.format(**links)))
+    text = '\n'.join(out)
+    assert all(a in text for a, _ in sources.values()), ('a source is not named in the article', k)
+    return f'''<main class="doc calc-page">
+<p class="label"><a class="n" lang="en" href="{u(f'/{app}/')}">{name}</a> <span class="n">/</span> {t('art_label')}</p>
+<h1>{t(k + '_h1')}</h1>
+<p class="biz-lead">{t(k + '_lead')}</p>
+{text}
+<p class="meta"><time datetime="{day}">{t('art_date')}</time></p>
+</main>'''
+
+
+def article_card(app):
+    """On the app's own page, under what the app does: the question, and the
+    way to its answer."""
+    if app not in ARTICLES:
+        return ''
+    path, k, _, _ = ARTICLES[app]
+    return (f'<div class="card glow rv biz-card"><span class="label">{t("art_card_l")}</span>'
+            f'<h3>{t(k + "_card")}</h3><p><a href="{u(path)}">{t("art_card_go")}</a></p></div>')
+
+
 # ----------------------------------------------- write every page, 3 times
 # site.js comes first (the scripts run in this order), so that the page
 # answers clicks before the hero's points are built.
@@ -2197,6 +2239,9 @@ for L in LANGS:
     wr(out / AD_PATH.strip('/') / 'index.html', page('ad', advertise(), AD_PATH, JS, app='marinegram'))
     # The calculator (hydro()).
     wr(out / HYDRO.strip('/') / 'index.html', page('hp', hydro(), HYDRO, JS + ['/assets/hydrostatic.js']))
+    # The articles (article()).
+    for _app, (_path, _key, _, _) in ARTICLES.items():
+        wr(out / _path.strip('/') / 'index.html', page(_key, article(_app), _path, JS, app=None if _app == 'petrogram' else _app))
     # The old addresses of the apps that left (MOVED).
     for old_path, (target, left, k, go) in MOVED.items():
         wr(out / old_path.strip('/') / 'index.html', page(k, moved_page(target, left, k, go), old_path, JS, moved=target))
@@ -2214,6 +2259,7 @@ PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
 PATHS += [AD_PATH]
 PATHS += [HYDRO]
+PATHS += [a[0] for a in ARTICLES.values()]
 
 
 # When each page of the sitemap last changed (<lastmod>, 6 December 2026).

@@ -497,6 +497,18 @@ Numbers are typed with a dot; a comma, typed or pasted, is turned away with
 a message, and no result shows while the number is in doubt ("12,5" would
 otherwise become 125).
 
+## The articles
+
+Three pages (25 December 2026), each a question that the readers of an app
+ask, answered in its first sentence, with a source for every fact:
+`/petrogram/why-0-052/`, `/oregram/mineral-resource-and-ore-reserve/` and
+`/marinegram/hours-of-rest/`, in the three languages. The texts are in
+`_tools/article_texts.py`, the page is `article()` in `_tools/build.py`, and
+a card on the app's own page leads to it (`article_card()`). Change a fact
+only with its source open, in all three languages, with the date.
+**The JORC Code is being revised:** when a new edition is in force, the
+OreGram article must follow it.
+
 ## The day an app is released
 
 On the day an app is really in the App Store or on Google Play (not before),
@@ -627,6 +639,9 @@ Tests (Python 3 only, no network, from this folder):
   hydrostatic pressure calculator against thirteen worked examples, and what
   it accepts; `python3 -I -B _tools/test/test_calculator_page.py`: the
   page is in the sitemap, PetroGram's page leads to it, and it sends nothing.
+
+- `python3 -I -B _tools/test/test_articles.py`: the articles have their
+  sources, the same numbers in every language, and a link from their app.
 
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`

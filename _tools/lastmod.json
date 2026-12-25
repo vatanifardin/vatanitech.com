@@ -68,11 +68,15 @@
   "2026-12-25"
  ],
  "/az/marinegram/": [
-  "3ce77c69e064f02800dbdf0850d84d028f246c02",
+  "1670c74c88d37898141fc5b0f18d59e6c12381a7",
   "2026-12-25"
  ],
  "/az/marinegram/advertise/": [
   "af8c5deb2bc38e0d6baf2c3c48d6806f9112cfd4",
+  "2026-12-25"
+ ],
+ "/az/marinegram/hours-of-rest/": [
+  "08ba3872d4ba00c4d6052cd38618f7e5566caa0e",
   "2026-12-25"
  ],
  "/az/marinegram/privacy/": [
@@ -96,11 +100,15 @@
   "2026-12-25"
  ],
  "/az/oregram/": [
-  "d0439b54bfc9a5af1aa8c9a1e43b503944d53c7b",
+  "4c9c1dcdb94fe95c1ee5315ddad4a8410a48080e",
   "2026-12-25"
  ],
  "/az/oregram/delete-account/": [
   "095998ef3b7a2e9e0377574b4ebf1416f409a51a",
+  "2026-12-25"
+ ],
+ "/az/oregram/mineral-resource-and-ore-reserve/": [
+  "cc723a275fc642ea4b38355c1a78de38e02eb248",
   "2026-12-25"
  ],
  "/az/oregram/privacy/": [
@@ -112,7 +120,7 @@
   "2026-12-25"
  ],
  "/az/petrogram/": [
-  "0606ef9283029031da43f701e95f7ba6659d77d5",
+  "1892750af94cb3c4c0acaf74108406bc627ceb68",
   "2026-12-25"
  ],
  "/az/petrogram/delete-account/": [
@@ -129,6 +137,10 @@
  ],
  "/az/petrogram/terms/": [
   "1e3332bb2510badfd26d6f11ef949c565fd335c4",
+  "2026-12-25"
+ ],
+ "/az/petrogram/why-0-052/": [
+  "f9213867c864103a13e63a7b74215b26b4f92ef9",
   "2026-12-25"
  ],
  "/az/policies/": [
@@ -204,11 +216,15 @@
   "2026-12-25"
  ],
  "/marinegram/": [
-  "ed55321056015d0d1fa50f971c3bf2d1829317ab",
+  "8519ed71935b08af0b933ef8fdacaa9da59be274",
   "2026-12-25"
  ],
  "/marinegram/advertise/": [
   "5802cf0617493efcb321df6f9899011d10bf35e7",
+  "2026-12-25"
+ ],
+ "/marinegram/hours-of-rest/": [
+  "f350471a85d999e3877bb3a8e1c6f8934446df17",
   "2026-12-25"
  ],
  "/marinegram/privacy/": [
@@ -232,11 +248,15 @@
   "2026-12-25"
  ],
  "/oregram/": [
-  "0535a935c189dfcc51a05c8c03ae2136291279d0",
+  "6d4c8c0c14604cfc1ef5cd18a7a3afafa87be061",
   "2026-12-25"
  ],
  "/oregram/delete-account/": [
   "34f3d23be910432484f66fb3d84d56c4a21358db",
+  "2026-12-25"
+ ],
+ "/oregram/mineral-resource-and-ore-reserve/": [
+  "ee1f294b1b6e8cad6431a00e1254f1ba8c1a8f46",
   "2026-12-25"
  ],
  "/oregram/privacy/": [
@@ -248,7 +268,7 @@
   "2026-12-25"
  ],
  "/petrogram/": [
-  "8b5b016adfa64e6d11e1be55711e6a9ff25e337a",
+  "4044172e854052836aca49dbc04fd3a2c61b678b",
   "2026-12-25"
  ],
  "/petrogram/delete-account/": [
@@ -265,6 +285,10 @@
  ],
  "/petrogram/terms/": [
   "ef6a44eacd517cf77735dac0cfe621c897902e72",
+  "2026-12-25"
+ ],
+ "/petrogram/why-0-052/": [
+  "590ab49acaa2a332f78bb7ddd02fd6f791e7af7f",
   "2026-12-25"
  ],
  "/policies/": [
@@ -340,11 +364,15 @@
   "2026-12-25"
  ],
  "/ru/marinegram/": [
-  "cf681576df031f67a74f2a10771104f3343a97c7",
+  "e73efb36270ceb9d7227f77b6e284fd9f9e33d94",
   "2026-12-25"
  ],
  "/ru/marinegram/advertise/": [
   "eeba4b272033be41c510d35222765897cb7739b7",
+  "2026-12-25"
+ ],
+ "/ru/marinegram/hours-of-rest/": [
+  "b289f1c273976b15664d059a974632c9ad8916cb",
   "2026-12-25"
  ],
  "/ru/marinegram/privacy/": [
@@ -368,11 +396,15 @@
   "2026-12-25"
  ],
  "/ru/oregram/": [
-  "6928206cc51e7017b1784aa20ca6c39fa5477d45",
+  "a7daa979afded29b096bd2b6442dd360cd5dedea",
   "2026-12-25"
  ],
  "/ru/oregram/delete-account/": [
   "61ead4d6e910a70dee6cbd42318a6d5162f614ba",
+  "2026-12-25"
+ ],
+ "/ru/oregram/mineral-resource-and-ore-reserve/": [
+  "b4912b753f5ab0abfdb21ed066283c01934fd368",
   "2026-12-25"
  ],
  "/ru/oregram/privacy/": [
@@ -384,7 +416,7 @@
   "2026-12-25"
  ],
  "/ru/petrogram/": [
-  "7f5c2453f56dc45d380941d7e81e7416f106be8e",
+  "957e55a8ff3dced23fa83aa9135235dede27ddae",
   "2026-12-25"
  ],
  "/ru/petrogram/delete-account/": [
@@ -401,6 +433,10 @@
  ],
  "/ru/petrogram/terms/": [
   "d579f75e127be227ae3058a701cd0cc3ec1d8488",
+  "2026-12-25"
+ ],
+ "/ru/petrogram/why-0-052/": [
+  "9e6ab9ab5c01f045305ec850c652dc3501d4fa61",
   "2026-12-25"
  ],
  "/ru/policies/": [

@@ -153,6 +153,11 @@ Done on the branch `site-refresh-agah-azphalt`:
       titles and descriptions of the ten apps, the notice and first
       paragraph of the Advertise page, OreGram's note, the calculator, and
       the sentence about the AI translation on Torah Guardians.
+- [x] Three articles, one each for PetroGram, OreGram and MarineGram
+      (owner, 25 December 2026; `_tools/article_texts.py`).
+- [ ] Native speakers: also read the three articles and the calculator's card.
+- [ ] When JORC publishes a new edition of its code, bring OreGram's article
+      up to date.
 - [x] The Advertise page says where MarineGram shows paid content: in its
       Offers part and, for a port listing, also on the port's card on the
       map (owner, 25 December 2026; so the app does it today).
