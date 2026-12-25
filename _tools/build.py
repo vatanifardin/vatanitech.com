@@ -1239,7 +1239,9 @@ def home():
 # ------------------------------------------------------------- PetroGram
 def petro():
     shots = ['2_learn', '3_upstream', '1_home', '5_maps', '4_quiz']
-    fan = '\n'.join(phone(f'pg-{n}.jpg', a, i - 2) for i, (n, a) in enumerate(zip(shots, t('shots'))))
+    # .webp since 25 December 2026: 200 KB for the five instead of 490 KB, with
+    # no difference to see (the .jpg files they were made from stay beside them).
+    fan = '\n'.join(phone(f'pg-{n}.webp', a, i - 2) for i, (n, a) in enumerate(zip(shots, t('shots'))))
     return f'''<main>
 <section class="app-hero">
   <div class="sculpt"><canvas id="sculpture" data-shapes="drop" aria-hidden="true"></canvas></div>
