@@ -16,6 +16,9 @@ ARTICLES = {
     'petrogram/': ('petrogram/why-0-052/', ['https://iadc.org/', 'https://glossary.slb.com/', 'https://www.nist.gov/']),
     'oregram/': ('oregram/mineral-resource-and-ore-reserve/', ['https://jorc.org/docs/', 'https://jorc.org/code-update/']),
     'marinegram/': ('marinegram/hours-of-rest/', ['https://www.regjeringen.no/', 'https://faqmlc.ilo.org/']),
+    'quran-guardians/': ('quran-guardians/daily-sunnahs/', ['https://hadeethenc.com/en/home'] + [
+        f'https://hadeethenc.com/en/browse/hadith/{n}"' for n in
+        (58120, 4966, 4723, 3018, 3364, 6220, 3361, 5348, 5866, 4709, 5845)]),
 }
 
 

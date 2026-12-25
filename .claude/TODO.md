@@ -162,7 +162,11 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [ ] Native speakers: also read the menu's words and the download part.
 - [x] Three articles, one each for PetroGram, OreGram and MarineGram
       (owner, 25 December 2026; `_tools/article_texts.py`).
-- [ ] Native speakers: also read the three articles and the calculator's card.
+- [x] An article for Quran Guardians: ten sunnahs for every day (owner,
+      25 December 2026).
+- [ ] A scholar: check the Quran Guardians article; then take out the
+      sentence that says it has not been checked.
+- [ ] Native speakers: also read the four articles and the calculator's card.
 - [ ] When JORC publishes a new edition of its code, bring OreGram's article
       up to date.
 - [x] The Advertise page says where MarineGram shows paid content: in its

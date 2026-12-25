@@ -524,15 +524,18 @@ menu into real links.
 
 ## The articles
 
-Three pages (25 December 2026), each a question that the readers of an app
+Four pages (25 December 2026), each a question that the readers of an app
 ask, answered in its first sentence, with a source for every fact:
-`/petrogram/why-0-052/`, `/oregram/mineral-resource-and-ore-reserve/` and
-`/marinegram/hours-of-rest/`, in the three languages. The texts are in
+`/petrogram/why-0-052/`, `/oregram/mineral-resource-and-ore-reserve/`,
+`/marinegram/hours-of-rest/` and `/quran-guardians/daily-sunnahs/`, in the
+three languages. The texts are in
 `_tools/article_texts.py`, the page is `article()` in `_tools/build.py`, and
 a card on the app's own page leads to it (`article_card()`). Change a fact
 only with its source open, in all three languages, with the date.
 **The JORC Code is being revised:** when a new edition is in force, the
-OreGram article must follow it.
+OreGram article must follow it. The Quran Guardians article links every
+sunnah to its hadith on HadeethEnc.com, the collection of the app; no scholar
+has checked it yet, and it says so.
 
 ## The day an app is released
 
