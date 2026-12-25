@@ -746,3 +746,30 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .cert-who dd { font-size: clamp(24px, 4vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
 .cert-row .c-id { font: 500 14px/1.6 var(--mono); }
 @media (max-width: 600px) { .cert-row { grid-template-columns: 1fr; } .cert-card { padding: 4px 18px; } }
+
+/* The hydrostatic pressure calculator (/petrogram/hydrostatic-pressure/):
+   two fields with their units, big enough for a thumb, and the result right
+   under them. Nothing moves: the numbers change as they are typed. */
+.calc { margin: 30px 0 18px; padding: 26px 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: linear-gradient(160deg, rgba(var(--acc),.10), rgba(10,14,28,.6) 55%); }
+.calc[hidden] { display: none; }
+.calc-field + .calc-field { margin-top: 20px; }
+.calc-field label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text); }
+.calc-in { display: flex; gap: 10px; }
+.calc-in input, .calc-in select { min-height: 52px; padding: 0 16px; border: 1px solid rgba(160,178,230,.5); border-radius: 12px; background: #0a0e1c; color: var(--text); font: 500 18px/1.2 var(--mono); }
+.calc-in input { flex: 1 1 0; min-width: 0; }
+.calc-in select { flex: 0 1 auto; max-width: 52%; font-size: 15px; }
+.calc-in input[aria-invalid="true"] { border-color: #ffb4a8; }
+.doc .calc-note { margin: 8px 0 0; color: #ffc9c0; font-size: 15px; }
+.calc-note:empty { display: none; }
+.doc .calc #hp-dot { margin: 18px 0 0; }
+.calc-res { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+.doc .calc-hint { margin: 0; color: var(--muted); }
+.calc-out { margin: 0; }
+.calc-out > div + div { margin-top: 16px; }
+.calc-out dt { color: var(--muted); font-size: 15px; }
+.calc-out dd { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 4px 0 0; color: var(--text); }
+.calc-out b { font: 600 20px/1.4 var(--mono); }
+.calc-main b { font-size: clamp(24px, 5vw, 32px); color: var(--teal-2); }
+.doc .calc-check { margin: 18px 0; padding: 16px 20px; border: 1px solid var(--line-2); border-inline-start: 3px solid var(--teal); border-radius: 12px; }
+.doc .calc-formula { font: 500 17px/1.6 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .calc { padding: 20px 18px; } }

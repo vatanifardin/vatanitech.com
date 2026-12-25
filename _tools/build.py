@@ -2076,6 +2076,93 @@ def certificate():
 </main>'''
 
 
+# ------------------------------------------- a small calculator (a draft)
+# The hydrostatic pressure of a column of fluid (25 December 2026). A draft
+# for the owner to check: noindex, not in the sitemap, linked from nowhere.
+# To open it: take HYDRO out of DRAFTS, which puts it into the sitemap and
+# lets search engines in; take the word "Draft" (hp_draft) off hydro(); link
+# it from PetroGram's page; and see whether the website's own notice, which
+# says that the site has no forms, should name it (it sends nothing).
+HYDRO = '/petrogram/hydrostatic-pressure/'
+DRAFTS = [HYDRO]
+HYDRO_SOURCES = {
+    'iadc': ('https://iadc.org/wp-content/uploads/2025/04/WSP-FormulaSheet_FieldUnits_rev4.pdf', 'IADC WellSharp, Formula Sheet, Field Units, revision 4, 2025'),
+    'slb': ('https://glossary.slb.com/terms/h/hydrostatic_pressure', 'SLB Energy Glossary, “hydrostatic pressure”'),
+    'nist': ('https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8', 'NIST Special Publication 811, Appendix B.8'),
+}
+
+
+def hydro():
+    """The page of the calculator. The sums are in assets/hydrostatic.js,
+    which shows the box (without scripts the formula and the example still
+    serve). The fields are plain text fields, not type="number": a browser
+    set to Azerbaijani or Russian would take a comma there without a word.
+    There is no <form>, so nothing can be sent."""
+    def field(name, codes):
+        label = t('hp_' + name)
+        options = ''.join(f'<option value="{c}">{x}</option>' for c, x in zip(codes, t('hp_units_' + name)))
+        return f'''  <div class="calc-field">
+    <label for="hp-{name}">{label}</label>
+    <div class="calc-in"><input id="hp-{name}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="hp-{name}-note hp-dot">
+    <select id="hp-{name}-unit" aria-label="{html.escape(t('hp_unit_of').format(label))}">{options}</select></div>
+    <p class="calc-note" id="hp-{name}-note" role="status"></p>
+  </div>'''
+    r = lambda k, unit: f'<span><b data-r="{k}"></b> {unit}</span>'
+    links = {k: f'<a href="{a}" lang="en">{name}</a>' for k, (a, name) in HYDRO_SOURCES.items()}
+    mpa = 'МПа' if L == 'ru' else 'MPa'
+    kpam = 'кПа/м' if L == 'ru' else 'kPa/m'
+    bar = 'бар' if L == 'ru' else 'bar'
+    kg, m, pa = ('кг/м³', 'м', 'Па') if L == 'ru' else ('kq/m³' if L == 'az' else 'kg/m³', 'm', 'Pa')
+    return f'''<main class="doc calc-page">
+<p class="label"><span class="n" lang="en">PetroGram /</span> {t('hp_label')} · {t('hp_draft')}</p>
+<h1>{t('hp_h1')}</h1>
+<p class="biz-lead">{t('hp_lead')}</p>
+<noscript><p class="calc-check">{t('hp_noscript')}</p></noscript>
+<div class="calc" role="group" aria-label="{html.escape(t('hp_label'))}" data-say="{data(t('hp_say'))}" hidden>
+{field('density', ('kgm3', 'gcm3', 'ppg'))}
+{field('depth', ('m', 'ft'))}
+  <p class="meta" id="hp-dot">{t('hp_dot')}</p>
+  <div class="calc-res" role="status">
+    <p class="calc-hint">{t('hp_hint')}</p>
+    <dl class="calc-out" hidden>
+      <div class="calc-main"><dt>{t('hp_r_h')}</dt><dd>{r('psi', 'psi')} {r('bar', bar)} {r('mpa', mpa)}</dd></div>
+      <div><dt>{t('hp_r_grad')}</dt><dd>{r('psift', 'psi/ft')} {r('kpam', kpam)}</dd></div>
+      <div><dt>{t('hp_r_field')}</dt><dd>{r('field', 'psi')}</dd></div>
+    </dl>
+  </div>
+</div>
+<p class="calc-check">{t('hp_check')}</p>
+<h2>{t('hp_f_h')}</h2>
+<p class="calc-formula">P = ρ × g × TVD</p>
+<p>{t('hp_f_p')}</p>
+<p class="calc-formula">P (psi) = 0.052 × ρ (lb/gal) × TVD (ft)</p>
+<p>{t('hp_f_p2')}</p>
+<h2>{t('hp_u_h')}</h2>
+<ul>
+  <li>1 lb/gal (ppg) = 119.8264 {kg}</li>
+  <li>1 ft = 0.3048 {m}</li>
+  <li>1 psi = 6894.757 {pa}</li>
+  <li>1 {bar} = 100000 {pa}</li>
+</ul>
+<h2>{t('hp_e_h')}</h2>
+<p>{t('hp_e_p')}</p>
+<h2>{t('hp_n_h')}</h2>
+<ul>
+{chr(10).join(f'  <li>{x}</li>' for x in t('hp_n'))}
+</ul>
+<h2>{t('hp_s_h')}</h2>
+<ul>
+{chr(10).join(f'  <li>{x.format(**links)}</li>' for x in t('hp_s'))}
+</ul>
+<p class="meta">{t('hp_own')}</p>
+</main>'''
+
+
+def draft(path, text):
+    """A page that is still a draft (DRAFTS) keeps search engines out."""
+    return text if path not in DRAFTS else text.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+
+
 # ----------------------------------------------- write every page, 3 times
 # site.js comes first (the scripts run in this order), so that the page
 # answers clicks before the hero's points are built.
@@ -2110,6 +2197,8 @@ for L in LANGS:
            page(SOON_BY[slug][2], app_page(solo, slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
     # MarineGram's page for businesses (advertise()).
     wr(out / AD_PATH.strip('/') / 'index.html', page('ad', advertise(), AD_PATH, JS, app='marinegram'))
+    # The calculator: a draft (hydro()).
+    wr(out / HYDRO.strip('/') / 'index.html', draft(HYDRO, page('hp', hydro(), HYDRO, JS + ['/assets/hydrostatic.js'])))
     # The old addresses of the apps that left (MOVED).
     for old_path, (target, left, k, go) in MOVED.items():
         wr(out / old_path.strip('/') / 'index.html', page(k, moved_page(target, left, k, go), old_path, JS, moved=target))
@@ -2126,6 +2215,7 @@ PATHS += list(LISTS.values())
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
 PATHS += [AD_PATH]
+PATHS += [p for p in (HYDRO,) if p not in DRAFTS]
 
 
 # When each page of the sitemap last changed (<lastmod>, 6 December 2026).

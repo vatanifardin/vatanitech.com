@@ -482,6 +482,18 @@ changing a policy file, before publishing.
 Preview: `python3 -m http.server 8765` in this folder, then open
 http://localhost:8765 (and `/az/`, `/ru/`).
 
+## The hydrostatic pressure calculator (a draft)
+
+`/petrogram/hydrostatic-pressure/` (and under `/az/`, `/ru/`), 25 December
+2026: the pressure of a column of fluid from its density and the true
+vertical depth. It waits for the owner's check: `noindex`, not in the
+sitemap, linked from nowhere. The page is `hydro()` in `_tools/build.py`,
+its texts are the rows `hp_...`, the sums `assets/hydrostatic.js`; the
+comment above `hydro()` says how to open it. It sends and keeps nothing.
+Numbers are typed with a dot; a comma, typed or pasted, is turned away with
+a message, and no result shows while the number is in doubt ("12,5" would
+otherwise become 125).
+
 ## The day an app is released
 
 On the day an app is really in the App Store or on Google Play (not before),
@@ -607,6 +619,11 @@ Tests (Python 3 only, no network, from this folder):
 - `python3 -I -B _tools/test/test_petrogram_languages.py` builds it the
   same way and checks PetroGram's languages against the app (see the band
   of numbers above).
+
+- `node --test _tools/test/hydrostatic_calculator.test.mjs`: the sums of the
+  hydrostatic pressure calculator against thirteen worked examples, and what
+  it accepts; `python3 -I -B _tools/test/test_calculator_is_a_draft.py`:
+  the page is closed to search engines and linked from nowhere.
 
 - All of `_tools/test/` at once:
   `python3 -I -B -m unittest discover -s _tools/test -p "test_*.py"`

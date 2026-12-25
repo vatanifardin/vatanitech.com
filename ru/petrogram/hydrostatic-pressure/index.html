@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w0+pu5Dp75yBKtq+i/hs+nryfgb3ncl8DWuRqDqgx1k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор гидростатического давления: psi, бар, МПа · Vatani Tech</title>
+<meta name="description" content="Рассчитайте гидростатическое давление бурового раствора по его плотности и истинной вертикальной глубине в psi, барах и МПа. С формулой и источниками.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:site_name" content="Vatani Tech">
+<meta property="og:title" content="Калькулятор гидростатического давления: psi, бар, МПа · Vatani Tech">
+<meta property="og:description" content="Рассчитайте гидростатическое давление бурового раствора по его плотности и истинной вертикальной глубине в psi, барах и МПа. С формулой и источниками.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vatanitech.com/assets/img/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Vatani Tech">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://vatanitech.com/ru/petrogram/hydrostatic-pressure/">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://vatanitech.com/ru/petrogram/hydrostatic-pressure/">
+<meta name="google-site-verification" content="VTXQPLOQSYm-PyBicOfBXb4ScrtuZDwoSpe1uawuOJQ">
+<link rel="alternate" hreflang="en" href="https://vatanitech.com/petrogram/hydrostatic-pressure/">
+<link rel="alternate" hreflang="az" href="https://vatanitech.com/az/petrogram/hydrostatic-pressure/">
+<link rel="alternate" hreflang="ru" href="https://vatanitech.com/ru/petrogram/hydrostatic-pressure/">
+<link rel="alternate" hreflang="x-default" href="https://vatanitech.com/petrogram/hydrostatic-pressure/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/fonts.css?v=7c769f36" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=8b1ab009">
+<script>(function(h){h.classList.add('js','js-one');function late(){if(!window.VL_READY)h.classList.remove('js')}setTimeout(late,4000);document.addEventListener('DOMContentLoaded',function(){h.classList.remove('js-one');late()})})(document.documentElement)</script>
+</head>
+<body data-copied="Адрес почты скопирован: " data-write="Напишите нам: ">
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Vatani Tech: главная"><svg viewBox="0 0 120 100" aria-hidden="true"><polyline points="15,15 60,85 105,15" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.7,15 60,51.4 83.3,15" fill="none" stroke="#2cc4b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vatani</b> <span>Tech</span></a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="/ru/#apps">Приложения</a>
+      <a href="/ru/#principles">Наш подход</a>
+      <a class="btn nav-contact" href="/ru/#contact">Контакты</a>
+      <a class="btn biz-btn" href="/ru/marinegram/advertise/">Реклама</a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="RU · Язык: Русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span>RU</span></summary>
+      <div class="lang-menu"><a href="/petrogram/hydrostatic-pressure/" lang="en" hreflang="en">English</a><a href="/az/petrogram/hydrostatic-pressure/" lang="az" hreflang="az">Azərbaycanca</a><a href="/ru/petrogram/hydrostatic-pressure/" lang="ru" hreflang="ru" aria-current="true">Русский</a></div>
+    </details>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="doc calc-page">
+<p class="label"><span class="n" lang="en">PetroGram /</span> Калькулятор · Черновик</p>
+<h1>Калькулятор <em class="s">гидростатического давления.</em></h1>
+<p class="biz-lead">Гидростатическое давление неподвижной жидкости в скважине равно произведению её плотности, ускорения свободного падения и истинной вертикальной глубины.</p>
+<noscript><p class="calc-check">Калькулятору нужен JavaScript. Без него можно воспользоваться формулой ниже.</p></noscript>
+<div class="calc" role="group" aria-label="Калькулятор" data-say="{&quot;comma&quot;: &quot;Запятая здесь не принимается. Дробную часть отделяйте точкой (12.5), а тысячи не разделяйте (3000). Если в поле не то число, которое вы имели в виду, введите его заново.&quot;, &quot;bad&quot;: &quot;Это не число. Используйте только цифры и одну точку, например 12.5.&quot;, &quot;negative&quot;: &quot;Число не может быть отрицательным.&quot;, &quot;zero&quot;: &quot;Плотность должна быть больше нуля.&quot;, &quot;big&quot;: &quot;Слишком много для этой страницы: не больше {max} {unit}.&quot;}" hidden>
+  <div class="calc-field">
+    <label for="hp-density">Плотность жидкости</label>
+    <div class="calc-in"><input id="hp-density" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="hp-density-note hp-dot">
+    <select id="hp-density-unit" aria-label="Плотность жидкости: единица"><option value="kgm3">кг/м³</option><option value="gcm3">г/см³</option><option value="ppg">lb/gal (ppg, США)</option></select></div>
+    <p class="calc-note" id="hp-density-note" role="status"></p>
+  </div>
+  <div class="calc-field">
+    <label for="hp-depth">Истинная вертикальная глубина (TVD)</label>
+    <div class="calc-in"><input id="hp-depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="hp-depth-note hp-dot">
+    <select id="hp-depth-unit" aria-label="Истинная вертикальная глубина (TVD): единица"><option value="m">м</option><option value="ft">ft (фут)</option></select></div>
+    <p class="calc-note" id="hp-depth-note" role="status"></p>
+  </div>
+  <p class="meta" id="hp-dot">Дробную часть отделяйте точкой, например 12.5, а тысячи не разделяйте, например 3000.</p>
+  <div class="calc-res" role="status">
+    <p class="calc-hint">Введите плотность и глубину: давление появится здесь.</p>
+    <dl class="calc-out" hidden>
+      <div class="calc-main"><dt>Гидростатическое давление</dt><dd><span><b data-r="psi"></b> psi</span> <span><b data-r="bar"></b> бар</span> <span><b data-r="mpa"></b> МПа</span></dd></div>
+      <div><dt>Градиент давления</dt><dd><span><b data-r="psift"></b> psi/ft</span> <span><b data-r="kpam"></b> кПа/м</span></dd></div>
+      <div><dt>С округлённым коэффициентом 0.052</dt><dd><span><b data-r="field"></b> psi</span></dd></div>
+    </dl>
+  </div>
+</div>
+<p class="calc-check"><b>Проверьте перед применением.</b> Эта страница — для учёбы и быстрой проверки. Прежде чем использовать результат в работе, его должен проверить квалифицированный специалист по вашим данным и процедурам вашей компании.</p>
+<h2>Формула</h2>
+<p class="calc-formula">P = ρ × g × TVD</p>
+<p>Здесь P — давление в паскалях, ρ — плотность в кг/м³, g — стандартное ускорение свободного падения, 9.80665 м/с², а TVD — истинная вертикальная глубина в метрах. В промысловых единицах ту же формулу записывают с округлённым коэффициентом:</p>
+<p class="calc-formula">P (psi) = 0.052 × ρ (lb/gal) × TVD (ft)</p>
+<p>До округления коэффициент равен 0.05195, поэтому с 0.052 результат примерно на 0.1% больше. Калькулятор показывает оба.</p>
+<h2>Единицы</h2>
+<ul>
+  <li>1 lb/gal (ppg) = 119.8264 кг/м³</li>
+  <li>1 ft = 0.3048 м</li>
+  <li>1 psi = 6894.757 Па</li>
+  <li>1 бар = 100000 Па</li>
+</ul>
+<h2>Пример</h2>
+<p>Жидкость плотностью 1200 кг/м³ на истинной вертикальной глубине 3000 м: 1200 × 9.80665 × 3000 = 35303940 Па. Это 35.30 МПа, 353.04 бар или 5120.4 psi.</p>
+<h2>Что здесь не учтено</h2>
+<ul>
+  <li>Берите истинную вертикальную глубину, а не длину ствола (глубину по стволу): в наклонной скважине они различаются.</li>
+  <li>Жидкость неподвижна, и её плотность одинакова сверху донизу. Трение при циркуляции, шлам, температура и сжимаемость не учитываются.</li>
+  <li>Давление на устье, например в закрытой скважине, нужно прибавить отдельно.</li>
+</ul>
+<h2>Источники</h2>
+<ul>
+  <li>Формула с 0.052: <a href="https://iadc.org/wp-content/uploads/2025/04/WSP-FormulaSheet_FieldUnits_rev4.pdf" lang="en">IADC WellSharp, Formula Sheet, Field Units, revision 4, 2025</a>, формулы 13 и 14; <a href="https://glossary.slb.com/terms/h/hydrostatic_pressure" lang="en">SLB Energy Glossary, “hydrostatic pressure”</a>.</li>
+  <li>Коэффициенты перевода единиц и значение g: <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" lang="en">NIST Special Publication 811, Appendix B.8</a>.</li>
+</ul>
+<p class="meta">Всё считается в вашем браузере. Введённые числа никуда не отправляются и не сохраняются.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Vatani Tech: главная"><svg viewBox="0 0 120 100" aria-hidden="true"><polyline points="15,15 60,85 105,15" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="36.7,15 60,51.4 83.3,15" fill="none" stroke="#2cc4b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Vatani</b> <span>Tech</span></a>
+    <span>© 2026 Vatani Tech · Баку, Азербайджан</span>
+    <nav aria-label="Нижнее меню">
+      <a href="/ru/petrogram/privacy/">Политика конфиденциальности</a>
+      <a href="/ru/petrogram/terms/">Условия использования</a>
+      <a href="/ru/privacy/">Конфиденциальность сайта</a>
+      <a href="/ru/marinegram/advertise/">Реклама</a>
+      <a href="mailto:support@vatanitech.com">support@vatanitech.com</a>
+    </nav>
+    <div class="foot-base">
+      <nav class="foot-langs" aria-label="Язык"><a href="/petrogram/hydrostatic-pressure/" lang="en" hreflang="en">English</a><a href="/az/petrogram/hydrostatic-pressure/" lang="az" hreflang="az">Azərbaycanca</a><a href="/ru/petrogram/hydrostatic-pressure/" lang="ru" hreflang="ru" aria-current="true">Русский</a></nav>
+      <span class="made">С гордостью сделано в Азербайджане</span>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">Vatani Tech</div>
+</footer>
+<script src="/assets/site.js?v=f6a27b81" defer></script>
+<script src="/assets/hydrostatic.js?v=f3078b89" defer></script>
+</body>
+</html>
