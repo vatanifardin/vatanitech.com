@@ -132,15 +132,30 @@ Done on the branch `site-refresh-agah-azphalt`:
       towns, the numbers of the game's `Docs/Country.md`: confirm them when
       the whole map has been driven.
 - [ ] Left from the audit, for the owner to decide: a "pause motion"
-      button; longer page titles for the app pages (they are the bare app
-      name now); lighter files for the icons of Oghuz Legends and Azphalt
-      and for PetroGram's five screens.
+      button.
+- [x] Longer page titles for the app pages (owner's task of 25 December
+      2026), with structured data; PetroGram's five screens in lighter files.
+      The icons of Oghuz Legends and Azphalt stay as they are: a lighter
+      file changed their colours to the eye.
 - [x] The footer's "Privacy policy" and "Terms of use" on the home page and
       the other pages that are not an app's led to PetroGram's only: they
       lead to lists of all the apps now (`/policies/`, `/terms/`; owner,
       24 December 2026).
 
+## Improvements of 25 December 2026 (branch, not published yet)
+
+- [ ] Look at the branch and decide whether to publish it.
+- [ ] The hydrostatic pressure calculator
+      (`/petrogram/hydrostatic-pressure/`) is a draft, closed to search
+      engines: check the formula and the texts, then open it or drop it
+      (README, "The hydrostatic pressure calculator").
+- [ ] Have native speakers read the new Azerbaijani and Russian texts: the
+      titles and descriptions of the ten apps, the notice and first
+      paragraph of the Advertise page, OreGram's note, the calculator.
+
 ## When the apps are published
 
+- [ ] The steps for that day are in `README.md`, "The day an app is
+      released".
 - [x] MarineGram's page says twelve languages, as the app has
       (23 December 2026).
