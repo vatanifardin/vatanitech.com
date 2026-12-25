@@ -725,9 +725,9 @@ TX = {
 # OreGram's own note (25 December 2026): what the app shows and sells, as its
 # policy (sections 4 and 5) and terms say. "gr_note" above is for the apps
 # that have neither ads nor purchases to name.
-'gr_ads_note': ('Not in the stores yet · free with ads · one purchase removes them · optional Pro tools for a one-time price · no account needed',
-                'Hələ mağazalarda yoxdur · pulsuz, reklamla · bir alış reklamı silir · istəyə görə Pro alətləri, birdəfəlik ödənişlə · hesab tələb olunmur',
-                'Пока нет в магазинах · бесплатно, с рекламой · одна покупка её убирает · инструменты Pro по желанию, разовая оплата · аккаунт не нужен'),
+'gr_ads_note': ('Not in the stores yet · Android and iPhone · free with ads · one purchase removes them · optional Pro tools for a one-time price · no account needed',
+                'Hələ mağazalarda yoxdur · Android və iPhone · pulsuz, reklamla · bir alış reklamı silir · istəyə görə Pro alətləri, birdəfəlik ödənişlə · hesab tələb olunmur',
+                'Пока нет в магазинах · Android и iPhone · бесплатно, с рекламой · одна покупка её убирает · инструменты Pro по желанию, разовая оплата · аккаунт не нужен'),
 # The moving band: the slogans between the parts of the app.
 'gr_band': (['Ore what?', 'Calculators', 'Glossary', 'Mine your business.', 'Maps', 'Quizzes', 'Dig it.', 'Prices', 'Interviews'],
             ['Yerin altı — bilik qatı.', 'Kalkulyatorlar', 'Lüğət', 'Mədən sizin işiniz, biz sizin köməkçiniz.', 'Xəritələr', 'Testlər', 'Dərin qazın, çox qazanın.', 'Qiymətlər', 'Müsahibələr'],
@@ -1018,7 +1018,7 @@ TX = {
 # pays must know that nobody can see a post yet. Take it away (and the last
 # sentence of ad_desc) on the day MarineGram is in the stores.
 'ad_soon': ('<b>MarineGram is not released yet.</b> It is not in the App Store or on Google Play, so seafarers cannot see a post today. A post can be shown only once the app is out. You can already write to us.',
-            '<b>MarineGram hələ buraxılmayıb.</b> O, App Store-da və Google Play-də yoxdur, ona görə də dənizçilər bu gün heç bir elanı görə bilməz. Elan yalnız tətbiq buraxıldıqdan sonra göstərilə bilər. Bizə indidən yaza bilərsiniz.',
+            '<b>MarineGram hələ buraxılmayıb.</b> Tətbiq App Store-da və Google Play-də yoxdur, ona görə də dənizçilər bu gün heç bir elanı görə bilməz. Elan yalnız tətbiq buraxıldıqdan sonra göstərilə bilər. Bizə indidən yaza bilərsiniz.',
             '<b>MarineGram ещё не выпущен.</b> Его нет в App Store и Google Play, поэтому сегодня моряки не могут увидеть объявление. Показать его можно будет только после выхода приложения. Написать нам можно уже сейчас.'),
 # The price box
 'ad_per': ('per job post or port listing', 'bir iş elanı və ya liman elanı', 'за одну вакансию или объявление в порту'),

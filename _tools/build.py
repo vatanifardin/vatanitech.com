@@ -384,6 +384,18 @@ def tile(cls, viz, cap, title, text, d=0):
             f'<div class="cap">{cap}</div><{HX}>{title}</{HX}><p>{text}</p>\n</article>')
 
 
+# The names that are English in every language, wherever the style sheet writes
+# in capital letters: in Azerbaijani the capital of "i" is "İ", so a browser
+# made "MARİNEGRAM", "WİNDOWS" and "İPHONE" of them (25 December 2026).
+EN_NAMES = re.compile(r'(?<![\w-])(Vatani Tech|(?:Bible|Quran|Torah) Guardians|Domino Freedom|Oghuz Legends|'
+                      r'MarineGram|Android|iPhone|Windows)(?![\w])')
+
+
+def en_names(text):
+    """A text with those names marked as English (nothing to do in English)."""
+    return text if L == 'en' else EN_NAMES.sub(r'<span lang="en">\1</span>', text)
+
+
 def app_page(make, *args):
     """The body of an app's own page (petro(), geo(), solo()), its tiles'
     headings one level up."""
@@ -889,7 +901,7 @@ def app_list(kind):
     rows = '\n'.join(f'''<li><a href="{u(f'/{s}/{kind}/')}"><img src="{app_icon(s)}" alt="" width="44" height="44">'''
                      f'<span>{names[s]}</span></a></li>' for s in ORDER)
     return f'''<main class="doc">
-<p class="label"><span class="n">Vatani Tech /</span> {t(k)}</p>
+<p class="label"><span class="n" lang="en">Vatani Tech /</span> {t(k)}</p>
 <section id="{L}" lang="{L}">
 <h1>{t(k)}</h1>
 <p>{t(k + '_p')}</p>
@@ -962,7 +974,7 @@ def soon_panel(app):
         more = more.replace(' о ', ' об ')
     if slug not in PAGES and slug not in SOLO:
         raise SystemExit(f'build stopped: {slug} has no page for its "Discover" button to open')
-    own = f'<a class="btn solid" href="{u(f"/{slug}/")}">{more} <span class="arr">→</span></a>'
+    own = f'<a class="btn solid" href="{u(f"/{slug}/")}"><span>{en_names(more)}</span> <span class="arr">→</span></a>'
     return f'''    <div class="panel{panel_off(slug)}" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}" style="--acc:{acc[0]};--acc2:{acc[1]}">
       <div class="app-line">
         <img src="{app_icon(slug)}" alt="{html.escape(t('icon_alt_of').format(name))}" width="68" height="68" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)">
@@ -1085,7 +1097,7 @@ def stat(k, n, key, sign=''):
     """One fact in the band of numbers: it counts up from 0 when seen."""
     delay = f' style="--d:{k * .08:.2f}s"' if k else ''
     after = f'<small>{sign}</small>' if sign else ''
-    return f'    <div class="stat rv"{delay}><b><span data-count="{n}">{number(n)}</span>{after}</b><span>{plural(n, t(key))}</span></div>\n'
+    return f'    <div class="stat rv"{delay}><b><span data-count="{n}">{number(n)}</span>{after}</b><span>{en_names(plural(n, t(key)))}</span></div>\n'
 
 
 def home():
@@ -1292,7 +1304,7 @@ def geo(slug):
         <span class="btn off">{t('dev')}</span>
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
       </div>
-      <p class="store-note rv" style="--d:.3s">{tn('gr_ads_note', name)}</p>
+      <p class="store-note rv" style="--d:.3s">{en_names(tn('gr_ads_note', name))}</p>
     </div>
   </div>
 </section>
@@ -1462,7 +1474,7 @@ def solo(slug):
         <span class="btn off">{t('dev')}</span>
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>{ad_hero(slug)}
       </div>
-      <p class="store-note rv" style="--d:.3s">{note}</p>
+      <p class="store-note rv" style="--d:.3s">{en_names(note)}</p>
     </div>
   </div>
 </section>
@@ -1505,7 +1517,7 @@ def ad_hero(slug):
     the home page (soon_panel(), 23 December 2026)."""
     if slug != 'marinegram':
         return ''
-    return f'\n        <a class="btn biz-btn" href="{u(AD_PATH)}">{t("ad_card_h")} <span class="arr">→</span></a>'
+    return f'\n        <a class="btn biz-btn" href="{u(AD_PATH)}"><span>{en_names(t("ad_card_h"))}</span> <span class="arr">→</span></a>'
 
 
 def ad_home():
@@ -1899,7 +1911,7 @@ def site_privacy():
     if items:
         parts.append('<ul>\n' + '\n'.join(items) + '\n</ul>')
     return f'''<main class="doc">
-<p class="label"><span class="n">Vatani Tech /</span> {t('sitepriv')}</p>
+<p class="label"><span class="n" lang="en">Vatani Tech /</span> {t('sitepriv')}</p>
 <section id="{L}" lang="{L}">
 {chr(10).join(parts)}
 </section>
@@ -1980,7 +1992,7 @@ def certificate():
     has no "last updated" row since December 2026."""
     row = lambda key, cls: f'<div class="cert-row"><dt>{t(key)}</dt><dd class="{cls}"></dd></div>'
     return f'''<main class="doc cert" data-noid="{e('cert_noid')}" data-none="{e('cert_none')}" data-error="{e('cert_error')}" data-framed="{e('cert_framed')}" data-months="{e('cert_months')}" data-dateform="{e('cert_dateform')}">
-<p class="label"><span class="n">Vatani Tech /</span> {t('cert_label')}</p>
+<p class="label"><span class="n" lang="en">Vatani Tech /</span> {t('cert_label')}</p>
 <div class="cert-state" data-state="loading">
   <p class="cert-wait">{t('cert_loading')}</p>
   <noscript><p>{t('cert_noscript')}</p></noscript>
