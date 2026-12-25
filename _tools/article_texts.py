@@ -16,7 +16,7 @@ ARTICLES = {
     'petrogram': ('/petrogram/why-0-052/', 'a1', '2026-12-25', {
         'iadc': HYDRO_SOURCES['iadc'], 'slb': HYDRO_SOURCES['slb'], 'nist': HYDRO_SOURCES['nist']}),
     'oregram': ('/oregram/mineral-resource-and-ore-reserve/', 'a2', '2026-12-25', {
-        'jorc': ('https://jorc.org/docs/jorc_code2012.pdf', 'The JORC Code, 2012 Edition'),
+        'jorc': ('https://jorc.org/docs/jorc_code2012.pdf', 'JORC Code, 2012 Edition'),
         'update': ('https://jorc.org/code-update/', 'JORC, Code update')}),
     'marinegram': ('/marinegram/hours-of-rest/', 'a3', '2026-12-25', {
         'stcw': ('https://www.regjeringen.no/globalassets/upload/nhd/ma-avd/skipssikkerhetsloven/stcw.pdf',
