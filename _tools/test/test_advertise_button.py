@@ -73,6 +73,16 @@ class AdvertiseButton(unittest.TestCase):
             self.assertIn(words[lang], html, lang)
             self.assertLess(html.index(words[lang]), html.index('$30</b>'), lang)   # before the price
 
+    def test_the_page_says_that_port_listings_are_on_the_map_too(self):
+        # As the app does it (owner, 25 December 2026): in the first
+        # paragraph and again under the price, so the two never disagree.
+        words = {'en': 'card on the map', 'az': 'limanın kartında göstərilir', 'ru': 'на карт'}
+        for lang, (pre, _) in WORD.items():
+            html = (SITE / pre.lstrip('/') / 'marinegram/advertise/index.html').read_text(encoding='utf-8')
+            before, after = html[html.index('<main'):].split('$30</b>', 1)
+            self.assertIn(words[lang], before, lang)
+            self.assertIn(words[lang], after, lang)
+
     def test_the_page_it_leads_to_is_there(self):
         for pre, _ in WORD.values():
             self.assertTrue((SITE / pre.lstrip('/') / 'marinegram/advertise/index.html').is_file(), pre)

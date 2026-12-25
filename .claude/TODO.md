@@ -154,6 +154,9 @@ Done on the branch `site-refresh-agah-azphalt`:
       titles and descriptions of the ten apps, the notice and first
       paragraph of the Advertise page, OreGram's note, the calculator, and
       the sentence about the AI translation on Torah Guardians.
+- [x] The Advertise page says where MarineGram shows paid content: in its
+      Offers part and, for a port listing, also on the port's card on the
+      map (owner, 25 December 2026; so the app does it today).
 - [x] Torah Guardians' page and its panel on the home page say that nearly
       all of the English Talmud is an AI translation that scholars have not
       reviewed yet (owner's decision). Take it off when that changes.
