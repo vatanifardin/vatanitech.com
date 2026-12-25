@@ -358,6 +358,18 @@ under the email address in Contact.
     `ORG_SAME_AS`, the founder's in `FOUNDER_SAME_AS`); every page names the
     site in `og:site_name`; the home page's heading ends with the name
     "Vatani Tech".
+  - Each app's page (25 December 2026) has a title and a description that
+    say what the app is and for whom (rows `<key>_title` and `<key>_desc`;
+    a title at most 65 characters, a description at most 170) and carries
+    JSON-LD of its own (`app_data()`): MobileApplication, SoftwareApplication
+    (Agah) or VideoGame, "In development", with no rating, price or download
+    link, because none exists yet. Google shows its special result for apps
+    only with a price and a rating, so its test calls these pages valid but
+    not eligible: that is right until the release.
+  - English names inside Azerbaijani capitals: the style sheet writes some
+    small texts in capital letters, and in Azerbaijani the capital of "i" is
+    "İ". `en_names()` marks our names, Android, iPhone and Windows as
+    English there; a new name goes into `EN_NAMES`.
   - `sitemap.xml` gives every address a `<lastmod>`: the day what a reader
     sees on the page (title, description, body) last changed. The build
     keeps a fingerprint and day per address in `_tools/lastmod.json`
@@ -470,6 +482,39 @@ changing a policy file, before publishing.
 Preview: `python3 -m http.server 8765` in this folder, then open
 http://localhost:8765 (and `/az/`, `/ru/`).
 
+## The day an app is released
+
+On the day an app is really in the App Store or on Google Play (not before),
+in this order:
+
+1. The policy and the terms: read them against the app as it is released,
+   and give them that day's date if they change (the policy in
+   `privacy-policies`, the terms here). "It is still being made" and "not
+   released yet" go.
+2. The app's page: the "In development" or "coming soon" button becomes a
+   real link to the store (one for each store it is in); the note under it
+   (rows `store_note`, `gr_ads_note`, `gr_note`, `<key>_note`) and the
+   "is being built and tested now" box (rows `gr_soon_p`, `pc_soon_p`) go or
+   change.
+3. The home page: the chip "In development" or "Coming soon" on the app's
+   panel.
+4. The descriptions (rows `<key>_desc`) end with "In development." or
+   "Coming soon.": take it away.
+5. The structured data (`app_data()`): take `creativeWorkStatus` away for
+   that app; add `installUrl` (the store's address) and `offers` (the price
+   0 for a free app). A rating only when the store shows a real one.
+   `_tools/test/test_brand_for_search_engines.py` refuses these today:
+   change the test with it.
+6. MarineGram only: the notice on the Advertise page (`ad_soon`, the end of
+   `ad_desc`, "once the app is out" in `ad_card_p`), and its test.
+7. An app with accounts needs a page for deleting an account before the
+   store takes it: PetroGram and OreGram have one, Domino Freedom not yet.
+8. `app-ads.txt`: only if the app shows ads and the ad company gives a new
+   line. The store's own form asks for the address of the policy, the
+   support email and what data the app collects: the same as the policy says.
+9. Build, run all the tests, look at the page in three languages, publish,
+   then open the store link on a phone.
+
 ## When the price robot fails
 
 The price robot (`.github/workflows/geo-rulers-prices.yml`) has two jobs.
@@ -555,7 +600,8 @@ Tests (Python 3 only, no network, from this folder):
   heading level is skipped on an app's page; every moving picture a page
   names exists in `assets/hero.js`.
 - `python3 -I -B _tools/test/test_brand_for_search_engines.py` builds it
-  the same way: the JSON-LD of the home pages, `og:site_name` on every page,
+  the same way: the JSON-LD of the home pages and of the apps' pages, the
+  apps' titles and descriptions, `og:site_name` on every page,
   the name in the home page's heading, the links to PetroGram's page and the
   sitemap's days.
 - `python3 -I -B _tools/test/test_petrogram_languages.py` builds it the

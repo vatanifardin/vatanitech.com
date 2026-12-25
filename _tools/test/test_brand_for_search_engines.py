@@ -9,7 +9,9 @@ not change. Checks:
 - the home page of each language (/, /az/, /ru/) says who the studio is in
   schema.org JSON-LD (Organization and WebSite), valid JSON, the same in
   every language, with a logo of at least 112 x 112 that is on the site;
-  no other page has it;
+  apart from these and the apps' pages, no page has such data;
+- each app's page says what the app is (one MobileApplication,
+  SoftwareApplication or VideoGame), with no rating, download link or price;
 - every page names the site in og:site_name;
 - the home page's heading (h1) shows the name "Vatani Tech";
 - each home page links to PetroGram's page in its own language;
@@ -18,6 +20,7 @@ not change. Checks:
 """
 
 import datetime
+import html
 import json
 import os
 import re
@@ -31,6 +34,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
+APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
+        'oregram', 'petrogram', 'quran-guardians', 'torah-guardians']
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 _WORK = None
 COPY = None
@@ -86,6 +91,8 @@ class BrandForSearchEnginesTest(unittest.TestCase):
             self.assertEqual(set(nodes), {'Organization', 'WebSite'})
             org, site = nodes['Organization'], nodes['WebSite']
             self.assertEqual(org['name'], 'Vatani Tech')
+            self.assertEqual(org['legalName'], 'Vatani Tech LLC')
+            self.assertEqual(org['contactPoint'], {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'support@vatanitech.com'})
             self.assertEqual(org['url'], 'https://vatanitech.com/')
             self.assertEqual(org['email'], 'support@vatanitech.com')
             self.assertEqual(org['founder'], {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': [
@@ -113,8 +120,42 @@ class BrandForSearchEnginesTest(unittest.TestCase):
         for lang in PRE:
             self.assertNotIn('</', LD.findall(home(lang))[0])
 
-    def test_only_the_home_pages_have_it(self):
-        homes = {PRE[l] + 'index.html' for l in PRE}
+    def test_each_app_says_what_it_is(self):
+        kinds = {'agah': 'SoftwareApplication', 'azphalt': 'VideoGame', 'domino-freedom': 'VideoGame', 'oghuz-legends': 'VideoGame'}
+        allowed = {'@context', '@type', '@id', 'name', 'description', 'url', 'image', 'applicationCategory', 'operatingSystem',
+                   'creativeWorkStatus', 'publisher', 'gamePlatform', 'inLanguage'}
+        for app in APPS:
+            for lang in PRE:
+                text = read(f'{PRE[lang]}{app}/index.html')
+                found = LD.findall(text)
+                self.assertEqual(len(found), 1, (app, lang))
+                self.assertNotIn('</', found[0])
+                data = json.loads(found[0])
+                self.assertEqual(data['@type'], kinds.get(app, 'MobileApplication'), app)
+                self.assertEqual(data['url'], f'https://vatanitech.com/{PRE[lang]}{app}/')
+                self.assertEqual(data['description'], html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text).group(1)))
+                self.assertIn(data['name'], re.search(r'<title>(.*?)</title>', text).group(1))
+                self.assertEqual(data['operatingSystem'], 'Windows' if app in ('agah', 'azphalt') else 'Android, iOS')
+                self.assertTrue((COPY / data['image'].split('vatanitech.com/', 1)[1]).is_file(), app)
+                # Only facts that exist: no aggregateRating, review, offers,
+                # downloadUrl or installUrl before an app is in a store.
+                self.assertLessEqual(set(data), allowed, app)
+
+    def test_each_app_has_a_title_and_description_that_say_what_it_is(self):
+        for lang in PRE:
+            seen = set()
+            for app in APPS:
+                text = read(f'{PRE[lang]}{app}/index.html')
+                title = html.unescape(re.search(r'<title>(.*?)</title>', text).group(1))
+                desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text).group(1))
+                self.assertRegex(title, r'^[^:]+: .+ · Vatani Tech$')
+                self.assertLessEqual(len(title), 65, title)          # longer ones are cut in Google's results
+                self.assertTrue(80 <= len(desc) <= 170, (len(desc), desc))
+                seen.add(title)
+            self.assertEqual(len(seen), len(APPS), lang)
+
+    def test_only_the_home_pages_and_the_apps_pages_have_it(self):
+        homes = {PRE[l] + x for l in PRE for x in ['index.html'] + [f'{a}/index.html' for a in APPS]}
         for path in COPY.rglob('*.html'):
             rel = str(path.relative_to(COPY)).replace('\\', '/')
             if rel not in homes:

@@ -185,11 +185,13 @@ def brand_data():
         '@type': 'Organization',
         '@id': f'{SITE}/#organization',
         'name': BRAND,
+        'legalName': 'Vatani Tech LLC',   # as on the Advertise page (bank_details.txt), 25 December 2026
         'alternateName': 'VataniTech',
         'url': f'{SITE}/',
         'logo': {'@type': 'ImageObject', 'url': f'{SITE}/assets/img/icon-512.png', 'width': 512, 'height': 512},
         'image': f'{SITE}/assets/img/icon-512.png',
         'email': 'support@vatanitech.com',   # the address the pages show (owner, 6 December 2026)
+        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'support@vatanitech.com'},
         'founder': {'@type': 'Person', 'name': 'Fardin Vatani', 'sameAs': FOUNDER_SAME_AS},
         # The country only (owner, 6 December 2026): the pages say Baku, and
         # the company is to be registered in Ganja.
@@ -208,6 +210,48 @@ def brand_data():
     }
     text = json.dumps({'@context': 'https://schema.org', '@graph': [org, site]}, ensure_ascii=False, separators=(',', ':'))
     return text.replace('</', '<\\/')
+
+
+# What each app is, for search engines (schema.org JSON-LD on the app's own
+# page in every language, 25 December 2026): the kind of program and the kind
+# of use ("ReferenceApplication" ... are the names Google lists). Only facts:
+# no rating, no download link and no price, because none of them exists yet.
+# On the day an app is in a store, its "creativeWorkStatus" goes and its
+# download link (installUrl) and price (offers) come (README, "The day an app
+# is released").
+APP_KIND = {
+    'agah': ('SoftwareApplication', 'BusinessApplication'), 'azphalt': ('VideoGame', 'GameApplication'),
+    'bible-guardians': ('MobileApplication', 'ReferenceApplication'), 'domino-freedom': ('VideoGame', 'GameApplication'),
+    'marinegram': ('MobileApplication', 'ReferenceApplication'), 'oghuz-legends': ('VideoGame', 'GameApplication'),
+    'oregram': ('MobileApplication', 'ReferenceApplication'), 'petrogram': ('MobileApplication', 'ReferenceApplication'),
+    'quran-guardians': ('MobileApplication', 'ReferenceApplication'), 'torah-guardians': ('MobileApplication', 'ReferenceApplication'),
+}
+
+
+def app_data(slug, desc):
+    """The text of the <script type="application/ld+json"> of an app's page:
+    its name, what it is ([desc], the page's own description), where it runs
+    (RUNS_ON) and the languages of the app (APP_LANGS)."""
+    kind, use = APP_KIND[slug]
+    runs = ['Windows'] if slug in RUNS_ON else ['Android', 'iOS']
+    node = {
+        '@context': 'https://schema.org',
+        '@type': kind,
+        '@id': f'{SITE}/{slug}/#app',   # the same app in every language of the site
+        'name': 'PetroGram' if slug == 'petrogram' else NAME[slug],
+        'description': desc,
+        'url': SITE + u(f'/{slug}/'),
+        'image': f'{SITE}/assets/img/{slug}-icon.png',
+        'applicationCategory': use,
+        'operatingSystem': ', '.join(runs),
+        'creativeWorkStatus': 'In development',
+        'publisher': {'@type': 'Organization', '@id': f'{SITE}/#organization', 'name': BRAND, 'url': f'{SITE}/'},
+    }
+    if kind == 'VideoGame':
+        node['gamePlatform'] = ['PC game'] if slug in RUNS_ON else runs
+    if slug in APP_LANGS:
+        node['inLanguage'] = [{'zhHant': 'zh-Hant'}.get(c, c) for c in APP_LANGS[slug]]
+    return json.dumps(node, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
 def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None):
@@ -236,6 +280,9 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
             # Not run by the browser (a data block), but named in the policy
             # all the same, as every inline script of the site is.
             inline.append(brand_data())
+            seo += f'<script type="application/ld+json">{inline[-1]}</script>\n'
+        elif path.strip('/') in APP_KIND:   # an app's own page says what the app is
+            inline.append(app_data(path.strip('/'), html.unescape(desc)))
             seo += f'<script type="application/ld+json">{inline[-1]}</script>\n'
     else:       # the "not found" page: its language menu leads to the home pages
         seo = '<meta name="robots" content="noindex">\n'
