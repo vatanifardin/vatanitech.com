@@ -771,5 +771,6 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .calc-out b { font: 600 20px/1.4 var(--mono); }
 .calc-main b { font-size: clamp(24px, 5vw, 32px); color: var(--teal-2); }
 .doc .calc-check { margin: 18px 0; padding: 16px 20px; border: 1px solid var(--line-2); border-inline-start: 3px solid var(--teal); border-radius: 12px; }
+.calc-page .label a.n { text-decoration: underline; text-underline-offset: 3px; }
 .doc .calc-formula { font: 500 17px/1.6 var(--mono); color: var(--text); overflow-wrap: anywhere; }
 @media (max-width: 600px) { .calc { padding: 20px 18px; } }

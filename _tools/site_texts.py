@@ -1144,8 +1144,8 @@ TX = {
 'ad_foot': ('Advertise', 'Reklam', 'Реклама'),
 
 # ----- The hydrostatic pressure calculator (/petrogram/hydrostatic-pressure/)
-# A draft since 25 December 2026: closed to search engines and linked from
-# nowhere until the owner approves it (hydro() in build.py says how to open it).
+# Open since 25 December 2026 (owner); the rows hp_card_... are the card on
+# PetroGram's page that leads to it.
 # The sums are in assets/hydrostatic.js; the numbers in these texts are checked
 # by _tools/test/hydrostatic_calculator.test.mjs.
 'hp_title': ('Hydrostatic pressure calculator: psi, bar, MPa · Vatani Tech',
@@ -1155,7 +1155,12 @@ TX = {
             'Qazma məhlulunun hidrostatik təzyiqini onun sıxlığına və həqiqi şaquli dərinliyə görə psi, bar və MPa ilə hesablayın. Düstur və mənbələri ilə.',
             'Рассчитайте гидростатическое давление бурового раствора по его плотности и истинной вертикальной глубине в psi, барах и МПа. С формулой и источниками.'),
 'hp_label': ('Calculator', 'Kalkulyator', 'Калькулятор'),
-'hp_draft': ('Draft', 'Qaralama', 'Черновик'),
+'hp_card_l': ('Free, on this website', 'Pulsuz, bu saytda', 'Бесплатно, на этом сайте'),
+'hp_card_h': ('Hydrostatic pressure calculator', 'Hidrostatik təzyiq kalkulyatoru', 'Калькулятор гидростатического давления'),
+'hp_card_p': ('Enter the density of a fluid and the true vertical depth, and get the pressure in psi, bar and MPa.',
+              'Mayenin sıxlığını və həqiqi şaquli dərinliyi daxil edin, təzyiqi psi, bar və MPa ilə alın.',
+              'Введите плотность жидкости и истинную вертикальную глубину и получите давление в psi, барах и МПа.'),
+'hp_card_go': ('Open the calculator →', 'Kalkulyatoru açın →', 'Открыть калькулятор →'),
 'hp_h1': ('Hydrostatic pressure <em class="s">calculator.</em>', 'Hidrostatik təzyiq <em class="s">kalkulyatoru.</em>', 'Калькулятор <em class="s">гидростатического давления.</em>'),
 'hp_lead': ('The hydrostatic pressure of a fluid at rest in a well is its density, times the acceleration of gravity, times the true vertical depth.',
             'Quyuda sakit duran mayenin hidrostatik təzyiqi onun sıxlığının, sərbəstdüşmə təcilinin və həqiqi şaquli dərinliyin hasilinə bərabərdir.',

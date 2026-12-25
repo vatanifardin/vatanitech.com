@@ -1284,6 +1284,7 @@ def petro():
       {pg_lang('w5')}
       {t_more('w7', .08)}
     </div>
+    {hydro_card()}
   </div>
 </section>
 
@@ -2076,15 +2077,10 @@ def certificate():
 </main>'''
 
 
-# ------------------------------------------- a small calculator (a draft)
-# The hydrostatic pressure of a column of fluid (25 December 2026). A draft
-# for the owner to check: noindex, not in the sitemap, linked from nowhere.
-# To open it: take HYDRO out of DRAFTS, which puts it into the sitemap and
-# lets search engines in; take the word "Draft" (hp_draft) off hydro(); link
-# it from PetroGram's page; and see whether the website's own notice, which
-# says that the site has no forms, should name it (it sends nothing).
+# ------------------------------------------------------ a small calculator
+# The hydrostatic pressure of a column of fluid (opened by the owner on
+# 25 December 2026). PetroGram's page leads to it (hydro_card()).
 HYDRO = '/petrogram/hydrostatic-pressure/'
-DRAFTS = [HYDRO]
 HYDRO_SOURCES = {
     'iadc': ('https://iadc.org/wp-content/uploads/2025/04/WSP-FormulaSheet_FieldUnits_rev4.pdf', 'IADC WellSharp, Formula Sheet, Field Units, revision 4, 2025'),
     'slb': ('https://glossary.slb.com/terms/h/hydrostatic_pressure', 'SLB Energy Glossary, “hydrostatic pressure”'),
@@ -2114,7 +2110,7 @@ def hydro():
     bar = 'бар' if L == 'ru' else 'bar'
     kg, m, pa = ('кг/м³', 'м', 'Па') if L == 'ru' else ('kq/m³' if L == 'az' else 'kg/m³', 'm', 'Pa')
     return f'''<main class="doc calc-page">
-<p class="label"><span class="n" lang="en">PetroGram /</span> {t('hp_label')} · {t('hp_draft')}</p>
+<p class="label"><a class="n" lang="en" href="{u('/petrogram/')}">PetroGram</a> <span class="n">/</span> {t('hp_label')}</p>
 <h1>{t('hp_h1')}</h1>
 <p class="biz-lead">{t('hp_lead')}</p>
 <noscript><p class="calc-check">{t('hp_noscript')}</p></noscript>
@@ -2158,9 +2154,11 @@ def hydro():
 </main>'''
 
 
-def draft(path, text):
-    """A page that is still a draft (DRAFTS) keeps search engines out."""
-    return text if path not in DRAFTS else text.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+def hydro_card():
+    """On PetroGram's page, under what the app does: the calculator that
+    works on the website itself."""
+    return (f'<div class="card glow rv biz-card"><span class="label">{t("hp_card_l")}</span>'
+            f'<h3>{t("hp_card_h")}</h3><p>{t("hp_card_p")} <a href="{u(HYDRO)}">{t("hp_card_go")}</a></p></div>')
 
 
 # ----------------------------------------------- write every page, 3 times
@@ -2197,8 +2195,8 @@ for L in LANGS:
            page(SOON_BY[slug][2], app_page(solo, slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))
     # MarineGram's page for businesses (advertise()).
     wr(out / AD_PATH.strip('/') / 'index.html', page('ad', advertise(), AD_PATH, JS, app='marinegram'))
-    # The calculator: a draft (hydro()).
-    wr(out / HYDRO.strip('/') / 'index.html', draft(HYDRO, page('hp', hydro(), HYDRO, JS + ['/assets/hydrostatic.js'])))
+    # The calculator (hydro()).
+    wr(out / HYDRO.strip('/') / 'index.html', page('hp', hydro(), HYDRO, JS + ['/assets/hydrostatic.js']))
     # The old addresses of the apps that left (MOVED).
     for old_path, (target, left, k, go) in MOVED.items():
         wr(out / old_path.strip('/') / 'index.html', page(k, moved_page(target, left, k, go), old_path, JS, moved=target))
@@ -2215,7 +2213,7 @@ PATHS += list(LISTS.values())
 PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
 PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
 PATHS += [AD_PATH]
-PATHS += [p for p in (HYDRO,) if p not in DRAFTS]
+PATHS += [HYDRO]
 
 
 # When each page of the sitemap last changed (<lastmod>, 6 December 2026).

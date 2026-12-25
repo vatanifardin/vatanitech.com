@@ -146,10 +146,9 @@ Done on the branch `site-refresh-agah-azphalt`:
 
 - [x] Published on 25 December 2026, before the readers' corrections
       (owner's decision): put those in when they come.
-- [ ] The hydrostatic pressure calculator
-      (`/petrogram/hydrostatic-pressure/`) is a draft, closed to search
-      engines: check the formula and the texts, then open it or drop it
-      (README, "The hydrostatic pressure calculator").
+- [x] The hydrostatic pressure calculator
+      (`/petrogram/hydrostatic-pressure/`) is open: no longer a draft, in the
+      sitemap, with a card on PetroGram's page (owner, 25 December 2026).
 - [ ] Have native speakers read the new Azerbaijani and Russian texts: the
       titles and descriptions of the ten apps, the notice and first
       paragraph of the Advertise page, OreGram's note, the calculator, and
