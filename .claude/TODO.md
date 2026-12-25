@@ -167,6 +167,8 @@ Done on the branch `site-refresh-agah-azphalt`:
 - [x] MarineGram's privacy policy and terms of use brought up to date with
       the app (owner, 25 December 2026): sensors, reminders, backups,
       purchases, paid offers, and a section against copying.
+- [x] The Advertise page says when the 30 days start and that the $30 is
+      returned if a post is not shown (owner, 25 December 2026).
 - [ ] MarineGram: a lawyer reads the terms once, above all section 5, "Our
       content"; native speakers read the new Azerbaijani and Russian texts.
 

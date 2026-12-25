@@ -1021,7 +1021,8 @@ TX = {
 # in build.py). The owner's decisions of 21 December 2026: seafarers never
 # pay for a job or for the reference (the app's policy, section 3, names one
 # thing they can buy: the extra CV designs); a job post costs $30 and is shown for 30 days from the day it is
-# approved (a launch price); bank transfer only for now, card payment later.
+# approved or the app is public, whichever is later, and the $30 is returned if
+# the post is not shown (25 December 2026; a launch price); bank transfer only for now, card payment later.
 # Do not add legal claims beyond these texts.
 'ad_title': ('Advertise on MarineGram · Vatani Tech', 'MarineGram tətbiqində reklam · Vatani Tech', 'Реклама в MarineGram · Vatani Tech'),
 'ad_desc': ('Job posts and partner offers for seafarers in the MarineGram app: $30 for 30 days, every post checked first. The app is not released yet.',
@@ -1042,9 +1043,9 @@ TX = {
             '<b>MarineGram ещё не выпущен.</b> Его нет в App Store и Google Play, поэтому сегодня моряки не могут увидеть объявление. Показать его можно будет только после выхода приложения. Написать нам можно уже сейчас.'),
 # The price box
 'ad_per': ('per job post or port listing', 'bir iş elanı və ya liman elanı', 'за одну вакансию или объявление в порту'),
-'ad_days': ('Shown for 30 days in the MarineGram app, from the day we approve it. A port listing is shown on one port\'s card on the map; each further port is another $30.',
-            'MarineGram tətbiqində təsdiqlədiyimiz gündən etibarən 30 gün göstərilir. Liman elanı xəritədə bir limanın kartında göstərilir; hər əlavə liman üçün daha $30.',
-            'Показывается в приложении MarineGram 30 дней со дня одобрения. Объявление в порту показывается на карточке одного порта на карте; каждый следующий порт — ещё $30.'),
+'ad_days': ('Shown for 30 days in the MarineGram app. The 30 days start on the day the app is public or the day we approve your post, whichever is later. If we do not show your post, we return the $30. A port listing is shown on one port\'s card on the map; each further port is another $30.',
+            'MarineGram tətbiqində 30 gün göstərilir. 30 gün tətbiq hamıya açıq olduğu gün və ya elanınızı təsdiqlədiyimiz gün başlayır (hansı daha gec olarsa). Elanınızı göstərməsək, 30 dolları qaytarırıq. Liman elanı xəritədə bir limanın kartında göstərilir; hər əlavə liman üçün daha $30.',
+            'Показывается в приложении MarineGram 30 дней. 30 дней начинаются в день выхода приложения или в день одобрения объявления — что наступит позже. Если мы не покажем ваше объявление, мы вернём 30 долларов. Объявление в порту показывается на карточке одного порта на карте; каждый следующий порт — ещё $30.'),
 'ad_launch': ('A low launch price: it may change later.', 'Bu, başlanğıc üçün aşağı qiymətdir və sonradan dəyişə bilər.', 'Это низкая стартовая цена: позже она может измениться.'),
 'ad_other': ('For partner offers and training courses, write to us.',
              'Tərəfdaş təklifləri və təlim kursları üçün bizə yazın.',
