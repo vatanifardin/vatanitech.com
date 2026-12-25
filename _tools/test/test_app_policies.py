@@ -169,7 +169,7 @@ class AppCheckInPetroGramOnly(Case):
     section 3 and among the services of section 8, in every language. OreGram
     has no App Check, and its policy names none."""
 
-    WORDS = ['App Check', 'Play Integrity', 'DeviceCheck']
+    WORDS = ['App Check', 'Play Integrity', 'App Attest', 'DeviceCheck']
 
     def test_petrogram_names_it_in_sections_3_and_8(self):
         secs = sections(main(page('petrogram/privacy')))
@@ -219,8 +219,10 @@ class ServerInPetroGramOnly(Case):
     app's docs). Since 7 December 2026 the summary and sections 3, 8 and 10
     of its policy say so too, so that they do not contradict 6j (section 3
     said the app asks the EIA itself), and the policy has a date of its own.
-    OreGram has no server, and its policy names none. Both policies have been
-    dated 24 December 2026 since they name Google's AR service."""
+    OreGram has no server, and its policy names none. Both policies were
+    dated 24 December 2026 when they named Google's AR service; PetroGram's is
+    dated 25 December 2026 since its sections on purchases and on the
+    scoreboard were corrected."""
 
     DATE = {'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.',
             'ar': '24 ديسمبر 2026', 'es': '24 de diciembre de 2026', 'fr': '24 décembre 2026',
@@ -241,7 +243,8 @@ class ServerInPetroGramOnly(Case):
                 if l not in self.DATE:      # the policies' other languages: test_policies_come_from_the_repository.py
                     continue
                 meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
-                self.has(meta, [self.DATE[l]], (path, l))
+                day = self.DATE[l].replace('24', '25') if path == 'petrogram/privacy' else self.DATE[l]
+                self.has(meta, [day], (path, l))
                 self.lacks(meta, [self.OLD_DATE[l]], (path, l))
 
     def test_petrogram_summary_and_sections_3_8_10_point_to_6j(self):
@@ -292,7 +295,7 @@ class OreGramNamesBothPurchases(Case):
         for l, (_, text) in sections(main(page('oregram/terms'))).items():
             self.has(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
         for l, (_, text) in sections(main(page('petrogram/terms'))).items():
-            self.lacks(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
+            self.has(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
 
     def test_the_delete_page_leaves_both_purchases(self):
         for l, (_, text) in sections(main(page('oregram/delete-account'))).items():

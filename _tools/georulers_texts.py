@@ -115,22 +115,22 @@ assert list(GEO_TERMS) == list(DOC_LANGS), 'georulers_texts.py: one list of term
 # app has not changed, so its page keeps the old section 4 (GEO_TM_4) and its
 # own date. When OreGram's app takes the new section 4, delete these.
 PETRO_TERMS_DATE = {
-    'en': '1 December 2026',
-    'az': '1 dekabr 2026',
-    'ru': '1 декабря 2026 г.',
-    'ar': '1 ديسمبر 2026',
-    'es': '1 de diciembre de 2026',
-    'fr': '1er décembre 2026',
-    'zh': '2026 年 12 月 1 日',
+    'en': '25 December 2026',
+    'az': '25 dekabr 2026',
+    'ru': '25 декабря 2026 г.',
+    'ar': '25 ديسمبر 2026',
+    'es': '25 de diciembre de 2026',
+    'fr': '25 décembre 2026',
+    'zh': '2026 年 12 月 25 日',
 }
 PETRO_TM_4 = {
-    'en': 'The account and the scoreboard are optional. Choose a respectful name. There is no tolerance for offensive or abusive names: anyone can report them, we review reports within 24 hours, remove the name and can take the person off the scoreboard. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
-    'az': 'Hesab və reytinq cədvəli istəyə bağlıdır. Hörmətli ad seçin. Təhqiredici və ya kobud adlara yol verilmir: hər kəs onlar barədə şikayət edə bilər, şikayətləri 24 saat ərzində yoxlayırıq, adı silirik və şəxsi reytinqdən çıxara bilərik. Mavi təsdiq nişanı yalnız şirkət e-poçt ünvanının təsdiq edildiyini göstərir, vəzifəni və ya ixtisası deyil. Hesabınızı istənilən vaxt tətbiqdə silə bilərsiniz.',
-    'ru': 'Аккаунт и таблица лидеров необязательны. Выберите уважительное имя. Оскорбительные и грубые имена недопустимы: на них может пожаловаться любой, мы проверяем жалобы в течение 24 часов, удаляем имя и можем исключить автора из рейтинга. Синяя галочка лишь показывает, что корпоративный адрес почты подтверждён, а не должность или квалификацию. Вы можете удалить аккаунт в приложении в любой момент.',
-    'ar': 'الحساب ولوحة المتصدرين اختياريان. اختر اسمًا لائقًا. لا تسامح مع الأسماء المسيئة أو البذيئة: يمكن لأي شخص الإبلاغ عنها، ونراجع البلاغات خلال 24 ساعة، ونحذف الاسم ويمكننا إزالة صاحبه من لوحة المتصدرين. علامة التوثيق الزرقاء تعني فقط أن عنوان بريد الشركة قد تم تأكيده، وليست دليلًا على وظيفة أو مؤهل. يمكنك حذف حسابك في أي وقت من داخل التطبيق.',
-    'es': 'La cuenta y la clasificación son opcionales. Elige un nombre respetuoso. No se tolera ningún nombre ofensivo o abusivo: cualquiera puede denunciarlo, revisamos las denuncias en 24 horas, eliminamos el nombre y podemos retirar a la persona de la clasificación. La insignia azul solo indica que se confirmó un correo de empresa, no un puesto ni una cualificación. Puedes eliminar tu cuenta en cualquier momento desde la app.',
-    'fr': 'Le compte et le classement sont facultatifs. Choisissez un nom respectueux. Aucun nom offensant ou injurieux n’est toléré : chacun peut le signaler, nous examinons les signalements sous 24 heures, supprimons le nom et pouvons retirer la personne du classement. Le badge bleu indique seulement qu’une adresse e-mail d’entreprise a été confirmée, pas un poste ni une qualification. Vous pouvez supprimer votre compte à tout moment dans l’app.',
-    'zh': '账号和排行榜都是可选的。请选择一个得体的名字。我们对冒犯性或侮辱性的名字零容忍：任何人都可以举报，我们会在 24 小时内处理举报、删除该名字，并可将该用户移出排行榜。蓝色认证标记只表示公司邮箱已验证，不代表职位或资质。你可以随时在应用中删除账号。',
+    'en': "The account and the scoreboard are optional. Joining the scoreboard needs Sign in with Apple or Google. Scoreboard names are given by the app (an oil and gas word and a number), so nobody can write their own text there. You can leave the scoreboard and delete your account at any time in the app.",
+    'az': "Hesab və reytinq cədvəli istəyə bağlıdır. Reytinqə qoşulmaq üçün Apple və ya Google ilə daxil olmaq lazımdır. Reytinqdəki adları tətbiq verir (neft-qaz sözü və rəqəm), ona görə orada heç kim öz mətnini yaza bilməz. İstənilən vaxt reytinqdən çıxa və hesabınızı tətbiqdə silə bilərsiniz.",
+    'ru': "Аккаунт и таблица лидеров необязательны. Для участия в рейтинге нужен вход через Apple или Google. Имена в рейтинге выдаёт приложение (нефтегазовое слово и число), поэтому никто не может написать там свой текст. Вы можете в любой момент выйти из рейтинга и удалить аккаунт в приложении.",
+    'ar': "الحساب ولوحة المتصدرين اختياريان. يتطلب الانضمام إلى لوحة المتصدرين تسجيل الدخول عبر Apple أو Google. يمنح التطبيق الأسماء في لوحة المتصدرين (كلمة من عالم النفط والغاز ورقمًا)، فلا يمكن لأحد كتابة نص خاص به هناك. يمكنك مغادرة لوحة المتصدرين وحذف حسابك في أي وقت من داخل التطبيق.",
+    'es': "La cuenta y la clasificación son opcionales. Para unirte a la clasificación, inicia sesión con Apple o Google. Los nombres de la clasificación los da la app (una palabra del petróleo y el gas y un número), así que nadie puede escribir allí su propio texto. Puedes salir de la clasificación y eliminar tu cuenta en cualquier momento desde la app.",
+    'fr': "Le compte et le classement sont facultatifs. Rejoindre le classement nécessite de se connecter avec Apple ou Google. Les noms du classement sont donnés par l’app (un mot du pétrole et du gaz et un nombre) : personne ne peut y écrire son propre texte. Vous pouvez quitter le classement et supprimer votre compte à tout moment dans l’app.",
+    'zh': "账号和排行榜都是可选的。加入排行榜需要通过 Apple 或 Google 登录。排行榜上的名字由应用给出（一个油气词语加一个数字），因此任何人都无法在那里写入自己的文字。你可以随时退出排行榜，也可以随时在应用中删除账号。",
 }
 GEO_TM_4 = {
     'en': 'The account and the scoreboard are optional. Choose a respectful name; offensive names can be reported and removed. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
@@ -144,6 +144,15 @@ GEO_TM_4 = {
 
 # Section 5 of the app's terms (tm_5) names "Pro" beside "Remove ads" since
 # 24 December 2026. The app and this page change together, word for word.
+GEO_TM_6 = {
+    'en': "Texts, drawings and data in the app belong to the developer or their owners. You may share screenshots and results for personal, non-commercial use.",
+    'az': "Tətbiqdəki mətnlər, rəsmlər və məlumatlar tərtibatçıya və ya onların sahiblərinə məxsusdur. Ekran görüntülərini və nəticələri şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.",
+    'ru': "Тексты, рисунки и данные в приложении принадлежат разработчику или их владельцам. Вы можете делиться скриншотами и результатами для личного некоммерческого использования.",
+    'ar': "النصوص والرسومات والبيانات في التطبيق ملك للمطوّر أو لأصحابها. يمكنك مشاركة لقطات الشاشة والنتائج للاستخدام الشخصي غير التجاري.",
+    'es': "Los textos, dibujos y datos de la app pertenecen al desarrollador o a sus propietarios. Puedes compartir capturas de pantalla y resultados para uso personal y no comercial.",
+    'fr': "Les textes, dessins et données de l’app appartiennent au développeur ou à leurs propriétaires. Vous pouvez partager des captures d’écran et des résultats pour un usage personnel et non commercial.",
+    'zh': "应用中的文字、图示和数据归开发者或其各自所有者所有。你可以出于个人、非商业用途分享截图和结果。",
+}
 GEO_TM_5 = {
     'en': 'The app is free and shows ads. “Remove ads” and “Pro” are one-time purchases handled by Google Play or the App Store under their terms. “Pro” opens the Pro tools and also removes the ads; if you already own “Remove ads”, you can buy “Pro” at a lower price. Restore your purchases with “Restore purchase”.',
     'az': 'Tətbiq pulsuzdur və reklam göstərir. “Reklamı sil” və “Pro” Google Play və ya App Store tərəfindən onların şərtlərinə əsasən həyata keçirilən birdəfəlik alışlardır. “Pro” Pro alətlərini açır və reklamı da silir; “Reklamı sil” artıq sizdədirsə, “Pro”nu daha aşağı qiymətə ala bilərsiniz. Alışlarınızı “Alışı bərpa et” ilə bərpa edin.',
@@ -161,12 +170,15 @@ for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('es', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('fr', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('zh', ('（API、ISO、IWCF…）', '（ISO、JORC、NI 43-101…）'))]:
-    # section 1: the standards; the date (PetroGram's terms are of 1 December,
+    # section 1: the standards; the date (PetroGram's terms are of 25 December,
     # PETRO_TERMS_DATE; OreGram's of 24 December, like its delete page)
     GEO_TERMS[_l] += [_std, (PETRO_TERMS_DATE[_l], GEO_DELETE_DATE[_l])]
     # section 4: OreGram's app keeps the wording PetroGram had until 1 December
     GEO_TERMS[_l].append((PETRO_TM_4[_l], GEO_TM_4[_l]))
     # section 5: the "Pro" purchase
-    GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'], GEO_TM_5[_l]))
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'].replace('PetroGram', 'OreGram'), GEO_TM_5[_l]))
+    # section 6: PetroGram's forbids copying in bulk since 25 December 2026;
+    # OreGram's app still has the shorter text
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_6'], GEO_TM_6[_l]))
 # The app writes "company’s" with a curly apostrophe.
 GEO_TERMS['en'].append(("your company's procedures", 'your company’s procedures'))
