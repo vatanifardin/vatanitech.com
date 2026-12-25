@@ -2102,8 +2102,7 @@ for _slug in PAGES:
 
 
 def geo_delete_secs(slug):
-    # PetroGram's date (DEL_DAY in delete_texts.py) becomes the page's own (GEO_DELETE).
-    return {l: geo_adapt(sec, GEO_DELETE.get(l, []), l, DEL_DAY, NAME[slug], DEL_DAY)
+    return {l: geo_adapt(sec, GEO_DELETE[l], l, NAME[slug])
             for l, sec in delete_secs(slug).items()}
 
 

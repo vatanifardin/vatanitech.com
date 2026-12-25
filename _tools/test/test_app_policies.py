@@ -169,7 +169,7 @@ class AppCheckInPetroGramOnly(Case):
     section 3 and among the services of section 8, in every language. OreGram
     has no App Check, and its policy names none."""
 
-    WORDS = ['App Check', 'Play Integrity', 'DeviceCheck']
+    WORDS = ['App Check', 'Play Integrity', 'App Attest', 'DeviceCheck']
 
     def test_petrogram_names_it_in_sections_3_and_8(self):
         secs = sections(main(page('petrogram/privacy')))
@@ -219,8 +219,9 @@ class ServerInPetroGramOnly(Case):
     app's docs). Since 7 December 2026 the summary and sections 3, 8 and 10
     of its policy say so too, so that they do not contradict 6j (section 3
     said the app asks the EIA itself), and the policy has a date of its own.
-    OreGram has no server, and its policy names none. Both policies have been
-    dated 24 December 2026 since they name Google's AR service."""
+    OreGram has no server, and its policy names none. Both policies are
+    dated 25 December 2026, like PetroGram's terms and its page for deleting
+    an account; OreGram's page for that is of 24 December."""
 
     DATE = {'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.',
             'ar': '24 ديسمبر 2026', 'es': '24 de diciembre de 2026', 'fr': '24 décembre 2026',
@@ -233,15 +234,16 @@ class ServerInPetroGramOnly(Case):
     def part(text, a, b):
         return text[text.index(a):text.index(b)]
 
-    def test_both_have_their_new_date(self):
-        for path in ('petrogram/privacy', 'oregram/privacy', 'oregram/delete-account'):
+    def test_each_page_has_its_date(self):
+        for path, day in (('petrogram/privacy', '25'), ('oregram/privacy', '25'), ('petrogram/terms', '25'),
+                          ('petrogram/delete-account', '25'), ('oregram/delete-account', '24'), ('oregram/terms', '24')):
             secs = sections(main(page(path)))
             self.assertEqual(list(secs)[:7], DOC_LANGS, path)
             for l, (_, text) in secs.items():
                 if l not in self.DATE:      # the policies' other languages: test_policies_come_from_the_repository.py
                     continue
                 meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
-                self.has(meta, [self.DATE[l]], (path, l))
+                self.has(meta, [self.DATE[l].replace('24', day)], (path, l))
                 self.lacks(meta, [self.OLD_DATE[l]], (path, l))
 
     def test_petrogram_summary_and_sections_3_8_10_point_to_6j(self):
@@ -291,13 +293,44 @@ class OreGramNamesBothPurchases(Case):
     def test_the_terms_name_it_in_section_5(self):
         for l, (_, text) in sections(main(page('oregram/terms'))).items():
             self.has(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
-        for l, (_, text) in sections(main(page('petrogram/terms'))).items():
-            self.lacks(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
 
     def test_the_delete_page_leaves_both_purchases(self):
         for l, (_, text) in sections(main(page('oregram/delete-account'))).items():
             kept = re.findall(r'<ul>(.*?)</ul>', text, re.S)[1]
             self.has(re.findall(r'<li>(.*?)</li>', kept, re.S)[1], ['Pro', 'Google Play'], l)
+
+
+class PetroGramNamesAllPurchases(Case):
+    """PetroGram sells "Remove ads", Pro and four specialist certificates (Products in lib/entitlement.dart of the app):
+    since 25 December 2026 its policy, its terms and its page for deleting an account say so, in every language."""
+
+    def test_pro_is_named_wherever_remove_ads_is(self):
+        for l, (_, text) in sections(main(page('petrogram/privacy'))).items():
+            for n in (1, 2, 3, 4, 5, 10):
+                part = text[text.index(f'<h2>{n}.'):]
+                self.has(part[:part.find('<h2>', 4)], ['Pro'], (l, n))
+        for l, (_, text) in sections(main(page('petrogram/terms'))).items():
+            self.has(text[text.index('<h2>5.'):text.index('<h2>6.')], ['Pro'], l)
+        for l, (_, text) in sections(main(page('petrogram/delete-account'))).items():
+            kept = re.findall(r'<ul>(.*?)</ul>', text, re.S)[1]
+            self.has(re.findall(r'<li>(.*?)</li>', kept, re.S)[1], ['Pro', 'Google Play'], l)
+
+
+class PetroGramGivesTheScoreboardNames(Case):
+    """In PetroGram the app gives the scoreboard name (an oil and gas word and 4 digits) and an Apple or Google account is
+    needed; nobody types a name, reports one or hides a person. Section 6 of the policy says it in every language, as 6j."""
+
+    def test_section_6_has_the_given_name(self):
+        for l, (_, text) in sections(main(page('petrogram/privacy'))).items():
+            six = text[text.index('<h2>6.'):]
+            six = six[:six.index('<h2>', 4)]
+            self.has(six, ['4821', 'Apple', '90', '5', '6j' if l != 'ar' else '6ي'], l)
+            self.assertEqual(six.count('<li>'), 3, l)
+
+    def test_the_old_words_are_gone(self):
+        for path in ('petrogram/privacy', 'petrogram/terms', 'petrogram/delete-account'):
+            self.lacks(main(page(path)).split('<section id="az"')[0],
+                       ['name you cho', 'check mark', 'report a name', 'Reports of a name', 'people you'], path)
 
 
 class NoCrashReportsInOreGram(Case):

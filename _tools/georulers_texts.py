@@ -20,14 +20,6 @@
 # (PetroGram's text with the name already changed, the mining app's text);
 # the build stops if a text is not found exactly once.
 
-# How each language writes a date of November 2026.
-GEO_DATE = {
-    'en': '{} November 2026', 'az': '{} noyabr 2026', 'ru': '{} ноября 2026 г.',
-    'ar': '{} نوفمبر 2026', 'es': '{} de noviembre de 2026', 'fr': '{} novembre 2026',
-    'zh': '2026 年 11 月 {} 日',
-}
-
-
 def name_grammar(text, l, name):
     """What changes around a name that starts with a vowel (OreGram):
     French writes "d’OreGram", not "de OreGram"; English "an", not "a"."""
@@ -40,16 +32,15 @@ def name_grammar(text, l, name):
     return text
 
 
-def geo_adapt(sec, pairs, l, day, name, to):
+def geo_adapt(sec, pairs, l, name):
     """PetroGram's section in language l, turned into the mining app's: its
-    name, the date (day is the day of November on PetroGram's page, to the
-    day on the app's page) and the pairs (written with the name Geo-Rulers,
-    which becomes the app's name). Azerbaijani endings stay as they are:
+    name and the pairs (written with the name Geo-Rulers, which becomes the
+    app's name; the date is one of them). Azerbaijani endings stay as they are:
     PetroGram-ı, -dan suit OreGram too."""
     assert 'PetroGram' in sec, l
     sec = name_grammar(sec.replace('PetroGram', name), l, name)
     pairs = [(x.replace('Geo-Rulers', name), y.replace('Geo-Rulers', name)) for x, y in pairs]
-    for x, y in [(GEO_DATE[l].format(day), GEO_DATE[l].format(to))] + pairs:
+    for x, y in pairs:
         assert sec.count(x) == 1, ('georulers_texts.py', l, x[:60], sec.count(x))
         sec = sec.replace(x, y)
     return sec
@@ -62,26 +53,72 @@ GEO_DELETE_DATE = {
     'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.', 'ar': '24 ديسمبر 2026',
     'es': '24 de diciembre de 2026', 'fr': '24 décembre 2026', 'zh': '2026 年 12 月 24 日',
 }
-GEO_DELETE = {_l: [(f"    <li>{_d['keep_items'][2]}</li>\n", ''), (GEO_DATE[_l].format(DEL_DAY), GEO_DELETE_DATE[_l])]
-              for _l, _d in DEL.items()}
-# Pro (24 December 2026): the purchases that deleting the account leaves alone.
-for _l, _pair in {
-    'en': ('The "Remove ads" purchase.</strong> It belongs to your Google Play or App Store account, not to your OreGram account. Deleting the account does not change it.',
-           'The "Remove ads" and "Pro" purchases.</strong> They belong to your Google Play or App Store account, not to your OreGram account. Deleting the account does not change them.'),
-    'az': ('«Reklamı sil» alışı.</strong> O, OreGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onu dəyişmir.',
-           '«Reklamı sil» və «Pro» alışları.</strong> Onlar OreGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onları dəyişmir.'),
-    'ru': ('Покупка «Убрать рекламу».</strong> Она относится к вашему аккаунту Google Play или App Store, а не к аккаунту OreGram. Удаление аккаунта её не затрагивает.',
-           'Покупки «Убрать рекламу» и «Pro».</strong> Они относятся к вашему аккаунту Google Play или App Store, а не к аккаунту OreGram. Удаление аккаунта их не затрагивает.'),
-    'ar': ('شراء «إزالة الإعلانات».</strong> يتبع حسابك في Google Play أو App Store، وليس حسابك في OreGram. حذف الحساب لا يغيّره.',
-           'شراء «إزالة الإعلانات» و«Pro».</strong> تتبع هاتان العمليتان حسابك في Google Play أو App Store، وليس حسابك في OreGram. حذف الحساب لا يغيّرهما.'),
-    'es': ('La compra «Quitar anuncios».</strong> Pertenece a tu cuenta de Google Play o del App Store, no a tu cuenta de OreGram. Eliminar la cuenta no la cambia.',
-           'Las compras «Quitar anuncios» y «Pro».</strong> Pertenecen a tu cuenta de Google Play o del App Store, no a tu cuenta de OreGram. Eliminar la cuenta no las cambia.'),
-    'fr': ('L’achat « Supprimer les pubs ».</strong> Il est lié à votre compte Google Play ou App Store, pas à votre compte OreGram. Supprimer le compte ne le change pas.',
-           'Les achats « Supprimer les pubs » et « Pro ».</strong> Ils sont liés à votre compte Google Play ou App Store, pas à votre compte OreGram. Supprimer le compte ne les change pas.'),
-    'zh': ('“去除广告”购买。</strong>它属于您的 Google Play 或 App Store 账户，而不属于您的 OreGram 账号。删除账号不会影响它。',
-           '“去除广告”和“Pro”购买。</strong>它们属于您的 Google Play 或 App Store 账户，而不属于您的 OreGram 账号。删除账号不会影响它们。'),
-}.items():
-    GEO_DELETE[_l].append(_pair)
+# The date of PetroGram's page for deleting an account and of its terms.
+PETRO_DATE = {
+    'en': '25 December 2026',
+    'az': '25 dekabr 2026',
+    'ru': '25 декабря 2026 г.',
+    'ar': '25 ديسمبر 2026',
+    'es': '25 de diciembre de 2026',
+    'fr': '25 décembre 2026',
+    'zh': '2026 年 12 月 25 日',
+}
+# Rows of PetroGram's page that OreGram's page says in its own words: its app
+# still has typed scoreboard names, reports of a name and the blue check mark
+# (PetroGram's app has none of them since version 1.3.0, and its page changed on
+# 25 December 2026), and it sells "Remove ads" and "Pro" (24 December 2026).
+# step: the first step of Way 1; lines: the scoreboard; bought: the purchases that
+# deleting the account leaves alone; report: reports of a name.
+GEO_DEL_ROWS = {
+'en': dict(
+  step='Open Geo-Rulers and go to <strong>Settings → Account and check mark</strong>.',
+  lines='<strong>Your lines on the online scoreboard:</strong> the name you chose and your results.',
+  bought='<strong>The "Remove ads" and "Pro" purchases.</strong> They belong to your Google Play or App Store account, not to your Geo-Rulers account. Deleting the account does not change them.',
+  report='<strong>Reports of a name.</strong> A report of a scoreboard name, sent by you or about your name, stays. It holds only random user numbers, no name and no email.',
+),
+'az': dict(
+  step='Geo-Rulers-ı açın və <strong>Ayarlar → Hesab və təsdiq nişanı</strong> bölməsinə keçin.',
+  lines='<strong>Onlayn reytinq cədvəlindəki sətirləriniz:</strong> seçdiyiniz ad və nəticələriniz.',
+  bought='<strong>«Reklamı sil» və «Pro» alışları.</strong> Onlar Geo-Rulers hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onları dəyişmir.',
+  report='<strong>Ad barədə şikayətlər.</strong> Reytinqdəki ad barədə sizin göndərdiyiniz və ya sizin adınız barədə göndərilən şikayət qalır. Onda yalnız təsadüfi istifadəçi nömrələri olur, ad və ya e-poçt olmur.',
+),
+'ru': dict(
+  step='Откройте Geo-Rulers и перейдите в <strong>Настройки → Аккаунт и галочка</strong>.',
+  lines='<strong>Ваши строки в онлайн-таблице лидеров:</strong> выбранное вами имя и ваши результаты.',
+  bought='<strong>Покупки «Убрать рекламу» и «Pro».</strong> Они относятся к вашему аккаунту Google Play или App Store, а не к аккаунту Geo-Rulers. Удаление аккаунта их не затрагивает.',
+  report='<strong>Жалобы на имя.</strong> Жалоба на имя в таблице лидеров, отправленная вами или на ваше имя, остаётся. В ней только случайные номера пользователей, без имени и почты.',
+),
+'ar': dict(
+  step='افتح Geo-Rulers وانتقل إلى <strong>الإعدادات ← الحساب وعلامة التوثيق</strong>.',
+  lines='<strong>أسطرك في لوحة المتصدرين على الإنترنت:</strong> الاسم الذي اخترته ونتائجك.',
+  bought='<strong>شراء «إزالة الإعلانات» و«Pro».</strong> تتبع هاتان العمليتان حسابك في Google Play أو App Store، وليس حسابك في Geo-Rulers. حذف الحساب لا يغيّرهما.',
+  report='<strong>البلاغات عن الأسماء.</strong> يبقى أي بلاغ عن اسم في لوحة المتصدرين، سواء أرسلته أنت أو أُرسل عن اسمك. لا يحتوي إلا على أرقام مستخدمين عشوائية، بلا اسم ولا بريد إلكتروني.',
+),
+'es': dict(
+  step='Abre Geo-Rulers y ve a <strong>Ajustes → Cuenta e insignia</strong>.',
+  lines='<strong>Tus líneas en la clasificación en línea:</strong> el nombre que elegiste y tus resultados.',
+  bought='<strong>Las compras «Quitar anuncios» y «Pro».</strong> Pertenecen a tu cuenta de Google Play o del App Store, no a tu cuenta de Geo-Rulers. Eliminar la cuenta no las cambia.',
+  report='<strong>Las denuncias de nombres.</strong> Una denuncia de un nombre de la clasificación, enviada por ti o sobre tu nombre, se mantiene. Solo contiene números de usuario aleatorios, sin nombre ni correo.',
+),
+'fr': dict(
+  step='Ouvrez Geo-Rulers et allez dans <strong>Paramètres → Compte et badge</strong>.',
+  lines='<strong>Vos lignes au classement en ligne :</strong> le nom que vous avez choisi et vos résultats.',
+  bought='<strong>Les achats « Supprimer les pubs » et « Pro ».</strong> Ils sont liés à votre compte Google Play ou App Store, pas à votre compte Geo-Rulers. Supprimer le compte ne les change pas.',
+  report='<strong>Les signalements de noms.</strong> Un signalement d’un nom du classement, envoyé par vous ou à propos de votre nom, reste. Il ne contient que des numéros d’utilisateur aléatoires, sans nom ni e-mail.',
+),
+'zh': dict(
+  step='打开 Geo-Rulers，进入<strong>设置 → 账号与认证标记</strong>。',
+  lines='<strong>您在在线排行榜上的记录：</strong>您选择的名字和您的成绩。',
+  bought='<strong>“去除广告”和“Pro”购买。</strong>它们属于您的 Google Play 或 App Store 账户，而不属于您的 Geo-Rulers 账号。删除账号不会影响它们。',
+  report='<strong>对名字的举报。</strong>对排行榜上某个名字的举报（由您发送的，或针对您的名字的）会保留。其中只有随机用户编号，没有姓名或电子邮件。',
+),
+}
+GEO_DELETE = {}
+for _l, _d in DEL.items():
+    _o = GEO_DEL_ROWS[_l]
+    GEO_DELETE[_l] = [(PETRO_DATE[_l], GEO_DELETE_DATE[_l]), (f"    <li>{_d['keep_items'][2]}</li>\n", '')] + [
+        (_new.replace('PetroGram', 'Geo-Rulers'), _o[_k]) for _new, _k in (
+            (_d['app_steps'][0], 'step'), (_d['del_items'][1], 'lines'), (_d['keep_items'][1], 'bought'), (_d['keep_items'][3], 'report'))]
 
 
 # The terms of use: PetroGram's terms (terms.json) with the name changed and
@@ -110,28 +147,10 @@ GEO_TERMS = {
 }
 assert list(GEO_TERMS) == list(DOC_LANGS), 'georulers_texts.py: one list of terms changes per language, in the order of DOC_LANGS'
 
-# PetroGram's terms changed on 1 December 2026 (section 4: no tolerance for
-# offensive names, reports reviewed within 24 hours; asked by Apple). OreGram's
-# app has not changed, so its page keeps the old section 4 (GEO_TM_4) and its
-# own date. When OreGram's app takes the new section 4, delete these.
-PETRO_TERMS_DATE = {
-    'en': '1 December 2026',
-    'az': '1 dekabr 2026',
-    'ru': '1 декабря 2026 г.',
-    'ar': '1 ديسمبر 2026',
-    'es': '1 de diciembre de 2026',
-    'fr': '1er décembre 2026',
-    'zh': '2026 年 12 月 1 日',
-}
-PETRO_TM_4 = {
-    'en': 'The account and the scoreboard are optional. Choose a respectful name. There is no tolerance for offensive or abusive names: anyone can report them, we review reports within 24 hours, remove the name and can take the person off the scoreboard. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
-    'az': 'Hesab və reytinq cədvəli istəyə bağlıdır. Hörmətli ad seçin. Təhqiredici və ya kobud adlara yol verilmir: hər kəs onlar barədə şikayət edə bilər, şikayətləri 24 saat ərzində yoxlayırıq, adı silirik və şəxsi reytinqdən çıxara bilərik. Mavi təsdiq nişanı yalnız şirkət e-poçt ünvanının təsdiq edildiyini göstərir, vəzifəni və ya ixtisası deyil. Hesabınızı istənilən vaxt tətbiqdə silə bilərsiniz.',
-    'ru': 'Аккаунт и таблица лидеров необязательны. Выберите уважительное имя. Оскорбительные и грубые имена недопустимы: на них может пожаловаться любой, мы проверяем жалобы в течение 24 часов, удаляем имя и можем исключить автора из рейтинга. Синяя галочка лишь показывает, что корпоративный адрес почты подтверждён, а не должность или квалификацию. Вы можете удалить аккаунт в приложении в любой момент.',
-    'ar': 'الحساب ولوحة المتصدرين اختياريان. اختر اسمًا لائقًا. لا تسامح مع الأسماء المسيئة أو البذيئة: يمكن لأي شخص الإبلاغ عنها، ونراجع البلاغات خلال 24 ساعة، ونحذف الاسم ويمكننا إزالة صاحبه من لوحة المتصدرين. علامة التوثيق الزرقاء تعني فقط أن عنوان بريد الشركة قد تم تأكيده، وليست دليلًا على وظيفة أو مؤهل. يمكنك حذف حسابك في أي وقت من داخل التطبيق.',
-    'es': 'La cuenta y la clasificación son opcionales. Elige un nombre respetuoso. No se tolera ningún nombre ofensivo o abusivo: cualquiera puede denunciarlo, revisamos las denuncias en 24 horas, eliminamos el nombre y podemos retirar a la persona de la clasificación. La insignia azul solo indica que se confirmó un correo de empresa, no un puesto ni una cualificación. Puedes eliminar tu cuenta en cualquier momento desde la app.',
-    'fr': 'Le compte et le classement sont facultatifs. Choisissez un nom respectueux. Aucun nom offensant ou injurieux n’est toléré : chacun peut le signaler, nous examinons les signalements sous 24 heures, supprimons le nom et pouvons retirer la personne du classement. Le badge bleu indique seulement qu’une adresse e-mail d’entreprise a été confirmée, pas un poste ni une qualification. Vous pouvez supprimer votre compte à tout moment dans l’app.',
-    'zh': '账号和排行榜都是可选的。请选择一个得体的名字。我们对冒犯性或侮辱性的名字零容忍：任何人都可以举报，我们会在 24 小时内处理举报、删除该名字，并可将该用户移出排行榜。蓝色认证标记只表示公司邮箱已验证，不代表职位或资质。你可以随时在应用中删除账号。',
-}
+# Section 4 of PetroGram's terms (tm_4) says since 25 December 2026 what its app
+# says since version 1.3.0: the app gives the scoreboard names. OreGram's app
+# still has typed names, so its page keeps its own section 4 (GEO_TM_4) and its
+# own date.
 GEO_TM_4 = {
     'en': 'The account and the scoreboard are optional. Choose a respectful name; offensive names can be reported and removed. The blue check mark only shows that a company email address was confirmed, not a job or a qualification. You can delete your account at any time in the app.',
     'az': 'Hesab və reytinq cədvəli istəyə bağlıdır. Hörmətli ad seçin; təhqiredici adlar barədə şikayət edilə və onlar silinə bilər. Mavi təsdiq nişanı yalnız şirkət e-poçt ünvanının təsdiq edildiyini göstərir, vəzifəni və ya ixtisası deyil. Hesabınızı istənilən vaxt tətbiqdə silə bilərsiniz.',
@@ -161,12 +180,12 @@ for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('es', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('fr', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('zh', ('（API、ISO、IWCF…）', '（ISO、JORC、NI 43-101…）'))]:
-    # section 1: the standards; the date (PetroGram's terms are of 1 December,
-    # PETRO_TERMS_DATE; OreGram's of 24 December, like its delete page)
-    GEO_TERMS[_l] += [_std, (PETRO_TERMS_DATE[_l], GEO_DELETE_DATE[_l])]
-    # section 4: OreGram's app keeps the wording PetroGram had until 1 December
-    GEO_TERMS[_l].append((PETRO_TM_4[_l], GEO_TM_4[_l]))
-    # section 5: the "Pro" purchase
+    # section 1: the standards; the date (PETRO_DATE; OreGram's terms are of
+    # 24 December, like its delete page)
+    GEO_TERMS[_l] += [_std, (PETRO_DATE[_l], GEO_DELETE_DATE[_l])]
+    # section 4: the scoreboard names
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_4'], GEO_TM_4[_l]))
+    # section 5: PetroGram also sells the specialist certificates
     GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'], GEO_TM_5[_l]))
 # The app writes "company’s" with a curly apostrophe.
 GEO_TERMS['en'].append(("your company's procedures", 'your company’s procedures'))

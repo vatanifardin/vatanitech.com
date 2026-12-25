@@ -56,16 +56,16 @@ TX.update({    # Geo-Rulers' page: it has no account (NOACC below)
 for _k in ('delete-account', 'delete_title', 'delete_desc', 'noacc', 'noacc_title', 'noacc_desc'):
     assert len(TX[_k]) == len(LANGS) and all(TX[_k]), ('a text is missing in delete_texts.py', _k)
 
-DEL_DAY = 29    # November 2026: the date in "meta" of every block of DEL and NOACC (the build checks it for OreGram)
+DEL_DAY = 29    # November 2026: the date in "meta" of every block of NOACC (DEL has its own, PETRO_DATE in georulers_texts.py)
 
 DEL = {
 'en': dict(
   h1='Delete your PetroGram account',
-  meta='App: PetroGram · Developer: Vatani Tech<br>\n  Last updated: 29 November 2026',
+  meta='App: PetroGram · Developer: Vatani Tech<br>\n  Last updated: 25 December 2026',
   intro='An account in the PetroGram app is optional. If you created one, you can delete it at any time: in the app, or by email if you no longer have the app. A deleted account cannot be brought back.',
   h_app='Way 1: in the app',
   app_steps=[
-    'Open PetroGram and go to <strong>Settings → Account and check mark</strong>.',
+    'Open PetroGram and go to <strong>Settings → Account</strong>.',
     'Tap <strong>Delete my account</strong> and confirm.',
   ],
   app_note='The account and the data listed below are deleted at once. If you are signed in to the same account on another phone or tablet, sign out there first (or uninstall the app there); otherwise that device can upload your data to the cloud again. For safety, the app may first ask you to sign out and sign in again, or to confirm with Apple if you signed in with Apple.',
@@ -79,17 +79,19 @@ DEL = {
   h_del='What is deleted',
   del_items=[
     '<strong>Your sign-in account:</strong> your email address and password. If you signed in with Google or Apple, also the link with Google or Apple, and the name and profile picture link that Google gives us at sign-in.',
-    '<strong>Your lines on the online scoreboard:</strong> the name you chose and your results.',
+    '<strong>Your scoreboard data:</strong> the name the app gave you, your lines on the boards and the records of your ranked quizzes.',
     '<strong>The synced copy of your app data in the cloud:</strong> your notes, favourites, flashcard progress, interview marks, quiz results, mistakes to review, badges, your other learning progress and some app settings.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>Your public certificate page,</strong> if you put a certificate of completion online: the name on it, your result, the date and its number. A link to it, for example on LinkedIn, stops working; remove the entry from your LinkedIn profile yourself.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>What our server keeps for your account:</strong> your certificate exam attempts and the records of its purchase checks.',
   h_keep='What is not deleted',
   keep_items=[
     '<strong>Data on your phone.</strong> Your notes, progress and settings stay in the app on your phone until you remove the app or clear its data. If your phone\'s own backup is turned on, it may hold a copy too; we cannot see it.',
-    '<strong>The "Remove ads" purchase.</strong> It belongs to your Google Play or App Store account, not to your PetroGram account. Deleting the account does not change it.',
+    '<strong>Your purchases ("Remove ads", "Pro", specialist certificates).</strong> They belong to your Google Play or App Store account, not to your PetroGram account. Deleting the account does not change them.',
     '<strong>Crash reports and anonymous usage statistics.</strong> They are not tied to your account and contain no name or email. Crash reports are kept for 90 days. You can turn both off in Settings → Privacy.',
-    '<strong>Reports of a name.</strong> A report of a scoreboard name, sent by you or about your name, stays. It holds only random user numbers, no name and no email.',
+    '<strong>Usage counters.</strong> Small counters that limit how often each part of our server can be used stay for 30 days after their last use, so that deleting an account cannot reset the limits. They hold only numbers.',
     '<strong>Emails you sent us.</strong> They are not part of the account. If you want them deleted too, say so in your email.',
   ],
   h_part='Delete only your scoreboard data and keep the account',
@@ -99,11 +101,11 @@ DEL = {
 ),
 'az': dict(
   h1='PetroGram hesabınızın silinməsi',
-  meta='Tətbiq: PetroGram · Tərtibatçı: Vatani Tech<br>\n  Son yenilənmə: 29 noyabr 2026',
+  meta='Tətbiq: PetroGram · Tərtibatçı: Vatani Tech<br>\n  Son yenilənmə: 25 dekabr 2026',
   intro='PetroGram tətbiqində hesab könüllüdür. Hesab yaratmısınızsa, onu istənilən vaxt silə bilərsiniz: tətbiqdə və ya tətbiq artıq sizdə yoxdursa, e-poçtla. Silinmiş hesabı geri qaytarmaq olmur.',
   h_app='1-ci yol: tətbiqdə',
   app_steps=[
-    'PetroGram-ı açın və <strong>Ayarlar → Hesab və təsdiq nişanı</strong> bölməsinə keçin.',
+    'PetroGram-ı açın və <strong>Ayarlar → Hesab</strong> bölməsinə keçin.',
     '<strong>Hesabımı sil</strong> düyməsinə toxunun və təsdiqləyin.',
   ],
   app_note='Hesab və aşağıda sadalanan məlumat dərhal silinir. Eyni hesaba başqa telefonda və ya planşetdə də daxil olmusunuzsa, əvvəlcə orada hesabdan çıxın (və ya tətbiqi orada silin); əks halda həmin cihaz məlumatlarınızı yenidən buluda yükləyə bilər. Təhlükəsizlik üçün tətbiq əvvəlcə çıxıb yenidən daxil olmağınızı, Apple ilə daxil olmusunuzsa, Apple ilə təsdiqləməyinizi xahiş edə bilər.',
@@ -117,17 +119,19 @@ DEL = {
   h_del='Nə silinir',
   del_items=[
     '<strong>Daxil olma hesabınız:</strong> e-poçt ünvanınız və parolunuz. Google və ya Apple ilə daxil olmusunuzsa, Google və ya Apple ilə əlaqə, həmçinin Google-un daxil olarkən bizə verdiyi ad və profil şəklinin keçidi də silinir.',
-    '<strong>Onlayn reytinq cədvəlindəki sətirləriniz:</strong> seçdiyiniz ad və nəticələriniz.',
+    '<strong>Reytinq məlumatınız:</strong> tətbiqin sizə verdiyi ad, cədvəllərdəki sətirləriniz və reytinq testlərinizin qeydləri.',
     '<strong>Tətbiq məlumatınızın buluddakı sinxron nüsxəsi:</strong> qeydləriniz, seçilmişlər, kartoçka irəliləyişiniz, müsahibə qeydləri, test nəticələri, təkrar ediləcək səhvlər, nişanlar, digər öyrənmə irəliləyişiniz və bəzi tətbiq ayarları.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>Açıq sertifikat səhifəniz,</strong> əgər bitirmə sertifikatını onlayn yerləşdirmisinizsə: oradakı ad, nəticəniz, tarix və nömrə. Ona aparan keçid, məsələn LinkedIn-də, işləməyəcək; LinkedIn profilinizdəki qeydi özünüz silin.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>Serverimizin hesabınız üçün saxladıqları:</strong> sertifikat imtahanı cəhdləriniz və alış yoxlamalarının qeydləri.',
   h_keep='Nə silinmir',
   keep_items=[
     '<strong>Telefonunuzdakı məlumat.</strong> Qeydləriniz, irəliləyişiniz və ayarlarınız tətbiqi silənə və ya onun məlumatını təmizləyənə qədər telefonunuzdakı tətbiqdə qalır. Telefonun öz ehtiyat nüsxəsi aktivdirsə, orada da nüsxə ola bilər; biz onu görə bilmirik.',
-    '<strong>«Reklamı sil» alışı.</strong> O, PetroGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onu dəyişmir.',
+    '<strong>Alışlarınız («Reklamı sil», «Pro», ixtisas sertifikatları).</strong> Onlar PetroGram hesabınıza yox, Google Play və ya App Store hesabınıza aiddir. Hesabın silinməsi onları dəyişmir.',
     '<strong>Xəta hesabatları və anonim istifadə statistikası.</strong> Onlar hesabınızla əlaqələndirilmir və onlarda ad və ya e-poçt olmur. Xəta hesabatları 90 gün saxlanılır. Hər ikisini Ayarlar → Məxfilik bölməsində söndürə bilərsiniz.',
-    '<strong>Ad barədə şikayətlər.</strong> Reytinqdəki ad barədə sizin göndərdiyiniz və ya sizin adınız barədə göndərilən şikayət qalır. Onda yalnız təsadüfi istifadəçi nömrələri olur, ad və ya e-poçt olmur.',
+    '<strong>İstifadə sayğacları.</strong> Serverimizin hər hissəsindən nə qədər tez-tez istifadə oluna biləcəyini məhdudlaşdıran kiçik sayğaclar son istifadədən sonra 30 gün qalır ki, hesabı silməklə məhdudiyyətləri sıfırlamaq mümkün olmasın. Onlarda yalnız rəqəmlər olur.',
     '<strong>Bizə göndərdiyiniz məktublar.</strong> Onlar hesabın bir hissəsi deyil. Onların da silinməsini istəyirsinizsə, bunu məktubunuzda yazın.',
   ],
   h_part='Yalnız reytinq məlumatını silmək və hesabı saxlamaq',
@@ -137,11 +141,11 @@ DEL = {
 ),
 'ru': dict(
   h1='Удаление аккаунта PetroGram',
-  meta='Приложение: PetroGram · Разработчик: Vatani Tech<br>\n  Обновлено: 29 ноября 2026 г.',
+  meta='Приложение: PetroGram · Разработчик: Vatani Tech<br>\n  Обновлено: 25 декабря 2026 г.',
   intro='Аккаунт в приложении PetroGram не обязателен. Если вы его создали, его можно удалить в любой момент: в приложении или по почте, если приложения у вас уже нет. Удалённый аккаунт нельзя восстановить.',
   h_app='Способ 1: в приложении',
   app_steps=[
-    'Откройте PetroGram и перейдите в <strong>Настройки → Аккаунт и галочка</strong>.',
+    'Откройте PetroGram и перейдите в <strong>Настройки → Аккаунт</strong>.',
     'Нажмите <strong>Удалить аккаунт</strong> и подтвердите.',
   ],
   app_note='Аккаунт и перечисленные ниже данные удаляются сразу. Если вы вошли в тот же аккаунт на другом телефоне или планшете, сначала выйдите из него там (или удалите там приложение); иначе это устройство может снова загрузить ваши данные в облако. Для безопасности приложение может сначала попросить выйти и войти снова, а если вы входили через Apple, подтвердить удаление через Apple.',
@@ -155,17 +159,19 @@ DEL = {
   h_del='Что удаляется',
   del_items=[
     '<strong>Аккаунт для входа:</strong> ваш адрес электронной почты и пароль. Если вы входили через Google или Apple, удаляется и связь с Google или Apple, а также имя и ссылка на фото профиля, которые Google передаёт нам при входе.',
-    '<strong>Ваши строки в онлайн-таблице лидеров:</strong> выбранное вами имя и ваши результаты.',
+    '<strong>Ваши данные в рейтинге:</strong> имя, которое дало вам приложение, ваши строки в таблицах и записи о ваших рейтинговых тестах.',
     '<strong>Синхронизированная копия данных приложения в облаке:</strong> заметки, избранное, прогресс по карточкам, отметки к собеседованию, результаты тестов, ошибки для повторения, значки, остальной учебный прогресс и некоторые настройки приложения.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>Ваша публичная страница сертификата,</strong> если вы разместили сертификат о прохождении онлайн: имя на нём, результат, дата и номер. Ссылка на неё, например в LinkedIn, перестанет работать; запись в профиле LinkedIn удалите сами.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>То, что наш сервер хранит для вашего аккаунта:</strong> ваши попытки сдачи экзамена на сертификат и записи о проверках покупок.',
   h_keep='Что не удаляется',
   keep_items=[
     '<strong>Данные на телефоне.</strong> Заметки, прогресс и настройки остаются в приложении на телефоне, пока вы не удалите приложение или не очистите его данные. Если включено резервное копирование телефона, копия может быть и там; мы её не видим.',
-    '<strong>Покупка «Убрать рекламу».</strong> Она относится к вашему аккаунту Google Play или App Store, а не к аккаунту PetroGram. Удаление аккаунта её не затрагивает.',
+    '<strong>Ваши покупки («Убрать рекламу», «Pro», специальные сертификаты).</strong> Они относятся к вашему аккаунту Google Play или App Store, а не к аккаунту PetroGram. Удаление аккаунта их не затрагивает.',
     '<strong>Отчёты о сбоях и анонимная статистика использования.</strong> Они не связаны с вашим аккаунтом, в них нет имени и почты. Отчёты о сбоях хранятся 90 дней. И то и другое можно отключить в разделе Настройки → Конфиденциальность.',
-    '<strong>Жалобы на имя.</strong> Жалоба на имя в таблице лидеров, отправленная вами или на ваше имя, остаётся. В ней только случайные номера пользователей, без имени и почты.',
+    '<strong>Счётчики использования.</strong> Небольшие счётчики, которые ограничивают, как часто можно пользоваться каждой частью нашего сервера, хранятся 30 дней после последнего использования, чтобы удалением аккаунта нельзя было сбросить ограничения. В них только числа.',
     '<strong>Письма, которые вы нам отправили.</strong> Они не входят в аккаунт. Если хотите, чтобы мы удалили и их, напишите об этом в письме.',
   ],
   h_part='Удалить только данные рейтинга и сохранить аккаунт',
@@ -175,11 +181,11 @@ DEL = {
 ),
 'ar': dict(
   h1='حذف حسابك في PetroGram',
-  meta='التطبيق: PetroGram · المطوّر: Vatani Tech<br>\n  آخر تحديث: 29 نوفمبر 2026',
+  meta='التطبيق: PetroGram · المطوّر: Vatani Tech<br>\n  آخر تحديث: 25 ديسمبر 2026',
   intro='الحساب في تطبيق PetroGram اختياري. إذا أنشأت حسابًا، يمكنك حذفه في أي وقت: من داخل التطبيق، أو بالبريد الإلكتروني إذا لم يعد التطبيق لديك. لا يمكن استرجاع الحساب بعد حذفه.',
   h_app='الطريقة 1: من داخل التطبيق',
   app_steps=[
-    'افتح PetroGram وانتقل إلى <strong>الإعدادات ← الحساب وعلامة التوثيق</strong>.',
+    'افتح PetroGram وانتقل إلى <strong>الإعدادات ← الحساب</strong>.',
     'اضغط <strong>احذف حسابي</strong> ثم أكّد.',
   ],
   app_note='يُحذف الحساب والبيانات المذكورة أدناه فورًا. إذا كنت مسجّل الدخول إلى الحساب نفسه على هاتف أو جهاز لوحي آخر، فسجّل الخروج هناك أولًا (أو احذف التطبيق منه)، وإلا فقد يرفع ذلك الجهاز بياناتك إلى السحابة من جديد. وللأمان قد يطلب منك التطبيق أولًا تسجيل الخروج ثم الدخول مجددًا، أو التأكيد عبر Apple إذا سجّلت الدخول باستخدام Apple.',
@@ -193,17 +199,19 @@ DEL = {
   h_del='ما الذي يُحذف',
   del_items=[
     '<strong>حساب تسجيل الدخول:</strong> عنوان بريدك الإلكتروني وكلمة مرورك. وإذا سجّلت الدخول باستخدام Google أو Apple، يُحذف أيضًا الربط مع Google أو Apple، وكذلك الاسم ورابط صورة الملف الشخصي اللذان تعطيهما لنا Google عند تسجيل الدخول.',
-    '<strong>أسطرك في لوحة المتصدرين على الإنترنت:</strong> الاسم الذي اخترته ونتائجك.',
+    '<strong>بياناتك في لوحة المتصدرين:</strong> الاسم الذي منحك إياه التطبيق، وأسطرك في اللوحات، وسجلات اختباراتك المصنّفة.',
     '<strong>النسخة المتزامنة من بيانات التطبيق في السحابة:</strong> ملاحظاتك والمفضلة وتقدّمك في البطاقات التعليمية وعلامات المقابلات ونتائج الاختبارات والأخطاء المطلوب مراجعتها والشارات وبقية تقدّمك في التعلّم وبعض إعدادات التطبيق.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>صفحة شهادتك العامة،</strong> إذا وضعت شهادة الإتمام على الإنترنت: الاسم المكتوب عليها ونتيجتك والتاريخ ورقمها. يتوقف الرابط إليها، مثلًا على LinkedIn، عن العمل؛ احذف الإدخال من ملفك على LinkedIn بنفسك.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>ما يحتفظ به خادمنا لحسابك:</strong> محاولاتك في امتحان الشهادة وسجلات التحقق من مشتريات الحساب.',
   h_keep='ما الذي لا يُحذف',
   keep_items=[
     '<strong>البيانات الموجودة على هاتفك.</strong> تبقى ملاحظاتك وتقدّمك وإعداداتك في التطبيق على هاتفك إلى أن تحذف التطبيق أو تمسح بياناته. وإذا كان النسخ الاحتياطي الخاص بهاتفك مفعّلًا، فقد توجد نسخة فيه أيضًا، ولا يمكننا رؤيتها.',
-    '<strong>شراء «إزالة الإعلانات».</strong> يتبع حسابك في Google Play أو App Store، وليس حسابك في PetroGram. حذف الحساب لا يغيّره.',
+    '<strong>مشترياتك («إزالة الإعلانات» و«Pro» والشهادات التخصصية).</strong> تتبع حسابك في Google Play أو App Store، وليس حسابك في PetroGram. حذف الحساب لا يغيّرها.',
     '<strong>تقارير الأعطال وإحصاءات الاستخدام المجهولة.</strong> ليست مرتبطة بحسابك ولا تحتوي على اسم أو بريد إلكتروني. تُحفظ تقارير الأعطال مدة 90 يومًا. يمكنك إيقافهما من الإعدادات ← الخصوصية.',
-    '<strong>البلاغات عن الأسماء.</strong> يبقى أي بلاغ عن اسم في لوحة المتصدرين، سواء أرسلته أنت أو أُرسل عن اسمك. لا يحتوي إلا على أرقام مستخدمين عشوائية، بلا اسم ولا بريد إلكتروني.',
+    '<strong>عدّادات الاستخدام.</strong> تبقى عدّادات صغيرة، تحدّ من عدد مرات استخدام كل جزء من خادمنا، محفوظةً مدة 30 يومًا بعد آخر استخدام لها، كي لا يمكن تصفير الحدود بحذف الحساب. ولا تحتوي إلا على أرقام.',
     '<strong>الرسائل التي أرسلتها إلينا.</strong> ليست جزءًا من الحساب. إذا أردت حذفها أيضًا، فاذكر ذلك في رسالتك.',
   ],
   h_part='حذف بيانات لوحة المتصدرين فقط مع إبقاء الحساب',
@@ -213,11 +221,11 @@ DEL = {
 ),
 'es': dict(
   h1='Eliminar tu cuenta de PetroGram',
-  meta='Aplicación: PetroGram · Desarrollador: Vatani Tech<br>\n  Última actualización: 29 de noviembre de 2026',
+  meta='Aplicación: PetroGram · Desarrollador: Vatani Tech<br>\n  Última actualización: 25 de diciembre de 2026',
   intro='La cuenta en la app PetroGram es opcional. Si creaste una, puedes eliminarla en cualquier momento: en la app, o por correo si ya no tienes la app. Una cuenta eliminada no se puede recuperar.',
   h_app='Opción 1: en la app',
   app_steps=[
-    'Abre PetroGram y ve a <strong>Ajustes → Cuenta e insignia</strong>.',
+    'Abre PetroGram y ve a <strong>Ajustes → Cuenta</strong>.',
     'Pulsa <strong>Eliminar mi cuenta</strong> y confirma.',
   ],
   app_note='La cuenta y los datos indicados más abajo se eliminan al instante. Si tienes la sesión iniciada con la misma cuenta en otro teléfono o tableta, ciérrala antes allí (o desinstala allí la app); si no, ese dispositivo puede volver a subir tus datos a la nube. Por seguridad, la app puede pedirte antes que cierres sesión y vuelvas a entrar, o que confirmes con Apple si entraste con Apple.',
@@ -231,17 +239,19 @@ DEL = {
   h_del='Qué se elimina',
   del_items=[
     '<strong>Tu cuenta de inicio de sesión:</strong> tu dirección de correo y tu contraseña. Si entraste con Google o Apple, también el vínculo con Google o Apple, y el nombre y el enlace a la foto de perfil que Google nos da al iniciar sesión.',
-    '<strong>Tus líneas en la clasificación en línea:</strong> el nombre que elegiste y tus resultados.',
+    '<strong>Tus datos de la clasificación:</strong> el nombre que te dio la app, tus líneas en las tablas y los registros de tus tests clasificatorios.',
     '<strong>La copia sincronizada de tus datos de la app en la nube:</strong> tus notas, tus favoritos, tu progreso en las tarjetas, tus marcas de entrevista, tus puntuaciones de tests, los errores por repasar, tus insignias, el resto de tu progreso de aprendizaje y algunos ajustes de la app.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>Tu página pública del certificado,</strong> si pusiste un certificado de finalización en línea: el nombre que figura en él, tu resultado, la fecha y su número. El enlace a ella, por ejemplo en LinkedIn, deja de funcionar; quita tú mismo la entrada de tu perfil de LinkedIn.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>Lo que nuestro servidor guarda para tu cuenta:</strong> tus intentos del examen del certificado y los registros de sus comprobaciones de compras.',
   h_keep='Qué no se elimina',
   keep_items=[
     '<strong>Los datos de tu teléfono.</strong> Tus notas, tu progreso y tus ajustes se quedan en la app de tu teléfono hasta que desinstales la app o borres sus datos. Si la copia de seguridad del propio teléfono está activada, puede haber una copia también allí; no podemos verla.',
-    '<strong>La compra «Quitar anuncios».</strong> Pertenece a tu cuenta de Google Play o del App Store, no a tu cuenta de PetroGram. Eliminar la cuenta no la cambia.',
+    '<strong>Tus compras («Quitar anuncios», «Pro», certificados de especialidad).</strong> Pertenecen a tu cuenta de Google Play o del App Store, no a tu cuenta de PetroGram. Eliminar la cuenta no las cambia.',
     '<strong>Los informes de fallos y las estadísticas de uso anónimas.</strong> No están vinculados a tu cuenta y no contienen nombre ni correo. Los informes de fallos se conservan 90 días. Puedes desactivar ambos en Ajustes → Privacidad.',
-    '<strong>Las denuncias de nombres.</strong> Una denuncia de un nombre de la clasificación, enviada por ti o sobre tu nombre, se mantiene. Solo contiene números de usuario aleatorios, sin nombre ni correo.',
+    '<strong>Los contadores de uso.</strong> Unos pequeños contadores que limitan con qué frecuencia se puede usar cada parte de nuestro servidor se conservan 30 días después de su último uso, para que no se puedan reiniciar los límites eliminando una cuenta. Solo contienen números.',
     '<strong>Los correos que nos enviaste.</strong> No forman parte de la cuenta. Si quieres que también los borremos, dilo en tu correo.',
   ],
   h_part='Borrar solo tus datos de la clasificación y conservar la cuenta',
@@ -251,11 +261,11 @@ DEL = {
 ),
 'fr': dict(
   h1='Supprimer votre compte PetroGram',
-  meta='Application : PetroGram · Développeur : Vatani Tech<br>\n  Dernière mise à jour : 29 novembre 2026',
+  meta='Application : PetroGram · Développeur : Vatani Tech<br>\n  Dernière mise à jour : 25 décembre 2026',
   intro='Le compte dans l’app PetroGram est facultatif. Si vous en avez créé un, vous pouvez le supprimer à tout moment : dans l’app, ou par e-mail si vous n’avez plus l’app. Un compte supprimé ne peut pas être récupéré.',
   h_app='Méthode 1 : dans l’app',
   app_steps=[
-    'Ouvrez PetroGram et allez dans <strong>Paramètres → Compte et badge</strong>.',
+    'Ouvrez PetroGram et allez dans <strong>Paramètres → Compte</strong>.',
     'Appuyez sur <strong>Supprimer mon compte</strong> et confirmez.',
   ],
   app_note='Le compte et les données indiquées plus bas sont supprimés immédiatement. Si vous êtes connecté au même compte sur un autre téléphone ou une tablette, déconnectez-vous d’abord sur cet appareil (ou désinstallez-y l’app) ; sinon, cet appareil peut renvoyer vos données dans le cloud. Par sécurité, l’app peut d’abord vous demander de vous déconnecter et de vous reconnecter, ou de confirmer avec Apple si vous vous êtes connecté avec Apple.',
@@ -269,17 +279,19 @@ DEL = {
   h_del='Ce qui est supprimé',
   del_items=[
     '<strong>Votre compte de connexion :</strong> votre adresse e-mail et votre mot de passe. Si vous vous êtes connecté avec Google ou Apple, le lien avec Google ou Apple est supprimé aussi, ainsi que le nom et le lien vers la photo de profil que Google nous transmet à la connexion.',
-    '<strong>Vos lignes au classement en ligne :</strong> le nom que vous avez choisi et vos résultats.',
+    '<strong>Vos données du classement :</strong> le nom que l’app vous a donné, vos lignes dans les tableaux et les enregistrements de vos quiz classés.',
     '<strong>La copie synchronisée des données de l’app dans le cloud :</strong> vos notes, vos favoris, votre progression dans les cartes mémoire, vos marques d’entretien, vos scores aux quiz, les erreurs à revoir, vos badges, le reste de votre progression et quelques réglages de l’app.',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>Votre page publique de certificat,</strong> si vous avez mis un certificat de réussite en ligne : le nom qui y figure, votre résultat, la date et son numéro. Le lien vers cette page, par exemple sur LinkedIn, ne fonctionne plus ; retirez vous-même l’entrée de votre profil LinkedIn.',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>Ce que notre serveur garde pour votre compte :</strong> vos tentatives à l’examen du certificat et les enregistrements de ses vérifications d’achats.',
   h_keep='Ce qui n’est pas supprimé',
   keep_items=[
     '<strong>Les données sur votre téléphone.</strong> Vos notes, votre progression et vos réglages restent dans l’app sur votre téléphone jusqu’à ce que vous désinstalliez l’app ou effaciez ses données. Si la sauvegarde de votre téléphone est activée, une copie peut s’y trouver aussi ; nous ne pouvons pas la voir.',
-    '<strong>L’achat « Supprimer les pubs ».</strong> Il est lié à votre compte Google Play ou App Store, pas à votre compte PetroGram. Supprimer le compte ne le change pas.',
+    '<strong>Vos achats (« Supprimer les pubs », « Pro », certificats spécialisés).</strong> Ils sont liés à votre compte Google Play ou App Store, pas à votre compte PetroGram. Supprimer le compte ne les change pas.',
     '<strong>Les rapports de plantage et les statistiques d’utilisation anonymes.</strong> Ils ne sont pas liés à votre compte et ne contiennent ni nom ni e-mail. Les rapports de plantage sont conservés 90 jours. Vous pouvez désactiver les deux dans Paramètres → Confidentialité.',
-    '<strong>Les signalements de noms.</strong> Un signalement d’un nom du classement, envoyé par vous ou à propos de votre nom, reste. Il ne contient que des numéros d’utilisateur aléatoires, sans nom ni e-mail.',
+    '<strong>Les compteurs d’utilisation.</strong> De petits compteurs qui limitent la fréquence d’utilisation de chaque partie de notre serveur sont conservés pendant 30 jours après leur dernière utilisation, afin qu’on ne puisse pas remettre les limites à zéro en supprimant un compte. Ils ne contiennent que des nombres.',
     '<strong>Les e-mails que vous nous avez envoyés.</strong> Ils ne font pas partie du compte. Si vous voulez qu’ils soient supprimés aussi, dites-le dans votre e-mail.',
   ],
   h_part='Supprimer seulement vos données du classement et garder le compte',
@@ -289,11 +301,11 @@ DEL = {
 ),
 'zh': dict(
   h1='删除您的 PetroGram 账号',
-  meta='应用：PetroGram · 开发者：Vatani Tech<br>\n  最后更新：2026 年 11 月 29 日',
+  meta='应用：PetroGram · 开发者：Vatani Tech<br>\n  最后更新：2026 年 12 月 25 日',
   intro='PetroGram 应用中的账号是可选的。如果您创建了账号，可以随时删除：在应用内删除；如果您已经没有应用，也可以通过电子邮件申请。账号删除后无法恢复。',
   h_app='方法一：在应用内',
   app_steps=[
-    '打开 PetroGram，进入<strong>设置 → 账号与认证标记</strong>。',
+    '打开 PetroGram，进入<strong>设置 → 账号</strong>。',
     '点击<strong>删除我的账号</strong>并确认。',
   ],
   app_note='账号和下面列出的数据会立即删除。如果您在另一部手机或平板电脑上也登录了同一个账号，请先在那里退出登录（或在那里卸载应用）；否则该设备可能会把您的数据重新上传到云端。为安全起见，应用可能会先要求您退出登录后重新登录；如果您通过 Apple 登录，则会要求您通过 Apple 再次确认。',
@@ -307,17 +319,19 @@ DEL = {
   h_del='会删除的内容',
   del_items=[
     '<strong>您的登录账号：</strong>您的电子邮件地址和密码。如果您通过 Google 或 Apple 登录，还会删除与 Google 或 Apple 的关联，以及 Google 在登录时提供给我们的姓名和头像链接。',
-    '<strong>您在在线排行榜上的记录：</strong>您选择的名字和您的成绩。',
+    '<strong>您的排行榜数据：</strong>应用给您的名字、您在排行榜上的成绩条目以及您的排名测验记录。',
     '<strong>应用数据在云端的同步副本：</strong>您的笔记、收藏、抽认卡进度、面试标记、测验成绩、待复习的错题、徽章、其他学习进度以及部分应用设置。',
   ],
   # Shown only for the apps that have the certificate (delete_secs).
   del_cert='<strong>您的公开证书页面，</strong>如果您曾将结业证书放到网上：上面的姓名、您的成绩、日期和编号。指向它的链接（例如 LinkedIn 上的链接）将失效；请自行从 LinkedIn 个人资料中删除该条目。',
+  # Shown only on PetroGram's page (its server; OreGram's is not switched on).
+  del_server='<strong>我们的服务器为您的账号保存的数据：</strong>您的证书考试记录以及服务器核验购买的记录。',
   h_keep='不会删除的内容',
   keep_items=[
     '<strong>手机上的数据。</strong>您的笔记、学习进度和设置会保留在手机上的应用中，直到您卸载应用或清除其数据。如果您开启了手机自带的备份，备份中也可能有一份；我们无法查看。',
-    '<strong>“去除广告”购买。</strong>它属于您的 Google Play 或 App Store 账户，而不属于您的 PetroGram 账号。删除账号不会影响它。',
+    '<strong>您的购买（“去除广告”、“Pro”、专业证书）。</strong>它们属于您的 Google Play 或 App Store 账户，而不属于您的 PetroGram 账号。删除账号不会影响它们。',
     '<strong>崩溃报告和匿名使用统计。</strong>它们与您的账号没有关联，不含姓名或电子邮件。崩溃报告保存 90 天。您可以在“设置 → 隐私”中关闭这两项。',
-    '<strong>对名字的举报。</strong>对排行榜上某个名字的举报（由您发送的，或针对您的名字的）会保留。其中只有随机用户编号，没有姓名或电子邮件。',
+    '<strong>使用计数器。</strong>用来限制我们服务器各项功能使用频率的小计数器，会在最后一次使用后保留 30 天，这样就无法通过删除账号来重置限制。它们只包含数字。',
     '<strong>您发给我们的邮件。</strong>它们不属于账号的一部分。如果您希望一并删除，请在邮件中说明。',
   ],
   h_part='只删除排行榜数据，保留账号',
@@ -369,7 +383,7 @@ def delete_secs(app='petrogram'):
 
   <h2>{d['h_del']}</h2>
   <ul>
-{items(d['del_items'] + ([d['del_cert']] if app in CERT_APPS else []))}
+{items(d['del_items'] + ([d['del_cert']] if app in CERT_APPS else []) + ([d['del_server']] if app == 'petrogram' else []))}
   </ul>
 
   <h2>{d['h_keep']}</h2>

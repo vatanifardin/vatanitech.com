@@ -346,7 +346,8 @@ under the email address in Contact.
   - `_tools/georulers_texts.py`: what the delete page and terms of use of
     OreGram say differently from PetroGram's (name, date, what the app is
     about), in seven languages (since 24 December 2026 also no crash reports or
-    statistics on the delete page). Everything else in those two pages is
+    statistics on the delete page; since 25 December 2026 also the scoreboard
+    names, which people type in OreGram and which the app gives in PetroGram). Everything else in those two pages is
     PetroGram's text, so a change to PetroGram's terms or delete page
     reaches OreGram too; the build stops if a text to be replaced is no
     longer found. Its terms must say what the app's own terms say

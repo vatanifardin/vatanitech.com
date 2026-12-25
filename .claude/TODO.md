@@ -183,6 +183,17 @@ Done on the branch `site-refresh-agah-azphalt`:
       PetroGram and OreGram 16 languages each, MarineGram 12, Bible Guardians
       and Torah Guardians 9, Quran Guardians 8, Oghuz Legends 4, the others 3.
       The build stops when a language is missing.
+- [x] Policies corrected where they said something old or left something out
+      (owner's yes, 25 December 2026): PetroGram (scoreboard names, purchases,
+      check mark; also its terms and its page for deleting an account),
+      Quran Guardians (Qibla compass), OreGram, MarineGram. Old and new
+      sentences: `proposals/2026-12-25-wording.md` in `privacy-policies`.
+- [ ] PetroGram's app: section 5 of its own terms still names only "Remove
+      ads"; put the website's text there (it names "Pro" and the specialist
+      certificates), with the date.
+- [ ] OreGram: before its certificate server is switched on, publish the
+      wording that is ready for it (5b in the same file), and add the four
+      specialist certificates to the policy, the terms and the delete page.
 - [ ] Have native speakers read the 45 new translations of the policies
       (written by Claude; the README of `privacy-policies` lists them).
 - [ ] Decide whether the terms of use and the pages for deleting an account
