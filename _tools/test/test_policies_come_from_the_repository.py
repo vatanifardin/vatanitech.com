@@ -11,7 +11,8 @@ Checked here, with the site copied to a temporary folder and built there:
   - nothing in a file can become markup or a script: it is shown as text,
     and a link that is not https:// or mailto: stops the build;
   - a missing language, or no folder at all, stops the build before any page
-    is written;
+    is written; the languages of a policy are the site's three and every
+    language that the app offers (owner, 25 December 2026);
   - the website's own files hold no sentence of a policy.
 
 The folder is found as build.py finds it (POLICIES_REPO, or
@@ -19,6 +20,7 @@ The folder is found as build.py finds it (POLICIES_REPO, or
 ~/privacy-policies); without it the tests are skipped.
   python3 -I -B _tools/test/test_policies_come_from_the_repository.py
 """
+import ast
 import os
 import re
 import shutil
@@ -33,9 +35,29 @@ PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The apps whose policy is on the site, and the languages of each.
 SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
 THREE = ['en', 'az', 'ru']
-APPS = {'agah': THREE, 'azphalt': THREE, 'bible-guardians': THREE, 'domino-freedom': THREE, 'marinegram': THREE,
-        'oghuz-legends': THREE, 'oregram': SEVEN, 'petrogram': SEVEN, 'quran-guardians': THREE,
-        'torah-guardians': THREE}
+APPS = {'agah': THREE, 'azphalt': THREE,
+        'bible-guardians': THREE + ['es', 'fr', 'pt', 'de', 'it', 'pl'],
+        'domino-freedom': THREE,
+        'marinegram': SEVEN + ['pt', 'tr', 'fil', 'ur', 'hi'],
+        'oghuz-legends': THREE + ['tr'],
+        'oregram': SEVEN + ['pt', 'tr', 'id', 'de', 'it', 'fa', 'ja', 'ko', 'zhHant'],
+        'petrogram': SEVEN + ['pt', 'tr', 'id', 'ms', 'de', 'nl', 'nb', 'fa', 'ja'],
+        'quran-guardians': THREE + ['ar', 'tr', 'id', 'fa', 'ur'],
+        'torah-guardians': THREE + ['es', 'fr', 'pt', 'de', 'he', 'yi']}
+RIGHT_TO_LEFT = ['ar', 'fa', 'ur', 'he', 'yi']
+
+
+def languages_of_the_apps():
+    """APP_LANGS as _tools/build.py writes it (read, not run). That these are
+    the apps' own languages is checked in test_petrogram_languages.py."""
+    tree = ast.parse((SITE / '_tools' / 'build.py').read_text(encoding='utf-8'))
+    found = {n.targets[0].id: n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+             and n.targets[0].id in ('PG_LANGS', 'ORE_CODES', 'APP_LANGS')}
+    named = {'PG_CODES': [c for c, _, _ in ast.literal_eval(found['PG_LANGS'])], 'ORE_CODES': ast.literal_eval(found['ORE_CODES'])}
+    return {k.value: named[v.id] if isinstance(v, ast.Name) else ast.literal_eval(v)
+            for k, v in zip(found['APP_LANGS'].keys, found['APP_LANGS'].values)}
+
+
 MARKUP = ('<img src=x onerror=alert(document.domain)>', '<script>alert(1)</script>')
 
 
@@ -105,6 +127,51 @@ class PoliciesComeFromTheRepository(unittest.TestCase):
         for app, langs in APPS.items():
             found = sorted(f.name for f in (POLICIES / app).glob('privacy.*'))
             self.assertEqual(found, sorted(f'privacy.{l}.md' for l in langs), app)
+
+    def test_every_policy_is_in_every_language_of_its_app(self):
+        """The site's three languages, and all that the app offers: each has
+        its place in the menu of languages and on the English page, from
+        right to left where it is written so."""
+        offered = languages_of_the_apps()
+        for app, langs in APPS.items():
+            self.assertEqual(set(langs), set(THREE) | set(offered.get(app, [])), app)
+            html = read(SITE / app / 'privacy' / 'index.html')
+            self.assertEqual(re.findall(r'<section id="(\w+)"', html), langs, app)
+            nav = re.search(r'<nav class="langs".*?</nav>', html, re.S).group(0)
+            self.assertEqual(re.findall(r'href="#(\w+)"', nav), langs, app)
+            self.assertEqual(re.findall(r'<section id="(\w+)" lang="[\w-]+" dir="rtl">', html),
+                             [l for l in langs if l in RIGHT_TO_LEFT], app)
+            for pre in ('az/', 'ru/'):
+                nav = re.search(r'<nav class="langs".*?</nav>', read(SITE / pre / app / 'privacy' / 'index.html'), re.S).group(0)
+                # (the site's own three lead to their pages, the others to their place on the English page)
+                self.assertEqual([l for l in re.findall(rf'href="/{app}/privacy/#(\w+)"', nav) if l != 'en'],
+                                 [l for l in langs if l not in THREE], (app, pre))
+
+    def test_every_language_has_the_same_sections(self):
+        """The headings of every language carry the numbers of the English
+        ones, in the same order (Arabic letters in PetroGram's and
+        OreGram's Arabic)."""
+        def numbers(app, l):
+            return re.findall(r'(?m)^## (\d+)', read(POLICIES / app / f'privacy.{l}.md'))
+        for app, langs in APPS.items():
+            for l in langs:
+                self.assertEqual(numbers(app, l), numbers(app, 'en'), (app, l))
+
+    def test_every_language_has_the_same_date(self):
+        """The day and the year in the line under the title, as in English:
+        a policy that changes changes in all its languages."""
+        def day(app, l):
+            line = read(POLICIES / app / f'privacy.{l}.md').split('\n')[2]
+            return re.findall(r'\d{4}', line), sorted(re.findall(r'(?<!\d)\d\d?(?!\d)', line))
+        months = {'January': 1, 'February': 2, 'March': 3, 'April': 4, 'May': 5, 'June': 6, 'July': 7, 'August': 8,
+                  'September': 9, 'October': 10, 'November': 11, 'December': 12}
+        for app, langs in APPS.items():
+            line = read(POLICIES / app / 'privacy.en.md').split('\n')[2]
+            month = next(str(n) for m, n in months.items() if m in line)
+            year, numbers = day(app, 'en')
+            for l in langs:
+                # (Chinese, Japanese and Korean write the month as a number)
+                self.assertIn(day(app, l), [(year, numbers), (year, sorted(numbers + [month]))], (app, l))
 
     def test_the_pages_say_what_the_files_say(self):
         """Word for word, each language of each page in this repository is
@@ -207,10 +274,12 @@ class PoliciesComeFromTheRepository(unittest.TestCase):
 
     def test_a_missing_language_stops_the_build(self):
         self.stops(lambda policies: (policies / 'agah' / 'privacy.ru.md').unlink(), 'agah')
+        # a language that the app offers, besides the site's three
+        self.stops(lambda policies: (policies / 'oghuz-legends' / 'privacy.tr.md').unlink(), 'privacy.tr.md')
 
     def test_a_file_the_build_does_not_know_stops_it(self):
-        self.stops(lambda policies: shutil.copy(policies / 'agah' / 'privacy.ru.md', policies / 'agah' / 'privacy.tr.md'),
-                   'privacy.tr.md')
+        self.stops(lambda policies: shutil.copy(policies / 'agah' / 'privacy.ru.md', policies / 'agah' / 'privacy.xx.md'),
+                   'privacy.xx.md')
 
     def test_without_the_folder_the_build_stops(self):
         with tempfile.TemporaryDirectory() as work:
@@ -257,7 +326,7 @@ class PetroGramSections(unittest.TestCase):
         return re.findall(r'(?m)^## (\S+?)[.．、]', read(POLICIES / 'petrogram' / f'privacy.{l}.md'))
 
     def test_6b_to_6j_in_order_in_every_language(self):
-        for l in SEVEN:
+        for l in APPS['petrogram']:
             parts = ['6' + x for x in (self.ARABIC if l == 'ar' else self.LETTERS)]
             got = self.headings(l)
             a = got.index('6')

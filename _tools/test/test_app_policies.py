@@ -80,10 +80,11 @@ class Case(unittest.TestCase):
 
 
 class SevenLanguages(Case):
-    """PetroGram and OreGram have their policy, terms and delete page in seven languages: all of them on the English
-    page, Arabic from right to left, and a menu that leads to each one."""
+    """PetroGram and OreGram have their terms and delete page in seven languages: all of them on the English page,
+    Arabic from right to left, and a menu that leads to each one. (Their policy is in all sixteen of each app:
+    test_policies_come_from_the_repository.py.)"""
 
-    PATHS = [f'{app}/{kind}' for app in ('petrogram', 'oregram') for kind in ('privacy', 'terms', 'delete-account')]
+    PATHS = [f'{app}/{kind}' for app in ('petrogram', 'oregram') for kind in ('terms', 'delete-account')]
 
     def test_english_page_has_every_language(self):
         for path in self.PATHS:
@@ -101,9 +102,9 @@ class SevenLanguages(Case):
                 self.assertEqual(list(sections(main(html))), [l], (path, l))
                 self.has(html, [f'href="/{path}/#{x}"' for x in ('ar', 'es', 'fr', 'zh')], (path, l))
 
-    def test_policy_description_counts_the_languages(self):
-        for path in ('petrogram/privacy', 'oregram/privacy'):
-            self.has(re.search(r'<meta name="description"[^>]*>', page(path)).group(0), ['in seven languages'], path)
+    def test_policy_description_names_the_languages(self):
+        for path in ('petrogram/privacy', 'oregram/privacy', 'marinegram/privacy'):
+            self.has(re.search(r'<meta name="description"[^>]*>', page(path)).group(0), ['in every language of the app'], path)
 
 
 class DeletePageIsLinked(Case):
@@ -172,7 +173,7 @@ class AppCheckInPetroGramOnly(Case):
 
     def test_petrogram_names_it_in_sections_3_and_8(self):
         secs = sections(main(page('petrogram/privacy')))
-        self.assertEqual(list(secs), DOC_LANGS)
+        self.assertEqual(list(secs)[:7], DOC_LANGS)
         for l, (_, text) in secs.items():
             for a, b in (('<h2>3.', '<h2>4.'), ('<h2>8.', '<h2>9.')):
                 self.has(text[text.index(a):text.index(b)], self.WORDS, (l, a))
@@ -202,7 +203,7 @@ class RightsNameEveryPartThatSendsData(Case):
     def test_section_10_names_every_part(self):
         for app in ('petrogram', 'oregram'):
             secs = sections(main(page(f'{app}/privacy')))
-            self.assertEqual(list(secs), DOC_LANGS, app)
+            self.assertEqual(list(secs)[:7], DOC_LANGS, app)
             for l, (_, text) in secs.items():
                 rights = text[text.index('<h2>10.'):text.index('<h2>11.')]
                 parts = self.PARTS_AR if l == 'ar' else self.PARTS
@@ -210,7 +211,7 @@ class RightsNameEveryPartThatSendsData(Case):
                     self.lacks(rights, self.NOT_ORE, (app, l))
                     parts = [p for p in parts if p not in self.NOT_ORE]
                 self.has(rights, parts, (app, l))
-                self.lacks(rights, [self.OLD[l]], (app, l))
+                self.lacks(rights, [self.OLD[l]] if l in self.OLD else [], (app, l))
 
 
 class ServerInPetroGramOnly(Case):
@@ -235,8 +236,10 @@ class ServerInPetroGramOnly(Case):
     def test_both_have_their_new_date(self):
         for path in ('petrogram/privacy', 'oregram/privacy', 'oregram/delete-account'):
             secs = sections(main(page(path)))
-            self.assertEqual(list(secs), DOC_LANGS, path)
+            self.assertEqual(list(secs)[:7], DOC_LANGS, path)
             for l, (_, text) in secs.items():
+                if l not in self.DATE:      # the policies' other languages: test_policies_come_from_the_repository.py
+                    continue
                 meta = text[text.index('<p class="meta">'):text.index('</p>', text.index('<p class="meta">'))]
                 self.has(meta, [self.DATE[l]], (path, l))
                 self.lacks(meta, [self.OLD_DATE[l]], (path, l))
@@ -269,7 +272,7 @@ class GooglesArService(Case):
                 i = '6ط' if l == 'ar' else '6i'
                 six = text[text.index(f'<h2>{i}.'):]
                 eight = text[text.index('<h2>8.'):text.index('<h2>9.')]
-                self.has(six[:six.index('<h2>', 4)], ['Google Play Services for AR (ARCore)'], (app, l))
+                self.assertRegex(six[:six.index('<h2>', 4)], r'Google Play Services for AR ?[(（]ARCore[)）]', (app, l))
                 self.has(eight, ['Google Play Services for AR', 'ARCore', i], (app, l))
 
 
@@ -365,9 +368,12 @@ class QuranGuardiansPolicy(Case):
 
     def test_rounded_position_and_backups(self):
         secs = sections(main(page('quran-guardians/privacy')))
-        self.assertEqual(list(secs), list(PRE))
+        self.assertEqual(list(secs)[:3], list(PRE))
         for l, (_, text) in secs.items():
-            self.check(l, text, l)
+            if l in self.WORDS:
+                self.check(l, text, l)
+            else:           # the app's other languages: the rounding, by its number
+                self.has(text[text.index('<h2>4.'):text.index('<h2>5.')], ['0.01'], l)
         for l in ('az', 'ru'):
             self.check(l, main(page('quran-guardians/privacy', l)), (l, 'page'))
 

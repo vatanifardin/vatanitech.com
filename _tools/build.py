@@ -1619,7 +1619,7 @@ def solo(slug):
   <div class="wrap">
     <div class="grid3">
       <div class="card glow rv"><span class="label">{t('sup_label')}</span><h3>{t('sup_h')}</h3><p>{t('sup3_p')}</p></div>
-      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv3_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>
+      <div class="card glow rv" style="--d:.08s"><span class="label">{t('prv_label')}</span><h3>{t('privacy')}</h3><p>{t('prv_p')} <a href="{u(f'/{slug}/privacy/')}">{t('read_it')}</a></p></div>
       <div class="card glow rv" style="--d:.16s"><span class="label">{t('trm_label')}</span><h3>{t('terms')}</h3><p>{t('trm_p')} <a href="{u(f'/{slug}/terms/')}">{t('read_them')}</a></p></div>
     </div>{ad_card(slug)}
   </div>
@@ -1786,7 +1786,7 @@ def advertise():
 
 # The privacy policy or the terms of use of an app in SOLO (kind: "privacy"
 # or "terms"): every language the text has on the English page (the site's
-# three, or all seven), one on the others, like PetroGram's. The terms of use
+# three; a policy: the app's own languages too), one on the others, like PetroGram's. The terms of use
 # are in solo_texts.py, solo_texts_pc.py and solo_texts_four.py (SOLO_DOCS);
 # the privacy policy is read from the repository of the policies (policy_secs()). SOLO_DOCS also
 # keeps the texts of Petro-Rulers and Geo-Rulers, no longer published (6 and
@@ -1802,7 +1802,7 @@ def solo_doc(slug, kind):
     # (policy_secs()); the terms of use are written here (SOLO_DOCS).
     ready = policy_secs(slug) if kind == 'privacy' else None
     texts = ready or SOLO_DOCS[slug][kind]
-    langs = [l for l in DOC_LANGS if l in texts]    # in the order of the language menu
+    langs = [l for l in POLICY_LANGS if l in texts]    # in the order of the language menu
     assert langs[:len(LANGS)] == list(LANGS) and len(langs) == len(texts), ('solo_doc', slug, kind, list(texts))
 
     def section(l):
@@ -1823,9 +1823,7 @@ def solo_doc(slug, kind):
             parts.append(f'<h1>{x}</h1>' if line.startswith('# ') else f'<h2>{x}</h2>' if line.startswith('## ')
                          else f'<p class="meta">{x}</p>' if line.startswith('@ ') else f'<p>{x}</p>')
         flush()
-        hl = 'zh-Hans' if l == 'zh' else l       # as PetroGram's pages write them
-        rtl = ' dir="rtl"' if l == 'ar' else ''
-        return f'<section id="{l}" lang="{hl}"{rtl}>\n' + '\n'.join(parts) + '\n</section>'
+        return f'<section id="{l}" {lang_attrs(l)}>\n' + '\n'.join(parts) + '\n</section>'
 
     def link(l):
         if L == 'en':
@@ -1836,7 +1834,7 @@ def solo_doc(slug, kind):
             return f'<a href="{PRE[l]}/{slug}/{kind}/">'
         return f'<a href="/{slug}/{kind}/#{l}">'   # a language that is only on the English page
     nav = (f'<nav class="langs" aria-label="{e("doc_langs")}">'
-           + ''.join(link(l) + DOC_LANGS[l] + '</a>' for l in langs) + '</nav>')
+           + ''.join(link(l) + POLICY_LANGS[l] + '</a>' for l in langs) + '</nav>')
     return f'''<main class="doc">
 <p class="label"><span class="n">{NAME[slug]} /</span> {t(kind)}</p>
 {nav}
@@ -1844,19 +1842,27 @@ def solo_doc(slug, kind):
 </main>'''
 
 
-def solo_privacy_key(slug):
-    """The rows of the title and description of a privacy policy made by
-    solo_doc(): "privacy_..." says that it is in seven languages,
-    "sprivacy_..." does not."""
-    return 'privacy' if len(policy_secs(slug)) == len(DOC_LANGS) else 'sprivacy'
-
-
 # ------------------------------------------------------ privacy and terms
-# The app's two long texts exist in seven languages. The English page shows
+# The terms of use and the page for deleting an account of PetroGram and
+# OreGram exist in seven languages. The English page shows
 # all seven, one after the other (the app links to it); the Azerbaijani and
 # Russian pages show their own language and link to the others.
 DOC_LANGS = {'en': 'English', 'az': 'Azərbaycanca', 'ru': 'Русский', 'ar': 'العربية',
              'es': 'Español', 'fr': 'Français', 'zh': '简体中文'}
+# A privacy policy is in every language its app offers (owner, 25 December
+# 2026), so there are more: each app's code for the language, as in APP_LANGS,
+# and the language's own name, in the order of the menu of a policy page.
+POLICY_LANGS = {**DOC_LANGS, 'pt': 'Português', 'tr': 'Türkçe', 'id': 'Bahasa Indonesia', 'ms': 'Bahasa Melayu',
+                'de': 'Deutsch', 'it': 'Italiano', 'nl': 'Nederlands', 'nb': 'Norsk bokmål', 'pl': 'Polski',
+                'fil': 'Filipino', 'fa': 'فارسی', 'ur': 'اردو', 'hi': 'हिन्दी', 'he': 'עברית', 'yi': 'ייִדיש',
+                'ja': '日本語', 'ko': '한국어', 'zhHant': '繁體中文'}
+RTL_LANGS = ('ar', 'fa', 'ur', 'he', 'yi')      # written from right to left
+
+
+def lang_attrs(l):
+    """The attributes of a section in the language l."""
+    hl = {'zh': 'zh-Hans', 'zhHant': 'zh-Hant'}.get(l, l)
+    return f'lang="{hl}"' + (' dir="rtl"' if l in RTL_LANGS else '')
 
 
 # ------------------------------------------- the apps' privacy policies
@@ -1963,22 +1969,24 @@ def policy_html(text, where):
 
 def policy_secs(slug):
     """The privacy policy of an app: language -> its <section>, in the order
-    of the language menu. The site's three languages must be there."""
+    of the language menu. The site's three languages must be there, and every
+    language the app offers (APP_LANGS); others may be."""
     secs = {}
-    for l in DOC_LANGS:
+    for l in POLICY_LANGS:
         f = POLICIES / slug / f'privacy.{l}.md'
         if f.is_file():
-            hl = 'zh-Hans' if l == 'zh' else l
-            rtl = ' dir="rtl"' if l == 'ar' else ''
-            secs[l] = f'<section id="{l}" lang="{hl}"{rtl}>\n{policy_html(rd(f), f"{slug}/{f.name}")}\n</section>'
+            secs[l] = f'<section id="{l}" {lang_attrs(l)}>\n{policy_html(rd(f), f"{slug}/{f.name}")}\n</section>'
     other = sorted(f.name for f in (POLICIES / slug).glob('privacy.*') if f.name[8:-3] not in secs or f.suffix != '.md')
     if list(secs)[:len(LANGS)] != list(LANGS) or other:
         policy_stop(slug, f'its policy needs privacy.en.md, privacy.az.md and privacy.ru.md; found {sorted(secs)}'
                     + (f' and files the build does not know: {other}' if other else ''))
+    missing = [f'privacy.{l}.md' for l in APP_LANGS.get(slug, []) if l not in secs]
+    if missing:
+        policy_stop(slug, f'the app offers languages that its policy does not have: {missing} is missing')
     return secs
 
 
-def langnav(slug, app='petrogram'):
+def langnav(slug, app='petrogram', langs=tuple(DOC_LANGS)):
     def link(l):
         if L == 'en':
             return f'<a href="#{l}">'
@@ -1988,7 +1996,7 @@ def langnav(slug, app='petrogram'):
             return f'<a href="{PRE[l]}/{app}/{slug}/">'
         return f'<a href="/{app}/{slug}/#{l}">'
     return (f'<nav class="langs" aria-label="{e("doc_langs")}">'
-            + ''.join(link(l) + n + '</a>' for l, n in DOC_LANGS.items()) + '</nav>')
+            + ''.join(link(l) + POLICY_LANGS[l] + '</a>' for l in langs) + '</nav>')
 
 
 def doc(slug, sections, app='petrogram', name='PetroGram', label=None):
@@ -1999,7 +2007,7 @@ def doc(slug, sections, app='petrogram', name='PetroGram', label=None):
     sep = '\n' if slug == 'terms' else '\n\n'
     return f'''<main class="doc">
 <p class="label"><span class="n">{name} /</span> {t(label or slug)}</p>
-{langnav(slug, app)}
+{langnav(slug, app, [l for l in POLICY_LANGS if l in sections])}
 {sep.join(shown)}
 </main>'''
 
@@ -2348,7 +2356,7 @@ for L in LANGS:
     # Agah, Azphalt, MarineGram and Quran Guardians: each one's page, privacy
     # policy and terms of use.
     for slug in SOLO:
-        wr(out / slug / 'privacy/index.html', page(solo_privacy_key(slug), solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
+        wr(out / slug / 'privacy/index.html', page('privacy', solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'terms/index.html', page('terms', solo_doc(slug, 'terms'), f'/{slug}/terms/', JS, name=NAME[slug], app=slug))
         wr(out / slug / 'index.html',
            page(SOON_BY[slug][2], app_page(solo, slug), f'/{slug}/', JS + (['/assets/land.js'] if 'globe' in SOLO[slug][1] else []) + ['/assets/hero.js'], app=slug))

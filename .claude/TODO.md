@@ -178,6 +178,16 @@ Done on the branch `site-refresh-agah-azphalt`:
       returned if a post is not shown (owner, 25 December 2026).
 - [ ] MarineGram: a lawyer reads the terms once, above all section 5, "Our
       content"; native speakers read the new Azerbaijani and Russian texts.
+- [x] Every app's privacy policy in every language the app offers (owner,
+      25 December 2026): 45 new files in `privacy-policies`, 83 in all;
+      PetroGram and OreGram 16 languages each, MarineGram 12, Bible Guardians
+      and Torah Guardians 9, Quran Guardians 8, Oghuz Legends 4, the others 3.
+      The build stops when a language is missing.
+- [ ] Have native speakers read the 45 new translations of the policies
+      (written by Claude; the README of `privacy-policies` lists them).
+- [ ] Decide whether the terms of use and the pages for deleting an account
+      should also be in every language of the app (now seven for PetroGram and
+      OreGram, three for the others).
 
 ## When the apps are published
 

@@ -717,9 +717,10 @@ TX = {
           MAILTO + ' ünvanına yazın və ya tətbiqdəki “Əlaqə” bölməsindən istifadə edin.',
           'Напишите на ' + MAILTO + ' или выберите «Связаться» в приложении.'),
 'prv_label': ('Privacy', 'Məxfilik', 'Конфиденциальность'),
-'prv_p': ('What the app stores and sends, in seven languages.',
-          'Tətbiqin nəyi saxladığı və nəyi göndərdiyi, yeddi dildə.',
-          'Что приложение хранит и отправляет, на семи языках.'),
+# (every policy is in every language its app offers: policy_secs() in build.py)
+'prv_p': ('What the app stores and sends, in every language of the app.',
+          'Tətbiqin nəyi saxladığı və nəyi göndərdiyi, tətbiqin bütün dillərində.',
+          'Что приложение хранит и отправляет, на всех языках приложения.'),
 'read_it': ('Read it →', 'Oxuyun →', 'Читать →'),
 'trm_label': ('Terms', 'Şərtlər', 'Условия'),
 'trm_p': ('Short and in plain language.', 'Qısa və sadə dillə.', 'Коротко и простым языком.'),
@@ -840,9 +841,6 @@ TX = {
 # that says the app is still being made. No privacy or terms pages yet.
 # Their privacy policies and terms (texts in solo_texts.py). PetroGram's name
 # in the titles is replaced by the app's.
-'sprivacy_title': ('PetroGram privacy policy · Vatani Tech', 'PetroGram məxfilik siyasəti · Vatani Tech', 'Политика конфиденциальности PetroGram · Vatani Tech'),
-'sprivacy_desc': ('Privacy policy of the PetroGram app.', 'PetroGram tətbiqinin məxfilik siyasəti.', 'Политика конфиденциальности приложения PetroGram.'),
-'prv3_p': ('What the app stores and sends.', 'Tətbiqin nə saxladığı və nə göndərdiyi.', 'Что приложение хранит и отправляет.'),
 'sup3_p': ('Write to ' + MAILTO + '.', MAILTO + ' ünvanına yazın.', 'Напишите на ' + MAILTO + '.'),
 'cap_3d': ('3D', '3D', '3D'),
 # What else MarineGram has (its Jobs and Tools tabs, 22 December 2026).
@@ -956,7 +954,7 @@ TX = {
 'terms_title': ('PetroGram terms of use · Vatani Tech', 'PetroGram istifadə şərtləri · Vatani Tech', 'Условия использования PetroGram · Vatani Tech'),
 'terms_desc': ('Terms of use of the PetroGram app.', 'PetroGram tətbiqinin istifadə şərtləri.', 'Условия использования приложения PetroGram.'),
 'privacy_title': ('PetroGram privacy policy · Vatani Tech', 'PetroGram məxfilik siyasəti · Vatani Tech', 'Политика конфиденциальности PetroGram · Vatani Tech'),
-'privacy_desc': ('Privacy policy of the PetroGram app, in seven languages.', 'PetroGram tətbiqinin məxfilik siyasəti.', 'Политика конфиденциальности приложения PetroGram.'),
+'privacy_desc': ('Privacy policy of the PetroGram app, in every language of the app.', 'PetroGram tətbiqinin məxfilik siyasəti.', 'Политика конфиденциальности приложения PetroGram.'),
 'nf_title': ('Not found · Vatani Tech', 'Səhifə tapılmadı · Vatani Tech', 'Страница не найдена · Vatani Tech'),
 'nf_desc': ('Page not found.', 'Səhifə tapılmadı.', 'Страница не найдена.'),
 'nf_h1': ('This page does <em class="s">not exist.</em>', 'Belə bir səhifə <em class="s">yoxdur.</em>', 'Такой страницы <em class="s">нет.</em>'),

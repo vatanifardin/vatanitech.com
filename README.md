@@ -234,8 +234,9 @@ under the email address in Contact.
   addresses) leads to them; an app's pages lead to that app's own.
   Checked by
   `_tools/test/test_policy_and_terms_lists.py`.
-- `petrogram/`: the PetroGram page, its privacy policy and terms of use
-  (7 languages on one page; the app links to these).
+- `petrogram/`: the PetroGram page, its privacy policy (the app's 16
+  languages on one page) and terms of use (7 languages on one page; the app
+  links to these).
 - `geo-rulers/`, `geo-rulers/privacy/`, `geo-rulers/terms/`,
   `geo-rulers/delete-account/` (and the same under `/az/` and `/ru/`):
   Geo-Rulers' old addresses, since 23 December 2026 small pages like
@@ -450,11 +451,18 @@ files and writes the pages `/<app>/privacy/` from them (`policy_secs()` in
   line ends a paragraph. Everything else is shown as it is written, so
   nothing in a file can become markup, and the build stops at a heading or a
   link it does not know. The README of that repository says the same.
-- A policy is on the site in the languages it has files for: the site's
-  three (English, Azerbaijani, Russian) at least, in the order of the
-  language menu; PetroGram's and OreGram's also in Arabic, Spanish, French
-  and Chinese. The English page shows every language, `/az/` and `/ru/`
-  their own.
+- A policy is on the site in every language its app offers (owner,
+  25 December 2026: "whatever language is used, the privacy policy should be
+  there"), and in the site's three (English, Azerbaijani, Russian) in any
+  case: 83 files. More languages than the app has are fine; fewer stop the
+  build, which compares the files with `APP_LANGS`. So when an app gets a
+  language, its policy gets it too. The names and the order of the menu are
+  `POLICY_LANGS` in `_tools/build.py`; the languages written from right to
+  left are `RTL_LANGS`. The English page shows every language, one after the
+  other, each with its own address (`/petrogram/privacy/#tr`); `/az/` and
+  `/ru/` show their own and link to the others. Terms of use and the pages
+  for deleting an account are in fewer languages (seven for PetroGram and
+  OreGram, three for the others).
 - All ten apps' policies are on the site (owner, 24 December 2026). Those of
   Bible Guardians, Domino Freedom, Oghuz Legends and Torah Guardians were
   drafts until that day; the README of that repository lists what is still

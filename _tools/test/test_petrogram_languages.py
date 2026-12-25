@@ -19,8 +19,8 @@ Against that list it checks:
   number in its description and lead; the band of numbers on the home page
   counts every language of all the apps once; OreGram's
   tiles show its sixteen; Persian is named beside Arabic as right to left;
-  PetroGram's page says its privacy policy is in seven languages, and the
-  policy page has seven.
+  PetroGram's page says that its privacy policy is in every language of the
+  app, and the policy page has them all.
 
 When the app gets a new language, this test fails until the site has it:
 add it to PG_LANGS and its name row, then the number words below and in
@@ -49,7 +49,7 @@ NUMBER_WORDS = {
 # OreGram's tile: sixteen languages since 24 December 2026 (seven before).
 ORE_H = {'en': 'Sixteen languages', 'az': 'On altı dil', 'ru': 'Шестнадцать языков'}
 ORE_CHIPS = ['EN', 'AZ', 'RU', 'AR', 'ES', 'FR', '简体', 'PT', 'TR', 'ID', '日本語', 'DE', 'FA', '한국어', 'IT', '繁體']
-IN_SEVEN = {'en': 'in seven languages', 'az': 'yeddi dildə', 'ru': 'на семи языках'}
+IN_ALL = {'en': 'in every language of the app', 'az': 'tətbiqin bütün dillərində', 'ru': 'на всех языках приложения'}
 PERSIAN = {'en': 'Persian', 'az': 'fars', 'ru': 'персидск'}
 RTL = {'en': 'right-to-left', 'az': 'sağdan sola', 'ru': 'справа налево'}
 # Where each other app keeps its list of languages: (file, pattern of the
@@ -263,15 +263,14 @@ class PetroGramPage(unittest.TestCase):
             self.assertEqual(len(rtl), 1, l)
             self.assertIn(PERSIAN[l], rtl[0], l)
 
-    def test_privacy_policy_in_as_many_languages_as_the_page_says(self):
+    def test_privacy_policy_in_every_language_as_the_page_says(self):
         policy = read('petrogram/privacy/index.html')
-        self.assertEqual(len(re.findall(r'<section id="\w+"', policy)), 7, 'the privacy policy is no longer in seven '
-                         'languages: change prv_p in site_texts.py and this test')
+        self.assertEqual(sorted(re.findall(r'<section id="(\w+)"', policy)), sorted(app_languages()))
         for l, pre in PRE.items():
             html = read(pre + 'petrogram/index.html')
             card = re.search(r'<span class="label">[^<]*</span><h3>[^<]*</h3><p>([^<]*)<a href="/' + re.escape(pre)
                              + r'petrogram/privacy/">', html).group(1)
-            self.assertIn(IN_SEVEN[l], card, l)
+            self.assertIn(IN_ALL[l], card, l)
 
 
 class OtherApps(unittest.TestCase):

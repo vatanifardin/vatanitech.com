@@ -514,6 +514,8 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 
 /* Long text pages (privacy, terms) */
 .doc { max-width: 800px; margin: 0 auto; padding: 80px 28px 110px; }
+/* a language's button jumps at once: with sixteen texts on one page a smooth scroll would be a long ride */
+html:has(.doc .langs) { scroll-behavior: auto; }
 .doc .langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
 .doc .langs a { font: 500 14px/1 var(--sans); color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 14px; background: rgba(10,14,28,.5); transition: color .2s, border-color .2s; }
 .doc .langs a:hover { color: var(--text); border-color: var(--teal); text-decoration: none; }
@@ -526,6 +528,9 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .doc .meta { color: var(--dim); font-size: 14px; }
 .doc ul { padding-inline-start: 22px; }
 .doc strong { color: var(--text); }
+/* scripts whose letters join, or carry marks above and below: no tight letters or lines */
+.doc :is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(yi)) :is(h1, h2) { letter-spacing: 0; line-height: 1.45; }
+.doc :lang(ur) :is(p, li) { line-height: 2; }
 /* the lists of every app's privacy policy and terms of use */
 .doc .app-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .doc .app-list a { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 13px 16px; border: 1px solid var(--line-2); border-radius: 16px; background: rgba(10,14,28,.5); color: var(--text); font-weight: 600; text-decoration: none; transition: border-color .2s; }
