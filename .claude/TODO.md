@@ -153,6 +153,13 @@ Done on the branch `site-refresh-agah-azphalt`:
       titles and descriptions of the ten apps, the notice and first
       paragraph of the Advertise page, OreGram's note, the calculator, and
       the sentence about the AI translation on Torah Guardians.
+- [x] A menu with three lines on every page: every app with its page,
+      download, calculator and article, and Advertise (owner, 25 December
+      2026). Each app's page says where the app will be: Azphalt on Steam,
+      the apps for phones in the App Store and on Google Play.
+- [ ] Agah: where will it be downloaded (this site, the Microsoft Store,
+      somewhere else)? Until then its page says "Windows, coming soon".
+- [ ] Native speakers: also read the menu's words and the download part.
 - [x] Three articles, one each for PetroGram, OreGram and MarineGram
       (owner, 25 December 2026; `_tools/article_texts.py`).
 - [ ] Native speakers: also read the three articles and the calculator's card.

@@ -445,7 +445,7 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .orbit::before { inset: 0; animation: turn 22s linear infinite; }
 .orbit::after { inset: 20px; border-color: rgba(150,170,230,.3); animation: turn 16s linear infinite reverse; }
 @keyframes turn { to { transform: rotate(360deg); } }
-.soon h3 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
+.soon h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; margin-top: 14px; }
 .soon p { color: var(--muted); max-width: 520px; margin: 14px auto 0; }
 
 /* Principles */
@@ -774,3 +774,88 @@ html:not(.js) .chart .area, html:not(.js) .chart .end { opacity: 1; }
 .calc-page .label a.n { text-decoration: underline; text-underline-offset: 3px; }
 .doc .calc-formula { font: 500 17px/1.6 var(--mono); color: var(--text); overflow-wrap: anywhere; }
 @media (max-width: 600px) { .calc { padding: 20px 18px; } }
+
+/* The menu with the map of the whole site (three lines, at the end of the
+   header; site_menu() in build.py). The three lines turn into a cross, the
+   panel comes down like a blind, and the page behind it is dimmed. */
+.menu > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 999px; cursor: pointer; list-style: none; user-select: none;
+  font: 500 12px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--text); border: 1px solid var(--line-2); background: rgba(12,18,36,.5); transition: border-color .25s; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu > summary:hover, .menu[open] > summary { border-color: var(--teal); }
+.lines { position: relative; width: 18px; height: 14px; flex: none; }
+.lines i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--teal-2); transition: transform .25s cubic-bezier(.2,.7,.2,1), opacity .15s; }
+.lines i:nth-child(2) { top: 6px; }
+.lines i:nth-child(3) { top: 12px; }
+.menu[open] .lines i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu[open] .lines i:nth-child(2) { opacity: 0; }
+.menu[open] .lines i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.site-header:has(.menu[open])::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; z-index: -1; background: rgba(2,3,8,.72); animation: dim .2s; }
+@keyframes dim { from { opacity: 0; } }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 71px); max-height: calc(100dvh - 71px); overflow-y: auto; overscroll-behavior: contain;
+  background: #070b17; border-bottom: 1px solid var(--line-2); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); animation: blind .24s cubic-bezier(.2,.7,.2,1); }
+@keyframes blind { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.site-header .menu-panel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 44px; align-items: start; height: auto; padding-top: 28px; padding-bottom: 32px; }
+.menu-panel .label { margin: 0 0 12px; }
+.m-app > summary { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 12px; border-radius: 13px; cursor: pointer; list-style: none; font-size: 15.5px; font-weight: 500; color: #c9d0e3; }
+.m-app > summary img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.m-app > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border: solid var(--dim); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); transition: transform .2s; }
+.m-app > summary:hover { color: var(--text); }
+.m-app[open] > summary { color: var(--text); background: rgba(var(--acc),.14); }
+.m-app[open] > summary::after { border-color: rgb(var(--acc2)); }
+.m-big a, .m-small a, .m-site a:not(.btn) { color: #c9d0e3; }
+.m-big a:hover, .m-small a:hover, .m-site a:not(.btn):hover { color: var(--text); text-decoration: none; }
+.m-big { display: grid; gap: 8px; }
+.m-big a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 10px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(12,18,36,.6); font-size: 15.5px; line-height: 1.35; font-weight: 500; transition: border-color .2s; }
+.m-big a:hover { border-color: rgb(var(--acc)); }
+.m-big small { display: block; margin-bottom: 3px; font: 500 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--acc)); }
+.m-big i { flex: none; padding: 6px 9px; border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .06em; font-style: normal; color: rgb(var(--acc2)); background: rgba(var(--acc),.16); }
+.m-small { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 12px; }
+.m-small a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; }
+.menu-panel a[aria-current] { color: var(--text); border-color: rgb(var(--acc)); }
+.m-small a[aria-current], .m-site a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.m-site a:not(.btn) { display: flex; align-items: center; min-height: 42px; font-size: 15px; }
+.m-site .m-biz { margin-top: 14px; border-color: rgba(var(--acc),.6); background: rgba(var(--acc),.1); color: var(--teal-2); }
+@media (min-width: 900px) {
+  /* The names in a column, the open app's pages beside it. */
+  .m-apps { position: relative; min-height: 510px; }
+  .m-app { width: 262px; }
+  .m-sub { position: absolute; left: 292px; right: 0; top: 30px; }
+  .m-name { margin: 0 0 14px; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: rgb(var(--acc2)); }
+  .m-site { border-left: 1px solid var(--line); padding-left: 32px; }
+}
+@media (max-width: 899px) {
+  .site-header .menu-panel .wrap { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .m-app { border-bottom: 1px solid var(--line); }
+  .m-app > summary { min-height: 52px; padding: 6px 8px; }
+  .m-app > summary::after { transform: rotate(135deg); margin-right: 6px; }
+  .m-app[open] > summary::after { transform: rotate(-45deg); }
+  .m-sub { padding: 10px 0 14px; }
+  .m-name { display: none; }
+  .m-site { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .m-site .label, .m-site .m-biz { grid-column: 1 / -1; }
+  .m-site .m-biz { justify-content: center; min-height: 48px; }
+}
+@media (max-width: 1099px) { .menu-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .menu > summary { padding: 0 13px; } .site-header .wrap { gap: 14px; } .nav { gap: 20px; } }
+
+/* Where to get an app: one box for each store. A box with a dashed edge is
+   not a link: the app is not there yet. */
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0 22px; }
+.store { display: flex; align-items: center; gap: 14px; min-width: 232px; padding: 14px 20px; border-radius: 16px; border: 1px solid rgb(var(--acc)); background: rgba(var(--acc),.12); color: var(--text); text-align: left; }
+.store:hover { text-decoration: none; background: rgba(var(--acc),.2); }
+.store.wait, .store.wait:hover { border: 1px dashed var(--line-2); background: rgba(12,18,36,.5); }
+.store svg { width: 26px; height: 26px; flex: none; color: rgb(var(--acc)); }
+.store b { display: block; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.store small { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* In an app's panel on the home page: what the site already has for it. */
+.on-site { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.on-site .label { flex: 0 0 100%; margin: 0; }
+.on-site a { flex: 1 1 260px; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 16px; background: rgba(10,14,28,.5); color: var(--text); font-size: 15px; line-height: 1.4; transition: border-color .2s; }
+.on-site a:hover { border-color: var(--teal); text-decoration: none; }
+.on-site small { display: block; margin-bottom: 4px; font: 500 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+@media (max-width: 720px) { .nav a:not(.btn) { display: none; } }   /* they are in the menu; the Russian words need the room */
+@media (max-width: 520px) { .site-header .nav { display: none; } .site-header .lang { margin-left: auto; } }   /* a phone: Advertise is in the menu */
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel, .site-header:has(.menu[open])::after { animation: none; }
+  .lines i, .m-app > summary::after { transition: none; }
+}

@@ -497,6 +497,21 @@ Numbers are typed with a dot; a comma, typed or pasted, is turned away with
 a message, and no result shows while the number is in doubt ("12,5" would
 otherwise become 125).
 
+## The menu and the download part
+
+Every page has a button with three lines at the end of its header (owner,
+25 December 2026): the map of the whole site. `site_menu()` in
+`_tools/build.py` writes it from the lists of apps, articles and pages, so a
+new page of an app appears there by itself; a new page of another kind goes
+into `extras()` or `site_menu()` (a test compares the menu with the
+sitemap). The certificate page is not in it: it opens from a certificate's
+own link. On a phone the Advertise button is in the menu and not in the header.
+
+Every app's page has a part `#download` with a box for each store. The
+stores are in `STORES` in `_tools/build.py`: `None` means "coming soon", and
+the address of the app's page in a store turns the box, the buttons and the
+menu into real links.
+
 ## The articles
 
 Three pages (25 December 2026), each a question that the readers of an app
@@ -518,8 +533,10 @@ in this order:
    and give them that day's date if they change (the policy in
    `privacy-policies`, the terms here). "It is still being made" and "not
    released yet" go.
-2. The app's page: the "In development" or "coming soon" button becomes a
-   real link to the store (one for each store it is in); the note under it
+2. The app's page: put the store's address in `STORES` (`_tools/build.py`),
+   and "coming soon" becomes a real link there, in the menu and on the home
+   page (then `_tools/test/test_site_menu.py` must know the app is out); the
+   note under the buttons
    (rows `store_note`, `gr_ads_note`, `gr_note`, `<key>_note`) and the
    "is being built and tested now" box (rows `gr_soon_p`, `pc_soon_p`) go or
    change.
@@ -640,6 +657,8 @@ Tests (Python 3 only, no network, from this folder):
   it accepts; `python3 -I -B _tools/test/test_calculator_page.py`: the
   page is in the sitemap, PetroGram's page leads to it, and it sends nothing.
 
+- `python3 -I -B _tools/test/test_site_menu.py`: the menu of every page has
+  every page of the sitemap; no store link before an app is released.
 - `python3 -I -B _tools/test/test_articles.py`: the articles have their
   sources, the same numbers in every language, and a link from their app.
 

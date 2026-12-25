@@ -103,10 +103,11 @@ class TheNewPages(unittest.TestCase):
                 panel = html[start:end if end > 0 else len(html)]
                 self.assertIn(f'href="/{pre}{slug}/"', panel, (slug, lang))
 
-    def test_every_app_has_the_same_two_buttons_on_the_home_page(self):
-        # Owner, 24 December 2026: "Discover" opens the app's own page, and
-        # "Technical support" writes to support with the app's name. Only
-        # MarineGram has a third, for businesses (Advertise).
+    def test_every_app_has_the_same_three_buttons_on_the_home_page(self):
+        # Owner, 24 and 25 December 2026: "Discover" opens the app's own page,
+        # "Download" the part of it about the stores, and "Technical support"
+        # writes to support with the app's name. Only MarineGram has a
+        # fourth, for businesses (Advertise).
         for lang, pre in PRE.items():
             html = (SITE / pre / 'index.html').read_text(encoding='utf-8')
             panels = re.findall(r'role="tabpanel" id="panel-([a-z-]+)"(.*?)(?=role="tabpanel"|class="showcase-foot")', html, re.S)
@@ -115,16 +116,17 @@ class TheNewPages(unittest.TestCase):
             for slug, panel in panels:
                 actions = re.search(r'<div class="actions[^>]*>(.*?)</div>', panel, re.S).group(1)
                 links = re.findall(r'<a class="([^"]+)" href="([^"]+)">([^<]*)', actions)
-                self.assertEqual(len(links), 3 if slug == 'marinegram' else 2, (lang, slug))
+                self.assertEqual(len(links), 4 if slug == 'marinegram' else 3, (lang, slug))
                 self.assertEqual(links[0][:2], ('btn solid', f'/{pre}{slug}/'), (lang, slug))
                 self.assertTrue((SITE / pre / slug / 'index.html').is_file(), (lang, slug))
-                self.assertEqual(links[1][0], 'btn', (lang, slug))
-                self.assertRegex(links[1][1], r'^mailto:support@vatanitech\.com\?subject=\S+$', (lang, slug))
-                self.assertEqual(links[1][2].strip(), WORDS[lang], (lang, slug))
+                self.assertEqual(links[1][:2], ('btn dl-btn', f'/{pre}{slug}/#download'), (lang, slug))
+                self.assertEqual(links[2][0], 'btn', (lang, slug))
+                self.assertRegex(links[2][1], r'^mailto:support@vatanitech\.com\?subject=\S+$', (lang, slug))
+                self.assertEqual(links[2][2].strip(), WORDS[lang], (lang, slug))
 
     def test_the_four_have_a_policy_and_terms(self):
         """Each of the four other apps has both, in the sitemap; its page
-        leads to each twice, a card and the footer; its terms say what the
+        leads to each three times, the menu, a card and the footer; its terms say what the
         app does today, in every language."""
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
         for slug in THE_FOUR:
@@ -134,7 +136,7 @@ class TheNewPages(unittest.TestCase):
                     path = f'/{pre}{slug}/{kind}/'
                     html = (SITE / pre / slug / kind / 'index.html').read_text(encoding='utf-8')
                     self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
-                    self.assertEqual(own.count(f'href="{path}"'), 2, path)
+                    self.assertEqual(own.count(f'href="{path}"'), 3, path)
                     self.assertRegex(html, r'<h1[^>]*>[^<]*' + slug.replace('-', ' ').title(), path)
                     self.assertIn('support@vatanitech.com', html, path)
                     self.assertNotIn('{MAIL}', html, path)
@@ -162,7 +164,7 @@ class TheNewPages(unittest.TestCase):
                     html = (SITE / pre / slug / kind / 'index.html').read_text(encoding='utf-8')
                     self.assertIn(f'<loc>https://vatanitech.com{path}</loc>', sitemap)
                     # the app's page leads to it twice: a card and the footer
-                    self.assertGreaterEqual(own.count(f'href="{path}"'), 2, path)
+                    self.assertGreaterEqual(own.count(f'href="{path}"'), 3, path)
                     # it is this program's text, in this page's language
                     self.assertRegex(html, rf'<h1[^>]*>[^<]*{name}', path)
                     self.assertIn(SAYS[slug, kind][lang], html, path)

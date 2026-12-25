@@ -12,6 +12,17 @@ TX = {
 'home_aria': ('Vatani Tech home', 'Vatani Tech: əsas səhifə', 'Vatani Tech: главная'),
 'nav_main': ('Main', 'Əsas menyu', 'Главное меню'),
 'skip': ('Skip to the content', 'Məzmuna keçin', 'Перейти к содержимому'),   # the first link of every page, for the keyboard
+# The menu with the map of the whole site (three lines, on every page) and
+# where each app will be found (owner, 25 December 2026).
+'menu': ('Menu', 'Menyu', 'Меню'),
+'menu_aria': ('All pages of the website', 'Saytın bütün səhifələri', 'Все страницы сайта'),
+'menu_site': ('Website', 'Sayt', 'Сайт'),
+'menu_home': ('Home page', 'Əsas səhifə', 'Главная'),
+'dl': ('Download', 'Yükləmə', 'Скачать'),
+'dl_soon': ('Download · coming soon', 'Yükləmə · tezliklə', 'Скачать · скоро'),
+'dl_h': ('Where to get {}', '{} haradan yüklənəcək', 'Где можно будет скачать {}'),
+'dl_open': ('Open the store', 'Mağazanı açın', 'Открыть магазин'),
+'on_site': ('Already on this website', 'Artıq bu saytda', 'Уже на этом сайте'),
 'nav_apps': ('Apps', 'Tətbiqlər', 'Приложения'),
 'nav_how': ('How we build', 'Yanaşmamız', 'Наш подход'),
 'nav_contact': ('Contact', 'Əlaqə', 'Контакты'),
@@ -665,8 +676,6 @@ TX = {
 'pg_lead': ('The offline pocket reference for oil &amp; gas professionals and students. Calculate, learn, explore and prepare, in sixteen languages.',
             'Neft-qaz mütəxəssisləri və tələbələri üçün oflayn cib bələdçisi. Hesablayın, öyrənin, kəşf edin və hazırlaşın: on altı dildə.',
             'Карманный офлайн-справочник для специалистов и студентов нефтегазовой отрасли. Считайте, учитесь, исследуйте и готовьтесь: на шестнадцати языках.'),
-'store_ios': ('App Store · coming soon', 'App Store · tezliklə', 'App Store · скоро'),
-'store_play': ('Google Play · coming soon', 'Google Play · tezliklə', 'Google Play · скоро'),
 'store_note': ('Free with ads · one purchase removes them · optional Pro tools for a one-time price · no account needed',
                'Pulsuz, reklamla · bir alış reklamı silir · istəyə görə Pro alətləri, birdəfəlik ödənişlə · hesab tələb olunmur',
                'Бесплатно, с рекламой · одна покупка её убирает · инструменты Pro по желанию, разовая оплата · аккаунт не нужен'),
@@ -829,7 +838,6 @@ TX = {
 # ------------------- pages of MarineGram and Quran Guardians (27 Nov 2026)
 # Built by solo() in build.py: hero, moving band, living tiles and the box
 # that says the app is still being made. No privacy or terms pages yet.
-'soon_h': ('Coming soon.', 'Tezliklə.', 'Скоро.'),
 # Their privacy policies and terms (texts in solo_texts.py). PetroGram's name
 # in the titles is replaced by the app's.
 'sprivacy_title': ('PetroGram privacy policy · Vatani Tech', 'PetroGram məxfilik siyasəti · Vatani Tech', 'Политика конфиденциальности PetroGram · Vatani Tech'),

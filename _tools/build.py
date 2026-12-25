@@ -387,6 +387,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
       <summary aria-label="{L.upper()} · {e('lang')}: {NAMES[L]}">{I_GLOBE}<span>{L.upper()}</span></summary>
       <div class="lang-menu">{switch}</div>
     </details>
+    {site_menu(path if found and not moved else None, fapp)}
   </div>
 </header>
 {body}
@@ -940,6 +941,133 @@ def num(slug):
 LISTS = {'privacy': '/policies/', 'terms': '/terms/'}
 
 
+# Where each app will be found (owner, 25 December 2026: every app has its
+# download, Azphalt on Steam, the apps for phones in the App Store and on
+# Google Play; Agah is a program for Windows, and its place is not chosen
+# yet). None: not there yet, and the site says "coming soon". On the day an
+# app is out, put the address of its page in that store here: the menu, the
+# home page and the app's own page then lead to it ("The day an app is
+# released" in README.md has the rest).
+STORES = {s: {'ios': None, 'play': None} for s in ORDER}
+STORES['azphalt'] = {'steam': None}
+STORES['agah'] = {'windows': None}
+STORE_NAMES = {'ios': ('App Store', 'iPhone'), 'play': ('Google Play', 'Android'),
+               'steam': ('Steam', 'Windows PC'), 'windows': ('Windows', 'PC')}
+I_PHONE = ico('<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.8 18.6h2.4"/>')
+I_PC = ico('<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16v4"/>')
+
+
+def out_now(slug):
+    """Whether the app is in a store (STORES)."""
+    return any(STORES[slug].values())
+
+
+def dl_word(slug):
+    return t('dl' if out_now(slug) else 'dl_soon')
+
+
+def dl_button(slug, here=False):
+    """The button to the app's download section (stores()). here: on the
+    app's own page."""
+    to = '#download' if here else u(f'/{slug}/#download')
+    return f'<a class="btn dl-btn" href="{to}">{dl_word(slug)} <span class="arr">{"↓" if here else "→"}</span></a>'
+
+
+def stores(slug):
+    """The app's stores, one box each: a link once the app is there."""
+    out = ''
+    for s, link in STORES[slug].items():
+        name, on = STORE_NAMES[s]
+        inside = (f'{I_PHONE if s in ("ios", "play") else I_PC}<span><b lang="en">{name}</b>'
+                  f'<small><span lang="en">{on}</span> · {t("dl_open") if link else t("soon")}</small></span>')
+        out += f'<a class="store" href="{html.escape(link)}">{inside}</a>' if link else f'<div class="store wait">{inside}</div>'
+    return f'<div class="stores">{out}</div>'
+
+
+def dl_section(slug, name, icon, alt, glow, text, mail, motto=''):
+    """On an app's own page: where to get it. motto: OreGram's third slogan."""
+    return f'''<section class="block" id="download" style="padding-top:20px">
+  <div class="wrap">
+    <div class="soon rv">
+      <div class="orbit"><img src="{icon}" alt="{alt}" width="256" height="256" loading="lazy" decoding="async"{glow}></div>
+      <p class="label">{t('dl')}{f' / {motto}' if motto else ''}</p>
+      <h2>{en_names(t('dl_h').format(name))}</h2>
+      {stores(slug)}
+      <p>{text}</p>
+      <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn" href="{mail}">{t('next_cta')} <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>'''
+
+
+def more_of(name):
+    """'Discover PetroGram'. Russian: "о" becomes "об" before a name that
+    starts with a vowel (об OreGram, об Azphalt)."""
+    more = t('discover_of').format(name)
+    if L == 'ru' and name[:1] in 'AEIOU':
+        more = more.replace(' о ', ' об ')
+    return more
+
+
+def extras(slug):
+    """What the site itself has for an app, beside its page:
+    (address, what it is, its name)."""
+    out = []
+    if slug == 'petrogram':
+        out.append((HYDRO, t('hp_label'), t('hp_card_h')))
+    if slug in ARTICLES:
+        out.append((ARTICLES[slug][0], t('art_label'), t(ARTICLES[slug][1] + '_card')))
+    if slug == 'marinegram':
+        out.append((AD_PATH, t('ad_label'), t('ad_card_h')))
+    return out
+
+
+def on_site(slug):
+    """On the home page, in an app's panel: what is already on the site for it."""
+    rows = ''.join(f'<a href="{u(p)}"><small>{kind}</small><span>{en_names(name)}</span></a>' for p, kind, name in extras(slug) if p != AD_PATH)
+    return f'\n      <div class="on-site"><p class="label">{t("on_site")}</p>{rows}</div>' if rows else ''
+
+
+def site_menu(path, fapp):
+    """The button with three lines at the end of the header, on every page:
+    the map of the whole site (owner, 25 December 2026). Every app, and under
+    each one its page, its download, its calculator and article, support and
+    its texts; then the pages of the website itself. On a wide screen the
+    mouse over an app shows its pages beside the list; on a phone a tap opens
+    them under its name (assets/site.js, site.css). Without scripts it works
+    with clicks. path: the page being read (None: not a page of the map), which
+    is marked; fapp: its app, which is open."""
+    names = dict(NAME, petrogram='PetroGram')
+
+    def a(to, inside, cls=''):
+        here = ' aria-current="page"' if to == path else ''
+        return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{u(to)}"{here}>{inside}</a>'
+
+    apps = ''
+    for s in ORDER:
+        tint = ' style="--acc:{};--acc2:{}"'.format(*ACCENT[s]) if s in ACCENT else ' style="--acc:44,196,184;--acc2:127,240,228"'
+        big = [a(f'/{s}/', f'<span>{en_names(more_of(names[s]))}</span>'),
+               a(f'/{s}/#download', f'<span>{t("dl")}</span>' + ('' if out_now(s) else f'<i>{t("soon")}</i>'))]
+        big += [a(p, f'<span><small>{kind}</small>{en_names(n)}</span>') for p, kind, n in extras(s)]
+        mail = f'mailto:support@vatanitech.com?subject={quote(t("support_cta") + ": " + names[s])}'
+        small = [f'<a href="{mail}">{t("support_cta")}</a>', a(f'/{s}/privacy/', t('privacy')), a(f'/{s}/terms/', t('terms'))]
+        if f'/{s}/delete-account/' in PATHS:
+            small.append(a(f'/{s}/delete-account/', t('delete-account')))
+        apps += (f'<details class="m-app" name="m-app"{tint}{" open" if s == fapp else ""}>'
+                 f'<summary><img src="{app_icon(s)}" alt="" width="30" height="30" loading="lazy" decoding="async"><span lang="en">{names[s]}</span></summary>'
+                 f'<div class="m-sub"><p class="m-name" lang="en">{names[s]}</p><div class="m-big">{"".join(big)}</div><div class="m-small">{"".join(small)}</div></div></details>\n')
+    site = [a('/', t('menu_home')), a('/#apps', t('nav_apps')), a('/#principles', t('nav_how')), a('/#contact', t('nav_contact')),
+            a(LISTS['privacy'], t('pols')), a(LISTS['terms'], t('trms')), a('/privacy/', t('sitepriv'))]
+    return f'''<nav class="menu-box" aria-label="{e('menu_aria')}"><details class="menu">
+      <summary><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">{t('menu')}</span></summary>
+      <div class="menu-panel"><div class="wrap">
+        <div class="m-apps"><p class="label">{t('nav_apps')}</p>
+{apps}</div>
+        <div class="m-site"><p class="label">{t('menu_site')}</p>{''.join(site)}{a(AD_PATH, t('ad_foot') + ' <span class="arr" aria-hidden="true">→</span>', 'btn m-biz')}</div>
+      </div></div>
+    </details></nav><!-- menu -->'''
+
+
 def app_list(kind):
     """The page LISTS[kind]: one row for each app, in the order of the
     alphabet."""
@@ -1015,13 +1143,9 @@ def soon_panel(app):
     runs = ''.join(f'<span class="chip" lang="en">{x}</span>' for x in RUNS_ON.get(slug, ('Android', 'iPhone')))
     cards = '\n        '.join(panel_tiles(slug, k))
     acc = ACCENT[slug]
-    # Russian: "о" becomes "об" before a name that starts with a vowel (об OreGram, об Azphalt).
-    more = t('discover_of').format(name)
-    if L == 'ru' and name[:1] in 'AEIOU':
-        more = more.replace(' о ', ' об ')
     if slug not in PAGES and slug not in SOLO:
         raise SystemExit(f'build stopped: {slug} has no page for its "Discover" button to open')
-    own = f'<a class="btn solid" href="{u(f"/{slug}/")}"><span>{en_names(more)}</span> <span class="arr">→</span></a>'
+    own = f'<a class="btn solid" href="{u(f"/{slug}/")}"><span>{en_names(more_of(name))}</span> <span class="arr">→</span></a>'
     return f'''    <div class="panel{panel_off(slug)}" role="tabpanel" id="panel-{slug}" aria-labelledby="tab-{slug}" style="--acc:{acc[0]};--acc2:{acc[1]}">
       <div class="app-line">
         <img src="{app_icon(slug)}" alt="{html.escape(t('icon_alt_of').format(name))}" width="68" height="68" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)">
@@ -1032,7 +1156,7 @@ def soon_panel(app):
       <div class="bento">
         {cards}
       </div>
-      <div class="actions" style="margin-top:26px">{own}{support(name)}{ad_hero(slug)}</div>
+      <div class="actions" style="margin-top:26px">{own}{dl_button(slug)}{support(name)}{ad_hero(slug)}</div>{on_site(slug)}
     </div>
 
 '''
@@ -1054,7 +1178,7 @@ def pg_panel():
         {t_quiz('', .08)}
         {pg_lang('', .16)}
       </div>
-      <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a>{support('PetroGram')}</div>
+      <div class="actions rv" style="margin-top:26px"><a class="btn solid" href="{u('/petrogram/')}">{t('discover')} <span class="arr">→</span></a>{dl_button('petrogram')}{support('PetroGram')}</div>{on_site('petrogram')}
     </div>
 
 '''
@@ -1254,8 +1378,7 @@ def petro():
       </div>
       <p class="lead rv" style="--d:.16s">{t('pg_lead')}</p>
       <div class="actions rv" style="--d:.24s">
-        <span class="btn off">{t('store_ios')}</span>
-        <span class="btn off">{t('store_play')}</span>
+        {dl_button('petrogram', True)}
         <a class="btn solid" href="mailto:support@vatanitech.com?subject={quote(t('next_subject') + ': PetroGram')}">{t('next_cta')} <span class="arr">→</span></a>
       </div>
       <p class="store-note rv" style="--d:.3s">{t('store_note')}</p>
@@ -1303,6 +1426,9 @@ def petro():
     </div>
   </div>
 </section>
+
+{dl_section('petrogram', 'PetroGram', app_icon('petrogram'), e('icon_alt'), '', tn('gr_soon_p', 'PetroGram'),
+            f"mailto:support@vatanitech.com?subject={quote(t('next_subject') + ': PetroGram')}")}
 
 <section class="block" style="padding-top:20px">
   <div class="wrap">
@@ -1352,7 +1478,7 @@ def geo(slug):
       <p class="slogan rv" style="--d:.12s"><em class="s">{ore}</em></p>
       <p class="lead rv" style="--d:.16s">{tn('gr_page_lead', name)}</p>
       <div class="actions rv" style="--d:.24s">
-        <span class="btn off">{t('dev')}</span>
+        {dl_button(slug, True)}
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>
       </div>
       <p class="store-note rv" style="--d:.3s">{en_names(tn('gr_ads_note', name))}</p>
@@ -1391,17 +1517,7 @@ def geo(slug):
   </div>
 </section>
 
-<section class="block" style="padding-top:20px">
-  <div class="wrap">
-    <div class="soon rv">
-      <div class="orbit"><img src="{icon}" alt="{alt}" width="256" height="256" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)"></div>
-      <p class="label">{t('dev')}</p>
-      <h3>{dig}</h3>
-      <p>{tn('gr_soon_p', name)}</p>
-      <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn" href="{mail}">{t('next_cta')} <span class="arr">→</span></a></div>
-    </div>
-  </div>
-</section>
+{dl_section(slug, name, icon, alt, f' style="--glow:rgba({glow},.9)"', tn('gr_soon_p', name), mail, dig)}
 
 <section class="block" style="padding-top:20px">
   <div class="wrap">
@@ -1522,7 +1638,7 @@ def solo(slug):
       <p class="slogan rv" style="--d:.12s"><em class="s">{t(k + '_sub')}</em></p>
       <p class="lead rv" style="--d:.16s">{t(k + '_lead')}</p>
       <div class="actions rv" style="--d:.24s">
-        <span class="btn off">{t('dev')}</span>
+        {dl_button(slug, True)}
         <a class="btn solid" href="{mail}">{t('next_cta')} <span class="arr">→</span></a>{ad_hero(slug)}
       </div>
       <p class="store-note rv" style="--d:.3s">{en_names(note)}</p>
@@ -1546,17 +1662,7 @@ def solo(slug):
   </div>
 </section>
 {shots(slug, k)}
-<section class="block" style="padding-top:20px">
-  <div class="wrap">
-    <div class="soon rv">
-      <div class="orbit"><img src="{icon}" alt="{alt}" width="256" height="256" loading="lazy" decoding="async" style="--glow:rgba({glow},.9)"></div>
-      <p class="label">{t('dev')}</p>
-      <h3>{t('soon_h')}</h3>
-      <p>{soon_p}</p>
-      <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn" href="{mail}">{t('next_cta')} <span class="arr">→</span></a></div>
-    </div>
-  </div>
-</section>
+{dl_section(slug, name, icon, alt, f' style="--glow:rgba({glow},.9)"', soon_p, mail)}
 {cards3}</main>'''
 
 
@@ -2206,6 +2312,17 @@ def article_card(app):
 # ----------------------------------------------- write every page, 3 times
 # site.js comes first (the scripts run in this order), so that the page
 # answers clicks before the hero's points are built.
+# The list of pages for search engines, each with its other languages
+# (the menu marks the page that is open among them, site_menu()).
+PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
+PATHS += list(LISTS.values())
+PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
+PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
+PATHS += [AD_PATH]
+PATHS += [HYDRO]
+PATHS += [a[0] for a in ARTICLES.values()]
+
+
 JS = ['/assets/site.js']
 for L in LANGS:
     out = OUT / PRE[L].lstrip('/')
@@ -2252,16 +2369,6 @@ for L in LANGS:
        page('cert', certificate(), '/certificate/', JS + ['/assets/certificate.js'])
        .replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1))
 
-# The list of pages for search engines, each with its other languages.
-PATHS = ['/', '/petrogram/', '/petrogram/privacy/', '/petrogram/terms/', '/petrogram/delete-account/', '/privacy/']
-PATHS += list(LISTS.values())
-PATHS += [f'/{s}/{x}' for s in PAGES for x in ('', 'privacy/', 'terms/', 'delete-account/')]
-PATHS += [f'/{s}/{x}' for s in SOLO for x in ('', 'privacy/', 'terms/')]
-PATHS += [AD_PATH]
-PATHS += [HYDRO]
-PATHS += [a[0] for a in ARTICLES.values()]
-
-
 # When each page of the sitemap last changed (<lastmod>, 6 December 2026).
 # LASTMOD keeps, for every address, a fingerprint of what a reader of the
 # page sees (content_of()) and the day it last changed. A build that finds
@@ -2280,6 +2387,9 @@ def content_of(text):
     title = re.search(r'<title>(.*?)</title>', text, re.S)
     desc = re.search(r'<meta name="description" content="([^"]*)"', text)
     body = text[text.find('<body'):]
+    # The menu is on every page and is not what a page says: a new line in it
+    # does not make a policy "changed today".
+    body = re.sub(r'\s*<nav class="menu-box".*?</nav><!-- menu -->', '', body, flags=re.S)
     seen = '\n'.join([title.group(1) if title else '', desc.group(1) if desc else '',
                       re.sub(r'\?v=[0-9a-f]{8}', '', body)])
     return hashlib.sha1(seen.encode('utf-8')).hexdigest()

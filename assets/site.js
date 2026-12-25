@@ -180,6 +180,55 @@
     }
   });
 
+  // The menu with the map of the site (build.py, site_menu()). On a wide
+  // screen one app is always open, its pages beside the list: the mouse over
+  // another app shows that one (after a moment, so that the way to the pages
+  // may cross other names), and a click with the mouse goes to its page. On a
+  // phone, and from the keyboard, an app opens and closes under its name.
+  part(() => {
+    const menu = document.querySelector('.menu');
+    if (!menu) return;
+    const button = menu.querySelector('summary'), panel = menu.querySelector('.menu-panel');
+    const apps = all('.m-app', menu), first = apps.find((a) => a.open) || apps[0];
+    const wide = window.matchMedia('(min-width: 900px)');
+    const only = (app) => apps.forEach((a) => { if (a.open !== (a === app)) a.open = a === app; });
+    const close = (back) => { menu.open = false; if (back) button.focus(); };
+    let timer = 0, mouse = false;
+    const settle = () => { if (wide.matches && !apps.some((a) => a.open)) only(first); };
+    settle();
+    wide.addEventListener('change', settle);
+    apps.forEach((app) => {
+      const name = app.querySelector('summary');
+      name.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !wide.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => only(app), 90);
+      });
+      name.addEventListener('pointerleave', () => clearTimeout(timer));
+      name.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; });
+      name.addEventListener('click', (e) => {
+        const go = mouse && e.detail > 0;
+        mouse = false;
+        if (!wide.matches) return;
+        e.preventDefault();               // on a wide screen one app stays open
+        only(app);
+        if (go) app.querySelector('.m-big a').click();
+      });
+      app.addEventListener('toggle', () => {
+        if (!app.open) return;
+        only(app);                         // browsers without <details name>
+        // On a phone the app above closes, and the tapped one moves up with it.
+        if (menu.open && !wide.matches && name.getBoundingClientRect().top < panel.getBoundingClientRect().top) name.scrollIntoView({ block: 'nearest' });
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.open) return;
+      if (!menu.contains(e.target) || e.target === panel || e.target.closest('.menu a')) close();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) close(true); });
+    menu.addEventListener('focusout', (e) => { if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) close(); });
+  });
+
   // The app's screens: on a phone they scroll sideways, and then the keyboard
   // must be able to reach them (the arrows scroll what has the focus).
   part(() => all('.fan').forEach((fan) => {
