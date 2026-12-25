@@ -200,6 +200,28 @@ Done on the branch `site-refresh-agah-azphalt`:
       should also be in every language of the app (now seven for PetroGram and
       OreGram, three for the others).
 
+## Left from the session of 25 December 2026
+
+The owner makes a full audit next and starts new sessions from it.
+
+- [ ] Readers: `.claude/readers/vatanitech-texts-to-check.docx` has 227 texts
+      in English, Azerbaijani and Russian, as they were online that day
+      (titles and descriptions, Advertise page, calculator, articles, changed
+      sentences of the policies, menu and download part). Send it; when it
+      comes back, compare it with this copy, put the corrections into the
+      source texts by their numbers (A1 to F27), and take that part of the
+      native speakers' points above off the list.
+- [ ] A lawyer: first the legal bases (section 10) and "the English text
+      applies" (section 11) of PetroGram's policy, then the other policies
+      and the terms.
+- [ ] Small points in the policies, seen and not changed: PetroGram in
+      Azerbaijani gives the example name "Buruq 4821" (section 6j), the app
+      would show "Buruq qülləsi 4821"; OreGram in Azerbaijani, section 4,
+      "Nə «Reklamı sil», nə də «Pro» almış ... reklam görür" can be read the
+      wrong way round (section 1 has the clear wording); PetroGram's terms in
+      English say “Restore purchases”, the app's button says "Restore
+      purchase".
+
 ## When the apps are published
 
 - [ ] The steps for that day are in `README.md`, "The day an app is
