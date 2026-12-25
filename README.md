@@ -282,7 +282,9 @@ under the email address in Contact.
   at the end (`ad_card()`), and "Advertise" in the footer, as on every
   page (`page()`); the home page's buttons are named at the top of this file. Who it is for, the price
   ($30 for a job post, shown 30 days from the day it is approved: a launch
-  price), the checks (company email domain, recruitment licence on the
+  price), the notice that the app is not released yet (row `ad_soon`: take
+  it away, with the last sentence of `ad_desc`, on the day MarineGram is in
+  the stores), the checks (company email domain, recruitment licence on the
   official list, a call back on the company's own number, paid by the
   company), the rules (seafarers never pay, MLC 2006 Regulation 1.4;
   "Never pay for a job" and Report on every post; no CVs collected), the

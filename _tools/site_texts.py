@@ -993,20 +993,27 @@ TX = {
 # ------------- Advertise on MarineGram (/marinegram/advertise/, 21 Dec 2026)
 # The page for businesses: price, checks, rules and how to pay (advertise()
 # in build.py). The owner's decisions of 21 December 2026: seafarers never
-# pay; a job post costs $30 and is shown for 30 days from the day it is
+# pay for a job or for the reference (the app's policy, section 3, names one
+# thing they can buy: the extra CV designs); a job post costs $30 and is shown for 30 days from the day it is
 # approved (a launch price); bank transfer only for now, card payment later.
 # Do not add legal claims beyond these texts.
 'ad_title': ('Advertise on MarineGram · Vatani Tech', 'MarineGram tətbiqində reklam · Vatani Tech', 'Реклама в MarineGram · Vatani Tech'),
-'ad_desc': ('Job posts and partner offers for seafarers in the MarineGram app: $30 for 30 days, every post checked first, and seafarers never pay.',
-            'MarineGram tətbiqində dənizçilər üçün iş elanları və tərəfdaş təklifləri: 30 gün üçün 30 dollar, hər elan əvvəlcə yoxlanılır, dənizçilər isə heç nə ödəmir.',
-            'Вакансии и предложения партнёров для моряков в приложении MarineGram: 30 долларов за 30 дней, каждое объявление проверяется заранее, а моряки ничего не платят.'),
+'ad_desc': ('Job posts and partner offers for seafarers in the MarineGram app: $30 for 30 days, every post checked first. The app is not released yet.',
+            'MarineGram tətbiqində dənizçilər üçün iş elanları və tərəfdaş təklifləri: 30 gün üçün 30 dollar, hər elan əvvəlcə yoxlanılır. Tətbiq hələ buraxılmayıb.',
+            'Вакансии и предложения партнёров для моряков в приложении MarineGram: 30 долларов за 30 дней, каждое объявление проверяется заранее. Приложение ещё не выпущено.'),
 'ad_label': ('For businesses', 'Şirkətlər üçün', 'Для компаний'),
 'ad_h1': ('Advertise on <em class="s">MarineGram.</em>', 'MarineGram tətbiqində <em class="s">reklam.</em>', 'Реклама в <em class="s">MarineGram.</em>'),
-'ad_lead': ('MarineGram is a free offline app for seafarers, and seafarers never pay for it. It is paid for by the companies that want to reach them: job posts, partner offers, training courses and port services. All paid content sits on its own tab in the app, apart from the reference.',
-            'MarineGram dənizçilər üçün pulsuz oflayn tətbiqdir və dənizçilər onun üçün heç nə ödəmir. Onun xərcini dənizçilərə çatmaq istəyən şirkətlər ödəyir: iş elanları, tərəfdaş təklifləri, təlim kursları və liman xidmətləri. Bütün ödənişli məzmun tətbiqdə məlumat bölmələrindən ayrı, öz bölməsində yerləşir.',
-            'MarineGram — бесплатное офлайн-приложение для моряков, и моряки за него ничего не платят. Его оплачивают компании, которые хотят до них достучаться: вакансии, предложения партнёров, учебные курсы и услуги в портах. Весь платный контент находится в приложении на отдельной вкладке, отдельно от справочника.'),
+'ad_lead': ('MarineGram is an offline app for seafarers. It is free to use; the only thing on sale in it for seafarers is a set of extra CV designs. The app is to be paid for by the companies that want to reach them: job posts, partner offers, training courses and port services. All paid content sits on its own tab in the app, apart from the reference.',
+            'MarineGram dənizçilər üçün oflayn tətbiqdir. Ondan istifadə pulsuzdur; tətbiqdə dənizçilərə satılan yeganə şey əlavə CV dizaynlarıdır. Tətbiqin xərcini dənizçilərə çatmaq istəyən şirkətlər ödəməlidir: iş elanları, tərəfdaş təklifləri, təlim kursları və liman xidmətləri. Bütün ödənişli məzmun tətbiqdə məlumat bölmələrindən ayrı, öz bölməsində yerləşir.',
+            'MarineGram — офлайн-приложение для моряков. Пользоваться им можно бесплатно; единственное, что в нём продаётся морякам, — дополнительные оформления CV. Оплачивать приложение должны компании, которые хотят обратиться к морякам: вакансии, предложения партнёров, учебные курсы и услуги в портах. Весь платный контент находится в приложении на отдельной вкладке, отдельно от справочника.'),
 'ad_cta': ('Email us your post', 'Elanınızı bizə göndərin', 'Отправить объявление'),
 'ad_subject': ('Job post for MarineGram', 'MarineGram üçün iş elanı', 'Вакансия для MarineGram'),
+# The notice above the price, for as long as the app is not released: whoever
+# pays must know that nobody can see a post yet. Take it away (and the last
+# sentence of ad_desc) on the day MarineGram is in the stores.
+'ad_soon': ('<b>MarineGram is not released yet.</b> It is not in the App Store or on Google Play, so seafarers cannot see a post today. A post can be shown only once the app is out. You can already write to us.',
+            '<b>MarineGram hələ buraxılmayıb.</b> O, App Store-da və Google Play-də yoxdur, ona görə də dənizçilər bu gün heç bir elanı görə bilməz. Elan yalnız tətbiq buraxıldıqdan sonra göstərilə bilər. Bizə indidən yaza bilərsiniz.',
+            '<b>MarineGram ещё не выпущен.</b> Его нет в App Store и Google Play, поэтому сегодня моряки не могут увидеть объявление. Показать его можно будет только после выхода приложения. Написать нам можно уже сейчас.'),
 # The price box
 'ad_per': ('per job post or port listing', 'bir iş elanı və ya liman elanı', 'за одну вакансию или объявление в порту'),
 'ad_days': ('Shown for 30 days in the MarineGram app, from the day we approve it. A port listing is shown on one port\'s card on the map; each further port is another $30.',
@@ -1090,9 +1097,9 @@ TX = {
 'ad_card': ('Card payment will come later.', 'Kartla ödəniş sonra əlavə olunacaq.', 'Оплата картой появится позже.'),
 # The card on MarineGram's own page that leads here
 'ad_card_h': ('Advertise on MarineGram', 'MarineGram tətbiqində reklam', 'Реклама в MarineGram'),
-'ad_card_p': ('Job posts and partner offers for seafarers: $30 for 30 days.',
-              'Dənizçilər üçün iş elanları və tərəfdaş təklifləri: 30 gün üçün 30 dollar.',
-              'Вакансии и предложения партнёров для моряков: 30 долларов за 30 дней.'),
+'ad_card_p': ('Job posts and partner offers for seafarers, once the app is out: $30 for 30 days.',
+              'Tətbiq buraxıldıqdan sonra dənizçilər üçün iş elanları və tərəfdaş təklifləri: 30 gün üçün 30 dollar.',
+              'Вакансии и предложения партнёров для моряков после выхода приложения: 30 долларов за 30 дней.'),
 'ad_see': ('See how →', 'Ətraflı →', 'Подробнее →'),
 # The link in the hero of MarineGram's page ("For businesses: ..."), and the
 # one in the footer of every MarineGram page

@@ -63,6 +63,16 @@ class AdvertiseButton(unittest.TestCase):
         self.assertGreater(len(names), 100)
         self.assertEqual(sorted(n for n in names if looks_like_an_ad.search(n)), [])
 
+    def test_the_page_says_that_the_app_is_not_released(self):
+        # Whoever pays must know that nobody can see a post yet (25 December
+        # 2026). On the day MarineGram is in the stores the notice goes, and
+        # this test with it.
+        words = {'en': 'MarineGram is not released yet.', 'az': 'MarineGram hələ buraxılmayıb.', 'ru': 'MarineGram ещё не выпущен.'}
+        for lang, (pre, _) in WORD.items():
+            html = (SITE / pre.lstrip('/') / 'marinegram/advertise/index.html').read_text(encoding='utf-8')
+            self.assertIn(words[lang], html, lang)
+            self.assertLess(html.index(words[lang]), html.index('$30</b>'), lang)   # before the price
+
     def test_the_page_it_leads_to_is_there(self):
         for pre, _ in WORD.values():
             self.assertTrue((SITE / pre.lstrip('/') / 'marinegram/advertise/index.html').is_file(), pre)

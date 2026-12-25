@@ -1581,6 +1581,7 @@ def advertise():
 <p class="label"><span class="n" lang="en">MarineGram /</span> {t('ad_label')}</p>
 <h1>{t('ad_h1')}</h1>
 <p class="biz-lead">{t('ad_lead')}</p>
+<p class="biz-soon">{t('ad_soon')}</p>
 <div class="biz-price">
   <p class="biz-sum"><b>$30</b> <span>{t('ad_per')}</span></p>
   <p>{t('ad_days')}</p>
