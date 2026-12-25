@@ -318,13 +318,16 @@ class PetroGramNamesAllPurchases(Case):
 
 class PetroGramGivesTheScoreboardNames(Case):
     """In PetroGram the app gives the scoreboard name (an oil and gas word and 4 digits) and an Apple or Google account is
-    needed; nobody types a name, reports one or hides a person. Section 6 of the policy says it in every language, as 6j."""
+    needed; nobody types a name, reports one or hides a person. Section 6 of the policy says it in every language, and 6j
+    gives the example and the times."""
 
     def test_section_6_has_the_given_name(self):
         for l, (_, text) in sections(main(page('petrogram/privacy'))).items():
             six = text[text.index('<h2>6.'):]
             six = six[:six.index('<h2>', 4)]
-            self.has(six, ['4821', 'Apple', '90', '5', '6j' if l != 'ar' else '6ي'], l)
+            j = '6j' if l != 'ar' else '6ي'
+            self.has(six, ['Apple', j], l)
+            self.has(text[text.index(f'<h2>{j}.'):], ['4821', '90'], l)
             self.assertEqual(six.count('<li>'), 3, l)
 
     def test_the_old_words_are_gone(self):

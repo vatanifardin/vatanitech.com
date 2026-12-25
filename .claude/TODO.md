@@ -188,9 +188,9 @@ Done on the branch `site-refresh-agah-azphalt`:
       check mark; also its terms and its page for deleting an account),
       Quran Guardians (Qibla compass), OreGram, MarineGram. Old and new
       sentences: `proposals/2026-12-25-wording.md` in `privacy-policies`.
-- [ ] PetroGram's app: section 5 of its own terms still names only "Remove
-      ads"; put the website's text there (it names "Pro" and the specialist
-      certificates), with the date.
+- [ ] PetroGram's app: sections 5 and 6 of its own terms are still the old
+      ones (only "Remove ads"; nothing about copying in bulk); put the
+      website's text there, with the date.
 - [ ] OreGram: before its certificate server is switched on, publish the
       wording that is ready for it (5b in the same file), and add the four
       specialist certificates to the policy, the terms and the delete page.

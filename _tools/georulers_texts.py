@@ -172,6 +172,17 @@ GEO_TM_5 = {
     'fr': 'L’app est gratuite et affiche des publicités. « Supprimer les pubs » et « Pro » sont des achats uniques gérés par Google Play ou l’App Store selon leurs conditions. « Pro » ouvre les outils Pro et supprime aussi les pubs ; si vous possédez déjà « Supprimer les pubs », vous pouvez acheter « Pro » à un prix plus bas. Récupérez vos achats avec « Restaurer l’achat ».',
     'zh': '本应用免费并显示广告。“去除广告”和“Pro”是一次性购买，由 Google Play 或 App Store 按其条款处理。“Pro”开放 Pro 工具，同时也会去除广告；如果你已拥有“去除广告”，可以用较低的价格购买“Pro”。可通过“恢复购买”恢复已购项目。',
 }
+# Section 6 (tm_6): PetroGram's forbids copying in bulk since 25 December 2026;
+# OreGram's app still has the shorter text.
+GEO_TM_6 = {
+    'en': "Texts, drawings and data in the app belong to the developer or their owners. You may share screenshots and results for personal, non-commercial use.",
+    'az': "Tətbiqdəki mətnlər, rəsmlər və məlumatlar tərtibatçıya və ya onların sahiblərinə məxsusdur. Ekran görüntülərini və nəticələri şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.",
+    'ru': "Тексты, рисунки и данные в приложении принадлежат разработчику или их владельцам. Вы можете делиться скриншотами и результатами для личного некоммерческого использования.",
+    'ar': "النصوص والرسومات والبيانات في التطبيق ملك للمطوّر أو لأصحابها. يمكنك مشاركة لقطات الشاشة والنتائج للاستخدام الشخصي غير التجاري.",
+    'es': "Los textos, dibujos y datos de la app pertenecen al desarrollador o a sus propietarios. Puedes compartir capturas de pantalla y resultados para uso personal y no comercial.",
+    'fr': "Les textes, dessins et données de l’app appartiennent au développeur ou à leurs propriétaires. Vous pouvez partager des captures d’écran et des résultats pour un usage personnel et non commercial.",
+    'zh': "应用中的文字、图示和数据归开发者或其各自所有者所有。你可以出于个人、非商业用途分享截图和结果。",
+}
 _petro_terms = json.loads(rd(T / 'terms.json'))
 for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
                  ('az', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
@@ -186,6 +197,8 @@ for _l, _std in [('en', ('(API, ISO, IWCF…)', '(ISO, JORC, NI 43-101…)')),
     # section 4: the scoreboard names
     GEO_TERMS[_l].append((_petro_terms[_l]['tm_4'], GEO_TM_4[_l]))
     # section 5: PetroGram also sells the specialist certificates
-    GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'], GEO_TM_5[_l]))
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_5'].replace('PetroGram', 'OreGram'), GEO_TM_5[_l]))
+    # section 6: copying in bulk
+    GEO_TERMS[_l].append((_petro_terms[_l]['tm_6'], GEO_TM_6[_l]))
 # The app writes "company’s" with a curly apostrophe.
 GEO_TERMS['en'].append(("your company's procedures", 'your company’s procedures'))
